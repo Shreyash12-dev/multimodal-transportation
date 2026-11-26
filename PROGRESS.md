@@ -1,6 +1,6 @@
 # PROGRESS
 
-Last updated: 2026-11-27 · Current phase: **1 done** · Next: **Phase 2 — stubs and ModelClient**
+Last updated: 2026-11-27 · Current phase: **2 done** · Next: **Phase 3** (per your phase prompts)
 
 ## Phases
 
@@ -9,7 +9,8 @@ Last updated: 2026-11-27 · Current phase: **1 done** · Next: **Phase 2 — stu
 
 - [x] 0 — Structure, config, tooling
 - [x] 1 — Contracts (models + agents JSON Schemas) and Pydantic schemas, fixtures, contract tests
-- [ ] 2 — All 7 stubs, ModelClient with fallback + schema validation, /v1/models/status
+- [x] 2 — ML stubs (all 7) and ML serving service on :9000, registry rules folders, approve_model.py
+  (the ModelClient + /v1/models/status, which this provisional list had here, are not yet scheduled)
 - [ ] 3 — Database: table models, Alembic migrations (postgis, pg_trgm), Redis helpers, seed, load_fares
 - [ ] 4 — Auth (demo OTP, JWT, refresh), rate limit, /v1/config, preferences, **feedback endpoint**, frontend fixtures
 - [ ] 5 — Routing: OTP service + config, routing_client, Route planner agent, dedupe, load_gtfs, build_headways
@@ -21,7 +22,7 @@ Last updated: 2026-11-27 · Current phase: **1 done** · Next: **Phase 2 — stu
 - [ ] 11 — Explanation in en/hi/mr via LLM with the number check; i18n templates
 - [ ] 12 — Language service (ASR, translation, TTS), /v1/voice/upload, voice path
 - [ ] 13 — Booking demo, bookings list, alerts, Monitoring agent, worker jobs, export_feedback, live events, FCM
-- [ ] 14 — ML: serving endpoints on stubs, data download scripts, simulated data, training pipeline, registry
+- [ ] 14 — ML: data download scripts, simulated data, training pipeline, trained-model loaders in ml/serving
 - [ ] 15 — Frontend I: Expo scaffold, generated types, mock server, i18n, S01–S08, S14
 - [ ] 16 — Frontend II: S09–S13, S15–S16, voice, Maestro e2e
 - [ ] 17 — Hardening: latency + caching, privacy (Delete my data, retention), deploy, Mumbai and Nashik
@@ -59,6 +60,38 @@ Repo held only `CLAUDE.md` and `docs/` (no commits). Nothing to move; no existin
   committed agent contracts match the export; model contracts match Pydantic field by field; 17 bad items rejected
   by both. A manual check showed the drift tests fail when a committed contract is edited.
 
+## Phase 2 — ML stubs and serving service (done 2026-11-27)
+
+- `app/stubs/*_stub.py`: pure `predict(items) -> outputs` for crowd, delay, eta, safety, lastmile, fare and rank,
+  plus `STUBS` / `RULES_VERSIONS` in `app/stubs/__init__.py`. They use only the standard library and
+  `app.utils.{time,sunset}`, so ml-serving runs the same code. Shared helpers in `app/stubs/_common.py`:
+  per-city peak windows, hour bands, optional processed CSVs. 30 items take < 1 ms per stub.
+- Rules implemented as specified in Phase 2 (details in each module docstring). Versions: crowd-v0.1.0-rules,
+  delay-v0.1.0-buffer, eta-v0.1.0-passthrough, safety-v0.1.0-osm-weights, lastmile-v0.1.0-rules, fare-v1-rto,
+  rank-v0-passthrough.
+- `app/utils/sunset.py` (NOAA approximation; Pune 10 Nov: 06:38 / 17:58) drives safety night mode.
+- `ml/TravelAI/01_data/processed/fare_rules.csv`: **provisional** fare table (approximate published tariffs, every
+  row marked "verify"). `fare_stub.set_fare_rules(rows)` swaps in DB rows once `fare_rules` is loaded.
+  Demo check: Pune bus 18.6 km = Rs 35.
+- `ml/serving/`: FastAPI on :9000. Has POST /predict/{model} (input validated against contracts/models),
+  GET /health and GET /registry. It loads models from `registry.json`, taking the version folder from
+  `06_serving_bundle`, else `03_models`. The rules version is `RulesPredictor`, which wraps `app.stubs`.
+  It falls back to the rules version on an exception, a timeout (150 ms), a wrong item count or a
+  contract-breaking output. The response header `X-Model-Fallback` shows when that happened.
+- Registry: `03_models/registry.json` unchanged from Doc 1 §7. There is one rules folder per registry model
+  (metadata, empty metrics, feature list, schema copies), copied with `registry.json` into `06_serving_bundle/`.
+  `ml/scripts/build_rules_folders.py` regenerates the folders; `ml/scripts/approve_model.py <model> <version>`
+  sets current/previous and copies the folder into the bundle.
+- Docker: `ml/serving/Dockerfile` (repo-root context + `Dockerfile.dockerignore`), compose profile `ml` mounts the
+  registry, bundle and processed data read-only. Image built and smoke-tested (health, registry with no load
+  errors, 30-item predict in 7–11 ms).
+- Tests: 291 passed. They cover:
+  - 50 seeded random inputs per stub (schema-valid, deterministic, batch-independent, < 5 ms for 30 items)
+  - the documented rules
+  - serving: order preserved, fallback on raise/slow/short/bad output, 422 validation, 30 items < 200 ms,
+    registry-driven loading
+  - `approve_model.py`
+
 ## Decisions and deviations
 
 - `USE_STUB_FARE=true` in `.env.example` (docs say false) until ml-serving is up — per Phase 0 instruction.
@@ -85,6 +118,24 @@ Repo held only `CLAUDE.md` and `docs/` (no commits). Nothing to move; no existin
     1.0000000000000002) is left as is.
   - Times: anything other than an explicit `+05:30` offset is rejected (naive, `Z`, `+00:00`, unix timestamps).
   - Request/booking/journey IDs must match `r_…`, `b_…`, `j_…`; GTFS IDs must match `^(PUN|MUM|NSK):\S+$`.
+- Phase 2 choices:
+  - One stub code base: ml/serving's rules versions import `app/stubs` (packaged as `ml/serving/models`
+    RulesPredictor) instead of a copy, so stub and rules model cannot drift. The ml-serving image copies
+    `app/stubs` + `app/utils`.
+  - Rank contract: optional `weights` added to the rank input item (additive, contract stays v1). Without
+    weights, the passthrough uses equal weights; ties keep the input order.
+  - Rules folders are named after the registry version (`delay/v0.1.0-buffer`, `eta/v0.1.0-passthrough`,
+    `safety/v0.1.0-osm-weights`), not all `v0.1.0-rules`, so that registry.json resolves them.
+  - Fare and rank are not in Doc 1's registry, so ml-serving always answers them with fare-v1-rto /
+    rank-v0-passthrough.
+  - Inputs the stubs need but the contracts do not carry come from optional processed CSVs. Until the ML person
+    fills them, defaults apply: `stop_types.csv` (crowd popularity; default "other"), `safety_features.csv`
+    (default 0.6 per factor) and `area_types.csv` (last-mile area; default "residential").
+  - Auto and cab fares are `is_estimate=true`. Transit is false unless the city/mode has no rule (e.g. Nashik
+    metro falls back to Pune slabs, flagged as an estimate). Cab = taxi meter × surge 1.0–1.3 (peak band +0.15,
+    shoulder +0.08, +0.01 per pickup-wait minute), shown as `breakdown.surge`.
+  - Trained kinds (lightgbm, sklearn) have no loader yet. An approved trained version is reported in GET /registry
+    with `load_error` and the rules version serves (Phase 14 adds loaders).
 
 ## Known issues
 
@@ -107,6 +158,8 @@ Repo held only `CLAUDE.md` and `docs/` (no commits). Nothing to move; no existin
 ## Needs from user
 
 - [ ] `PROMPTS_FULL.md` (phase list above is provisional).
+- [ ] D4 fare cards: replace the provisional `fare_rules.csv` values (PMPML/BEST/Nashik stages, Pune/Mumbai metro,
+      rail second class, RTO auto/taxi for all three cities) and record sources in LICENCES.md.
 - [ ] Contract sign-off: ML person reviews `contracts/models/` (especially the rank model shape and the
       `footpath_quality` enum); frontend reviews `contracts/agents/` and the `model_versions` placement.
 - [ ] Stop/remove this repo's colliding containers, then start the renamed stack:
@@ -119,5 +172,8 @@ Repo held only `CLAUDE.md` and `docs/` (no commits). Nothing to move; no existin
 - Doc 2 §12 / Backend Guide §18: [x] Repo, folders and .env.example created.
 - Contracts written (models + agents). "Signed off by both people" is still open: needs the ML person and the
   frontend developer to review `contracts/` (see Needs from user).
+- Doc 1 §9: [x] Stub endpoints for all models working. Tooling for "registry.json and 06_serving_bundle updated
+  after each approval" exists (`approve_model.py`); [ ] D4 downloaded (provisional table only).
+- Doc 2 §12 / Backend Guide §18: [x] All stubs return the correct format and pass contract tests.
 - Frontend Guide §14 prerequisite: contracts/agents/*.json and fixtures are ready for type generation and the mock
   server.

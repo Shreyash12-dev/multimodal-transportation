@@ -100,6 +100,25 @@
             "day"
           ],
           "additionalProperties": false
+        },
+        "weights": {
+          "description": "Optional (additive): the user's six weights, summing to 1. The passthrough ranker orders by the weighted formula with them; without them it uses equal weights.",
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "time": {"type": "number", "minimum": 0, "maximum": 1},
+                "cost": {"type": "number", "minimum": 0, "maximum": 1},
+                "safety": {"type": "number", "minimum": 0, "maximum": 1},
+                "crowd": {"type": "number", "minimum": 0, "maximum": 1},
+                "walk": {"type": "number", "minimum": 0, "maximum": 1},
+                "on_time": {"type": "number", "minimum": 0, "maximum": 1}
+              },
+              "required": ["time", "cost", "safety", "crowd", "walk", "on_time"],
+              "additionalProperties": false
+            },
+            {"type": "null"}
+          ]
         }
       },
       "required": [

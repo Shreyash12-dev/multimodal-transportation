@@ -35,6 +35,8 @@ ml/TravelAI/01_data/interim/**
 !ml/TravelAI/01_data/interim/.gitkeep
 ml/TravelAI/01_data/processed/**
 !ml/TravelAI/01_data/processed/.gitkeep
+# small seed table for the fare stub until D4 is loaded into the DB
+!ml/TravelAI/01_data/processed/fare_rules.csv
 *.parquet
 *.wav
 *.m4a

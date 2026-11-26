@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.travel-agent.dev/models/v1/delay.input.json",
+  "title": "delay input v1",
+  "description": "POST /predict/delay input batch. Delay of a bus, metro or train leg and the probability of arriving within the slack. Unknown fields are rejected.",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    }
+  },
+  "required": [
+    "items"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "item": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "type": "string",
+          "enum": [
+            "pune",
+            "mumbai",
+            "nashik"
+          ]
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "bus",
+            "metro",
+            "train"
+          ]
+        },
+        "route_id": {
+          "type": "string",
+          "pattern": "^(PUN|MUM|NSK):\\S+$",
+          "description": "GTFS ID prefixed by city"
+        },
+        "trip_id": {
+          "type": "string",
+          "pattern": "^(PUN|MUM|NSK):\\S+$",
+          "description": "GTFS ID prefixed by city"
+        },
+        "from_stop_id": {
+          "type": "string",
+          "pattern": "^(PUN|MUM|NSK):\\S+$",
+          "description": "GTFS ID prefixed by city"
+        },
+        "to_stop_id": {
+          "type": "string",
+          "pattern": "^(PUN|MUM|NSK):\\S+$",
+          "description": "GTFS ID prefixed by city"
+        },
+        "scheduled_departure": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "\\+05:30$",
+          "description": "ISO 8601 with +05:30"
+        },
+        "scheduled_travel_min": {
+          "type": "number",
+          "minimum": 0
+        },
+        "slack_min": {
+          "type": "number",
+          "description": "Spare minutes before the deadline (may be negative)"
+        },
+        "weather": {
+          "$ref": "#/$defs/weather"
+        },
+        "is_holiday": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "city",
+        "mode",
+        "route_id",
+        "trip_id",
+        "from_stop_id",
+        "to_stop_id",
+        "scheduled_departure",
+        "scheduled_travel_min",
+        "slack_min",
+        "weather",
+        "is_holiday"
+      ],
+      "additionalProperties": false
+    },
+    "weather": {
+      "type": "object",
+      "properties": {
+        "rain_mm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "temp_c": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "rain_mm",
+        "temp_c"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

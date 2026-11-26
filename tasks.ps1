@@ -39,7 +39,7 @@ switch ($Task) {
     'lint'    {
         Invoke-Step $py @('-m', 'ruff', 'check', '.')
         Invoke-Step $py @('-m', 'ruff', 'format', '--check', '.')
-        Invoke-Step $py @('-m', 'mypy', 'app', 'scripts')
+        Invoke-Step $py @('-m', 'mypy', 'app', 'scripts', 'ml/serving', 'ml/scripts')
     }
     'schemas' { Invoke-Step $py @('scripts/export_schemas.py') }
     'seed'    { Invoke-Step $py @('scripts/seed_db.py') }

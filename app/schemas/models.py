@@ -23,6 +23,7 @@ from app.schemas.common import (
     RoadMode,
     TransitMode,
     Weather,
+    Weights,
 )
 
 
@@ -200,6 +201,7 @@ class RankInput(ModelInput):
     user_id: str | None
     candidates: list[RankCandidate] = Field(min_length=1)
     context: RankContext
+    weights: Weights | None = None  # optional addition: lets the passthrough ranker apply the user's weights
 
 
 class RankedJourney(BaseModel):

@@ -1,0 +1,12 @@
+{
+  "model_name": "delay",
+  "version": "v0.1.0-buffer",
+  "model_version": "delay-v0.1.0-buffer",
+  "kind": "rules",
+  "implementation": "app.stubs.delay_stub",
+  "algorithm": "rules: buffer table per mode x hour band, rain buffer, lognormal p_on_time",
+  "trained_on": null,
+  "train_date": null,
+  "is_simulated": false,
+  "notes": "Rule-based stub (week-1 deliverable). Same code as the backend fallback; no model file."
+}

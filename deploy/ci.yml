@@ -24,6 +24,12 @@ jobs:
           ruff check .
           ruff format --check .
       - name: Mypy
-        run: mypy app scripts
-      - name: Pytest (unit, contract, integration, e2e on stubs)
-        run: pytest -q --cov=app --cov-report=term-missing:skip-covered
+        run: mypy app scripts ml/serving ml/scripts
+      - name: Pytest (unit, contract, integration, e2e on stubs, ML serving)
+        run: pytest -q --cov=app --cov=ml/serving --cov-report=term-missing:skip-covered
+  ml-serving-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ML serving image
+        run: docker build -f ml/serving/Dockerfile -t travelai-ml-serving:ci .

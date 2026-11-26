@@ -1,0 +1,9 @@
+[
+  "city",
+  "point",
+  "mode",
+  "time",
+  "nearest_auto_stand_m",
+  "weather.rain_mm",
+  "is_holiday"
+]

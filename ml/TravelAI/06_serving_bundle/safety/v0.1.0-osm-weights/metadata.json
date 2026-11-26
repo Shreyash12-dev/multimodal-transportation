@@ -1,0 +1,12 @@
+{
+  "model_name": "safety",
+  "version": "v0.1.0-osm-weights",
+  "model_version": "safety-v0.1.0-osm-weights",
+  "kind": "rules",
+  "implementation": "app.stubs.safety_stub",
+  "algorithm": "rules: weighted OSM factors (lighting, activity, police, reports), night multiplier",
+  "trained_on": null,
+  "train_date": null,
+  "is_simulated": false,
+  "notes": "Rule-based stub (week-1 deliverable). Same code as the backend fallback; no model file."
+}

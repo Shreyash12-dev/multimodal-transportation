@@ -3,6 +3,7 @@
 .env
 frontend
 ml
+!ml/TravelAI/01_data/processed/fare_rules.csv
 lang_service
 routing
 models_cache

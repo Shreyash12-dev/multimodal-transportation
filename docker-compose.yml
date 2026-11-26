@@ -69,11 +69,18 @@ services:
     environment:
       JAVA_TOOL_OPTIONS: -Xmx4g
 
+  # Rules versions (stubs) until trained models are approved; registry + bundle mounted so approvals need
+  # only a restart. Data dir mounted for fare_rules.csv and later precomputed OSM features.
   ml-serving:
-    build: { context: ml, dockerfile: serving/Dockerfile }
+    build: { context: ., dockerfile: ml/serving/Dockerfile }
     profiles: [ml]
     ports: ["9000:9000"]
-    volumes: ["./models_cache:/models"]
+    volumes:
+      - ./ml/TravelAI/03_models:/srv/ml/TravelAI/03_models:ro
+      - ./ml/TravelAI/06_serving_bundle:/srv/ml/TravelAI/06_serving_bundle:ro
+      - ./ml/TravelAI/01_data/processed:/srv/ml/TravelAI/01_data/processed:ro
+    environment:
+      PREDICT_TIMEOUT_MS: "150"
 
   lang-service:
     build: { context: lang_service }

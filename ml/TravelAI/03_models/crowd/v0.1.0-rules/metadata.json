@@ -1,0 +1,12 @@
+{
+  "model_name": "crowd",
+  "version": "v0.1.0-rules",
+  "model_version": "crowd-v0.1.0-rules",
+  "kind": "rules",
+  "implementation": "app.stubs.crowd_stub",
+  "algorithm": "rules: hour-band load x prev-bus gap x stop popularity x route position x rain x day",
+  "trained_on": null,
+  "train_date": null,
+  "is_simulated": false,
+  "notes": "Rule-based stub (week-1 deliverable). Same code as the backend fallback; no model file."
+}

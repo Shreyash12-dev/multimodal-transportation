@@ -1,0 +1,12 @@
+{
+  "model_name": "lastmile",
+  "version": "v0.1.0-rules",
+  "model_version": "lastmile-v0.1.0-rules",
+  "kind": "rules",
+  "implementation": "app.stubs.lastmile_stub",
+  "algorithm": "rules: wait table by area type x hour band, stand distance and rain adjustments",
+  "trained_on": null,
+  "train_date": null,
+  "is_simulated": false,
+  "notes": "Rule-based stub (week-1 deliverable). Same code as the backend fallback; no model file."
+}

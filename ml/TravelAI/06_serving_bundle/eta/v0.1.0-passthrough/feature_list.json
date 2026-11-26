@@ -1,0 +1,9 @@
+[
+  "city",
+  "vehicle",
+  "departure_time",
+  "distance_km",
+  "api_eta_min",
+  "weather.rain_mm",
+  "is_holiday"
+]

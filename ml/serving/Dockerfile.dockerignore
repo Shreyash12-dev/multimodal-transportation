@@ -1,0 +1,13 @@
+# Used by BuildKit for ml/serving/Dockerfile (context = repo root): send only what the image needs.
+*
+!app/__init__.py
+!app/stubs
+!app/utils
+!ml/__init__.py
+!ml/serving
+!contracts/models
+!ml/TravelAI/03_models
+!ml/TravelAI/06_serving_bundle
+!ml/TravelAI/01_data/processed/fare_rules.csv
+ml/serving/tests
+**/__pycache__

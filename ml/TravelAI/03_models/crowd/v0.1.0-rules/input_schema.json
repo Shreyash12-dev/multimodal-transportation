@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.travel-agent.dev/models/v1/crowd.input.json",
+  "title": "crowd input v1",
+  "description": "POST /predict/crowd input batch. Crowding of a bus at the user's boarding stop and the chance of a seat. Unknown fields are rejected.",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    }
+  },
+  "required": [
+    "items"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "item": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "type": "string",
+          "enum": [
+            "pune",
+            "mumbai",
+            "nashik"
+          ]
+        },
+        "route_id": {
+          "type": "string",
+          "pattern": "^(PUN|MUM|NSK):\\S+$",
+          "description": "GTFS ID prefixed by city"
+        },
+        "trip_id": {
+          "type": "string",
+          "pattern": "^(PUN|MUM|NSK):\\S+$",
+          "description": "GTFS ID prefixed by city"
+        },
+        "stop_id": {
+          "type": "string",
+          "pattern": "^(PUN|MUM|NSK):\\S+$",
+          "description": "GTFS ID prefixed by city"
+        },
+        "stop_sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stops_total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "departure_time": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "\\+05:30$",
+          "description": "ISO 8601 with +05:30"
+        },
+        "prev_bus_gap_min": {
+          "type": "number",
+          "minimum": 0
+        },
+        "next_bus_gap_min": {
+          "type": "number",
+          "minimum": 0
+        },
+        "live_delay_min": {
+          "type": "number",
+          "description": "Negative = early; 0 when no live data"
+        },
+        "bus_type": {
+          "type": "string",
+          "minLength": 1,
+          "examples": [
+            "standard"
+          ]
+        },
+        "weather": {
+          "$ref": "#/$defs/weather"
+        },
+        "is_holiday": {
+          "type": "boolean"
+        },
+        "event_flag": {
+          "type": "string",
+          "minLength": 1,
+          "examples": [
+            "none"
+          ]
+        }
+      },
+      "required": [
+        "city",
+        "route_id",
+        "trip_id",
+        "stop_id",
+        "stop_sequence",
+        "stops_total",
+        "departure_time",
+        "prev_bus_gap_min",
+        "next_bus_gap_min",
+        "live_delay_min",
+        "bus_type",
+        "weather",
+        "is_holiday",
+        "event_flag"
+      ],
+      "additionalProperties": false
+    },
+    "weather": {
+      "type": "object",
+      "properties": {
+        "rain_mm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "temp_c": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "rain_mm",
+        "temp_c"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

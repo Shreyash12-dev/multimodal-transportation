@@ -1,0 +1,4 @@
+# ML serving runtime (port 9000). Rules versions need only these; trained-model loaders add lightgbm etc.
+fastapi>=0.115,<1
+uvicorn[standard]>=0.32,<1
+jsonschema>=4.23,<5

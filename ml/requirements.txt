@@ -1,4 +1,5 @@
-# ML person's environment (training, data download, serving). Major versions pinned.
+# ML person's environment (training, data download). Serving runtime: ml/serving/requirements.txt.
+-r serving/requirements.txt
 pandas>=2.2,<3
 pyarrow>=17,<23
 lightgbm>=4.5,<5
@@ -8,8 +9,3 @@ requests>=2.32,<3
 osmium>=4.0,<5
 gtfs-kit>=10.0,<12
 matplotlib>=3.9,<4
-
-# Serving (ml/serving, port 9000)
-fastapi>=0.115,<1
-uvicorn[standard]>=0.32,<1
-pydantic>=2.9,<3

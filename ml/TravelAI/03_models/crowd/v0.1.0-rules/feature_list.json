@@ -1,0 +1,13 @@
+[
+  "city",
+  "stop_id",
+  "stop_sequence",
+  "stops_total",
+  "departure_time",
+  "prev_bus_gap_min",
+  "live_delay_min",
+  "bus_type",
+  "weather.rain_mm",
+  "is_holiday",
+  "event_flag"
+]
