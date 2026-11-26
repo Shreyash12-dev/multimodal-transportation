@@ -1,0 +1,87 @@
+# Local stack (Backend Guide §2, §14).
+#   docker compose up -d postgres redis                   # databases only (API runs from .venv)
+#   docker compose up -d                                  # + api and worker containers
+#   docker compose --profile routing up -d otp            # OTP (graph built in Phase 5)
+#   docker compose --profile ml --profile lang up -d      # ML serving :9000, language service :9100
+
+# Unique project name: another local stack already uses "travel-agent" (shared names would share volumes/network).
+name: multimodal-transportation
+
+x-app-env: &app-env
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-travel}:${POSTGRES_PASSWORD:-travel}@postgres:5432/${POSTGRES_DB:-travel}
+    REDIS_URL: redis://redis:6379/0
+    OTP_URL: http://otp:8080
+    MODEL_BASE_URL: http://ml-serving:9000
+    ASR_URL: http://lang-service:9100/asr
+    TRANSLATE_URL: http://lang-service:9100/translate
+    TTS_URL: http://lang-service:9100/tts
+
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-travel}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-travel}
+      POSTGRES_DB: ${POSTGRES_DB:-travel}
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-travel} -d ${POSTGRES_DB:-travel}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+    volumes: [redisdata:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: { context: ., dockerfile: deploy/Dockerfile }
+    <<: *app-env
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    ports: ["8000:8000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  worker:
+    build: { context: ., dockerfile: deploy/Dockerfile }
+    <<: *app-env
+    command: arq worker.main.WorkerSettings
+    depends_on:
+      redis: { condition: service_healthy }
+
+  # Placeholder until Phase 5: needs routing/graph.obj built from GTFS + OSM in routing/.
+  otp:
+    image: opentripplanner/opentripplanner:2.6.0
+    profiles: [routing]
+    command: --load --serve
+    ports: ["8080:8080"]
+    volumes: ["./routing:/var/opentripplanner"]
+    environment:
+      JAVA_TOOL_OPTIONS: -Xmx4g
+
+  ml-serving:
+    build: { context: ml, dockerfile: serving/Dockerfile }
+    profiles: [ml]
+    ports: ["9000:9000"]
+    volumes: ["./models_cache:/models"]
+
+  lang-service:
+    build: { context: lang_service }
+    profiles: [lang]
+    ports: ["9100:9100"]
+    volumes: [hfcache:/root/.cache/huggingface]
+
+volumes:
+  pgdata:
+  redisdata:
+  hfcache:

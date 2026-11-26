@@ -1,0 +1,52 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Secrets and local state
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite3
+
+# Routing data and graphs (OTP)
+routing/*.pbf
+routing/*.zip
+routing/graphs/
+routing/*.obj
+
+# Models (download from 06_serving_bundle)
+models_cache/*
+!models_cache/.gitkeep
+
+# ML data (raw/interim/processed stay in Drive; keep folder skeleton)
+ml/TravelAI/01_data/raw/**
+!ml/TravelAI/01_data/raw/**/
+!ml/TravelAI/01_data/raw/**/.gitkeep
+!ml/TravelAI/01_data/raw/**/README.md
+ml/TravelAI/01_data/interim/**
+!ml/TravelAI/01_data/interim/.gitkeep
+ml/TravelAI/01_data/processed/**
+!ml/TravelAI/01_data/processed/.gitkeep
+*.parquet
+*.wav
+*.m4a
+
+# Frontend
+node_modules/
+.expo/
+dist/
+web-build/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

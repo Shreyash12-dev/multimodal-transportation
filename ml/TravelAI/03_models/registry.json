@@ -1,0 +1,7 @@
+{
+  "crowd": {"current": "v0.1.0-rules", "previous": null},
+  "delay": {"current": "v0.1.0-buffer", "previous": null},
+  "eta": {"current": "v0.1.0-passthrough", "previous": null},
+  "safety": {"current": "v0.1.0-osm-weights", "previous": null},
+  "lastmile": {"current": "v0.1.0-rules", "previous": null}
+}

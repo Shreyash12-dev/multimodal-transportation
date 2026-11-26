@@ -1,0 +1,29 @@
+# Source of .github/workflows/ci.yml (keep both identical).
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Env
+        run: cp .env.example .env
+      - name: Ruff
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Mypy
+        run: mypy app scripts
+      - name: Pytest (unit, contract, integration, e2e on stubs)
+        run: pytest -q --cov=app --cov-report=term-missing:skip-covered

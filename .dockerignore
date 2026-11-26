@@ -1,0 +1,12 @@
+.venv
+.git
+.env
+frontend
+ml
+lang_service
+routing
+models_cache
+**/__pycache__
+.mypy_cache
+.pytest_cache
+.ruff_cache
