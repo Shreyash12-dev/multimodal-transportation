@@ -1,7 +1,7 @@
 # Linux / CI task runner. Windows: use tasks.ps1 with the same target names.
 PY ?= .venv/bin/python
 
-.PHONY: run test lint schemas seed demo up down
+.PHONY: run test lint schemas seed demo up down migrate test-services
 
 run:
 	$(PY) -m uvicorn app.main:app --reload --port 8000
@@ -28,3 +28,11 @@ up:
 
 down:
 	docker compose down
+
+migrate:
+	$(PY) -m alembic upgrade head
+
+# Full suite inside the api container against the compose postgres/redis
+test-services:
+	docker compose up -d --wait postgres redis
+	docker compose run --rm --build --no-deps -v "$(CURDIR):/srv" api python -m pytest -q -p no:cacheprovider

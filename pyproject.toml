@@ -16,6 +16,7 @@ ignore = ["RUF001", "RUF002", "RUF003"]  # Devanagari / unicode in strings and c
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["B011"]
 "alembic/**" = ["E402"]
+"alembic/versions/**" = ["E501"]  # generated migration code (long column definitions)
 
 [tool.mypy]
 python_version = "3.11"

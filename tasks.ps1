@@ -6,18 +6,21 @@
 #>
 param(
     [Parameter(Position = 0)]
-    [ValidateSet('setup', 'run', 'test', 'lint', 'schemas', 'seed', 'demo', 'up', 'down', 'help')]
+    [ValidateSet('setup', 'run', 'test', 'lint', 'schemas', 'seed', 'demo', 'up', 'down', 'migrate',
+                 'test-services', 'help')]
     [string]$Task = 'help'
 )
 
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 $py = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
-if (-not (Test-Path $py) -and $Task -notin @('setup', 'up', 'down', 'help')) {
+if (-not (Test-Path $py) -and $Task -notin @('setup', 'up', 'down', 'migrate', 'test-services', 'help')) {
     throw "Missing .venv. Run: .\tasks.ps1 setup"
 }
 
 function Invoke-Step([string]$exe, [string[]]$argList) {
+    # Native tools (docker) write progress to stderr; judge them by exit code, not by stderr.
+    $ErrorActionPreference = 'Continue'
     & $exe @argList
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
@@ -46,5 +49,15 @@ switch ($Task) {
     'demo'    { Invoke-Step $py @('scripts/run_demo.py') }
     'up'      { Invoke-Step 'docker' @('compose', 'up', '-d', 'postgres', 'redis') }
     'down'    { Invoke-Step 'docker' @('compose', 'down') }
-    'help'    { Write-Output 'Targets: setup, run, test, lint, schemas, seed, demo, up, down' }
+    # DB work runs in the Linux api container (psycopg's libpq is blocked in the Windows venv).
+    'migrate' {
+        Invoke-Step 'docker' @('compose', 'up', '-d', '--wait', 'postgres', 'redis')
+        Invoke-Step 'docker' @('compose', 'run', '--rm', '--build', '--no-deps', 'api', 'alembic', 'upgrade', 'head')
+    }
+    'test-services' {
+        Invoke-Step 'docker' @('compose', 'up', '-d', '--wait', 'postgres', 'redis')
+        Invoke-Step 'docker' @('compose', 'run', '--rm', '--build', '--no-deps', '-v', "${PSScriptRoot}:/srv",
+                               'api', 'python', '-m', 'pytest', '-q', '-p', 'no:cacheprovider')
+    }
+    'help'    { Write-Output 'Targets: setup, run, test, lint, schemas, seed, demo, up, down, migrate, test-services' }
 }

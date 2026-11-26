@@ -25,7 +25,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-travel}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-travel}
       POSTGRES_DB: ${POSTGRES_DB:-travel}
-    ports: ["5432:5432"]
+    ports: ["${POSTGRES_HOST_PORT:-5432}:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-travel} -d ${POSTGRES_DB:-travel}"]
@@ -35,7 +35,7 @@ services:
 
   redis:
     image: redis:7
-    ports: ["6379:6379"]
+    ports: ["${REDIS_HOST_PORT:-6379}:6379"]
     volumes: [redisdata:/data]
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -47,7 +47,7 @@ services:
     build: { context: ., dockerfile: deploy/Dockerfile }
     <<: *app-env
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000
-    ports: ["8000:8000"]
+    ports: ["${API_HOST_PORT:-8000}:8000"]
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }

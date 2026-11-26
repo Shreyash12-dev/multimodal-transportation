@@ -9,6 +9,23 @@ on:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_USER: travel
+          POSTGRES_PASSWORD: travel
+          POSTGRES_DB: travel
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U travel -d travel" --health-interval 5s --health-timeout 3s --health-retries 20
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: postgresql+psycopg://travel:travel@localhost:5432/travel
+      REDIS_URL: redis://localhost:6379/0
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,8 +42,10 @@ jobs:
           ruff format --check .
       - name: Mypy
         run: mypy app scripts ml/serving ml/scripts
-      - name: Pytest (unit, contract, integration, e2e on stubs, ML serving)
-        run: pytest -q --cov=app --cov=ml/serving --cov-report=term-missing:skip-covered
+      - name: Migrate
+        run: alembic upgrade head
+      - name: Pytest (unit, contract, integration with Postgres/Redis, e2e on stubs, ML serving)
+        run: pytest -q -rs --cov=app --cov=ml/serving --cov-report=term-missing:skip-covered
   ml-serving-image:
     runs-on: ubuntu-latest
     steps:

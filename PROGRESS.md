@@ -1,6 +1,6 @@
 # PROGRESS
 
-Last updated: 2026-11-27 · Current phase: **2 done** · Next: **Phase 3** (per your phase prompts)
+Last updated: 2026-11-27 · Current phase: **3 done** · Next: **Phase 4** (per your phase prompts)
 
 ## Phases
 
@@ -10,8 +10,8 @@ Last updated: 2026-11-27 · Current phase: **2 done** · Next: **Phase 3** (per 
 - [x] 0 — Structure, config, tooling
 - [x] 1 — Contracts (models + agents JSON Schemas) and Pydantic schemas, fixtures, contract tests
 - [x] 2 — ML stubs (all 7) and ML serving service on :9000, registry rules folders, approve_model.py
-  (the ModelClient + /v1/models/status, which this provisional list had here, are not yet scheduled)
-- [ ] 3 — Database: table models, Alembic migrations (postgis, pg_trgm), Redis helpers, seed, load_fares
+- [x] 3 — Database (models, migration, retention), Redis cache, ModelClient with fallback + model_call_log
+  (seed/load_fares and /v1/models/status not yet scheduled)
 - [ ] 4 — Auth (demo OTP, JWT, refresh), rate limit, /v1/config, preferences, **feedback endpoint**, frontend fixtures
 - [ ] 5 — Routing: OTP service + config, routing_client, Route planner agent, dedupe, load_gtfs, build_headways
 - [ ] 6 — Last-mile agent (walking, accessibility, auto variants), gazetteer, /v1/places/suggest
@@ -92,6 +92,38 @@ Repo held only `CLAUDE.md` and `docs/` (no commits). Nothing to move; no existin
     registry-driven loading
   - `approve_model.py`
 
+## Phase 3 — database, cache, model client (done 2026-11-27)
+
+- `app/data/db.py`: async SQLAlchemy 2 (psycopg 3) with a lazy engine, `session_scope()` and a `get_session`
+  FastAPI dependency. Models cover all 17 tables of Backend Guide §5 + `osm_features` (city, kind, geom, tags)
+  + `device_tokens` (user_id, fcm_token). Geometries use SRID 4326, with CHECK constraints for city, crowd,
+  status, stop_type, stars, hour, etc. User-owned rows cascade on user delete; `crowd_feedback` and
+  `route_choices` have no user id.
+- `alembic/versions/0001_initial.py`: creates the postgis and pg_trgm extensions, an IMMUTABLE
+  `travel_immutable_array_to_string(text[])` (needed to trigram-index the `aliases` array) and all 19 tables.
+  Indexes: GIST on every geom; GIN trigram on stop names and on gazetteer names + aliases; btree on request_id
+  columns; headways PK (route_id, stop_id, hour, day_type). It ran against the compose Postgres
+  (`0001_initial (head)`). A test checks that the models match the migrated schema (alembic compare_metadata,
+  indexes included).
+- `app/data/cache.py`: Redis async helpers with the exact keys and TTLs. Failures behave as cache misses, then
+  Redis is skipped for a 5 s cool-down; rate counters fail open (0).
+- `app/clients/model_client.py`, as in §10.1:
+  - per-model USE_STUB flags; httpx with MODEL_TIMEOUT_MS per batch (`asyncio.wait_for`)
+  - jsonschema validation of the response plus an item-count check; fallback to the stub on any error
+  - warnings mapping as specified; `ModelResult {model, items, warnings, used_stub, model_version, latency_ms,
+    error, is_rules}`
+  - `predict_many` via `asyncio.gather`; model_call_log written as a background task that never breaks a call
+- `app/data/retention.py`: `purge_old_plan_requests` (> 90 days, plan_results cascade),
+  `purge_expired_plan_results`, `run_retention()` for the worker.
+- Tests: 323 passed in the api container (`.\tasks.ps1 test-services`).
+  - Integration tests: tables/extensions/revision, every declared index, models == schema, PostGIS distance +
+    KNN + ST_DWithin, trigram on English/Marathi names, aliases and stop names, CHECK constraints,
+    Delete-my-data cascade, retention, model_call_log insert, real Redis round trip/TTL/rate counter.
+  - Unit tests: model client (flag→stub without HTTP, success, timeout/connect/500/non-JSON/bad
+    schema/wrong count → stub + warning, 300 ms budget enforced, concurrency, logger failure) and the cache.
+  - The Windows venv runs everything except the DB tests (they skip with the reason).
+- CI now runs Postgres (PostGIS) + Redis service containers and `alembic upgrade head` before pytest.
+
 ## Decisions and deviations
 
 - `USE_STUB_FARE=true` in `.env.example` (docs say false) until ml-serving is up — per Phase 0 instruction.
@@ -136,6 +168,20 @@ Repo held only `CLAUDE.md` and `docs/` (no commits). Nothing to move; no existin
     shoulder +0.08, +0.01 per pickup-wait minute), shown as `breakdown.surge`.
   - Trained kinds (lightgbm, sklearn) have no loader yet. An approved trained version is reported in GET /registry
     with `load_error` and the rules version serves (Phase 14 adds loaders).
+- Phase 3 choices:
+  - Additive columns: `bookings.created_at`; surrogate `id` keys on route_choices, crowd_feedback,
+    trip_ratings, model_call_log, gazetteer, auto_stands, fare_rules, holidays_events, osm_features;
+    `fare_rules.kind/max_km/base_km/source` (slab fares, provenance); `osm_features.tags`;
+    `holidays_events.city` NULL = all cities.
+  - Money columns are float (double precision), not numeric, so JSON stays plain numbers.
+  - The `weather:{city}:{hour}` key uses the local date + hour (`weather:pune:2026-11-10T08`), because weather
+    is date-specific; crowd/safety keys use hour 0–23 + day type (weekday/saturday/sunday/holiday).
+  - `ModelResult.is_rules` is true when a rules version answered, either the local stub or ml-serving's own
+    rules version. Estimate warnings key off it, so stub output served by ml-serving is still labelled.
+  - The migration was rendered from the models with Alembic's renderer and then edited. Later schema changes get
+    new revisions; `test_models_match_migrated_schema` fails on drift.
+  - DB work in this Windows checkout runs in the api container (`.\tasks.ps1 migrate`, `.\tasks.ps1 test-services`,
+    which mounts the repo at /srv). `sqlalchemy[asyncio]` adds greenlet, which Smart App Control allows.
 
 ## Known issues
 
@@ -154,6 +200,10 @@ Repo held only `CLAUDE.md` and `docs/` (no commits). Nothing to move; no existin
 3. Node v26 is installed; CLAUDE.md specifies Node 20 LTS (matters from Phase 15).
 4. The other stack (`C:\projects\travel-agent`) also publishes ports 8000, 8080 and 9000, so `.\tasks.ps1 run` (8000)
    and the OTP/ml-serving services here clash with it while it runs. Stop that stack while working on this repo.
+   Workaround since Phase 3: host ports are configurable (`POSTGRES_HOST_PORT`, `REDIS_HOST_PORT`,
+   `API_HOST_PORT`). This PC's local `.env` uses 5433 / 6380 / 8001, and this repo's own containers
+   `multimodal-transportation-postgres-1` / `-redis-1` (fresh volumes) run there. The old-name containers on
+   5432/6379 are untouched and still need removing (Needs from user).
 
 ## Needs from user
 
@@ -164,7 +214,8 @@ Repo held only `CLAUDE.md` and `docs/` (no commits). Nothing to move; no existin
       `footpath_quality` enum); frontend reviews `contracts/agents/` and the `model_versions` placement.
 - [ ] Stop/remove this repo's colliding containers, then start the renamed stack:
       `docker rm -f travel-agent-postgres-1 travel-agent-redis-1` then `.\tasks.ps1 up`.
-- [ ] Before Phase 3: libpq for psycopg on Windows (PostgreSQL client via EDB installer, `bin` on PATH) — or agree to run DB work in Docker.
+- [ ] Optional: libpq for psycopg on Windows (PostgreSQL client via the EDB installer, `bin` on PATH) to run the DB
+      tests in the venv. Not blocking: DB work runs in the api container (`.\tasks.ps1 test-services`) and in CI.
 - [ ] Later phases: GTFS feeds (D1/D2), OSM extract (D3), fare tables (D4), LLM provider + key, traffic API key, Transitland key, FCM key.
 
 ## Doc checklists ticked
@@ -175,5 +226,7 @@ Repo held only `CLAUDE.md` and `docs/` (no commits). Nothing to move; no existin
 - Doc 1 §9: [x] Stub endpoints for all models working. Tooling for "registry.json and 06_serving_bundle updated
   after each approval" exists (`approve_model.py`); [ ] D4 downloaded (provisional table only).
 - Doc 2 §12 / Backend Guide §18: [x] All stubs return the correct format and pass contract tests.
+- Doc 2 §12: [x] Model client with fallback to stubs. Backend Guide §18: [x] Model client with fallback and
+  model_call_log; [~] Database migrations done (seed and GTFS load still to come).
 - Frontend Guide §14 prerequisite: contracts/agents/*.json and fixtures are ready for type generation and the mock
   server.
