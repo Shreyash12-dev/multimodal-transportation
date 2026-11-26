@@ -1,0 +1,20 @@
+{
+  "origin": {
+    "lat": 18.5913,
+    "lon": 73.7389
+  },
+  "destination": {
+    "lat": 18.5293,
+    "lon": 73.8568
+  },
+  "depart_after": "2026-11-10T07:40:00+05:30",
+  "arrive_by": "2026-11-10T09:00:00+05:30",
+  "modes_allowed": [
+    "bus",
+    "metro",
+    "train",
+    "auto",
+    "cab"
+  ],
+  "max_results": 30
+}

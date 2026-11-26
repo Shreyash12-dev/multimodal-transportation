@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "ranked": [
+        {
+          "journey_id": "j_001",
+          "personal_score": 0.81
+        },
+        {
+          "journey_id": "j_002",
+          "personal_score": 0.64
+        }
+      ],
+      "model_version": "rank-v0.1.0-weighted"
+    }
+  ]
+}

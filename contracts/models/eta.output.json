@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.travel-agent.dev/models/v1/eta.output.json",
+  "title": "eta output v1",
+  "description": "POST /predict/eta output batch. Corrected travel time for auto and cab legs. Same order as the request items (M1). Extra optional fields are allowed (additive changes only).",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    }
+  },
+  "required": [
+    "items"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "item": {
+      "type": "object",
+      "properties": {
+        "eta_p50_min": {
+          "type": "number",
+          "minimum": 0
+        },
+        "eta_p90_min": {
+          "type": "number",
+          "minimum": 0
+        },
+        "model_version": {
+          "type": "string",
+          "pattern": "^eta-v[0-9]",
+          "description": "e.g. crowd-v0.1.0-rules"
+        }
+      },
+      "required": [
+        "eta_p50_min",
+        "eta_p90_min",
+        "model_version"
+      ]
+    }
+  }
+}

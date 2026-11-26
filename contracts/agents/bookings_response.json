@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.travel-agent.dev/agents/v1/bookings_response.json",
+  "$defs": {
+    "BookingResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "booking_id": {
+          "pattern": "^b_[A-Za-z0-9]+$",
+          "title": "Booking Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "confirmed",
+            "cancelled"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "is_demo": {
+          "title": "Is Demo",
+          "type": "boolean"
+        },
+        "ticket": {
+          "$ref": "#/$defs/Ticket"
+        },
+        "total_cost_inr": {
+          "minimum": 0,
+          "title": "Total Cost Inr",
+          "type": "number"
+        },
+        "journey_id": {
+          "anyOf": [
+            {
+              "pattern": "^j_[A-Za-z0-9_]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Journey Id"
+        },
+        "request_id": {
+          "anyOf": [
+            {
+              "pattern": "^r_[A-Za-z0-9]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Request Id"
+        },
+        "passengers": {
+          "anyOf": [
+            {
+              "maximum": 4,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Passengers"
+        },
+        "created_at": {
+          "anyOf": [
+            {
+              "examples": [
+                "2026-11-10T07:40:00+05:30"
+              ],
+              "format": "date-time",
+              "pattern": "\\+05:30$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Created At"
+        }
+      },
+      "required": [
+        "booking_id",
+        "status",
+        "is_demo",
+        "ticket",
+        "total_cost_inr"
+      ],
+      "title": "BookingResponse",
+      "type": "object"
+    },
+    "Ticket": {
+      "additionalProperties": false,
+      "properties": {
+        "qr_payload": {
+          "pattern": "^TKT\\|b_[A-Za-z0-9]+\\|j_[A-Za-z0-9_]+$",
+          "title": "Qr Payload",
+          "type": "string"
+        },
+        "valid_from": {
+          "examples": [
+            "2026-11-10T07:40:00+05:30"
+          ],
+          "format": "date-time",
+          "pattern": "\\+05:30$",
+          "title": "Valid From",
+          "type": "string"
+        },
+        "valid_to": {
+          "examples": [
+            "2026-11-10T07:40:00+05:30"
+          ],
+          "format": "date-time",
+          "pattern": "\\+05:30$",
+          "title": "Valid To",
+          "type": "string"
+        }
+      },
+      "required": [
+        "qr_payload",
+        "valid_from",
+        "valid_to"
+      ],
+      "title": "Ticket",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "bookings": {
+      "items": {
+        "$ref": "#/$defs/BookingResponse"
+      },
+      "title": "Bookings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "bookings"
+  ],
+  "title": "BookingsResponse",
+  "type": "object"
+}

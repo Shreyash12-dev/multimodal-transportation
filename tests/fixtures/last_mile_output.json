@@ -1,0 +1,27 @@
+{
+  "journey_id": "j_001",
+  "first_mile": {
+    "mode": "walk",
+    "distance_m": 350,
+    "duration_min": 5,
+    "cost_inr": 0,
+    "wait_p50_min": 0,
+    "accessibility": {
+      "step_free": true,
+      "footpath_quality": "good"
+    }
+  },
+  "last_mile": {
+    "mode": "auto",
+    "distance_m": 1100,
+    "duration_min": 6,
+    "cost_inr": 35,
+    "wait_p50_min": 6,
+    "availability_prob": 0.78,
+    "is_estimate": true
+  },
+  "variants": [
+    "walk_last_mile",
+    "auto_last_mile"
+  ]
+}

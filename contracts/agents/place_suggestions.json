@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.travel-agent.dev/agents/v1/place_suggestions.json",
+  "$defs": {
+    "PlaceSuggestion": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "lat": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Lat",
+          "type": "number"
+        },
+        "lon": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Lon",
+          "type": "number"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "city": {
+          "anyOf": [
+            {
+              "enum": [
+                "pune",
+                "mumbai",
+                "nashik"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "City"
+        }
+      },
+      "required": [
+        "name",
+        "lat",
+        "lon",
+        "kind"
+      ],
+      "title": "PlaceSuggestion",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "GET /v1/places/suggest.",
+  "properties": {
+    "items": {
+      "items": {
+        "$ref": "#/$defs/PlaceSuggestion"
+      },
+      "title": "Items",
+      "type": "array"
+    }
+  },
+  "required": [
+    "items"
+  ],
+  "title": "PlaceSuggestResponse",
+  "type": "object"
+}

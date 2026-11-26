@@ -1,0 +1,261 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.travel-agent.dev/agents/v1/parsed_request.json",
+  "$defs": {
+    "Constraints": {
+      "additionalProperties": false,
+      "description": "Hard limits. Never invented: only what the user stated or saved defaults (Backend Guide §9 Agent 2).",
+      "properties": {
+        "max_cost_inr": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Cost Inr"
+        },
+        "arrive_by": {
+          "anyOf": [
+            {
+              "examples": [
+                "2026-11-10T07:40:00+05:30"
+              ],
+              "format": "date-time",
+              "pattern": "\\+05:30$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Arrive By"
+        },
+        "max_walk_m": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Walk M"
+        },
+        "min_p_on_time": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min P On Time"
+        },
+        "modes_allowed": {
+          "items": {
+            "enum": [
+              "walk",
+              "bus",
+              "metro",
+              "train",
+              "auto",
+              "cab"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Modes Allowed",
+          "type": "array"
+        }
+      },
+      "title": "Constraints",
+      "type": "object"
+    },
+    "Place": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "lat": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Lat",
+          "type": "number"
+        },
+        "lon": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Lon",
+          "type": "number"
+        }
+      },
+      "required": [
+        "lat",
+        "lon"
+      ],
+      "title": "Place",
+      "type": "object"
+    },
+    "Weights": {
+      "additionalProperties": false,
+      "description": "Exactly six weights summing to 1. Within 1e-6 of 1 they are normalised; otherwise rejected.",
+      "properties": {
+        "time": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Time",
+          "type": "number"
+        },
+        "cost": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Cost",
+          "type": "number"
+        },
+        "safety": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Safety",
+          "type": "number"
+        },
+        "crowd": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Crowd",
+          "type": "number"
+        },
+        "walk": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Walk",
+          "type": "number"
+        },
+        "on_time": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "On Time",
+          "type": "number"
+        }
+      },
+      "required": [
+        "time",
+        "cost",
+        "safety",
+        "crowd",
+        "walk",
+        "on_time"
+      ],
+      "title": "Weights",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Agent 2 output (Doc 2 §4). Weights always sum to 1.",
+  "properties": {
+    "request_id": {
+      "pattern": "^r_[A-Za-z0-9]+$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "language": {
+      "enum": [
+        "en",
+        "hi",
+        "mr"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "origin": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Place"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "destination": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Place"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "depart_after": {
+      "examples": [
+        "2026-11-10T07:40:00+05:30"
+      ],
+      "format": "date-time",
+      "pattern": "\\+05:30$",
+      "title": "Depart After",
+      "type": "string"
+    },
+    "constraints": {
+      "$ref": "#/$defs/Constraints"
+    },
+    "weights": {
+      "$ref": "#/$defs/Weights"
+    },
+    "needs_clarification": {
+      "default": false,
+      "title": "Needs Clarification",
+      "type": "boolean"
+    },
+    "clarification_question": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Clarification Question"
+    },
+    "confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+    }
+  },
+  "required": [
+    "request_id",
+    "language",
+    "depart_after",
+    "weights",
+    "confidence"
+  ],
+  "title": "ParsedRequest",
+  "type": "object"
+}

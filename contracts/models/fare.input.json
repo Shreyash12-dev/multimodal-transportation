@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.travel-agent.dev/models/v1/fare.input.json",
+  "title": "fare input v1",
+  "description": "POST /predict/fare input batch. Fare formula (RTO tariffs, bus stages, metro matrix, rail tables). Not trained. Unknown fields are rejected.",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    }
+  },
+  "required": [
+    "items"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "item": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "type": "string",
+          "enum": [
+            "pune",
+            "mumbai",
+            "nashik"
+          ]
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "bus",
+            "metro",
+            "train",
+            "auto",
+            "cab"
+          ]
+        },
+        "distance_km": {
+          "type": "number",
+          "minimum": 0
+        },
+        "time": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "\\+05:30$",
+          "description": "ISO 8601 with +05:30"
+        },
+        "from_stop_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(PUN|MUM|NSK):\\S+$",
+              "description": "GTFS ID prefixed by city"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Transit legs; null for auto/cab"
+        },
+        "to_stop_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(PUN|MUM|NSK):\\S+$",
+              "description": "GTFS ID prefixed by city"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Transit legs; null for auto/cab"
+        },
+        "wait_min": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Auto/cab waiting; null for transit"
+        }
+      },
+      "required": [
+        "city",
+        "mode",
+        "distance_km",
+        "time",
+        "from_stop_id",
+        "to_stop_id",
+        "wait_min"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

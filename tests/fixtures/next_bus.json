@@ -1,0 +1,41 @@
+{
+  "next_bus_advice": {
+    "decision": "wait",
+    "extra_wait_min": 6,
+    "reason_code": "next_bus_less_crowded",
+    "buses": [
+      {
+        "trip_id": "PUN:125_0810_01",
+        "arrives_in_min": 3,
+        "crowd_level": "High",
+        "seat_chance": 0.05
+      },
+      {
+        "trip_id": "PUN:125_0819_01",
+        "arrives_in_min": 9,
+        "crowd_level": "Medium",
+        "seat_chance": 0.6
+      }
+    ],
+    "p_on_time_if_wait": 0.9
+  },
+  "what_if": [
+    {
+      "label": "Leave now",
+      "depart": "2026-11-10T07:40:00+05:30",
+      "time_min": 46,
+      "cost_inr": 35,
+      "crowd_level": "Medium",
+      "p_on_time": 0.88
+    },
+    {
+      "label": "Leave +20 min",
+      "depart": "2026-11-10T08:00:00+05:30",
+      "time_min": 55,
+      "cost_inr": 35,
+      "crowd_level": "High",
+      "p_on_time": 0.61
+    }
+  ],
+  "latest_safe_departure": "2026-11-10T08:10:00+05:30"
+}

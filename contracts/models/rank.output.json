@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.travel-agent.dev/models/v1/rank.output.json",
+  "title": "rank output v1",
+  "description": "POST /predict/rank output batch. Personalisation ranker (later phase). Until trained it returns the weighted-formula order. Same order as the request items (M1). Extra optional fields are allowed (additive changes only).",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    }
+  },
+  "required": [
+    "items"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "item": {
+      "type": "object",
+      "properties": {
+        "ranked": {
+          "type": "array",
+          "description": "Best first",
+          "items": {
+            "type": "object",
+            "properties": {
+              "journey_id": {
+                "type": "string",
+                "pattern": "^j_[A-Za-z0-9_]+$"
+              },
+              "personal_score": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "journey_id",
+              "personal_score"
+            ]
+          }
+        },
+        "model_version": {
+          "type": "string",
+          "pattern": "^rank-v[0-9]",
+          "description": "e.g. crowd-v0.1.0-rules"
+        }
+      },
+      "required": [
+        "ranked",
+        "model_version"
+      ]
+    }
+  }
+}

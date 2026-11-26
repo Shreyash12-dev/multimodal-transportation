@@ -1,0 +1,31 @@
+{
+  "items": [
+    {
+      "user_id": "u_102",
+      "candidates": [
+        {
+          "journey_id": "j_001",
+          "time_min": 61,
+          "cost_inr": 35,
+          "crowd_score": 0.55,
+          "safety_score": 0.72,
+          "walk_m": 450,
+          "p_on_time": 0.88
+        },
+        {
+          "journey_id": "j_002",
+          "time_min": 62,
+          "cost_inr": 66,
+          "crowd_score": 0.55,
+          "safety_score": 0.7,
+          "walk_m": 300,
+          "p_on_time": 0.85
+        }
+      ],
+      "context": {
+        "hour": 7,
+        "day": 1
+      }
+    }
+  ]
+}

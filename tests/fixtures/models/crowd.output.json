@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "crowd_level": "High",
+      "load_pct": 92,
+      "seat_chance": 0.05,
+      "confidence": 0.71,
+      "model_version": "crowd-v0.1.0-rules"
+    }
+  ]
+}

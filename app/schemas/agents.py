@@ -1,0 +1,124 @@
+"""Inputs and outputs of the individual agents (Doc 2 §5) that are not app-facing objects."""
+
+from __future__ import annotations
+
+from typing import Literal
+
+from pydantic import Field
+
+from app.schemas.common import (
+    BookingId,
+    Contract,
+    ISTDatetime,
+    JourneyId,
+    Language,
+    LatLon,
+    Mode,
+    PrefixedId,
+    Weights,
+)
+from app.schemas.journey import Journey, MileSegment
+from app.schemas.request import DEFAULT_MODES_ALLOWED, Constraints
+from app.schemas.response import Alert, CrowdFeedback, NextBusAdvice, Removed, WhatIfItem
+from app.schemas.scoring import ScoredJourney
+
+
+# Agent 3
+class RoutePlannerInput(Contract):
+    origin: LatLon
+    destination: LatLon
+    depart_after: ISTDatetime
+    arrive_by: ISTDatetime | None = None
+    modes_allowed: list[Mode] = Field(default_factory=lambda: list(DEFAULT_MODES_ALLOWED), min_length=1)
+    max_results: int = Field(default=30, ge=1, le=30)
+
+
+class RoutePlannerOutput(Contract):
+    candidates: list[Journey]
+    engine: str
+    engine_version: str
+
+
+# Agent 4
+class LastMileInput(Contract):
+    candidates: list[Journey]
+    time: ISTDatetime
+    preferences: Weights
+
+
+class LastMileEnrichment(Contract):
+    """What Agent 4 adds to each journey (Doc 2 §5 example)."""
+
+    journey_id: JourneyId
+    first_mile: MileSegment | None = None
+    last_mile: MileSegment | None = None
+    variants: list[str] = Field(default_factory=list)
+
+
+# Agent 5
+class ScoringInput(Contract):
+    journeys: list[Journey]
+    constraints: Constraints
+    now: ISTDatetime
+
+
+# Agent 6
+WhatIfOffset = int | Literal["peak", "after_peak"]
+DEFAULT_WHATIF_OFFSETS: tuple[WhatIfOffset, ...] = (0, 20, "peak", "after_peak")
+
+
+class NextBusWhatIfInput(Contract):
+    top_journeys: list[ScoredJourney]
+    now: ISTDatetime
+    constraints: Constraints
+    weights: Weights
+    max_extra_wait_min: int = Field(default=10, ge=0)
+    offsets: list[WhatIfOffset] = Field(default_factory=lambda: list(DEFAULT_WHATIF_OFFSETS))
+
+
+class NextBusWhatIfOutput(Contract):
+    next_bus_advice: NextBusAdvice | None = None
+    what_if: list[WhatIfItem] = Field(default_factory=list)
+    latest_safe_departure: ISTDatetime | None = None
+
+
+# Agent 7
+class DecisionInput(Contract):
+    scored_journeys: list[ScoredJourney]
+    constraints: Constraints
+    weights: Weights
+    what_if: list[WhatIfItem] = Field(default_factory=list)
+    next_bus_advice: NextBusAdvice | None = None
+    language: Language
+
+
+class RankedItem(Contract):
+    rank: int = Field(ge=1)
+    journey_id: JourneyId
+    score: float
+    reasons: list[str] = Field(default_factory=list)
+
+
+class DecisionOutput(Contract):
+    ranked: list[RankedItem]
+    removed: list[Removed] = Field(default_factory=list)
+    explanation_text: str
+    language: Language
+
+
+# Agent 9
+class LiveEvent(Contract):
+    type: str
+    route_id: PrefixedId
+    delay_min: float | None = None
+
+
+class MonitoringInput(Contract):
+    booking_id: BookingId | None = None
+    live_events: list[LiveEvent] = Field(default_factory=list)
+    feedback: CrowdFeedback | None = None
+
+
+class MonitoringOutput(Contract):
+    alerts: list[Alert] = Field(default_factory=list)
+    feedback_saved: bool = False

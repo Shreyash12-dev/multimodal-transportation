@@ -1,0 +1,10 @@
+{
+  "items": [
+    {
+      "wait_p50_min": 6,
+      "wait_p90_min": 14,
+      "availability_prob": 0.78,
+      "model_version": "lastmile-v0.1.0-rules"
+    }
+  ]
+}

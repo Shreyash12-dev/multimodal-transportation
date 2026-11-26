@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "city": "pune",
+      "point": {
+        "lat": 18.529,
+        "lon": 73.874
+      },
+      "mode": "auto",
+      "time": "2026-11-10T08:55:00+05:30",
+      "nearest_auto_stand_m": 120,
+      "weather": {
+        "rain_mm": 0.0,
+        "temp_c": 27
+      },
+      "is_holiday": false
+    }
+  ]
+}

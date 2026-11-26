@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.travel-agent.dev/agents/v1/preferences.json",
+  "$defs": {
+    "Weights": {
+      "additionalProperties": false,
+      "description": "Exactly six weights summing to 1. Within 1e-6 of 1 they are normalised; otherwise rejected.",
+      "properties": {
+        "time": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Time",
+          "type": "number"
+        },
+        "cost": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Cost",
+          "type": "number"
+        },
+        "safety": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Safety",
+          "type": "number"
+        },
+        "crowd": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Crowd",
+          "type": "number"
+        },
+        "walk": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Walk",
+          "type": "number"
+        },
+        "on_time": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "On Time",
+          "type": "number"
+        }
+      },
+      "required": [
+        "time",
+        "cost",
+        "safety",
+        "crowd",
+        "walk",
+        "on_time"
+      ],
+      "title": "Weights",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "GET/PUT /v1/me/preferences.",
+  "properties": {
+    "weights": {
+      "$ref": "#/$defs/Weights"
+    },
+    "max_walk_m": {
+      "default": 800,
+      "maximum": 5000,
+      "minimum": 0,
+      "title": "Max Walk M",
+      "type": "integer"
+    },
+    "language": {
+      "default": "en",
+      "enum": [
+        "en",
+        "hi",
+        "mr"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "night_mode": {
+      "default": "auto",
+      "enum": [
+        "auto",
+        "on",
+        "off"
+      ],
+      "title": "Night Mode",
+      "type": "string"
+    },
+    "voice_replies": {
+      "default": false,
+      "title": "Voice Replies",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "weights"
+  ],
+  "title": "Preferences",
+  "type": "object"
+}

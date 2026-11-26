@@ -1,0 +1,10 @@
+{
+  "alerts": [
+    {
+      "type": "delay",
+      "message": "Bus 125 is running 12 min late.",
+      "suggested_action": "rebook"
+    }
+  ],
+  "feedback_saved": true
+}

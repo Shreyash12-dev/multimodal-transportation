@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "fare_inr": 38,
+      "breakdown": {
+        "base": 25,
+        "distance": 13,
+        "night_surcharge": 0
+      },
+      "is_estimate": true,
+      "model_version": "fare-v1-rto"
+    },
+    {
+      "fare_inr": 35,
+      "breakdown": {
+        "base": 35,
+        "distance": 0,
+        "night_surcharge": 0
+      },
+      "is_estimate": false,
+      "model_version": "fare-v1-rto"
+    }
+  ]
+}

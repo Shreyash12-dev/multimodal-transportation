@@ -1,0 +1,13 @@
+{
+  "alerts": [
+    {
+      "id": "a_1",
+      "booking_id": "b_5531",
+      "type": "delay",
+      "message": "Bus 125 is running 12 min late.",
+      "suggested_action": "rebook",
+      "read": false,
+      "created_at": "2026-11-10T08:02:00+05:30"
+    }
+  ]
+}

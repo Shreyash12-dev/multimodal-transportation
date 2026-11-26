@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "safety_score": 0.64,
+      "factors": {
+        "lighting": 0.7,
+        "activity": 0.5,
+        "police_distance": 0.8,
+        "user_reports": 0.6
+      },
+      "model_version": "safety-v0.1.0-osm-weights"
+    },
+    {
+      "safety_score": 0.58,
+      "factors": {
+        "lighting": 0.5,
+        "activity": 0.4,
+        "police_distance": 0.8,
+        "user_reports": 0.6
+      },
+      "model_version": "safety-v0.1.0-osm-weights"
+    }
+  ]
+}

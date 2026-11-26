@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.travel-agent.dev/models/v1/fare.output.json",
+  "title": "fare output v1",
+  "description": "POST /predict/fare output batch. Fare formula (RTO tariffs, bus stages, metro matrix, rail tables). Not trained. Same order as the request items (M1). Extra optional fields are allowed (additive changes only).",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    }
+  },
+  "required": [
+    "items"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "item": {
+      "type": "object",
+      "properties": {
+        "fare_inr": {
+          "type": "number",
+          "minimum": 0
+        },
+        "breakdown": {
+          "type": "object",
+          "properties": {
+            "base": {
+              "type": "number",
+              "minimum": 0
+            },
+            "distance": {
+              "type": "number",
+              "minimum": 0
+            },
+            "night_surcharge": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "base",
+            "distance",
+            "night_surcharge"
+          ],
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "is_estimate": {
+          "type": "boolean",
+          "description": "true for auto/cab (surge is only an estimate)"
+        },
+        "model_version": {
+          "type": "string",
+          "pattern": "^fare-v[0-9]",
+          "description": "e.g. crowd-v0.1.0-rules"
+        }
+      },
+      "required": [
+        "fare_inr",
+        "breakdown",
+        "is_estimate",
+        "model_version"
+      ]
+    }
+  }
+}

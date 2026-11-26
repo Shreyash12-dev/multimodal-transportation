@@ -1,14 +1,11 @@
-"""Decision (Agent 7). Doc 2 §5, Backend Guide §9.
+"""Decision agent (Agent 7). Doc 2 §5, Backend Guide §9.
 
 Placeholder: built in Phase 8. Single entry point: run(input) -> output.
 """
 
 from __future__ import annotations
 
-from typing import Any, TypeAlias
-
-DecisionInput: TypeAlias = dict[str, Any]
-DecisionOutput: TypeAlias = dict[str, Any]
+from app.schemas.agents import DecisionInput, DecisionOutput
 
 
 def run(input: DecisionInput) -> DecisionOutput:

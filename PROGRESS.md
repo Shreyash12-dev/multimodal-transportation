@@ -1,6 +1,6 @@
 # PROGRESS
 
-Last updated: 2026-11-27 · Current phase: **0 done** · Next: **Phase 1 — contracts and schemas**
+Last updated: 2026-11-27 · Current phase: **1 done** · Next: **Phase 2 — stubs and ModelClient**
 
 ## Phases
 
@@ -8,7 +8,7 @@ Last updated: 2026-11-27 · Current phase: **0 done** · Next: **Phase 1 — con
 > Backend Guide §16, Frontend Guide §11 and Doc 1 §8. Replace it with PROMPTS_FULL.md when that file is added.
 
 - [x] 0 — Structure, config, tooling
-- [ ] 1 — Contracts (models + agents JSON Schemas) and Pydantic schemas, fixtures, contract tests
+- [x] 1 — Contracts (models + agents JSON Schemas) and Pydantic schemas, fixtures, contract tests
 - [ ] 2 — All 7 stubs, ModelClient with fallback + schema validation, /v1/models/status
 - [ ] 3 — Database: table models, Alembic migrations (postgis, pg_trgm), Redis helpers, seed, load_fares
 - [ ] 4 — Auth (demo OTP, JWT, refresh), rate limit, /v1/config, preferences, **feedback endpoint**, frontend fixtures
@@ -45,6 +45,20 @@ Repo held only `CLAUDE.md` and `docs/` (no commits). Nothing to move; no existin
 | scripts/ | no | – | placeholders print "not implemented until Phase N" |
 | frontend/ | no | – | README placeholder (Phase 15) |
 
+## Phase 1 — contracts and schemas (done 2026-11-27)
+
+- `contracts/models/<model>.{input,output}.json` for crowd, delay, eta, safety, lastmile, fare, rank: draft 2020-12,
+  batch envelope `{"items": [...]}` (M1), `$id` `https://contracts.travel-agent.dev/models/v1/...`. Inputs reject
+  unknown fields; outputs allow extra optional fields. Mirrored by `app/schemas/models.py` (`MODEL_IO`).
+- `app/schemas/`: common, request, journey, scoring, response, models, plus `agents.py` (Agent 3–9 I/O objects).
+  Agent placeholders now use these types in `run(input) -> output`.
+- `scripts/export_schemas.py` → 14 files in `contracts/agents/` (`.\tasks.ps1 schemas` / `make schemas`).
+- `tests/fixtures/`: 23 agent/app fixtures (every Doc 2 example, plus O1 form input, clarify response, demo
+  final response, preferences, config, places, alerts, bookings) and 14 model fixtures (Doc 1 examples).
+- Tests: 193 passed. The contract tests check: fixtures against JSON Schema + Pydantic; lossless round-trip;
+  committed agent contracts match the export; model contracts match Pydantic field by field; 17 bad items rejected
+  by both. A manual check showed the drift tests fail when a committed contract is edited.
+
 ## Decisions and deviations
 
 - `USE_STUB_FARE=true` in `.env.example` (docs say false) until ml-serving is up — per Phase 0 instruction.
@@ -54,6 +68,23 @@ Repo held only `CLAUDE.md` and `docs/` (no commits). Nothing to move; no existin
 - Compose project name is `multimodal-transportation` (see Known issues: name collision).
 - FastAPI 0.165 deprecates `ORJSONResponse`; default JSON responses used. orjson is used for JSON logs.
 - Extra `tasks.ps1 setup` target (venv + install + Windows workaround below).
+- Phase 1 contract choices (all additive / optional, Doc 1 and Doc 2 examples stay valid):
+  - Doc 2 placeholders filled in fixtures: `final_response.json` `{}` journey/metrics/next_bus_advice come from the
+    Doc 2 §4/§5 examples; `"..."` times/URLs replaced with concrete values; `booking_request.json` adds `request_id` (O2).
+  - `Recommendation.model_versions` (optional): Frontend Guide §6 says `metrics.model_versions`, but Doc 2 puts
+    `model_versions` beside `metrics` (ScoredJourney). Doc 2 wins → the app reads `recommendation.model_versions`.
+  - `FinalResponse.latest_safe_departure` (optional): S10 shows it; Doc 2 has it only in the Agent 6 output.
+  - O3 display fields: `stop_name`/`lat`/`lon` live on the leg endpoint (`from`/`to`), `route_short_name` on the
+    leg and on next-bus `Bus`; `Journey.polyline` is a list of `{lat, lon}` (same shape as the safety model input).
+  - `Accessibility.footpath_quality` enum `good|fair|poor` (ordered; null = unknown). The docs only show "good".
+  - Rank model (no JSON example in Doc 1): item = `{user_id, candidates[{journey_id, time_min, cost_inr,
+    crowd_score, safety_score, walk_m, p_on_time}], context{hour 0–23, day 0–6 Mon=0}}` →
+    `{ranked[{journey_id, personal_score}], model_version}`.
+  - `BookingResponse.status` is `confirmed|cancelled`; passengers 1–4 (S11); stars 1–5.
+  - Weights: normalised when |sum−1| ≤ 1e-6, but pure float noise (≤ 1e-12, e.g. the Doc 2 example sums to
+    1.0000000000000002) is left as is.
+  - Times: anything other than an explicit `+05:30` offset is rejected (naive, `Z`, `+00:00`, unix timestamps).
+  - Request/booking/journey IDs must match `r_…`, `b_…`, `j_…`; GTFS IDs must match `^(PUN|MUM|NSK):\S+$`.
 
 ## Known issues
 
@@ -70,10 +101,14 @@ Repo held only `CLAUDE.md` and `docs/` (no commits). Nothing to move; no existin
    `travel-agent-postgres-1` and `travel-agent-redis-1` created by this repo still need to be stopped/removed by you
    (see "Needs from user"). Volume `travel-agent_redisdata` was created by this repo on 2026-11-27 and can be deleted.
 3. Node v26 is installed; CLAUDE.md specifies Node 20 LTS (matters from Phase 15).
+4. The other stack (`C:\projects\travel-agent`) also publishes ports 8000, 8080 and 9000, so `.\tasks.ps1 run` (8000)
+   and the OTP/ml-serving services here clash with it while it runs. Stop that stack while working on this repo.
 
 ## Needs from user
 
 - [ ] `PROMPTS_FULL.md` (phase list above is provisional).
+- [ ] Contract sign-off: ML person reviews `contracts/models/` (especially the rank model shape and the
+      `footpath_quality` enum); frontend reviews `contracts/agents/` and the `model_versions` placement.
 - [ ] Stop/remove this repo's colliding containers, then start the renamed stack:
       `docker rm -f travel-agent-postgres-1 travel-agent-redis-1` then `.\tasks.ps1 up`.
 - [ ] Before Phase 3: libpq for psycopg on Windows (PostgreSQL client via EDB installer, `bin` on PATH) — or agree to run DB work in Docker.
@@ -82,3 +117,7 @@ Repo held only `CLAUDE.md` and `docs/` (no commits). Nothing to move; no existin
 ## Doc checklists ticked
 
 - Doc 2 §12 / Backend Guide §18: [x] Repo, folders and .env.example created.
+- Contracts written (models + agents). "Signed off by both people" is still open: needs the ML person and the
+  frontend developer to review `contracts/` (see Needs from user).
+- Frontend Guide §14 prerequisite: contracts/agents/*.json and fixtures are ready for type generation and the mock
+  server.

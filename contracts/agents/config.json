@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.travel-agent.dev/agents/v1/config.json",
+  "$defs": {
+    "BBox": {
+      "additionalProperties": false,
+      "properties": {
+        "min_lat": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Min Lat",
+          "type": "number"
+        },
+        "min_lon": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Min Lon",
+          "type": "number"
+        },
+        "max_lat": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Max Lat",
+          "type": "number"
+        },
+        "max_lon": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Max Lon",
+          "type": "number"
+        }
+      },
+      "required": [
+        "min_lat",
+        "min_lon",
+        "max_lat",
+        "max_lon"
+      ],
+      "title": "BBox",
+      "type": "object"
+    },
+    "CityInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "city": {
+          "enum": [
+            "pune",
+            "mumbai",
+            "nashik"
+          ],
+          "title": "City",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "center": {
+          "$ref": "#/$defs/LatLon"
+        },
+        "bbox": {
+          "$ref": "#/$defs/BBox"
+        }
+      },
+      "required": [
+        "city",
+        "name",
+        "center",
+        "bbox"
+      ],
+      "title": "CityInfo",
+      "type": "object"
+    },
+    "LatLon": {
+      "additionalProperties": false,
+      "properties": {
+        "lat": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Lat",
+          "type": "number"
+        },
+        "lon": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Lon",
+          "type": "number"
+        }
+      },
+      "required": [
+        "lat",
+        "lon"
+      ],
+      "title": "LatLon",
+      "type": "object"
+    },
+    "Weights": {
+      "additionalProperties": false,
+      "description": "Exactly six weights summing to 1. Within 1e-6 of 1 they are normalised; otherwise rejected.",
+      "properties": {
+        "time": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Time",
+          "type": "number"
+        },
+        "cost": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Cost",
+          "type": "number"
+        },
+        "safety": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Safety",
+          "type": "number"
+        },
+        "crowd": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Crowd",
+          "type": "number"
+        },
+        "walk": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Walk",
+          "type": "number"
+        },
+        "on_time": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "On Time",
+          "type": "number"
+        }
+      },
+      "required": [
+        "time",
+        "cost",
+        "safety",
+        "crowd",
+        "walk",
+        "on_time"
+      ],
+      "title": "Weights",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "GET /v1/config.",
+  "properties": {
+    "show_p_on_time": {
+      "title": "Show P On Time",
+      "type": "boolean"
+    },
+    "voice_enabled": {
+      "title": "Voice Enabled",
+      "type": "boolean"
+    },
+    "demo_mode": {
+      "title": "Demo Mode",
+      "type": "boolean"
+    },
+    "min_p_on_time": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Min P On Time",
+      "type": "number"
+    },
+    "default_weights": {
+      "$ref": "#/$defs/Weights"
+    },
+    "night_weights": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Weights"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "cities": {
+      "items": {
+        "$ref": "#/$defs/CityInfo"
+      },
+      "title": "Cities",
+      "type": "array"
+    }
+  },
+  "required": [
+    "show_p_on_time",
+    "voice_enabled",
+    "demo_mode",
+    "min_p_on_time",
+    "default_weights",
+    "cities"
+  ],
+  "title": "ConfigResponse",
+  "type": "object"
+}

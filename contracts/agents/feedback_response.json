@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.travel-agent.dev/agents/v1/feedback_response.json",
+  "additionalProperties": false,
+  "properties": {
+    "feedback_saved": {
+      "title": "Feedback Saved",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "feedback_saved"
+  ],
+  "title": "FeedbackResponse",
+  "type": "object"
+}

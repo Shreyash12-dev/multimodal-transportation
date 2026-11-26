@@ -1,0 +1,10 @@
+{
+  "booking_id": "b_5531",
+  "live_events": [
+    {
+      "type": "delay",
+      "route_id": "PUN:125",
+      "delay_min": 12
+    }
+  ]
+}

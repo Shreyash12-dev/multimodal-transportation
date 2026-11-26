@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.travel-agent.dev/models/v1/eta.input.json",
+  "title": "eta input v1",
+  "description": "POST /predict/eta input batch. Corrected travel time for auto and cab legs. Unknown fields are rejected.",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    }
+  },
+  "required": [
+    "items"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "item": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "type": "string",
+          "enum": [
+            "pune",
+            "mumbai",
+            "nashik"
+          ]
+        },
+        "vehicle": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "cab"
+          ]
+        },
+        "origin": {
+          "$ref": "#/$defs/lat_lon"
+        },
+        "destination": {
+          "$ref": "#/$defs/lat_lon"
+        },
+        "departure_time": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "\\+05:30$",
+          "description": "ISO 8601 with +05:30"
+        },
+        "distance_km": {
+          "type": "number",
+          "minimum": 0
+        },
+        "api_eta_min": {
+          "type": "number",
+          "minimum": 0
+        },
+        "weather": {
+          "$ref": "#/$defs/weather"
+        },
+        "is_holiday": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "city",
+        "vehicle",
+        "origin",
+        "destination",
+        "departure_time",
+        "distance_km",
+        "api_eta_min",
+        "weather",
+        "is_holiday"
+      ],
+      "additionalProperties": false
+    },
+    "lat_lon": {
+      "type": "object",
+      "properties": {
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lon": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        }
+      },
+      "required": [
+        "lat",
+        "lon"
+      ],
+      "additionalProperties": false
+    },
+    "weather": {
+      "type": "object",
+      "properties": {
+        "rain_mm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "temp_c": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "rain_mm",
+        "temp_c"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.travel-agent.dev/agents/v1/feedback_request.json",
+  "$defs": {
+    "CrowdFeedback": {
+      "additionalProperties": false,
+      "description": "One crowd tap. Never carries a user id (CLAUDE.md rule 10).",
+      "properties": {
+        "route_id": {
+          "pattern": "^(PUN|MUM|NSK):\\S+$",
+          "title": "Route Id",
+          "type": "string"
+        },
+        "stop_id": {
+          "pattern": "^(PUN|MUM|NSK):\\S+$",
+          "title": "Stop Id",
+          "type": "string"
+        },
+        "time": {
+          "examples": [
+            "2026-11-10T07:40:00+05:30"
+          ],
+          "format": "date-time",
+          "pattern": "\\+05:30$",
+          "title": "Time",
+          "type": "string"
+        },
+        "crowd": {
+          "enum": [
+            "Empty",
+            "Seats",
+            "Standing",
+            "Packed"
+          ],
+          "title": "Crowd",
+          "type": "string"
+        },
+        "could_board": {
+          "title": "Could Board",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "route_id",
+        "stop_id",
+        "time",
+        "crowd",
+        "could_board"
+      ],
+      "title": "CrowdFeedback",
+      "type": "object"
+    },
+    "RatingRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "booking_id": {
+          "pattern": "^b_[A-Za-z0-9]+$",
+          "title": "Booking Id",
+          "type": "string"
+        },
+        "stars": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Stars",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "booking_id",
+        "stars"
+      ],
+      "title": "RatingRequest",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "feedback": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CrowdFeedback"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "rating": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RatingRequest"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "title": "FeedbackRequest",
+  "type": "object"
+}

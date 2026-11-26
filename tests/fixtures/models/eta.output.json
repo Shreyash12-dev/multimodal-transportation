@@ -1,0 +1,9 @@
+{
+  "items": [
+    {
+      "eta_p50_min": 46,
+      "eta_p90_min": 61,
+      "model_version": "eta-v0.1.0-passthrough"
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.travel-agent.dev/agents/v1/scored_journey.json",
+  "$defs": {
+    "Accessibility": {
+      "additionalProperties": false,
+      "properties": {
+        "step_free": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Step Free"
+        },
+        "footpath_quality": {
+          "anyOf": [
+            {
+              "enum": [
+                "good",
+                "fair",
+                "poor"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Footpath Quality"
+        }
+      },
+      "title": "Accessibility",
+      "type": "object"
+    },
+    "Metrics": {
+      "additionalProperties": false,
+      "properties": {
+        "time_min_p50": {
+          "minimum": 0,
+          "title": "Time Min P50",
+          "type": "number"
+        },
+        "time_min_p90": {
+          "minimum": 0,
+          "title": "Time Min P90",
+          "type": "number"
+        },
+        "p_on_time": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "P On Time",
+          "type": "number"
+        },
+        "total_cost_inr": {
+          "minimum": 0,
+          "title": "Total Cost Inr",
+          "type": "number"
+        },
+        "cost_is_estimate": {
+          "title": "Cost Is Estimate",
+          "type": "boolean"
+        },
+        "crowd_level": {
+          "enum": [
+            "Low",
+            "Medium",
+            "High"
+          ],
+          "title": "Crowd Level",
+          "type": "string"
+        },
+        "crowd_score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Crowd Score",
+          "type": "number"
+        },
+        "seat_chance": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Seat Chance",
+          "type": "number"
+        },
+        "safety_score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Safety Score",
+          "type": "number"
+        },
+        "walk_m": {
+          "minimum": 0,
+          "title": "Walk M",
+          "type": "number"
+        },
+        "accessibility": {
+          "$ref": "#/$defs/Accessibility"
+        },
+        "safety_factors": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Safety Factors"
+        }
+      },
+      "required": [
+        "time_min_p50",
+        "time_min_p90",
+        "p_on_time",
+        "total_cost_inr",
+        "cost_is_estimate",
+        "crowd_level",
+        "crowd_score",
+        "seat_chance",
+        "safety_score",
+        "walk_m"
+      ],
+      "title": "Metrics",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "journey_id": {
+      "pattern": "^j_[A-Za-z0-9_]+$",
+      "title": "Journey Id",
+      "type": "string"
+    },
+    "metrics": {
+      "$ref": "#/$defs/Metrics"
+    },
+    "model_versions": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "propertyNames": {
+        "enum": [
+          "crowd",
+          "delay",
+          "eta",
+          "safety",
+          "lastmile",
+          "fare",
+          "rank"
+        ]
+      },
+      "title": "Model Versions",
+      "type": "object"
+    }
+  },
+  "required": [
+    "journey_id",
+    "metrics",
+    "model_versions"
+  ],
+  "title": "ScoredJourney",
+  "type": "object"
+}

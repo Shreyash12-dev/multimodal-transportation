@@ -1,0 +1,16 @@
+{
+  "request_id": "r_8f21",
+  "input_type": "voice",
+  "text": null,
+  "audio_url": "https://example.invalid/voice/r_8f21.wav",
+  "language_hint": "mr",
+  "user_location": {
+    "lat": 18.5913,
+    "lon": 73.7389
+  },
+  "now": "2026-11-10T07:40:00+05:30",
+  "user_defaults": {
+    "weights": {},
+    "max_walk_m": 800
+  }
+}

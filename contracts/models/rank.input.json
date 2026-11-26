@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.travel-agent.dev/models/v1/rank.input.json",
+  "title": "rank input v1",
+  "description": "POST /predict/rank input batch. Personalisation ranker (later phase). Until trained it returns the weighted-formula order. Unknown fields are rejected.",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    }
+  },
+  "required": [
+    "items"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "item": {
+      "type": "object",
+      "properties": {
+        "user_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "journey_id": {
+                "type": "string",
+                "pattern": "^j_[A-Za-z0-9_]+$"
+              },
+              "time_min": {
+                "type": "number",
+                "minimum": 0
+              },
+              "cost_inr": {
+                "type": "number",
+                "minimum": 0
+              },
+              "crowd_score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "safety_score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "walk_m": {
+                "type": "number",
+                "minimum": 0
+              },
+              "p_on_time": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "journey_id",
+              "time_min",
+              "cost_inr",
+              "crowd_score",
+              "safety_score",
+              "walk_m",
+              "p_on_time"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "context": {
+          "type": "object",
+          "properties": {
+            "hour": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 23
+            },
+            "day": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6,
+              "description": "Day of week, Monday = 0"
+            }
+          },
+          "required": [
+            "hour",
+            "day"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "user_id",
+        "candidates",
+        "context"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

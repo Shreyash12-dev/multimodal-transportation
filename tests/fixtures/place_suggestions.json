@@ -1,0 +1,25 @@
+{
+  "items": [
+    {
+      "name": "Dagdusheth Halwai Ganpati Temple",
+      "lat": 18.5164,
+      "lon": 73.8561,
+      "kind": "landmark",
+      "city": "pune"
+    },
+    {
+      "name": "COEP (College of Engineering Pune)",
+      "lat": 18.5293,
+      "lon": 73.8568,
+      "kind": "college",
+      "city": "pune"
+    },
+    {
+      "name": "Swargate Bus Stand",
+      "lat": 18.5018,
+      "lon": 73.8636,
+      "kind": "station",
+      "city": "pune"
+    }
+  ]
+}

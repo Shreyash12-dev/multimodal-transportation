@@ -1,0 +1,26 @@
+{
+  "ranked": [
+    {
+      "rank": 1,
+      "journey_id": "j_001",
+      "score": 0.81,
+      "reasons": [
+        "cheapest",
+        "low_walk",
+        "88pct_on_time"
+      ]
+    }
+  ],
+  "removed": [
+    {
+      "journey_id": "j_007",
+      "reason": "over_budget"
+    },
+    {
+      "journey_id": "j_011",
+      "reason": "low_on_time_prob"
+    }
+  ],
+  "explanation_text": "Best: Bus 125 + 300 m walk. Rs 35, 42 min...",
+  "language": "mr"
+}

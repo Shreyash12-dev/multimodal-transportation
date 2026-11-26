@@ -1,0 +1,19 @@
+{
+  "bookings": [
+    {
+      "booking_id": "b_5531",
+      "status": "confirmed",
+      "is_demo": true,
+      "ticket": {
+        "qr_payload": "TKT|b_5531|j_001",
+        "valid_from": "2026-11-10T07:50:00+05:30",
+        "valid_to": "2026-11-10T10:00:00+05:30"
+      },
+      "total_cost_inr": 35,
+      "journey_id": "j_001",
+      "request_id": "r_8f21",
+      "passengers": 1,
+      "created_at": "2026-11-10T07:41:00+05:30"
+    }
+  ]
+}
