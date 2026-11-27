@@ -4,6 +4,7 @@
     weather:{city}:{hour}                   1 h     partial:{request_id}        10 min
     journeys:{request_id}                   2 h     geocode:{normalised_query}  24 h
     rate:{user_id}:{minute}                 rate-limit counter for that minute
+    (+) otp:{phone_hash}                    5 min   hashed OTP; otp_fail:/otp_send: are its attempt counters
 
 Graceful degradation: Redis is a cache, never a dependency. Any Redis error is logged and the call behaves
 as a cache miss (get -> None, set -> False, rate counter -> 0). After an error Redis is skipped for a short
@@ -39,6 +40,7 @@ TTL: Final[dict[str, int]] = {
     "geocode": 24 * 3600,
     "rate": 60,
 }
+OTP_SEND_WINDOW_S: Final = 15 * 60  # (+) otp_send:{phone_hash} counter window
 COOLDOWN_S: Final = 5.0
 SOCKET_TIMEOUT_S: Final = 0.2
 
@@ -83,6 +85,18 @@ def geocode_key(query: str) -> str:
 
 def rate_key(user_id: str, minute: int) -> str:
     return f"rate:{user_id}:{minute}"
+
+
+def otp_key(phone_hash: str) -> str:
+    return f"otp:{phone_hash}"
+
+
+def otp_fail_key(phone_hash: str) -> str:
+    return f"otp_fail:{phone_hash}"
+
+
+def otp_send_key(phone_hash: str) -> str:
+    return f"otp_send:{phone_hash}"
 
 
 def current_minute(now: float | None = None) -> int:
@@ -141,6 +155,16 @@ class Cache:
             return False
         return True
 
+    async def try_lock(self, key: str, ttl_ms: int) -> bool | None:
+        """SET key NX PX ttl_ms: True if acquired, False if held, None when Redis is unavailable."""
+        if not self.available:
+            return None
+        try:
+            return bool(await self._client.set(key, b"1", nx=True, px=ttl_ms))
+        except (RedisError, OSError) as exc:
+            self._failed("lock", key, exc)
+            return None
+
     async def ping(self) -> bool:
         try:
             return bool(await self._client.ping())
@@ -191,20 +215,25 @@ class Cache:
     async def set_geocode(self, query: str, value: Any) -> bool:
         return await self.set_json(geocode_key(query), value, TTL["geocode"])
 
-    async def incr_rate(self, user_id: str, minute: int | None = None) -> int:
-        """Count one call for the user in this minute; 0 when Redis is unavailable (fail open)."""
-        key = rate_key(user_id, current_minute() if minute is None else minute)
+    async def incr_window(self, key: str, ttl_s: int) -> int:
+        """Increment a counter that expires ttl_s after its first hit; 0 when Redis is unavailable."""
         if not self.available:
             return 0
         try:
             async with self._client.pipeline(transaction=True) as pipe:
                 pipe.incr(key)
-                pipe.expire(key, TTL["rate"])
+                pipe.expire(key, ttl_s, nx=True)
                 count, _ = await pipe.execute()
         except (RedisError, OSError) as exc:
             self._failed("incr", key, exc)
             return 0
         return int(count)
+
+    async def incr_rate(self, user_id: str, minute: int | None = None) -> int:
+        """Count one call for the user in this minute; 0 when Redis is unavailable (fail open)."""
+        return await self.incr_window(
+            rate_key(user_id, current_minute() if minute is None else minute), TTL["rate"]
+        )
 
 
 _cache: Cache | None = None

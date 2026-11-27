@@ -1,18 +1,161 @@
 """(+) GET /health, GET /v1/models/status, POST /internal/live-events (Backend Guide §6).
 
-/v1/models/status is built in Phase 2; /internal/live-events in Phase 13.
+/health probes db, redis, otp, ml and lang in parallel (HEALTH_TIMEOUT_MS each) and always answers 200 with
+status ok (db, redis and otp up) or degraded. ml and lang are optional: the stubs and template text cover them
+(CLAUDE.md rule 4), so they show in checks but do not degrade the status.
+
+/v1/models/status: the registry (from ml-serving /registry, else the local registry.json), the USE_STUB flags,
+the rules versions, and the recent stub rate per model from model_call_log.
+
+/internal/live-events (service token only) validates and accepts delay events; the handler that turns them
+into alerts is wired in Phase 10.
 """
 
 from __future__ import annotations
 
-from fastapi import APIRouter
+import asyncio
+import contextlib
+import json
+from pathlib import Path
+from typing import Annotated, Any, Final, get_args
 
+import httpx
+from fastapi import APIRouter, Depends, Query
+from fastapi.responses import JSONResponse
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.api.deps import CacheDep, SessionDep, require_service_token
+from app.clients.service_health import http_ok, lang_service_up, timed
 from app.core.config import get_settings
+from app.core.logging import get_logger
+from app.data import db
+from app.schemas.agents import MonitoringInput
+from app.schemas.common import ModelName
+from app.stubs import RULES_VERSIONS
 
 router = APIRouter(tags=["admin"])
+log = get_logger(__name__)
+
+REQUIRED_CHECKS: Final = ("db", "redis", "otp")
+LOCAL_REGISTRY: Final = (
+    Path(__file__).resolve().parents[2] / "ml" / "TravelAI" / "03_models" / "registry.json"
+)
+MODELS: Final[tuple[str, ...]] = get_args(ModelName)
+
+
+async def _db_ok() -> bool:
+    async with db.get_engine().connect() as conn:
+        return (await conn.execute(text("SELECT 1"))).scalar_one() == 1
 
 
 @router.get("/health")
-async def health() -> dict[str, object]:
+async def health(cache: CacheDep) -> dict[str, Any]:
     s = get_settings()
-    return {"status": "ok", "env": s.APP_ENV, "demo_mode": s.DEMO_MODE}
+    t = s.HEALTH_TIMEOUT_MS
+    names = ("db", "redis", "otp", "ml", "lang")
+    results = await asyncio.gather(
+        timed(_db_ok, t),
+        timed(cache.ping, t),
+        timed(lambda: http_ok(s.OTP_URL.rstrip("/") + "/otp/", t), t),
+        timed(lambda: http_ok(s.MODEL_BASE_URL.rstrip("/") + "/health", t), t),
+        timed(lambda: lang_service_up(use_cache=False), t),
+    )
+    checks = dict(zip(names, results, strict=True))
+    status = "ok" if all(checks[n]["ok"] for n in REQUIRED_CHECKS) else "degraded"
+    return {"status": status, "env": s.APP_ENV, "demo_mode": s.DEMO_MODE, "checks": checks}
+
+
+async def _registry() -> tuple[dict[str, Any] | None, str | None]:
+    """(models -> registry entry, source)."""
+    s = get_settings()
+    try:
+        async with httpx.AsyncClient(timeout=s.HEALTH_TIMEOUT_MS / 1000) as client:
+            r = await client.get(s.MODEL_BASE_URL.rstrip("/") + "/registry")
+        r.raise_for_status()
+        models = r.json().get("models")
+        if isinstance(models, dict):
+            return models, "ml-serving"
+    except (httpx.HTTPError, ValueError):
+        pass
+    try:
+        return json.loads(LOCAL_REGISTRY.read_text(encoding="utf-8")), "file"
+    except (OSError, ValueError):
+        return None, None
+
+
+_RECENT_SQL = text(
+    """
+    SELECT model,
+           count(*) AS calls,
+           count(*) FILTER (WHERE used_stub) AS stub_calls,
+           count(*) FILTER (WHERE error IS NOT NULL) AS errors,
+           avg(latency_ms) AS avg_latency_ms,
+           (array_agg(model_version ORDER BY created_at DESC))[1] AS last_version,
+           max(created_at) AS last_call
+    FROM model_call_log
+    WHERE created_at > now() - make_interval(mins => :window)
+    GROUP BY model
+    """
+)
+
+
+async def _recent(
+    session: AsyncSession, window_min: int
+) -> tuple[dict[str, dict[str, Any]] | None, str | None]:
+    try:
+        rows = (await session.execute(_RECENT_SQL, {"window": window_min})).mappings().all()
+    except Exception as exc:
+        with contextlib.suppress(Exception):
+            await session.rollback()
+        return None, f"{type(exc).__name__}"
+    out: dict[str, dict[str, Any]] = {}
+    for r in rows:
+        calls = int(r["calls"])
+        out[r["model"]] = {
+            "calls": calls,
+            "stub_calls": int(r["stub_calls"]),
+            "stub_rate": round(int(r["stub_calls"]) / calls, 4) if calls else None,
+            "errors": int(r["errors"]),
+            "avg_latency_ms": round(float(r["avg_latency_ms"]), 1)
+            if r["avg_latency_ms"] is not None
+            else None,
+            "last_version": r["last_version"],
+            "last_call": r["last_call"].isoformat() if r["last_call"] else None,
+        }
+    return out, None
+
+
+@router.get("/v1/models/status")
+async def models_status(
+    session: SessionDep, window_min: Annotated[int, Query(ge=1, le=7 * 24 * 60)] = 60
+) -> dict[str, Any]:
+    s = get_settings()
+    (registry, source), (recent, recent_error) = await asyncio.gather(
+        _registry(), _recent(session, window_min)
+    )
+    models: dict[str, Any] = {}
+    for m in MODELS:
+        stats = (recent or {}).get(m)
+        models[m] = {
+            "use_stub": s.use_stub(m),  # type: ignore[arg-type]
+            "rules_version": RULES_VERSIONS[m],
+            "registry": (registry or {}).get(m),
+            "recent": stats or {"calls": 0, "stub_calls": 0, "stub_rate": None},
+        }
+    out: dict[str, Any] = {
+        "model_base_url": s.MODEL_BASE_URL,
+        "registry_source": source,
+        "window_min": window_min,
+        "models": models,
+    }
+    if recent_error:
+        out["recent_error"] = recent_error
+    return out
+
+
+@router.post("/internal/live-events", dependencies=[Depends(require_service_token)], status_code=202)
+async def live_events(body: MonitoringInput) -> JSONResponse:
+    """Accepts {booking_id?, live_events: [{type, route_id, delay_min}]}. Alerts are created in Phase 10."""
+    log.info("live_events_received", extra={"count": len(body.live_events)})
+    return JSONResponse({"accepted": len(body.live_events), "handled": False}, status_code=202)

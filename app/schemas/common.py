@@ -143,3 +143,28 @@ DEFAULT_WEIGHTS: Final[dict[str, float]] = {
     "walk": 0.15,
     "on_time": 0.10,
 }
+
+# Night profile (GET /v1/config night_weights): used after sunset when night_mode is auto/on. Safety leads.
+NIGHT_WEIGHTS: Final[dict[str, float]] = {
+    "time": 0.15,
+    "cost": 0.10,
+    "safety": 0.40,
+    "crowd": 0.10,
+    "walk": 0.10,
+    "on_time": 0.15,
+}
+
+# Slider presets, Frontend Guide §7 (starting values; served by GET /v1/config so the backend owns them).
+SLIDER_PRESETS: Final[dict[str, dict[str, float]]] = {
+    "cheapest": {"time": 0.15, "cost": 0.40, "safety": 0.10, "crowd": 0.10, "walk": 0.15, "on_time": 0.10},
+    "fastest": {"time": 0.40, "cost": 0.10, "safety": 0.05, "crowd": 0.10, "walk": 0.10, "on_time": 0.25},
+    "most_comfortable": {
+        "time": 0.15,
+        "cost": 0.10,
+        "safety": 0.10,
+        "crowd": 0.35,
+        "walk": 0.20,
+        "on_time": 0.10,
+    },
+    "safest": {"time": 0.10, "cost": 0.10, "safety": 0.40, "crowd": 0.15, "walk": 0.10, "on_time": 0.15},
+}

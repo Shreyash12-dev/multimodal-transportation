@@ -10,5 +10,19 @@
   "max_walk_m": 800,
   "language": "mr",
   "night_mode": "auto",
-  "voice_replies": true
+  "voice_replies": true,
+  "saved_places": {
+    "college": {
+      "name": "COEP (College of Engineering Pune)",
+      "lat": 18.5293,
+      "lon": 73.8568,
+      "city": "pune"
+    },
+    "home": {
+      "name": "Hinjewadi Phase 1",
+      "lat": 18.5913,
+      "lon": 73.7389,
+      "city": "pune"
+    }
+  }
 }

@@ -17,7 +17,10 @@ from app.core.timing import GLOBAL_DEADLINE_MS, NODE_BUDGET_MS, Deadline, run_wi
 def test_health(client: TestClient) -> None:
     r = client.get("/health", headers={"X-Request-ID": "r_test0001"})
     assert r.status_code == 200
-    assert r.json()["status"] == "ok"
+    body = r.json()
+    # ok when db, redis and otp answer; degraded otherwise (still 200: the API itself is up)
+    assert body["status"] in ("ok", "degraded")
+    assert set(body["checks"]) == {"db", "redis", "otp", "ml", "lang"}
     assert r.headers["X-Request-ID"] == "r_test0001"
 
 

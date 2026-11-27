@@ -40,6 +40,8 @@ from app.schemas.response import (
     FinalResponse,
     PlaceSuggestResponse,
     Preferences,
+    TokenResponse,
+    VoiceUploadResponse,
 )
 from app.schemas.scoring import ScoredJourney
 from scripts.export_schemas import EXPORTS, OUT_DIR, build_schemas
@@ -72,6 +74,8 @@ AGENT_FIXTURES: dict[str, tuple[type[BaseModel], str | None]] = {
     "config.json": (ConfigResponse, "config.json"),
     "place_suggestions.json": (PlaceSuggestResponse, "place_suggestions.json"),
     "alerts.json": (AlertsResponse, "alerts.json"),
+    "auth_tokens.json": (TokenResponse, "auth_tokens.json"),
+    "voice_upload.json": (VoiceUploadResponse, "voice_upload.json"),
 }
 
 # Documented normalisations applied by the models (path -> expected value after round trip).

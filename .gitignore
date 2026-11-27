@@ -16,6 +16,9 @@ htmlcov/
 *.db
 *.sqlite3
 
+# Uploaded voice audio (deleted after 24 h)
+media/
+
 # Routing data and graphs (OTP)
 routing/**/*.pbf
 routing/**/*.zip

@@ -48,6 +48,7 @@ services:
     <<: *app-env
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000
     ports: ["${API_HOST_PORT:-8000}:8000"]
+    volumes: [mediadata:/srv/media]  # voice uploads, shared with the worker (purged after 24 h)
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
@@ -56,6 +57,7 @@ services:
     build: { context: ., dockerfile: deploy/Dockerfile }
     <<: *app-env
     command: arq worker.main.WorkerSettings
+    volumes: [mediadata:/srv/media]
     depends_on:
       redis: { condition: service_healthy }
 
@@ -102,3 +104,4 @@ volumes:
   pgdata:
   redisdata:
   hfcache:
+  mediadata:

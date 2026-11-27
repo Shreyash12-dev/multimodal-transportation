@@ -4,8 +4,9 @@ from __future__ import annotations
 
 from functools import lru_cache
 from typing import Annotated, Literal
+from urllib.parse import urlsplit, urlunsplit
 
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 ModelName = Literal["crowd", "delay", "eta", "safety", "lastmile", "fare", "rank"]
@@ -60,6 +61,31 @@ class Settings(BaseSettings):
     PHONE_HASH_SECRET: str = "change-me-dev-only"  # HMAC key for users.phone_hash (never store raw numbers)
     DEMO_MODE: bool = True
     DEMO_OTP: str = "123456"
+    ACCESS_TOKEN_MIN: int = 15  # Backend Guide §13
+    REFRESH_TOKEN_DAYS: int = 30
+    OTP_TTL_S: int = 300  # hashed OTP kept 5 min in Redis
+    OTP_MAX_ATTEMPTS: int = 5  # wrong codes per OTP before it is discarded
+    OTP_REQUESTS_PER_15_MIN: int = 5  # OTP sends per phone number
+    SMS_PROVIDER: str = "none"  # none = no real SMS; only DEMO_MODE logins work (PROGRESS "Needs from user")
+    PLAN_RATE_LIMIT_PER_MIN: int = 30  # Backend Guide §6
+
+    # Voice uploads and signed media links (Backend Guide §6, §13)
+    MEDIA_DIR: str = "media"
+    PUBLIC_BASE_URL: str = "http://localhost:8000"  # audio_url = PUBLIC_BASE_URL/media/<signed>
+    MEDIA_URL_TTL_S: int = 24 * 3600
+    VOICE_MAX_BYTES: int = 5 * 1024 * 1024
+    VOICE_MAX_SECONDS: float = 30.0
+
+    # Geocoder fallback for /v1/places/suggest (OSM Nominatim-compatible). Usage policy: max 1 request/s,
+    # identifying User-Agent, results cached 24 h, no bulk use. Prefer a self-hosted instance in production.
+    GEOCODER_ENABLED: bool = True
+    GEOCODER_URL: str = "https://nominatim.openstreetmap.org"
+    GEOCODER_USER_AGENT: str = "travel-agent/0.1 (multimodal trip planner; Pune, Mumbai, Nashik)"
+    GEOCODER_MIN_INTERVAL_S: float = 1.0
+    GEOCODER_TIMEOUT_MS: int = 1500
+
+    # Health probes (GET /health, voice_enabled in /v1/config)
+    HEALTH_TIMEOUT_MS: int = 500
 
     # Decision parameters
     DEFAULT_SLACK_MIN: int = 15
@@ -75,6 +101,24 @@ class Settings(BaseSettings):
         if isinstance(v, str):
             return [o.strip() for o in v.split(",") if o.strip()]
         return v
+
+    @model_validator(mode="after")
+    def _no_dev_secrets_in_prod(self) -> Settings:
+        if self.APP_ENV == "prod":
+            weak = [
+                k
+                for k in ("JWT_SECRET", "SERVICE_TOKEN", "PHONE_HASH_SECRET")
+                if getattr(self, k) == "change-me-dev-only" or len(getattr(self, k)) < 32
+            ]
+            if weak:
+                raise ValueError(f"set strong values (32+ chars) for {', '.join(weak)} in production")
+        return self
+
+    @property
+    def lang_service_health_url(self) -> str:
+        """http://host:9100/asr -> http://host:9100/health."""
+        parts = urlsplit(self.ASR_URL)
+        return urlunsplit((parts.scheme, parts.netloc, "/health", "", ""))
 
     def use_stub(self, model: ModelName) -> bool:
         flag: bool = getattr(self, f"USE_STUB_{model.upper()}")

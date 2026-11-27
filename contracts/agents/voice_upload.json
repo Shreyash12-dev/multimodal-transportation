@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.travel-agent.dev/agents/v1/voice_upload.json",
+  "additionalProperties": false,
+  "properties": {
+    "audio_url": {
+      "title": "Audio Url",
+      "type": "string"
+    },
+    "expires_at": {
+      "examples": [
+        "2026-11-10T07:40:00+05:30"
+      ],
+      "format": "date-time",
+      "pattern": "\\+05:30$",
+      "title": "Expires At",
+      "type": "string"
+    },
+    "duration_s": {
+      "minimum": 0,
+      "title": "Duration S",
+      "type": "number"
+    },
+    "content_type": {
+      "enum": [
+        "audio/wav",
+        "audio/mp4"
+      ],
+      "title": "Content Type",
+      "type": "string"
+    }
+  },
+  "required": [
+    "audio_url",
+    "expires_at",
+    "duration_s",
+    "content_type"
+  ],
+  "title": "VoiceUploadResponse",
+  "type": "object"
+}

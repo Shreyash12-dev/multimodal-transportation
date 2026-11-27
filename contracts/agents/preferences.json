@@ -2,6 +2,54 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://contracts.travel-agent.dev/agents/v1/preferences.json",
   "$defs": {
+    "SavedPlaceIn": {
+      "additionalProperties": false,
+      "description": "A saved place. city is filled by the backend from the bounding boxes (points outside are rejected).",
+      "properties": {
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "lat": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Lat",
+          "type": "number"
+        },
+        "lon": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Lon",
+          "type": "number"
+        },
+        "city": {
+          "anyOf": [
+            {
+              "enum": [
+                "pune",
+                "mumbai",
+                "nashik"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "City"
+        }
+      },
+      "required": [
+        "name",
+        "lat",
+        "lon"
+      ],
+      "title": "SavedPlaceIn",
+      "type": "object"
+    },
     "Weights": {
       "additionalProperties": false,
       "description": "Exactly six weights summing to 1. Within 1e-6 of 1 they are normalised; otherwise rejected.",
@@ -56,7 +104,7 @@
     }
   },
   "additionalProperties": false,
-  "description": "GET/PUT /v1/me/preferences.",
+  "description": "GET/PUT /v1/me/preferences.\n\nsaved_places (optional): on PUT, omitted = unchanged; an object replaces the home/college/work set\n(a label that is missing or null is removed). GET always returns the current set.",
   "properties": {
     "weights": {
       "$ref": "#/$defs/Weights"
@@ -92,6 +140,35 @@
       "default": false,
       "title": "Voice Replies",
       "type": "boolean"
+    },
+    "saved_places": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/SavedPlaceIn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "propertyNames": {
+            "enum": [
+              "home",
+              "college",
+              "work"
+            ]
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Saved Places"
     }
   },
   "required": [

@@ -108,6 +108,21 @@ class DeviceToken(Base):
     created_at: Mapped[datetime] = _created_at()
 
 
+class RefreshToken(Base):
+    """(+) Issued refresh tokens (by JWT id). Rotated on every /v1/auth/refresh; a revoked token presented
+    again revokes the user's whole set (token theft). Added in revision 0003; cascades on user delete."""
+
+    __tablename__ = "refresh_tokens"
+
+    jti: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = _created_at()
+
+    __table_args__ = (Index("ix_refresh_tokens_user_id", "user_id"),)
+
+
 class SavedPlace(Base):
     """(+) A user's saved places ("college", "home", "work" ...): lets "reach college" resolve without asking.
 

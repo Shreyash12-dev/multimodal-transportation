@@ -220,14 +220,31 @@ class AlertsResponse(Contract):
 NightMode = Literal["auto", "on", "off"]
 
 
+SavedPlaceLabel = Literal["home", "college", "work"]
+
+
+class SavedPlaceIn(Contract):
+    """A saved place. city is filled by the backend from the bounding boxes (points outside are rejected)."""
+
+    name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
+    lat: float = Field(ge=-90, le=90)
+    lon: float = Field(ge=-180, le=180)
+    city: City | None = None
+
+
 class Preferences(Contract):
-    """GET/PUT /v1/me/preferences."""
+    """GET/PUT /v1/me/preferences.
+
+    saved_places (optional): on PUT, omitted = unchanged; an object replaces the home/college/work set
+    (a label that is missing or null is removed). GET always returns the current set.
+    """
 
     weights: Weights
     max_walk_m: int = Field(default=800, ge=0, le=5000)
     language: Language = "en"
     night_mode: NightMode = "auto"
     voice_replies: bool = False
+    saved_places: dict[SavedPlaceLabel, SavedPlaceIn | None] | None = None
 
 
 class BBox(Contract):
@@ -253,6 +270,7 @@ class ConfigResponse(Contract):
     min_p_on_time: Probability
     default_weights: Weights
     night_weights: Weights | None = None
+    slider_presets: dict[str, Weights] | None = None
     cities: list[CityInfo]
 
 
@@ -268,3 +286,50 @@ class PlaceSuggestResponse(Contract):
     """GET /v1/places/suggest."""
 
     items: list[PlaceSuggestion]
+
+
+# ---------------------------------------------------------------- auth (+)
+PhoneNumber = Annotated[str, StringConstraints(strip_whitespace=True, min_length=10, max_length=20)]
+
+
+class OtpRequest(Contract):
+    phone: PhoneNumber
+
+
+class OtpRequestResponse(Contract):
+    sent: bool
+    expires_in_s: int
+    demo: bool
+
+
+class OtpVerify(Contract):
+    phone: PhoneNumber
+    otp: Annotated[str, StringConstraints(pattern=r"^\d{4,8}$")]
+    language: Language | None = None  # chosen on S02; used only when the account is created
+
+
+class RefreshRequest(Contract):
+    refresh_token: Annotated[str, StringConstraints(min_length=20, max_length=4096)]
+
+
+class TokenResponse(Contract):
+    access_token: str
+    refresh_token: str
+    token_type: Literal["bearer"] = "bearer"
+    expires_in_s: int
+    user_id: str
+    is_new_user: bool | None = None
+    demo: bool
+
+
+# ---------------------------------------------------------------- devices and voice (+)
+class DeviceTokenRequest(Contract):
+    fcm_token: Annotated[str, StringConstraints(strip_whitespace=True, min_length=10, max_length=4096)]
+    platform: Literal["android", "ios", "web"] | None = None
+
+
+class VoiceUploadResponse(Contract):
+    audio_url: str
+    expires_at: ISTDatetime
+    duration_s: NonNegFloat
+    content_type: Literal["audio/wav", "audio/mp4"]

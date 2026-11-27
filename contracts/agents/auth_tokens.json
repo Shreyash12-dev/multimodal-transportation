@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.travel-agent.dev/agents/v1/auth_tokens.json",
+  "additionalProperties": false,
+  "properties": {
+    "access_token": {
+      "title": "Access Token",
+      "type": "string"
+    },
+    "refresh_token": {
+      "title": "Refresh Token",
+      "type": "string"
+    },
+    "token_type": {
+      "const": "bearer",
+      "default": "bearer",
+      "title": "Token Type",
+      "type": "string"
+    },
+    "expires_in_s": {
+      "title": "Expires In S",
+      "type": "integer"
+    },
+    "user_id": {
+      "title": "User Id",
+      "type": "string"
+    },
+    "is_new_user": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Is New User"
+    },
+    "demo": {
+      "title": "Demo",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "access_token",
+    "refresh_token",
+    "expires_in_s",
+    "user_id",
+    "demo"
+  ],
+  "title": "TokenResponse",
+  "type": "object"
+}

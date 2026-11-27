@@ -30,6 +30,8 @@ from app.schemas.response import (  # noqa: E402
     FinalResponse,
     PlaceSuggestResponse,
     Preferences,
+    TokenResponse,
+    VoiceUploadResponse,
 )
 from app.schemas.scoring import ScoredJourney  # noqa: E402
 
@@ -52,6 +54,8 @@ EXPORTS: dict[str, type[BaseModel]] = {
     "config.json": ConfigResponse,
     "place_suggestions.json": PlaceSuggestResponse,
     "alerts.json": AlertsResponse,
+    "auth_tokens.json": TokenResponse,
+    "voice_upload.json": VoiceUploadResponse,
 }
 
 

@@ -77,6 +77,17 @@ CITY_CENTER: dict[str, tuple[float, float]] = {
 }
 
 
+CITY_NAMES: dict[str, str] = {"pune": "Pune", "mumbai": "Mumbai", "nashik": "Nashik"}
+
+
+def city_containing(lat: float, lon: float) -> str | None:
+    """City whose bounding box contains the point, or None (outside the service area)."""
+    for city, (min_lon, min_lat, max_lon, max_lat) in CITY_BBOX.items():
+        if min_lat <= lat <= max_lat and min_lon <= lon <= max_lon:
+            return city
+    return None
+
+
 def city_for_point(lat: float, lon: float) -> str:
     """City whose box contains the point, else the nearest city centre."""
     for city, (min_lon, min_lat, max_lon, max_lat) in CITY_BBOX.items():

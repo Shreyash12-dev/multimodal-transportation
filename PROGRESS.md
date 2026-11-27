@@ -1,6 +1,6 @@
 # PROGRESS
 
-Last updated: 2026-11-27 · Current phase: **5 done** (OpenTripPlanner and route planner) · Next: **Phase 6** (per your phase prompts)
+Last updated: 2026-11-27 · Current phase: **6 done** (support API) · Next: **Phase 7** (per your phase prompts)
 
 ## Phases
 
@@ -9,28 +9,34 @@ Last updated: 2026-11-27 · Current phase: **5 done** (OpenTripPlanner and route
 > Your Phase 4 prompt was "data pipeline and loaders (Pune)", not the provisional auth phase: auth stays pending
 > below, and the items Phase 4 delivered (load_gtfs, build_headways, gazetteer, holidays lookup, data download
 > scripts) were removed from the later lines.
+> Your Phase 6 prompt was the support API (auth, config, preferences, places, voice upload, feedback, admin,
+> export_feedback). It closes the pending auth line; the last-mile agent moves to the next phase, and the items
+> Phase 6 delivered were removed from the later lines.
 
 - [x] 0 — Structure, config, tooling
 - [x] 1 — Contracts (models + agents JSON Schemas) and Pydantic schemas, fixtures, contract tests
 - [x] 2 — ML stubs (all 7) and ML serving service on :9000, registry rules folders, approve_model.py
 - [x] 3 — Database (models, migration, retention), Redis cache, ModelClient with fallback + model_call_log
-  (seed/load_fares and /v1/models/status not yet scheduled)
+  (/v1/models/status built in Phase 6)
 - [x] 4 — Data pipeline and loaders (Pune): D1–D12 download scripts, Pune GTFS fallback, loaders + load_all.ps1,
   gazetteer / holidays / headways lookups, saved places + demo seed, demo data fixtures, rclone helper
-- [ ] (pending) Auth (demo OTP, JWT, refresh), rate limit, /v1/config, preferences, **feedback endpoint**, frontend fixtures
 - [x] 5 — Routing: OTP 2.6 graph for Pune (routing/pune), routing_client (GraphQL), Route planner agent, dedupe
-- [ ] 6 — Last-mile agent (walking, accessibility, auto variants; auto_stands loaded), /v1/places/suggest (gazetteer ready)
+- [x] 6 — Support API: auth (demo OTP, JWT access + refresh), rate limiter, /v1/config, preferences + saved places,
+  Delete my data, device token, /v1/places/suggest, voice upload + signed media, **feedback endpoint**, /health,
+  /v1/models/status, /internal/live-events intake, export_feedback.py, frontend fixtures
+- [ ] (next) Last-mile agent (walking, accessibility, auto variants; auto_stands loaded)
 - [ ] 7 — Scoring agent + aggregate rules, weather/traffic clients, holidays wiring, sunset / night mode
 - [ ] 8 — Decision agent (filter, Pareto, ranker, reasons, template explanation), LangGraph orchestrator, /v1/plan (form), e2e demo
 - [ ] 9 — Conversation agent (LLM parse, never-invent check, geocode, clarification + partial parse)
 - [ ] 10 — Next-bus rule and What-If (peak hours, latest_safe_departure)
 - [ ] 11 — Explanation in en/hi/mr via LLM with the number check; i18n templates
-- [ ] 12 — Language service (ASR, translation, TTS), /v1/voice/upload, voice path
-- [ ] 13 — Booking demo, bookings list, alerts, Monitoring agent, worker jobs, export_feedback, live events, FCM
+- [ ] 12 — Language service (ASR, translation, TTS), voice path (upload endpoint done in 6)
+- [ ] 13 — Booking demo, bookings list, alerts, Monitoring agent, worker jobs (nightly export schedule), live-events
+  handler (your Phase 6 prompt says Phase 10), FCM sending
 - [ ] 14 — ML: simulated data, training pipeline, trained-model loaders in ml/serving (download scripts done in 4)
 - [ ] 15 — Frontend I: Expo scaffold, generated types, mock server, i18n, S01–S08, S14
 - [ ] 16 — Frontend II: S09–S13, S15–S16, voice, Maestro e2e
-- [ ] 17 — Hardening: latency + caching, privacy (Delete my data, retention), deploy, Mumbai and Nashik
+- [ ] 17 — Hardening: latency + caching, privacy review (Delete my data done in 6), deploy, Mumbai and Nashik
 
 ## Phase 0 — GAP table (audit 2026-11-27)
 
@@ -316,6 +322,84 @@ The 680 m is the street walk to the stop, which is 229 m in a straight line.
 - Totals: **467 passed in the api container** (1 skipped: Phase 8 demo); venv 454 passed, 14 skipped
   (DB/Redis). ruff, ruff format and mypy are clean.
 
+## Phase 6 — support API (done 2026-11-27)
+
+Sources: Backend Guide §6, §13; Frontend Guide §7 (and §5 S03/S04/S06/S14/S16, §8).
+
+**Routers (all JSON, Bearer auth, error format `{error: {code, message}, request_id}`).**
+
+| Endpoint | What it does |
+|---|---|
+| `POST /v1/auth/otp/request` | Validates and normalises the phone number. Stores only a keyed hash of the OTP in Redis (`otp:{phone_hash}`, 5 min). DEMO_MODE uses DEMO_OTP and returns `demo: true`. Max 5 sends per number per 15 min. Outside demo mode with `SMS_PROVIDER=none` it returns 503 instead of pretending to send. |
+| `POST /v1/auth/otp/verify` | Max 5 wrong codes, then the OTP is discarded (429). Creates the user with `phone_hash` only (ON CONFLICT safe) plus default preferences. Returns an access JWT (15 min, HS256) and a refresh JWT (30 days). If Redis is down in DEMO_MODE, DEMO_OTP is still accepted. |
+| `POST /v1/auth/refresh` | Rotation: the old refresh token is revoked. Presenting a revoked token revokes all of the user's tokens. New table `refresh_tokens` (migration **0003**). |
+| `GET /v1/config` | No login. `show_p_on_time` = CALIBRATED_P_ON_TIME; `voice_enabled` = language service `/health` (cached 30 s); default weights; night profile; the 4 slider presets of Frontend §7; 3 cities with bounding boxes and map centres (from `app/utils/geo.py`). |
+| `GET/PUT /v1/me/preferences` | Weights validated by `Weights` (6 keys, sum 1, else 422), `max_walk_m` default 800, language (stored on users), night_mode auto/on/off, voice_replies, optional `saved_places` {home, college, work}. Omitted = unchanged; an object replaces the set; points outside the three cities give 400 `outside_service_area`. |
+| `DELETE /v1/me` | Delete my data: removes the users row. Cascades cover preferences, saved places, device and refresh tokens, plan requests/results, bookings, trip ratings and alerts; the user's voice files are deleted too. crowd_feedback and route_choices are untouched. Old tokens stop working at once, because get_current_user checks that the user row still exists. |
+| `POST /v1/me/device-token` | FCM token, idempotent. |
+| `GET /v1/places/suggest` | Gazetteer trigram search (`search_db`) together with saved places ("college", "कॉलेज" → saved college first). Only when both are empty does the Nominatim-compatible geocoder run (`app/clients/geocoder.py`). Results outside the boxes are dropped; a user lat/lon outside them gives 400 "We cover Pune, Mumbai and Nashik"; lat without lon gives 422. |
+| `POST /v1/voice/upload` | Multipart `file`. The type comes from the bytes (RIFF/WAVE or ftyp M4A), not the client's content type (else 415). Max 5 MB (413, checked while streaming) and 30 s (422; WAV byte rate / M4A mvhd, moov may be at the end). Saved to `MEDIA_DIR/voice/<user_id>/<hex>.<ext>`. Returns `{audio_url, expires_at, duration_s, content_type}`. |
+| `GET /media/{signed}` | HMAC-signed path + expiry (24 h). Bad or expired link gives 403; a deleted file gives 404. No login: the link is the credential, so the language service can fetch it. |
+| `POST /v1/feedback` | Crowd Empty/Seats/Standing/Packed (else 422), city from the route_id prefix, inserted **without user id** (`app/agents/monitoring/feedback_store.py`). Optional rating, accepted only for the caller's own booking (else 404), goes to trip_ratings. Returns `{feedback_saved: true}`. |
+| `GET /health` | db, redis, otp, ml and lang probed in parallel (500 ms each). Always HTTP 200; `status` is `ok` when db, redis and otp are up, else `degraded` (ml and lang have fallbacks). |
+| `GET /v1/models/status` | Registry (ml-serving `/registry`, else local `registry.json`), USE_STUB flags, rules versions and, per model, the recent calls / stub rate / errors / avg latency / last version from model_call_log (`window_min`, default 60). |
+| `POST /internal/live-events` | Service token (`X-Service-Token` or Bearer, constant-time compare). Validates `MonitoringInput` and returns 202 `{accepted, handled: false}`; the alert handler is wired later. |
+
+**deps.py.**
+- `get_current_user`: Bearer access JWT, type checked, user must exist; 401 with `WWW-Authenticate: Bearer`.
+- `plan_rate_limit`: 30 per minute per user, `rate:{user}:{minute}`, 429 with `Retry-After`; fails open when
+  Redis is down. Attached to `/v1/plan` in Phase 8.
+- `require_service_token`.
+- `cache_dep`, which tests override.
+
+**Other pieces.**
+- `app/core/security.py`: JWT create/decode (python-jose); OTP hash (HMAC keyed per purpose, bound to the
+  phone hash); signed media links.
+- Settings: production refuses dev or short secrets.
+- `app/utils/audio.py`: format and duration checks (stdlib).
+- `app/data/media.py`: save, resolve (path-traversal safe), delete per user, purge after 24 h.
+- `app/data/users.py`.
+- `app/clients/service_health.py`, `app/clients/sms_client.py` (placeholder that refuses).
+- Errors: 413 `file_too_large`, 415 `unsupported_media_type`, 400 `outside_service_area`, 503
+  `service_unavailable`; AppError can carry headers.
+- Worker: `purge_voice_media_job` hourly (arq cron, also at startup). Compose: `mediadata` volume shared by api
+  and worker.
+- `scripts/export_feedback.py`: the rows *received* on one IST day (by created_at, so each row is exported
+  once) go to `01_data/raw/crowd_feedback/crowd_feedback_YYYY-MM-DD.csv` with columns city, route_id, stop_id,
+  time, crowd, could_board. Then `rclone copy` to `gdrive:TravelAI/01_data/raw/crowd_feedback/`. Skips the upload
+  when rclone or the remote is missing; keeps an existing day file unless `--force`. Ran in the api container
+  against the compose DB (0 rows today, header only; upload skipped: rclone not installed).
+- Schemas (additive): `Preferences.saved_places`, `ConfigResponse.slider_presets`, `TokenResponse`,
+  `VoiceUploadResponse` (+ auth/device request models); `NIGHT_WEIGHTS`, `SLIDER_PRESETS`. Contracts
+  re-exported (`auth_tokens.json`, `voice_upload.json` new); fixtures `config.json` (now from the real response
+  shape), `preferences.json` (+ saved places), `auth_tokens.json`, `voice_upload.json`.
+
+**Tests.**
+- `tests/integration/test_api_support.py` (needs_services) runs through httpx.ASGITransport, with the
+  rolled-back DB session and real Redis. Covered:
+  - OTP demo login: hash-only storage, single use, same user on re-login
+  - wrong-code limit; phone validation
+  - refresh rotation + reuse detection
+  - 401 cases: missing, garbage, expired, refresh-as-access, deleted user
+  - rate limit: 30 OK, 31st 429 + Retry-After, per user
+  - service token
+  - config
+  - preferences round trip, saved-place replace/keep, 4 kinds of invalid weights rejected, saved place outside
+    the cities
+  - device token
+  - places: COEP, "college" → saved college, Marathi name with Marathi display, outside area / lat-only / no
+    auth, geocoder fallback (respx) with 24 h cache and the Delhi result dropped
+  - feedback: stored without user id (column check), rating for own booking, bad crowd/city/empty, other
+    user's booking
+  - voice: WAV/M4A upload, signed URL fetch, tamper, 413 / 30 s / 415 (lying content type, MP3, text)
+  - Delete my data: every user table empty, anonymous tables unchanged, tokens dead, voice file gone,
+    re-signup is a new user
+  - /health, /v1/models/status stub rate
+- `tests/unit/test_support_utils.py` (runs in the venv): JWT, OTP hash, media links, WAV/M4A parsing, media
+  store + purge, service area, presets, geocoder parse/policy/cache/throttle/errors, export CSV.
+- Totals: **531 passed in the api container** (1 skipped: the Phase 8 demo). The venv: 493 passed, 39 skipped
+  (DB). ruff, ruff format and mypy (strict) are clean. Migration 0003 is applied to the compose DB.
+
 ## Decisions and deviations
 
 - `USE_STUB_FARE=true` in `.env.example` (docs say false) until ml-serving is up — per Phase 0 instruction.
@@ -407,6 +491,24 @@ The 680 m is the street walk to the stop, which is 229 m in a straight line.
     125 ride vs 18.3 km of `shape_dist_traveled`). Fares use the leg's `distance_m` from OTP.
   - This PC's `.env` sets `OTP_HOST_PORT=8081` / `OTP_URL=http://localhost:8081` (the other stack holds 8080).
 
+- Phase 6 choices:
+  - Refresh tokens are tracked in a new `refresh_tokens` table (migration 0003, cascade on user delete), so they
+    rotate and Delete my data revokes them. Access tokens stay stateless, but every authenticated request checks
+    that the user row exists (one PK lookup), so a deleted account is locked out at once.
+  - `POST /v1/feedback` requires login (it keeps spam out of the crowd training data) but never stores the user
+    id. Ratings are accepted only for the caller's own booking.
+  - `/v1/config`, `/health`, `/v1/models/status` and `GET /media/{signed}` need no login. The app reads config
+    before login, and the media link is itself the credential.
+  - Geocoder cache key is `geocode:{lang}:{normalised query}`: the spec's `geocode:{q}` plus the language,
+    because Nominatim returns localised names.
+  - Geocoder throttling skips rather than queues: a suggest call never waits for the 1 req/s slot.
+  - The Redis `TTL` table keeps exactly the spec's keys; OTP keys (`otp:`, `otp_fail:`, `otp_send:`) are additions
+    with their own constants.
+  - Saved places are limited to home / college / work through the API. City is filled from the bounding boxes.
+  - City boxes and centres come from `app/utils/geo.py` (CITY_BBOX, same as the data scripts). The old
+    `config.json` fixture had slightly different illustrative boxes and was regenerated.
+  - The live-events handler (alerts) is left for later; the endpoint validates and accepts (202, `handled: false`).
+
 ## Known issues
 
 0. **(Phase 4) The demo date 2026-11-10 is Diwali Balipratipada, a Maharashtra public holiday**
@@ -464,6 +566,16 @@ The 680 m is the street walk to the stop, which is 229 m in a straight line.
 12. (Phase 5) The built Pune GTFS has no shapes, so bus polylines are straight lines between stops and leg
     distances are shorter than road distances. A real PMPML feed with shapes.txt fixes both.
 
+13. (Phase 6) No SMS provider is integrated (`SMS_PROVIDER=none`): only DEMO_MODE logins work; outside demo mode
+    `/v1/auth/otp/request` answers 503.
+14. (Phase 6) The geocoder defaults to the public nominatim.openstreetmap.org, which is fine for development but
+    its usage policy rules out heavy production use. Point `GEOCODER_URL` at a self-hosted Nominatim (same API) or
+    a commercial provider before launch, or set `GEOCODER_ENABLED=false`.
+15. (Phase 6) Voice files live on a local volume (`mediadata`); object storage is a later swap behind
+    `app/data/media.py`. Audio duration is read from container headers (WAV byte rate, M4A mvhd); a file with a
+    lying header is caught later by the language service.
+16. (Phase 6) export_feedback.py is a script; scheduling it nightly in the worker is part of the worker phase.
+
 ## Needs from user
 
 - [ ] `PROMPTS_FULL.md` (phase list above is provisional).
@@ -489,6 +601,13 @@ The 680 m is the street walk to the stop, which is 229 m in a straight line.
 - [ ] Optional: libpq for psycopg on Windows (PostgreSQL client via the EDB installer, `bin` on PATH) to run the DB
       tests in the venv. Not blocking: DB work runs in the api container (`.\tasks.ps1 test-services`) and in CI.
 - [ ] Later phases: LLM provider + key, traffic API key, FCM key; Mumbai/Nashik GTFS, fares and gazetteer sheets.
+- [ ] (Phase 6) An SMS provider for real OTP logins (DLT-registered sender and template for India) and its key;
+      until then only demo login works.
+- [ ] (Phase 6) Before production: a self-hosted Nominatim or a geocoding provider (`GEOCODER_URL`), `PUBLIC_BASE_URL`
+      set to the public HTTPS API address (voice links), and strong 32+ character `JWT_SECRET`, `SERVICE_TOKEN`,
+      `PHONE_HASH_SECRET` (the API refuses dev secrets when `APP_ENV=prod`).
+- [ ] (Phase 6) The rclone remote `gdrive` (listed above) is also what export_feedback.py uploads with; the script
+      skips the upload until it exists.
 
 ## Doc checklists ticked
 
@@ -508,6 +627,14 @@ The 680 m is the street walk to the stop, which is 229 m in a straight line.
   model_call_log; [x] Database migrations, seed and GTFS load working (Phase 4: `scripts/load_all.ps1`, Pune).
 - Frontend Guide §14 prerequisite: contracts/agents/*.json and fixtures are ready for type generation and the mock
   server.
+- Backend Guide §18 (Phase 6): [~] Feedback endpoint live (done); nightly export script tested against the DB; the
+  Drive upload is untested until the `gdrive` rclone remote exists, and the nightly schedule comes with the worker.
+- Backend Guide §18 (Phase 6): [~] Auth and rate limit working (done; the limiter attaches to /v1/plan in Phase 8);
+  demo booking is a later phase.
+- Backend Guide §18: O7 (support endpoints) implemented for config, auth, preferences, places, voice upload and
+  feedback; bookings list and alerts come with the booking phase.
+- Frontend Guide §14 prerequisite: auth_tokens.json and voice_upload.json fixtures + contracts added; config.json now
+  carries the slider presets (Frontend §7), so the app can read them instead of hard-coding them.
 
 ## Phase 4 verification (2026-11-27, before Phase 5)
 

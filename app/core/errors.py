@@ -24,9 +24,10 @@ class AppError(Exception):
     code: ClassVar[str] = "internal_error"
     status_code: ClassVar[int] = 500
 
-    def __init__(self, message: str = "Internal error") -> None:
+    def __init__(self, message: str = "Internal error", *, headers: dict[str, str] | None = None) -> None:
         super().__init__(message)
         self.message = message
+        self.headers = headers
 
 
 class BadRequest(AppError):
@@ -59,9 +60,34 @@ class Conflict(AppError):
     status_code = 409
 
 
+class PayloadTooLarge(AppError):
+    code = "file_too_large"
+    status_code = 413
+
+
+class UnsupportedMediaType(AppError):
+    code = "unsupported_media_type"
+    status_code = 415
+
+
+class OutsideServiceArea(AppError):
+    """A point outside the Pune, Mumbai and Nashik bounding boxes (Frontend Guide §8)."""
+
+    code = "outside_service_area"
+    status_code = 400
+
+
+SERVICE_AREA_MESSAGE = "We cover Pune, Mumbai and Nashik"
+
+
 class RateLimited(AppError):
     code = "rate_limited"
     status_code = 429
+
+
+class ServiceUnavailable(AppError):
+    code = "service_unavailable"
+    status_code = 503
 
 
 class UpstreamError(AppError):
@@ -102,7 +128,7 @@ async def _app_error_handler(_: Request, exc: Exception) -> JSONResponse:
     assert isinstance(exc, AppError)
     if exc.status_code >= 500:
         log.error("app_error", extra={"code": exc.code, "error": exc.message})
-    return JSONResponse(error_body(exc.code, exc.message), status_code=exc.status_code)
+    return JSONResponse(error_body(exc.code, exc.message), status_code=exc.status_code, headers=exc.headers)
 
 
 async def _http_error_handler(_: Request, exc: Exception) -> JSONResponse:
@@ -110,7 +136,9 @@ async def _http_error_handler(_: Request, exc: Exception) -> JSONResponse:
     code = {401: "unauthorized", 403: "forbidden", 404: "not_found", 405: "method_not_allowed"}.get(
         exc.status_code, "http_error"
     )
-    return JSONResponse(error_body(code, str(exc.detail)), status_code=exc.status_code)
+    return JSONResponse(
+        error_body(code, str(exc.detail)), status_code=exc.status_code, headers=getattr(exc, "headers", None)
+    )
 
 
 async def _validation_error_handler(_: Request, exc: Exception) -> JSONResponse:

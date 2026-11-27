@@ -10,7 +10,14 @@ from collections.abc import AsyncIterator, Awaitable, Callable
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import routes_admin
+from app.api import (
+    routes_admin,
+    routes_auth,
+    routes_feedback,
+    routes_places,
+    routes_user,
+    routes_voice,
+)
 from app.clients.routing_client import close_routing_client, get_routing_client
 from app.core.config import get_settings
 from app.core.errors import install_error_handlers
@@ -67,7 +74,8 @@ def create_app() -> FastAPI:
         return response
 
     install_error_handlers(app)
-    app.include_router(routes_admin.router)
+    for module in (routes_admin, routes_auth, routes_user, routes_places, routes_voice, routes_feedback):
+        app.include_router(module.router)
     return app
 
 
