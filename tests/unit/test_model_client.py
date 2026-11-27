@@ -178,7 +178,9 @@ async def test_predict_many_runs_concurrently() -> None:
     await http.aclose()
     assert set(results) == set(calls)
     assert all(not r.used_stub for r in results.values())
-    assert elapsed < 0.3, f"{elapsed:.2f}s: calls were not concurrent"
+    # 4 calls x 0.15 s: concurrent ~0.15 s, sequential >= 0.6 s. 0.45 s leaves room for first-call overhead
+    # (schema loading) on a loaded CI/Docker host while still proving the calls overlap.
+    assert elapsed < 0.45, f"{elapsed:.2f}s: calls were not concurrent"
 
 
 async def test_logger_failure_never_breaks_a_call() -> None:

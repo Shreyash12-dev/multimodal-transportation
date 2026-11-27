@@ -328,3 +328,15 @@ def test_gazetteer_merge_keeps_manual_and_drops_osm_duplicates() -> None:
     ]
     merged = d5_gazetteer.merge(manual, osm)
     assert [m["name_en"] for m in merged] == ["Shaniwar Wada", "Fergusson College"]
+
+
+def test_gtfs_check_rejects_empty_calendar(built: dict[str, Any], tmp_path: Path) -> None:
+    import shutil
+
+    feed = tmp_path / "feed"
+    shutil.copytree(built["result"]["pmpml"]["folder"], feed)
+    (feed / "calendar.txt").write_text(
+        "service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date\n"
+    )
+    problems, _ = gtfs_check.validate(feed)
+    assert problems == ["calendar.txt / calendar_dates.txt are empty"]

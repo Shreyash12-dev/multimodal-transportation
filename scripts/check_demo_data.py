@@ -78,6 +78,28 @@ async def check(conn: Any) -> dict[str, Any]:
         )
     ).one()
     rep["nearest_metro"] = (metro.stop_id, metro.name, round(haversine_m(*ORIGIN, metro.lat, metro.lon)))
+    # A metro route (per headways) that serves the nearest station AND a metro stop within 600 m of COEP.
+    link = (
+        await conn.execute(
+            text(
+                "SELECT h2.route_id, s.stop_id, s.name, ST_Y(s.geom) AS lat, ST_X(s.geom) AS lon "
+                "FROM headways h1 JOIN headways h2 ON h2.route_id = h1.route_id "
+                "JOIN stops s ON s.stop_id = h2.stop_id "
+                "WHERE h1.stop_id = :m AND s.stop_id LIKE 'PUN:M\\_%' "
+                "AND ST_DWithin(s.geom::geography, ST_MakePoint(:lon, :lat)::geography, 600) "
+                "ORDER BY s.geom <-> ST_SetSRID(ST_MakePoint(:lon, :lat), 4326) LIMIT 1"
+            ),
+            {"m": metro.stop_id, "lat": DEST[0], "lon": DEST[1]},
+        )
+    ).first()
+    rep["metro_link"] = None
+    if link:
+        rep["metro_link"] = (
+            link.route_id,
+            link.name,
+            haversine_m(metro.lat, metro.lon, link.lat, link.lon),
+            round(haversine_m(link.lat, link.lon, *DEST)),
+        )
     return rep
 
 
@@ -122,15 +144,22 @@ def main() -> int:
         )
         ok &= 35 <= ride_min <= 41
     _, m_name, m_dist = rep["nearest_metro"]
-    auto_km = m_dist / 1000 * ROAD_FACTOR
-    metro_km = haversine_m(18.6293, 73.8026, 18.5283, 73.8561) / 1000 * 1.15
-    total = fare("auto", auto_km) + fare("metro", metro_km)
-    print(
-        f"metro+auto (real data): auto {auto_km:.1f} km to {m_name} + metro to Civil Court = Rs {total} "
-        f"(demo fixture: ~Rs 120)"
-    )
+    if rep["metro_link"]:
+        route, end_name, straight_m, walk_m = rep["metro_link"]
+        auto_km = m_dist / 1000 * ROAD_FACTOR
+        metro_km = straight_m / 1000 * 1.15
+        total = fare("auto", auto_km) + fare("metro", metro_km)
+        print(
+            f"metro+auto (real data): auto {auto_km:.1f} km to {m_name} + {route} {metro_km:.1f} km "
+            f"to {end_name} + walk {walk_m} m = Rs {total} (demo fixture: ~Rs 120)"
+        )
+    else:
+        print(f"metro+auto: NO metro route links {m_name} to a stop near COEP")
+        ok = False
     print(f"gazetteer: college -> {rep['college']}; COEP -> {rep['COEP']}; दगडूशेठ -> {rep['दगडूशेठ']}")
-    print("RESULT:", "bus leg OK" if ok else "bus leg NOT supported by the loaded data")
+    print(
+        "RESULT:", "bus leg and metro + auto alternative OK" if ok else "demo pair NOT supported by the data"
+    )
     return 0 if ok else 1
 
 

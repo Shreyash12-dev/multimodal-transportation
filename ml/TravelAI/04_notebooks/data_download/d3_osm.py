@@ -176,17 +176,34 @@ def osmium() -> str | None:
     return shutil.which("osmium")
 
 
+DOCKER_OSMIUM_IMAGE = "debian:bookworm-slim"  # official image; osmium-tool from the Debian repository
+
+
 def clip_city(zone_pbf: Path, city: str) -> Path | None:
-    exe = osmium()
-    if not exe:
-        print("osmium not found: install osmium-tool (conda install -c conda-forge osmium-tool, or WSL/apt) to clip;"
-              " --extract falls back to Overpass")
-        return None
+    """osmium extract -b <bbox> -> raw/osm/<city>_<date>.osm.pbf (never overwritten).
+
+    Uses the osmium CLI when it is on PATH, else runs osmium-tool in an official Debian container (needs Docker)."""
     out = _dl.raw_path("osm", city, "osm.pbf")
     if out.exists():
         return out
     bbox = ",".join(str(x) for x in _dl.CITY_BBOX[city])
-    subprocess.run([exe, "extract", "-b", bbox, str(zone_pbf), "-o", str(out)], check=True)
+    exe = osmium()
+    if exe:
+        subprocess.run([exe, "extract", "-b", bbox, "-s", "smart", str(zone_pbf), "-o", str(out)], check=True)
+        return out
+    docker = shutil.which("docker")
+    if not docker:
+        print("osmium not found and no Docker: install osmium-tool (conda install -c conda-forge osmium-tool, or "
+              "WSL/apt) to clip")
+        return None
+    osm_dir = zone_pbf.parent.resolve()
+    tmp_name = out.name + ".part"
+    script = (f"apt-get update -qq >/dev/null && apt-get install -y -qq osmium-tool >/dev/null && "
+              f"osmium extract -b {bbox} -s smart /data/{zone_pbf.name} -o /data/{tmp_name} -f pbf --overwrite")
+    print(f"osmium not on PATH: clipping {city} in {DOCKER_OSMIUM_IMAGE} (apt osmium-tool)")
+    subprocess.run([docker, "run", "--rm", "-v", f"{osm_dir}:/data", DOCKER_OSMIUM_IMAGE, "sh", "-c", script],
+                   check=True)
+    (osm_dir / tmp_name).replace(out)
     return out
 
 

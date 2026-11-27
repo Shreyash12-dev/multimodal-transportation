@@ -40,6 +40,8 @@ def validate(feed_dir: Path) -> tuple[list[str], dict[str, Any]]:
             problems.append(f"missing {name}")
     if not (feed_dir / "calendar.txt").exists() and not (feed_dir / "calendar_dates.txt").exists():
         problems.append("missing calendar.txt and calendar_dates.txt")
+    elif not _rows(feed_dir / "calendar.txt") and not _rows(feed_dir / "calendar_dates.txt"):
+        problems.append("calendar.txt / calendar_dates.txt are empty")
 
     stops = _rows(feed_dir / "stops.txt")
     routes = _rows(feed_dir / "routes.txt")

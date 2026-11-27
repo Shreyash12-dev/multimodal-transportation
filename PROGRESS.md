@@ -143,7 +143,7 @@ are committed in `manual/`.
 | `d1_gtfs.py` | Transitland REST v2 search plus download, unzip and validate. No key, so it ran the fallback `build_gtfs_pune.py`. |
 | `build_gtfs_pune.py` | Built two valid feeds from `manual/pune/{stops,routes}.csv`. **pmpml**: 17 corridors, 60 stops, incl. **125** Hinjewadi Ph3 → Ph1 → Wakad → Aundh → University → Shivajinagar → **COEP** → Pune Station. **punemetro**: Purple PCMC–Swargate (14 stations) and Aqua Vanaz–Ramwadi (16 stations), sharing the Civil Court interchange. Headways 8–20 min, service 06:00–23:00, `shape_dist_traveled`, mr/hi names in `translations.txt`. Marked `is_built_from_published_data` in `raw/gtfs/README.md`, `feed_info.txt` and a marker file. |
 | `d2_metro_rail.py` | Writes CSV templates (line, trip_no, station, sequence, departure_time, day_type) and converts a typed timetable into a GTFS feed. Pune–Lonavala station list typed; no timetable typed yet. |
-| `d3_osm.py` | Found the Western Zone link on the Geofabrik India page and downloaded it (223 MB). Overpass was at capacity, so a pyosmium engine was added and run in the official python:3.11-slim container: **9,158 Pune features** (lamps, police, hospitals, shops, lit ways, footways, kerbs, wheelchair, auto stands, colleges, stations, temples, malls, IT parks). |
+| `d3_osm.py` | Found the Western Zone link on the Geofabrik India page and downloaded it (223 MB). Clipped Pune to `raw/osm/pune_2026-11-27.osm.pbf` (17.3 MB; osmium-tool in a Debian container). Overpass was at capacity, so a pyosmium engine was added and run in the official python:3.11-slim container: **9,158 Pune features** (lamps, police, hospitals, shops, lit ways, footways, kerbs, wheelchair, auto stands, colleges, stations, temples, malls, IT parks). |
 | `d4_fares.py` | Fares typed from notices, then validated, into `processed/fare_rules.csv` (committed). |
 | `d5_gazetteer.py` | 38 manual Pune landmarks (en/mr/hi plus aliases) and 1,487 OSM landmarks: 1,525 places. |
 | `d6_weather.py` | Open-Meteo hourly precipitation + temperature_2m, Pune, Nov 2025–Oct 2026 (12 monthly files); `--daily` mode for a scheduled job. |
@@ -337,10 +337,12 @@ ruff, ruff format and mypy (strict) are clean.
    - Range Hill metro station is included; its opening status should be checked.
    Replace it with the PMPML GTFS when available (`d1_gtfs.py` does this automatically once
    `TRANSITLAND_API_KEY` is set and a feed exists).
-6. (Phase 4) Overpass API servers were at capacity on 2026-11-27, and the osmium CLI is not installed. OSM
-   features were extracted with pyosmium from the local Western Zone PBF in the official python:3.11-slim
-   container. The **Pune .osm.pbf clip needed for the OTP graph (Phase 5) is not made yet**: it needs osmium-tool
-   (conda / WSL) or a pyosmium clip in Phase 5.
+6. (Phase 4) Overpass API servers were at capacity on 2026-11-27, and the osmium CLI is not installed on
+   Windows. OSM features were extracted with pyosmium from the local Western Zone PBF in the official
+   python:3.11-slim container. The Pune clip for OTP is made by `d3_osm.py --clip`, which runs osmium-tool in an
+   official debian:bookworm-slim container when the CLI is missing. Output:
+   `raw/osm/pune_2026-11-27.osm.pbf`, 17.3 MB, 2.19 M nodes. The "smart" strategy keeps ways that cross the box
+   edge complete, so the data box is larger than the clip box.
 7. (Phase 4) Fares:
    - PMPML stage values are disputed in press reports (Rs 10 vs Rs 5 steps).
    - Pune taxi, Nashik, BEST, Mumbai metro and suburban fares are still provisional.
@@ -367,8 +369,6 @@ ruff, ruff format and mypy (strict) are clean.
 - [ ] D2: type the Pune Metro timetable and the Pune–Lonavala suburban timetable into `manual/pune/` (templates in
       `raw/railways/`), or confirm that headway-based metro is enough.
 - [ ] Real PMPML route numbers for corridors C02–C17 (`manual/pune/routes.csv`, column `number_verified`).
-- [ ] For Phase 5: osmium-tool (e.g. `conda install -c conda-forge osmium-tool`, or WSL `apt install osmium-tool`)
-      to clip the Pune .osm.pbf for OTP, or accept a pyosmium clip in Docker.
 - [ ] Optional: an rclone remote named `gdrive` (`rclone config`) for `ml/scripts/sync_drive.ps1`
       (`.\tasks.ps1 sync-drive`). It skips silently until then.
 - [ ] Contract sign-off: ML person reviews `contracts/models/` (especially the rank model shape and the
@@ -397,3 +397,13 @@ ruff, ruff format and mypy (strict) are clean.
   model_call_log; [x] Database migrations, seed and GTFS load working (Phase 4: `scripts/load_all.ps1`, Pune).
 - Frontend Guide §14 prerequisite: contracts/agents/*.json and fixtures are ready for type generation and the mock
   server.
+
+## Phase 4 verification (2026-11-27, before Phase 5)
+
+| Check | Result |
+|---|---|
+| 1. Pune GTFS | `raw/gtfs/pmpml_built_2026-11-27.zip`: stops 60, routes 17, trips 6,099, stop_times 51,435, calendar 3, all coordinates present, valid. `raw/gtfs/punemetro_built_2026-11-27.zip`: stops 29, routes 2, trips 992, stop_times 14,880, calendar 3, valid. Both built from published data. The validator now also rejects an empty calendar. |
+| 2. Clipped Pune OSM | Was **missing**; fixed: `raw/osm/pune_2026-11-27.osm.pbf`, 17,347,516 bytes. |
+| 3. DB (Pune) | stops 89, routes 19, headways 12,436, fare_rules 23, gazetteer 1,525, auto_stands 36, holidays_events 106, osm_features 9,158. |
+| 4. Demo pair | Board PUN:125 at PUN:S_2231, 229 m from the origin; trip 125_0750_01, 38 min to COEP Hostel. Metro + auto possible: auto 10.3 km to PCMC Metro, Purple Line (PUN:PL) to Civil Court, walk 133 m to COEP (Rs 236 real; demo Rs 120 from fixtures). `check_demo_data.py` now proves the metro link from headways. |
+| 5. pytest | api container: 439 passed, 1 skipped (Phase 8 orchestrator demo). Windows venv: 426 passed, 14 skipped (DB/Redis). A timing-flaky Phase 3 test (`test_predict_many_runs_concurrently`, 0.3 s → 0.45 s bound) was fixed. |
