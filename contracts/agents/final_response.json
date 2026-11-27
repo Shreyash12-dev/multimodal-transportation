@@ -1057,6 +1057,18 @@
       ],
       "default": null,
       "title": "Latest Safe Departure"
+    },
+    "transcript": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Transcript"
     }
   },
   "required": [

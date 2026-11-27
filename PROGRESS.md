@@ -1,6 +1,6 @@
 # PROGRESS
 
-Last updated: 2026-11-27 · Current phase: **8 done** (decision, next-bus, what-if, orchestrator, /v1/plan) · Next: **Phase 9** (per your phase prompts)
+Last updated: 2026-11-27 · Current phase: **9 done** (conversation agent, language service, explanations) · Next: **Phase 10** (per your phase prompts)
 
 **Ports are fixed** (CLAUDE.md "Ports"): api 8001, postgres 5433, redis 6380, otp 8081, ml-serving 9001,
 lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do not change them.
@@ -18,6 +18,8 @@ lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do no
 > Your Phase 8 prompt also covered the Next-bus and What-If agent (provisional Phase 10) and the deterministic
 > explanation templates in en/hi/mr with the number check (part of provisional Phase 11). Those items were
 > removed from the later lines.
+> Your Phase 9 prompt also covered the language service and voice path (provisional Phase 12) and the LLM
+> explanation wording (provisional Phase 11).
 
 - [x] 0 — Structure, config, tooling
 - [x] 1 — Contracts (models + agents JSON Schemas) and Pydantic schemas, fixtures, contract tests
@@ -34,11 +36,11 @@ lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do no
   weather / traffic clients, holidays wiring, sunset / night mode)
 - [x] 8 — Decision agent (filter, Pareto, ranker, reasons, template explanation in en/hi/mr + number check),
   Next-bus and What-If agent (rule, peak hours, latest_safe_departure), LangGraph orchestrator, /v1/plan, e2e demo
-- [ ] 9 — Conversation agent (LLM parse, never-invent check, geocode, clarification + partial parse; the clarify
-  node, partial:{request_id} storage and the merge are done in 8)
+- [x] 9 — Conversation agent (LLM parse, never-invent check, places, clarification), provider-agnostic LLM client,
+  language service (ASR, translation, TTS), voice path, LLM explanation wording, language eval set
 - [x] 10 — (delivered in Phase 8)
-- [ ] 11 — Explanation wording via the LLM (the facts list, number check and template fallback are done in 8)
-- [ ] 12 — Language service (ASR, translation, TTS), voice path (upload endpoint done in 6)
+- [x] 11 — (delivered in Phase 9)
+- [x] 12 — (delivered in Phase 9)
 - [ ] 13 — Booking demo, bookings list, alerts, Monitoring agent, worker jobs (nightly export schedule), live-events
   handler (your Phase 6 prompt says Phase 10), FCM sending
 - [ ] 14 — ML: simulated data, training pipeline, trained-model loaders in ml/serving (download scripts done in 4)
@@ -599,6 +601,133 @@ Sources: Doc 2 §5 Agents 1, 6, 7 and §8; Backend Guide §6 (POST /v1/plan), §
 - `tests/unit/test_route_planner.py`: every query timing out -> routing_unavailable.
 - Totals: **789 passed in the api container** (0 skipped); the venv: 743 passed, 46 skipped (DB/Redis). ruff, ruff format and mypy (strict) are clean.
 
+## Phase 9 — conversation agent, language service, explanations (done 2026-11-27)
+
+Sources: Doc 2 §5 Agent 2; Backend Guide §9 Agents 2 and 7 (explain), §12 fallbacks; Frontend Guide §9.
+
+**LLM client (`app/clients/llm_client.py`).** Provider-agnostic (`LLM_PROVIDER` none | anthropic | openai,
+`LLM_MODEL`, `LLM_API_KEY`, `LLM_BASE_URL`).
+- `json_call(system, user, schema)` (structured output validated with jsonschema) and `text_call`.
+- Never raises and never retries: any failure (off, timeout, HTTP / network, refusal, `max_tokens`, invalid
+  JSON, schema mismatch) returns None and the caller falls back.
+- anthropic: the official SDK (`AsyncAnthropic`, `max_retries=0`), `output_config.format` json_schema,
+  `output_config.effort` = `LLM_EFFORT` (low); default model `claude-opus-5-5`.
+- openai: any OpenAI-compatible `/chat/completions` endpoint over httpx (`response_format` json_schema, strict);
+  `LLM_MODEL` is required.
+- Budgets: `LLM_PARSE_TIMEOUT_MS` 600 and `LLM_EXPLAIN_TIMEOUT_MS` 900, with a hard `asyncio.wait_for` cap
+  over the whole call.
+
+**Conversation agent (`app/agents/conversation/`).** All 8 steps of Backend Guide §9 Agent 2:
+
+| Module | What it does |
+|---|---|
+| `asr.py` | Our own signed voice link is read from the media store and sent as the file (the language service never needs to reach the API); any other URL is passed on. Failure gives None, then "please type" plus `asr_unavailable`. A transcript below `ASR_MIN_CONFIDENCE` (0.3) gets the same question plus `asr_low_confidence`, and the transcript is still echoed. |
+| `translate.py` | Only with `LLM_TRANSLATE_INPUT` (an English-only parser model). Gazetteer names found in the text are sent as `protected_terms`; place names always come from the original text. |
+| `prompts/parse_system.md` + `parser.py` | Strict JSON extraction schema: place text as written, `HH:MM` times, stated limits, avoid / only modes, soft wishes per weight key, confidence. Rules: hard limits go to constraints, soft wishes to weights, never invent, keep original place names. Examples in en, hi, mr, Hinglish and Marathi, incl. "near Dagdusheth", "college" / "कॉलेजला" and a non-request. |
+| `geocode.py` | Saved label or gazetteer exact (any script, "near X" / "X जवळ" / "X ke paas" stripped), then prefix / trigram, then the geocoder (400 ms, city boxes), then one clarifying question. Two close candidates far apart: "Did you mean A or B?". Glued Marathi / Hindi case endings ("कॉलेजला", "स्वारगेटहून", "Swargate se") are retried without the ending. Back end: Postgres `search_db` (300 ms), else the in-memory gazetteer. |
+| `agent.py` | Places: no origin stated means the user's location; one question per missing or unknown place, destination first, in the user's language. Weights: sliders win, else night profile / saved / defaults scaled by the soft wishes (high x2.5, low x0.4). Never-invent, then `min_p_on_time` from config only with `arrive_by`. Confidence = LLM x weakest place match x ASR. A clarification answer fills the asked slot (a bare place answers "where to?") and keeps the earlier limits; the LLM gets `previous_question` and `known` (place names only, never coordinates). `not_understood()` = LLM failed: `llm_parse_failed` plus one question. |
+
+Never-invent (`app/utils/numbers.py`, new):
+- Every limit the LLM returns must be in the user's own words, else it is dropped (logged).
+- Numbers read: ASCII and Devanagari digits, number words in en / hi / mr and Latin spellings, multiplied forms
+  (सौ, दो सौ, शंभर, दोनशे, दीडशे, do sau, donshe, 1.5k).
+- Times read: साडे / सवा / पावणे, साढ़े / सवा / पौने, half past / quarter past / to, "in N minutes".
+- An hour that belongs to a fraction word is not also a whole hour: "साडे नऊ" allows 9:30, never 9:00.
+- English words that look like numbers ("no", "do", "sat") never count.
+- Walking: "don't want to walk much" only raises the walk weight. `max_walk_m` is hard only when the user said
+  a number (metres or km) or has a saved limit.
+
+**Orchestrator.**
+- The conversation node runs the real agent. Its timeout is 900 ms, plus `ASR_TIMEOUT_MS` for voice. The ASR
+  time is added to the 1.8 s deadline, so voice is not penalised.
+- LLM failure with a `form` in the request: the form / slider values are used (+ `llm_parse_failed`).
+- New `explain` node after decision: `explain.word()` asks the LLM for 2-3 sentences in the user's language
+  from the facts list (`prompts/explain_system.md`), capped by the deadline's remaining time minus 100 ms.
+  - The text is used only when `check_numbers()` passes. The check covers digits in both scripts, Rs / ₹ forms
+    and number words ("पस्तीस", "चाळीस").
+  - Otherwise, or past the deadline, the en/hi/mr template stays.
+- TTS when the user's `voice_replies` is on, for the explanation and for a clarification question. It starts as
+  soon as the text is final, and the response waits only for what is left of the deadline: `audio_url` if
+  ready, else null and the task is cancelled. Audio goes to `MEDIA_DIR/tts/<user>/` (signed link, purged after
+  24 h, removed by Delete my data).
+- `FinalResponse.transcript` (+) echoes the voice transcript (contract re-exported).
+
+**Language service (`lang_service/`, compose profile `lang`, host port 9100).** Image built (4.7 GB, CPU torch).
+
+| Endpoint | Engine |
+|---|---|
+| `POST /asr` (file or audio_url, language_hint) | faster-whisper, `ASR_MODEL_SIZE` small, int8 on CPU; the hint is passed as the language; confidence from segment log-probs |
+| `POST /translate` (protected_terms) | IndicTrans2 distilled 200M en->indic and indic->en with IndicTransToolkit; hi <-> mr through English; placeholders mask place names and are restored even when the model glues them to a word |
+| `POST /tts` -> `/audio/<id>.wav` | Indic Parler-TTS (installed in the image, `TTS_ENGINE=parler`), fallback espeak-ng; files expire after 24 h (hourly purge) |
+| `GET /health` | 503 only when ASR failed to load |
+
+- Lazy model loading with background preload (`LANG_PRELOAD`). A model that cannot load answers 503
+  `model_unavailable`, and the API falls back.
+- `download_models.py` and `README.md` cover the CPU / GPU requirements (about 3 GB RAM without Parler-TTS,
+  6-7 GB with it).
+- Live check of the container (TTS_ENGINE=espeak):
+  - TTS en / mr gave WAVs; a path-traversal request got 404.
+  - Whisper small loaded and transcribed the English TTS clip in 2.4 s ("Best. Plus 125. R.S. 35. About 56
+    minutes.", confidence 0.59). The robotic espeak Marathi clip came back as noise (confidence 0.06), which led
+    to the confidence floor above.
+  - IndicTrans2 answered 503: the repositories are gated (Needs from user).
+- Live check through the rebuilt API with the language service up (no LLM key):
+  - voice upload -> plan -> the transcript is echoed, a clarification is asked, and the question is spoken
+    (signed WAV served);
+  - Marathi text -> a clarification in Marathi;
+  - Marathi form -> ok in 417-1088 ms, with the Marathi template explanation and its TTS `audio_url` ready
+    within the budget.
+
+**Language evaluation (Doc 1 D15 step 3).**
+- `scripts/build_language_eval.py` writes `tests/fixtures/language_eval.json`: **345 queries** (en 71, hi 70, mr
+  70, Hinglish 67, Marathi-English 67, incl. 25 fully hand-written). They are built from hand-written patterns
+  and Pune landmarks in each script, with budgets / deadlines in spoken forms. Each has the expected origin,
+  destination, budget, deadline and whether a question is expected.
+- `tests/fixtures/llm_recorded/parse_responses.json` holds **synthetic** parser answers (what a correct LLM
+  returns), clearly marked, because no LLM key is configured. CI replays them, so the eval measures the code
+  after the LLM:
+  - result: **100 % on every field and language**;
+  - this says nothing about a real LLM yet.
+- `scripts/record_llm_responses.py` records real answers, and `LANG_EVAL_LIVE=1` runs the eval live.
+- `tests/unit/test_conversation_eval.py` prints accuracy per language and per field, writes the report to the
+  pytest cache and asserts >= 0.95 (0.9 live). It uses the committed manual gazetteer, so local runs and CI
+  measure the same thing.
+- Gazetteer `normalise` / `compact` / `trigrams` are now memoised. That cut the eval from 32 s to about 4 s; the
+  1,525-row memory fallback now resolves in 80-220 ms.
+
+**Tests (213 new).**
+- `test_numbers.py`: digits, words, multipliers, clock words in 3 languages, fraction hours, English
+  look-alikes.
+- `test_llm_client.py`: Anthropic request shape (schema, effort, no retries, timeout), refusal / max_tokens /
+  invalid JSON / schema mismatch / error / timeout -> None, the OpenAI-compatible request and failures,
+  disabled.
+- `test_conversation.py`:
+  - the demo text;
+  - never-invent (11 cases incl. Devanagari digits, नऊ, साडे नऊ, पौने दस, do sau, an invented 150), relative
+    deadline, walk km / saved limit, depart time, modes;
+  - places in 3 scripts, clarification in en / hi / mr, unknown place, no location, geocoder as last resort;
+  - a clarification answer filling the asked slot (no coordinates sent), LLM failure / off, Devanagari never
+    English;
+  - weights (wishes, sliders win, night);
+  - voice with a real WAV through the ASR client (the file is sent, the transcript echoed, "नऊ" read), ASR down,
+    low confidence (the LLM not asked);
+  - translation with protected terms.
+- `test_lang_service.py`: the endpoints with fake models (ASR with and without a hint, 413 / 422, 503 +
+  health, masking incl. a glued placeholder, hi -> mr pivot, TTS write / serve / traversal / 24 h purge,
+  espeak fallback).
+- `test_orchestrator_language.py`:
+  - the demo as text end to end, Marathi clarification;
+  - LLM failure with form (form used) and without (clarify);
+  - voice with a 2 s ASR (deadline moved, what-if still ran, transcript echoed);
+  - LLM wording accepted in en / hi / mr, wrong numbers or number words -> template, deadline spent -> no LLM
+    call;
+  - TTS ready -> audio_url, slow -> null + cancelled, off without voice_replies, a clarification question
+    spoken.
+- `test_conversation_eval.py`, plus a TTS media test (signed, purged, Delete my data).
+- `conftest.py` keeps every test offline from a real LLM whatever `.env` says.
+- Totals: **914 passed in the api container** (0 skipped); the venv: 868 passed, 46 skipped (DB/Redis). ruff,
+  ruff format and mypy (strict) are clean.
+
 ## Decisions and deviations
 
 - `USE_STUB_FARE=true` in `.env.example` (docs say false) until ml-serving is up — per Phase 0 instruction.
@@ -771,6 +900,33 @@ Sources: Doc 2 §5 Agents 1, 6, 7 and §8; Backend Guide §6 (POST /v1/plan), §
     error `clock_skew`; timing `NODE_TIMEOUT_MS`, `WHATIF_MIN_REMAINING_MS`.
   - Commit trailers: none (CLAUDE.md "Git commits").
 
+- Phase 9 choices:
+  - LLM client: the Anthropic provider uses the official `anthropic` SDK (added to requirements). A second,
+    OpenAI-compatible provider over httpx keeps the client provider-agnostic (self-hosted models, other
+    vendors). The default Anthropic model is `claude-opus-5-5` at effort `low`; whether that meets the 600 ms
+    parse budget has to be measured with a key (see Needs from user).
+  - The LLM returns the extraction schema, not a ParsedRequest: coordinates, limits and weights are computed in
+    code (CLAUDE.md rule 2). Only text, language, time and place NAMES go to the LLM, never coordinates or ids.
+  - Saved labels ("college") count as exact matches and win over a gazetteer alias with the same word. Backend
+    Guide lists saved places after trigram; the user's own place should win.
+  - No origin stated: the user's location (the demo text has no origin). A question is asked only when there is
+    no location either.
+  - Text path: the saved `max_walk_m` (preferences) is a hard limit, as Backend Guide's reconciliation allows
+    ("or has a saved default"); the form path still takes the walking limit from the form only (Phase 8).
+  - Weights base: the night profile beats saved weights after sunset (same as the form path in Phase 8).
+  - ASR time is outside the 1.8 s planning budget (the deadline is moved by it); `latency_ms` still reports
+    the full time (3.0 s for the live voice request on CPU).
+  - Low ASR confidence (< 0.3) asks the user to type instead of parsing noise; the transcript is still echoed.
+  - Clarification questions are spoken too when voice replies are on.
+  - TTS audio is re-hosted by the API (MEDIA_DIR/tts, signed link), so the app only talks to the API and Delete
+    my data removes it.
+  - Language-service models load lazily with a background preload; a failed model stays failed until the
+    container restarts (`/health` is 503 only for ASR, which voice needs).
+  - The eval's CI answers are synthetic (no key). They are labelled as such everywhere, and the 100 % result is
+    reported as a pipeline check, not as LLM accuracy.
+  - New warning codes: `asr_unavailable`, `asr_low_confidence`. Additions: `FinalResponse.transcript`,
+    `UserContext.voice_replies`, media folder `tts/`, settings LLM_* / ASR_* / TRANSLATE_* / TTS_*.
+
 ## Known issues
 
 0. **(Phase 4) The demo date 2026-11-10 is Diwali Balipratipada, a Maharashtra public holiday**
@@ -861,8 +1017,35 @@ Sources: Doc 2 §5 Agents 1, 6, 7 and §8; Backend Guide §6 (POST /v1/plan), §
 24. (Phase 8) What-if "Peak" equals "Leave +20 min" for the demo (both 08:00), and latest_safe_departure comes
     from shifting the journey in 5-minute steps, not from the next real trip times.
 
+25. (Phase 9) **No LLM key is configured**, so text and voice requests always end in a clarifying question
+    (`llm_parse_failed`), and explanations use the templates. Forms work fully.
+26. (Phase 9) The language eval's 100 % is on **synthetic** LLM answers: it checks place resolution, never-invent
+    and time / money handling, not the LLM's extraction. Record real answers before quoting an accuracy.
+27. (Phase 9) IndicTrans2 and Indic Parler-TTS are **gated** on Hugging Face: translation answers 503 and TTS
+    uses espeak-ng until an `HF_TOKEN` with accepted terms is set. Translation is only used with
+    `LLM_TRANSLATE_INPUT=true`, so the default path does not need it.
+28. (Phase 9) On CPU, Whisper small takes about 2-3 s per clip, Indic Parler-TTS several seconds per sentence
+    (its `audio_url` will usually be null within the 2 s budget), and espeak-ng sounds robotic (its Marathi is
+    hard even for Whisper). A GPU or a smaller TTS fixes this.
+29. (Phase 9) The Indic Parler-TTS speaker descriptions (Thoma / Divya / Sanjay) follow the model card's
+    recommended speakers from memory; check them once the model is downloaded.
+30. (Phase 9) The eval patterns, hi / mr clarification questions and prompts need a native speaker's review
+    (Needs from user).
+
 ## Needs from user
 
+- [ ] (Phase 9) **An LLM**: `LLM_PROVIDER=anthropic` + `LLM_API_KEY` (optionally `LLM_MODEL`; the default is
+      `claude-opus-5-5`), or `LLM_PROVIDER=openai` + `LLM_BASE_URL` + `LLM_MODEL` for an OpenAI-compatible or
+      self-hosted model. Then measure the parse against the 600 ms budget (`LLM_PARSE_TIMEOUT_MS`); a faster
+      model or a larger budget is your call. Then run `python scripts/record_llm_responses.py` (paid: one call
+      per query, 345) and commit the recorded answers so CI measures the real model.
+- [ ] (Phase 9) A Hugging Face read token in `.env` (`HF_TOKEN`) from an account that accepted the terms of
+      `ai4bharat/indictrans2-indic-en-dist-200M`, `ai4bharat/indictrans2-en-indic-dist-200M` and
+      `ai4bharat/indic-parler-tts`. Then `docker compose --profile lang run --rm lang-service python -m
+      lang_service.download_models`.
+- [ ] (Phase 9) A native Marathi / Hindi speaker to review `app/agents/conversation/prompts/parse_system.md`,
+      the clarification and explanation strings in `app/utils/i18n.py`, and the eval queries.
+- [ ] (Phase 9) Optional: a GPU host for the language service (Parler-TTS within the budget, Whisper medium).
 - [ ] (Phase 7) Traffic: a TomTom or HERE key (`TRAFFIC_PROVIDER`, `TRAFFIC_API_KEY`) for live road times.
       Check the plan's terms on caching results (we cache 15 min per corridor) before enabling.
 - [ ] (Phase 7) Weather: the free Open-Meteo API is for non-commercial use. A commercial launch needs their API
@@ -938,6 +1121,12 @@ Sources: Doc 2 §5 Agents 1, 6, 7 and §8; Backend Guide §6 (POST /v1/plan), §
   /v1/plan) done; demo booking is a later phase.
 - Doc 2 §12 (Phase 8): Agent 1 (time budget, fallbacks with warnings, clarify stops the graph), Agent 6 (rule in
   code, schedule-based reason code), Agent 7 (steps 1-6, no-result path) implemented.
+
+- Backend Guide §18 (Phase 9): [x] Explanation numbers verified against facts in en, hi, mr (template and LLM
+  text; number words included). Doc 2 §9 / Backend Guide §15 "Language": [~] the evaluation set exists (345
+  queries); the per-language report runs on synthetic answers until a real LLM is recorded.
+- Doc 1 §9 D15: [~] step 3 (own evaluation queries) done; AI4Bharat / Common Voice downloads not done.
+- Frontend Guide §9: the backend returns `transcript` (echo) and `audio_url` (speaker button) as described.
 
 ## Phase 4 verification (2026-11-27, before Phase 5)
 

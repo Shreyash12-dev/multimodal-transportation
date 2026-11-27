@@ -22,6 +22,7 @@ import re
 import unicodedata
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Final, Literal
 
@@ -88,6 +89,8 @@ _DIGITS = re.compile(r"\d+")
 
 
 # ---------------------------------------------------------------- text normalisation and trigrams
+# Pure string functions, memoised: a search scores every entry's names, which are the same every time.
+@lru_cache(maxsize=65536)
 def normalise(text: str) -> str:
     """NFKC, case-fold, drop the Devanagari nukta, punctuation to spaces, collapse whitespace."""
     t = unicodedata.normalize("NFKC", text).casefold().replace(_NUKTA, "").translate(_DEVANAGARI_DIGITS)
@@ -98,6 +101,7 @@ def normalise(text: str) -> str:
     return re.sub(r"\s+", " ", "".join(out)).strip()
 
 
+@lru_cache(maxsize=65536)
 def compact(text: str) -> str:
     return normalise(text).replace(" ", "")
 
@@ -107,6 +111,7 @@ def expand_query(text: str) -> str:
     return " ".join(ABBREVIATIONS.get(w, w) for w in normalise(text).split())
 
 
+@lru_cache(maxsize=65536)
 def trigrams(text: str) -> frozenset[str]:
     """pg_trgm-style: each word padded with two spaces in front and one behind."""
     grams: set[str] = set()

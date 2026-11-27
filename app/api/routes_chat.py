@@ -85,6 +85,7 @@ async def user_context(session: Any, user_id: str) -> UserContext:
         weights=Weights.model_validate(weights) if weights else None,
         max_walk_m=prefs.get("max_walk_m"),
         night_mode=prefs.get("night_mode") or "auto",
+        voice_replies=bool(prefs.get("voice_replies")),
         saved_places=prefs.get("saved_places") or {},
     )
 

@@ -9,17 +9,24 @@ clients. Single entry point for other code: run(input) -> FinalResponse.
 
 from __future__ import annotations
 
+import asyncio
 import time
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 from typing import Any
 
+from app.agents.conversation import tts
+from app.agents.conversation.agent import ConversationDeps, GeocodeFn
+from app.agents.conversation.asr import Transcript
+from app.agents.conversation.geocode import PlaceSearch
 from app.agents.last_mile.agent import LastMileDeps
 from app.agents.next_bus_whatif.agent import NextBusDeps
 from app.agents.orchestrator.graph import build_graph
 from app.agents.orchestrator.state import PlanState, UserContext
 from app.agents.route_planner import agent as route_planner
 from app.agents.scoring.agent import ScoringDeps
+from app.clients import geocoder
+from app.clients.llm_client import LLM, get_llm_client
 from app.clients.model_client import ModelClient
 from app.clients.routing_client import RoutingClient, get_routing_client
 from app.core.timing import GLOBAL_DEADLINE_MS, Deadline
@@ -31,6 +38,7 @@ from app.schemas.request import OrchestratorInput, ParsedRequest
 from app.schemas.response import FinalResponse
 
 PlannerFn = Callable[[RoutePlannerInput], Awaitable[RoutePlannerOutput]]
+GEOCODE_TIMEOUT_S = 0.4  # inside the conversation budget; the geocoder is the last resort
 
 
 @dataclass
@@ -45,6 +53,13 @@ class OrchestratorDeps:
     traffic: Any = None
     next_bus_otp: bool = True  # Agent 6 may query OTP departures when fewer than 3 are known
     budget_ms: int = GLOBAL_DEADLINE_MS
+    # Agent 2 and the explanation (Phase 9); None = the process-wide clients / language service
+    llm: LLM | None = None
+    places: PlaceSearch | None = None  # gazetteer search (default: Postgres, memory fallback)
+    geocode: GeocodeFn | None = None  # default: the Nominatim-compatible geocoder (needs the cache)
+    transcribe: Callable[..., Awaitable[Transcript | None]] | None = None
+    translate: Callable[..., Awaitable[str | None]] | None = None
+    speak: Callable[[str, str, str], Awaitable[str | None]] | None = None  # (text, language, user_id)
 
 
 @dataclass
@@ -69,6 +84,31 @@ class Orchestrator:
 
     def reference(self) -> ReferenceData:
         return self.deps.reference or get_reference_data()
+
+    def llm(self) -> LLM:
+        return self.deps.llm or get_llm_client()
+
+    def conversation_deps(self) -> ConversationDeps:
+        d = self.deps
+        geocode_fn = d.geocode
+        cache = self.cache()
+        if geocode_fn is None and cache is not None:
+
+            async def geocode_fn(query: str, lang: str) -> list[dict[str, Any]] | None:
+                return await asyncio.wait_for(
+                    geocoder.search(query, lang=lang, cache=cache), GEOCODE_TIMEOUT_S
+                )
+
+        return ConversationDeps(
+            llm=self.llm(),
+            places=d.places,
+            geocode=geocode_fn,
+            transcribe=d.transcribe,
+            translate=d.translate,
+        )
+
+    async def speak(self, text: str, language: str, user_id: str) -> str | None:
+        return await (self.deps.speak or tts.speak)(text, language, user_id)
 
     async def plan_routes(self, inp: RoutePlannerInput) -> RoutePlannerOutput:
         if self.deps.route_planner is not None:

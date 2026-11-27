@@ -19,6 +19,7 @@ from app.api import (
     routes_user,
     routes_voice,
 )
+from app.clients.llm_client import close_llm_client
 from app.clients.model_client import close_model_client
 from app.clients.routing_client import close_routing_client, get_routing_client
 from app.core.config import get_settings
@@ -48,6 +49,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
                     await task
         await close_routing_client()
         await close_model_client()
+        await close_llm_client()
 
 
 def create_app() -> FastAPI:

@@ -5,11 +5,14 @@ step 7).
    once, here): the best journey's label, cost, minutes, walk, arrival; the user's limits; the removed
    journey named for each removal reason (the one closest to passing); the next-bus wait. In the no-result
    case the closest option and the constraint it failed.
-2. Wording. Phase 8: the deterministic template in app/utils/i18n.py (en, hi, mr), filled only from the facts.
-   Phase 9 adds the LLM wording; its text is used only when check_numbers() finds no number outside the facts,
-   otherwise the template text is sent (choose_text()).
-3. check_numbers(): every number in the text (ASCII or Devanagari digits, 8:35 / 8.5 / 1,200 forms) must be a
-   number of some fact. Leading zeros and a zero decimal part are ignored (08:35 == 8:35, 35.0 == 35).
+2. Template text from app/utils/i18n.py (en, hi, mr), filled only from the facts: always built, always valid.
+3. word(): the LLM rewrites it as 2-3 natural sentences in the user's language from the facts only
+   (prompts/explain_system.md, LLM_EXPLAIN_TIMEOUT_MS capped by the deadline). Its text is used only when
+   check_numbers() passes; otherwise, or on any LLM failure, the template text is sent (choose_text()).
+4. check_numbers(): every number in the text must be a number of some fact. Digits in ASCII or Devanagari
+   (8:35 / 8.5 / 1,200 / ₹35 / Rs.35 forms; leading zeros and a zero decimal part ignored) and number words
+   (en / hi / mr: "nine", "नौ", "नऊ", "शंभर", "दोनशे") are both checked; "one" / "एक" is left alone
+   (an article).
 
 Rules shown in the text: p_on_time appears only when CALIBRATED_P_ON_TIME is on (CLAUDE.md rule 9); auto/cab
 costs carry "about" when the cost is an estimate.
@@ -17,9 +20,12 @@ costs carry "about" when the cost is an estimate.
 
 from __future__ import annotations
 
+import json
 import re
 from collections.abc import Sequence
 from dataclasses import dataclass, field
+from functools import lru_cache
+from pathlib import Path
 from typing import Final
 
 from app.agents.decision.filter import (
@@ -29,13 +35,18 @@ from app.agents.decision.filter import (
     TOO_LATE,
     Checked,
 )
+from app.clients.llm_client import LLM
+from app.core.logging import get_logger
 from app.schemas.agents import ExplanationFact
 from app.schemas.journey import Journey
 from app.schemas.request import Constraints
 from app.schemas.response import NextBusAdvice
 from app.schemas.scoring import Metrics
 from app.utils.i18n import format_clock, format_money, t
+from app.utils.numbers import tokens, word_value
 from app.utils.time import to_ist
+
+log = get_logger(__name__)
 
 MAX_REMOVED_SENTENCES: Final = 2
 DEVANAGARI_DIGITS: Final = str.maketrans("०१२३४५६७८९", "0123456789")
@@ -67,10 +78,25 @@ def allowed_numbers(facts: Sequence[ExplanationFact]) -> set[str]:
     return allowed
 
 
+def _number_words(text: str) -> list[float]:
+    """Values of number words in a text (digits are read by numbers_in)."""
+    out = []
+    for tok in tokens(text):
+        if tok[0].isdigit():
+            continue
+        value = word_value(tok)
+        if value is not None and value != 1:  # "one" / "एक" / "ek" is usually an article
+            out.append(value)
+    return out
+
+
 def check_numbers(text: str, facts: Sequence[ExplanationFact]) -> list[str]:
     """Numbers in the text that are not in the facts (empty list = the text passes)."""
     allowed = allowed_numbers(facts)
-    return [n for n in numbers_in(text) if n not in allowed]
+    bad = [n for n in numbers_in(text) if n not in allowed]
+    allowed_values = {float(a) for a in allowed if re.fullmatch(r"\d+(?:\.\d+)?", a)}
+    bad += [f"{v:g}" for v in _number_words(text) if v not in allowed_values]
+    return bad
 
 
 def choose_text(llm_text: str | None, template_text: str, facts: Sequence[ExplanationFact]) -> str:
@@ -251,3 +277,36 @@ def build(
                 sentences.append(sentence)
                 named += 1
     return " ".join(sentences), facts.items
+
+
+# ---------------------------------------------------------------- LLM wording (Phase 9)
+PROMPT_DIR: Final = Path(__file__).resolve().parent / "prompts"
+
+
+@lru_cache(maxsize=1)
+def explain_prompt() -> str:
+    return (PROMPT_DIR / "explain_system.md").read_text(encoding="utf-8")
+
+
+async def word(
+    template_text: str,
+    facts: Sequence[ExplanationFact],
+    lang: str,
+    llm: LLM,
+    timeout_ms: int,
+) -> tuple[str, bool]:
+    """(text, used_llm). The LLM's sentences when they pass the number check, else the template text."""
+    if not template_text or not llm.enabled or timeout_ms <= 0:
+        return template_text, False
+    payload = {
+        "language": lang,
+        "facts": [{"key": f.key, "value": f.value} for f in facts],
+        "draft": template_text,
+    }
+    llm_text = await llm.text_call(
+        explain_prompt(), json.dumps(payload, ensure_ascii=False), timeout_ms=timeout_ms
+    )
+    if llm_text is not None and check_numbers(llm_text, facts):
+        log.info("explanation_number_mismatch", extra={"numbers": check_numbers(llm_text, facts)})
+    text = choose_text(llm_text, template_text, facts)
+    return text, text != template_text

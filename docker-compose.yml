@@ -101,12 +101,18 @@ services:
       PREDICT_TIMEOUT_MS: "150"
 
   lang-service:
-    build: { context: lang_service }
+    build: { context: lang_service, args: { WITH_PARLER: "${LANG_WITH_PARLER:-1}" } }
     profiles: [lang]
     ports: ["${LANG_PORT:-9100}:9100"]
-    volumes: [hfcache:/root/.cache/huggingface]
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+      ASR_MODEL_SIZE: ${ASR_MODEL_SIZE:-small}
+      TTS_ENGINE: ${TTS_ENGINE:-parler}
+      LANG_PRELOAD: ${LANG_PRELOAD:-true}
+    volumes: [hfcache:/root/.cache/huggingface, ttsdata:/data/tts]
 
 volumes:
+  ttsdata:
   pgdata:
   redisdata:
   hfcache:

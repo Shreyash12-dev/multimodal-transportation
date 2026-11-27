@@ -1,0 +1,3 @@
+# Indic Parler-TTS (AI4Bharat, Apache-2.0). Installed when the image is built with WITH_PARLER=1 (default).
+# Without it the service speaks with espeak-ng.
+parler-tts @ git+https://github.com/huggingface/parler-tts.git

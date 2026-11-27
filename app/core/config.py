@@ -43,9 +43,17 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "postgresql+psycopg://travel:travel@localhost:5433/travel"
 
     # External keys (never committed)
-    LLM_PROVIDER: str = "none"
-    LLM_MODEL: str = ""
+    # LLM: provider-agnostic (app/clients/llm_client.py). anthropic = official SDK; openai = any
+    # OpenAI-compatible chat-completions endpoint (LLM_BASE_URL, e.g. a self-hosted vLLM / Ollama); none = off
+    # (text requests then ask a clarifying question, explanations use the templates).
+    LLM_PROVIDER: Literal["none", "anthropic", "openai"] = "none"
+    LLM_MODEL: str = ""  # empty: claude-opus-5-5 (anthropic); required for openai
     LLM_API_KEY: str = ""
+    LLM_BASE_URL: str = ""  # optional override of the provider's API address
+    LLM_PARSE_TIMEOUT_MS: int = 600  # Backend Guide §12 conversation budget
+    LLM_EXPLAIN_TIMEOUT_MS: int = 900  # wording; capped by what is left of the 1.8 s deadline
+    LLM_EFFORT: Literal["low", "medium", "high"] = "low"  # anthropic output_config.effort
+    LLM_TRANSLATE_INPUT: bool = False  # translate hi / mr text to English for an English-only parser model
     TRAFFIC_API_KEY: str = ""
     WEATHER_API_KEY: str = ""
     TRANSITLAND_API_KEY: str = ""
@@ -55,6 +63,10 @@ class Settings(BaseSettings):
     ASR_URL: str = "http://localhost:9100/asr"
     TRANSLATE_URL: str = "http://localhost:9100/translate"
     TTS_URL: str = "http://localhost:9100/tts"
+    ASR_TIMEOUT_MS: int = 6000  # not part of the 1.8 s planning budget (the deadline starts after ASR)
+    ASR_MIN_CONFIDENCE: float = 0.3  # below: ask the user to type (the transcript is still echoed)
+    TRANSLATE_TIMEOUT_MS: int = 800
+    TTS_TIMEOUT_MS: int = 4000  # runs in the background; the response waits only for what is left of 1.8 s
 
     # Auth
     JWT_SECRET: str = "change-me-dev-only"

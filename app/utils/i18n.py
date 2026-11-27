@@ -86,6 +86,32 @@ MESSAGES: Final[dict[str, dict[str, str]]] = {
         "hi": "आप कहाँ से कहाँ जाना चाहते हैं? आप फ़ॉर्म भी इस्तेमाल कर सकते हैं।",
         "mr": "तुम्हाला कुठून कुठे जायचे आहे? तुम्ही फॉर्मही वापरू शकता.",
     },
+    "clarify.destination": {
+        "en": "Where do you want to go?",
+        "hi": "आपको कहाँ जाना है?",
+        "mr": "तुम्हाला कुठे जायचे आहे?",
+    },
+    "clarify.origin": {
+        "en": "Where are you starting from?",
+        "hi": "आप कहाँ से निकल रहे हैं?",
+        "mr": "तुम्ही कुठून निघणार आहात?",
+    },
+    "clarify.not_found": {
+        "en": 'I couldn\'t find "{place}". Can you name a landmark near it?',
+        "hi": 'मुझे "{place}" नहीं मिला। क्या आप पास का कोई लैंडमार्क बता सकते हैं?',
+        "mr": 'मला "{place}" सापडले नाही. जवळची एखादी खूण सांगाल का?',
+    },
+    "clarify.ambiguous": {
+        "en": "Did you mean {a} or {b}?",
+        "hi": "क्या आपका मतलब {a} है या {b}?",
+        "mr": "तुम्हाला {a} म्हणायचे आहे की {b}?",
+    },
+    "clarify.asr_failed": {
+        "en": "Sorry, I couldn't hear that clearly. Please type where you want to go.",
+        "hi": "माफ़ कीजिए, साफ़ सुनाई नहीं दिया। कृपया लिखकर बताइए कि आपको कहाँ जाना है।",
+        "mr": "माफ करा, नीट ऐकू आले नाही. कृपया कुठे जायचे आहे ते लिहून सांगा.",
+    },
+    "place.current_location": {"en": "My location", "hi": "मेरा स्थान", "mr": "माझे ठिकाण"},
     "error.routing_unavailable": {
         "en": "Route planning is temporarily unavailable. Please try again in a minute.",
         "hi": "रूट प्लानिंग अभी उपलब्ध नहीं है। कृपया एक मिनट बाद फिर कोशिश करें।",

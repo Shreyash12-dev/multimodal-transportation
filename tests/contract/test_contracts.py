@@ -137,8 +137,12 @@ def batch_model(model: str, direction: str) -> type[BaseModel]:
 
 
 # ---------------------------------------------------------------- 1 + 2: agent fixtures
+# test data that is not a contract object (validated by its own test)
+DATA_FIXTURES = {"language_eval.json"}  # tests/unit/test_conversation_eval.py
+
+
 def test_every_fixture_is_covered() -> None:
-    on_disk = {p.name for p in FIXTURES.glob("*.json")}
+    on_disk = {p.name for p in FIXTURES.glob("*.json")} - DATA_FIXTURES
     assert on_disk == set(AGENT_FIXTURES), f"untested or missing fixtures: {on_disk ^ set(AGENT_FIXTURES)}"
     model_files = {p.name for p in (FIXTURES / "models").glob("*.json")}
     assert model_files == {f"{m}.{d}.json" for m, d in MODEL_FIXTURES}

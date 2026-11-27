@@ -35,6 +35,7 @@ class UserContext:
     weights: Weights | None = None  # saved defaults
     max_walk_m: float | None = None  # saved hard walking limit (only when the user set one)
     night_mode: str = "auto"  # auto, on, off
+    voice_replies: bool = False  # speak the explanation (TTS audio_url when ready within the budget)
     saved_places: dict[str, Any] = field(default_factory=dict)
 
     def night_override(self) -> bool | None:
@@ -58,6 +59,8 @@ class PlanState(TypedDict, total=False):
     what_if: list[WhatIfItem]
     latest_safe_departure: datetime | None
     decision: DecisionOutput | None
+    transcript: str | None  # voice: what ASR heard (echoed to the app)
+    tts_task: Any  # asyncio.Task[str | None] speaking the explanation / question (voice_replies)
     status: str  # ok | clarify | error
     error_message: str | None
     response: FinalResponse | None

@@ -5,11 +5,14 @@
                                                 --parsed---> route_planner
     route_planner --error--> response
                   --ok-----> last_mile  ||  transit_scoring      (parallel fork, joined)
-                             -> finish_scoring -> next_bus_whatif -> decision -> enrich -> response -> END
+                             -> finish_scoring -> next_bus_whatif -> decision -> explain -> enrich -> response
 
 start            form: ParsedRequest built in code (parse.py; sliders win for weights). text / voice: to the
-                 Conversation agent (a placeholder until Phase 9). A partial parse saved for this request_id
-                 (a clarification answer) is merged in.
+                 Conversation agent. The partial parse saved for this request_id (a clarification answer) is
+                 loaded and merged.
+conversation     Agent 2 (ASR for voice, LLM parse, places, never-invent check). The ASR time is added to the
+                 deadline (voice is not penalised). LLM failure with a form in the request: the form is used;
+                 otherwise one simple question (llm_parse_failed).
 clarify          saves the partial parse in Redis partial:{request_id} (10 min); status clarify.
 route_planner    Agent 3. status error with a retry message when OTP is down or nothing is found (the only
                  fatal case).
@@ -20,8 +23,10 @@ finish_scoring   Agent 5 on the enriched journeys, reusing the transit answers (
 next_bus_whatif  Agent 6 on the top journeys (decision.select: filter, Pareto, formula). What-if only when
                  WHATIF_MIN_REMAINING_MS of the global deadline is left.
 decision         Agent 7 (rank model reorder, reasons, facts, template explanation).
+explain          LLM wording of the facts in the user's language (number-checked), only with the deadline's
+                 remaining time; the template text otherwise. Starts TTS when the user wants voice replies.
 enrich           O3 display fields: stop coordinates, route_short_name, bus stop fields, one journey polyline.
-response         FinalResponse.
+response         FinalResponse (+ transcript for voice, + audio_url when TTS finished within the deadline).
 
 Node wrapper: each node runs under its own timeout (core/timing.NODE_TIMEOUT_MS, capped by the global 1.8 s
 deadline), catches any exception or timeout, applies the node's fallback, adds the node's warning code and
@@ -39,10 +44,12 @@ import httpx
 from langgraph.graph import END, START, StateGraph
 
 from app.agents.conversation import agent as conversation
+from app.agents.conversation.geocode import saved_places_from
 from app.agents.decision import agent as decision
+from app.agents.decision import explain
 from app.agents.last_mile import agent as last_mile
 from app.agents.next_bus_whatif import agent as next_bus
-from app.agents.orchestrator.parse import choose_weights, from_form, merge_partial, night_override
+from app.agents.orchestrator.parse import from_form, night_override
 from app.agents.orchestrator.state import PlanState
 from app.agents.scoring import agent as scoring
 from app.clients.model_client import ModelClient
@@ -72,17 +79,25 @@ if TYPE_CHECKING:
 log = get_logger(__name__)
 
 TOP_JOURNEYS: Final = 3
+EXPLAIN_RESERVE_MS: Final = 100  # left for enrich + response after the LLM wording
 ROUTING_PARTIAL: Final = "routing_partial"
 NodeFn = Callable[[PlanState], Awaitable[dict[str, Any]]]
 
 
 # ---------------------------------------------------------------- node wrapper
-def wrap(name: str, fn: NodeFn, fallback: NodeFn | None = None, warning: str | None = None) -> NodeFn:
-    """Per-node timeout, exception -> fallback + warning, time recorded in timings."""
+def wrap(
+    name: str,
+    fn: NodeFn,
+    fallback: NodeFn | None = None,
+    warning: str | None = None,
+    extra_ms: Callable[[PlanState], int] | None = None,
+) -> NodeFn:
+    """Per-node timeout, exception -> fallback + warning, time recorded in timings. extra_ms adds time that is
+    outside the planning deadline (voice: ASR)."""
 
     async def node(state: PlanState) -> dict[str, Any]:
         t0 = time.perf_counter()
-        timeout_ms = state["deadline"].graph_timeout_ms(name)
+        timeout_ms = state["deadline"].graph_timeout_ms(name) + (extra_ms(state) if extra_ms else 0)
         try:
             if timeout_ms <= 0:
                 raise TimeoutError("global deadline passed")
@@ -182,45 +197,62 @@ def build_graph(orch: Orchestrator) -> Any:
         parsed, night = from_form(req, state["user"], settings(), None)
         return {"path": "plan", "parsed": parsed, "night_mode": night, "partial": None}
 
-    async def converse(state: PlanState) -> dict[str, Any]:
+    def conversation_input(state: PlanState) -> ConversationInput:
         req, user = state["request"], state["user"]
-        parsed, warnings = await conversation.parse(
-            ConversationInput(
-                request_id=req.request_id,
-                input_type=req.input_type,
-                text=req.text,
-                audio_url=req.audio_url,
-                language_hint=req.language_hint or lang_or_default(user.language),
-                user_location=req.user_location,
-                now=req.now,
-                user_defaults=UserDefaults(weights=user.weights, max_walk_m=user.max_walk_m),
-            )
+        return ConversationInput(
+            request_id=req.request_id,
+            input_type=req.input_type,
+            text=req.text,
+            audio_url=req.audio_url,
+            language_hint=req.language_hint or lang_or_default(user.language),
+            user_location=req.user_location,
+            now=req.now,
+            user_defaults=UserDefaults(weights=user.weights, max_walk_m=user.max_walk_m),
         )
-        parsed = merge_partial(parsed, state.get("partial"))
-        if req.ui_overrides.weights is not None:  # text plus sliders: the sliders win for weights
-            parsed = parsed.model_copy(update={"weights": req.ui_overrides.weights})
+
+    def conversation_context(state: PlanState) -> conversation.ConversationContext:
+        req, user = state["request"], state["user"]
+        return conversation.ConversationContext(
+            saved_places=saved_places_from(user.saved_places),
+            night_override=night_override(req, user),
+            ui_weights=req.ui_overrides.weights,
+            partial=state.get("partial"),
+        )
+
+    def from_result(state: PlanState, result: conversation.ConversationResult) -> dict[str, Any]:
+        req = state["request"]
+        update: dict[str, Any] = {"transcript": result.transcript, "warnings": list(result.warnings)}
+        if result.llm_failed and req.form is not None:  # the LLM failed: use the form / slider values
+            parsed, night = from_form(req, state["user"], settings(), state.get("partial"))
+            return {**update, "parsed": parsed, "night_mode": night}
+        parsed = result.parsed
         night = False
         if parsed.origin is not None:
             city = city_for_point(parsed.origin.lat, parsed.origin.lon)
-            night = night_mode_active(city, parsed.depart_after, night_override(req, user))
-            if night and req.ui_overrides.weights is None:
-                parsed = parsed.model_copy(update={"weights": choose_weights(req, user, night)})
-        return {"parsed": parsed, "night_mode": night, "warnings": warnings}
+            night = night_mode_active(city, parsed.depart_after, night_override(req, state["user"]))
+        return {**update, "parsed": parsed, "night_mode": night}
+
+    async def converse(state: PlanState) -> dict[str, Any]:
+        result = await conversation.parse(
+            conversation_input(state), conversation_context(state), orch.conversation_deps()
+        )
+        state["deadline"].extend(result.asr_ms)  # ASR time is not part of the 1.8 s planning budget
+        return from_result(state, result)
 
     async def converse_fallback(state: PlanState) -> dict[str, Any]:
-        req = state["request"]
-        parsed, _ = await conversation.parse(
-            ConversationInput(
-                request_id=req.request_id,
-                input_type=req.input_type,
-                text=req.text,
-                audio_url=req.audio_url,
-                language_hint=req.language_hint,
-                user_location=req.user_location,
-                now=req.now,
-            )
-        )
-        return {"parsed": merge_partial(parsed, state.get("partial")), "night_mode": False}
+        result = conversation.not_understood(conversation_input(state), conversation_context(state))
+        update = from_result(state, result)
+        update["warnings"] = [w for w in update["warnings"] if w != "llm_parse_failed"]  # the wrapper adds it
+        return update
+
+    def voice_extra_ms(state: PlanState) -> int:
+        return settings().ASR_TIMEOUT_MS if state["request"].input_type == "voice" else 0
+
+    def start_tts(state: PlanState, text: str, lang: str) -> dict[str, Any]:
+        user = state["user"]
+        if not user.voice_replies or not user.user_id or not text:
+            return {}
+        return {"tts_task": asyncio.create_task(orch.speak(text, lang, user.user_id))}
 
     async def clarify(state: PlanState) -> dict[str, Any]:
         parsed = state["parsed"]
@@ -228,7 +260,7 @@ def build_graph(orch: Orchestrator) -> Any:
         cache = orch.cache()
         if cache is not None:
             await cache.set_partial(parsed.request_id, parsed.model_dump(mode="json"))
-        return {"status": "clarify"}
+        return {"status": "clarify", **start_tts(state, parsed.clarification_question or "", parsed.language)}
 
     async def clarify_fallback(state: PlanState) -> dict[str, Any]:
         return {"status": "clarify"}
@@ -387,6 +419,20 @@ def build_graph(orch: Orchestrator) -> Any:
     async def decision_fallback(state: PlanState) -> dict[str, Any]:
         return {"decision": decision.decide(decision_input(state), state["request"].request_id)}
 
+    async def word_explanation(state: PlanState) -> dict[str, Any]:
+        """LLM wording from the facts (number-checked), only while the deadline allows; then TTS starts."""
+        d = state.get("decision")
+        if d is None or not d.explanation_text:
+            return {}
+        budget = min(settings().LLM_EXPLAIN_TIMEOUT_MS, state["deadline"].remaining_ms() - EXPLAIN_RESERVE_MS)
+        text, used = await explain.word(d.explanation_text, d.facts, d.language, orch.llm(), budget)
+        update: dict[str, Any] = {"decision": d.model_copy(update={"explanation_text": text})} if used else {}
+        return {**update, **start_tts(state, text, d.language)}
+
+    async def explain_fallback(state: PlanState) -> dict[str, Any]:  # template text stays
+        d = state.get("decision")
+        return start_tts(state, d.explanation_text, d.language) if d is not None else {}
+
     async def enrich(state: PlanState) -> dict[str, Any]:
         journeys = state.get("enriched") or []
         missing = sorted(
@@ -405,12 +451,19 @@ def build_graph(orch: Orchestrator) -> Any:
         return {"enriched": enriched, "next_bus": enrich_buses(state.get("next_bus"), top)}
 
     async def respond(state: PlanState) -> dict[str, Any]:
-        return {"response": build_response(state)}
+        response = build_response(state)
+        audio = await finish_tts(state)
+        if audio:
+            response = response.model_copy(update={"audio_url": audio})
+        return {"response": response}
 
     # ------------------------------------------------------------ wiring
     g: Any = StateGraph(PlanState)  # langgraph node typing is too narrow for wrapped nodes
     g.add_node("start", wrap("start", start, start_fallback))
-    g.add_node("conversation", wrap("conversation", converse, converse_fallback, "llm_parse_failed"))
+    g.add_node(
+        "conversation",
+        wrap("conversation", converse, converse_fallback, "llm_parse_failed", extra_ms=voice_extra_ms),
+    )
     g.add_node("clarify", wrap("clarify", clarify, clarify_fallback))
     g.add_node(
         "route_planner", wrap("route_planner", plan_routes, plan_routes_fallback, "routing_unavailable")
@@ -422,6 +475,7 @@ def build_graph(orch: Orchestrator) -> Any:
         "next_bus_whatif", wrap("next_bus_whatif", run_next_bus, next_bus_fallback, "next_bus_unavailable")
     )
     g.add_node("decision", wrap("decision", run_decision, decision_fallback, "decision_fallback"))
+    g.add_node("explain", wrap("explain", word_explanation, explain_fallback))
     g.add_node("enrich", wrap("enrich", enrich))
     g.add_node("response", respond)
 
@@ -445,7 +499,8 @@ def build_graph(orch: Orchestrator) -> Any:
     g.add_edge(["last_mile", "transit_scoring"], "finish_scoring")
     g.add_edge("finish_scoring", "next_bus_whatif")
     g.add_edge("next_bus_whatif", "decision")
-    g.add_edge("decision", "enrich")
+    g.add_edge("decision", "explain")
+    g.add_edge("explain", "enrich")
     g.add_edge("enrich", "response")
     g.add_edge("response", END)
     return g.compile()
@@ -472,6 +527,7 @@ def build_response(state: PlanState) -> FinalResponse:
             clarification_question=parsed.clarification_question or t("clarify.route", language),
             warnings=warnings,
             latency_ms=latency,
+            transcript=state.get("transcript"),
         )
     if status == "error":
         return FinalResponse(
@@ -510,7 +566,26 @@ def build_response(state: PlanState) -> FinalResponse:
         warnings=warnings,
         latency_ms=latency,
         latest_safe_departure=state.get("latest_safe_departure"),
+        transcript=state.get("transcript"),
     )
+
+
+# ---------------------------------------------------------------- spoken reply (voice_replies)
+async def finish_tts(state: PlanState) -> str | None:
+    """The TTS audio_url if it is ready within what is left of the deadline; never waits longer."""
+    task = state.get("tts_task")
+    if task is None:
+        return None
+    wait_s = max(0, state["deadline"].remaining_ms()) / 1000
+    try:
+        result: str | None = await asyncio.wait_for(asyncio.shield(task), timeout=wait_s)
+        return result
+    except TimeoutError:
+        task.cancel()
+        return None
+    except Exception as exc:  # TTS is optional
+        log.info("tts_unavailable", extra={"error": type(exc).__name__})
+        return None
 
 
 # ---------------------------------------------------------------- stub-only fallback scoring

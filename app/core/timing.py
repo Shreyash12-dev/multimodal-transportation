@@ -30,7 +30,7 @@ MODEL_BATCH_TIMEOUT_MS: Final = 300
 # what is left of the global deadline.
 NODE_TIMEOUT_MS: Final[dict[str, int]] = {
     "start": 150,
-    "conversation": 700,
+    "conversation": 900,  # LLM parse 600 ms + place lookup; voice adds ASR_TIMEOUT_MS (outside the deadline)
     "clarify": 150,
     "route_planner": 600,
     "last_mile": 450,
@@ -38,6 +38,7 @@ NODE_TIMEOUT_MS: Final[dict[str, int]] = {
     "finish_scoring": 450,
     "next_bus_whatif": 300,
     "decision": 300,
+    "explain": 1000,  # LLM wording, capped by what is left of the deadline (template otherwise)
     "enrich": 150,
 }
 # What-if needs at least this much of the global deadline left (it still has to leave time for the decision).
@@ -60,6 +61,10 @@ class Deadline:
 
     def expired(self) -> bool:
         return self.remaining_ms() <= 0
+
+    def extend(self, ms: int) -> None:
+        """Move the deadline later (voice: ASR time is not part of the planning budget)."""
+        self.start += max(0, ms) / 1000
 
     def node_timeout_ms(self, node: str) -> int:
         """Timeout for a node: its own budget, never past the global deadline."""

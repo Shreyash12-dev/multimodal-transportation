@@ -1,0 +1,4506 @@
+{
+ "meta": {
+  "description": "Conversation agent evaluation set (Doc 1 D15 step 3): travel queries in English, Hindi, Marathi and code-mixed text with the expected origin, destination, budget and deadline. Written from hand-written sentence patterns x Pune landmarks, plus hand-written queries (scripts/build_language_eval.py). Context: now 2026-11-10T07:40:00+05:30, user at Hinjewadi Phase 1, saved college = COEP. Not training data.",
+  "now": "2026-11-10T07:40:00+05:30",
+  "user_location": {
+   "lat": 18.5913,
+   "lon": 73.7389
+  },
+  "saved_places": {
+   "college": {
+    "name": "COEP Technological University",
+    "lat": 18.5293,
+    "lon": 73.8568,
+    "city": "pune"
+   }
+  },
+  "count": 345
+ },
+ "items": [
+  {
+   "id": "en_001",
+   "group": "en",
+   "language": "en",
+   "text": "from Viman Nagar to Dagdusheth Ganpati by 9 AM",
+   "expected": {
+    "origin": "Viman Nagar",
+    "destination": "Shreemant Dagdusheth Halwai Ganpati Temple",
+    "budget": null,
+    "deadline": "09:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_002",
+   "group": "en",
+   "language": "en",
+   "text": "I want to reach Kothrud before 9:00, budget Rs. 50",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Kothrud",
+    "budget": 50.0,
+    "deadline": "09:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_003",
+   "group": "en",
+   "language": "en",
+   "text": "Swargate to Pune University, cheapest option please",
+   "expected": {
+    "origin": "Swargate Bus Stand",
+    "destination": "Savitribai Phule Pune University",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_004",
+   "group": "en",
+   "language": "en",
+   "text": "Need to get to Kasba Ganpati from Hinjewadi Phase 1 by 10:00 AM",
+   "expected": {
+    "origin": "Hinjewadi Phase 1",
+    "destination": "Kasba Ganpati Temple",
+    "budget": null,
+    "deadline": "10:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_005",
+   "group": "en",
+   "language": "en",
+   "text": "How do I go to Hinjewadi Phase 1? I have Rs 60",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Hinjewadi Phase 1",
+    "budget": 60.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_006",
+   "group": "en",
+   "language": "en",
+   "text": "take me to Hadapsar",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Hadapsar",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_007",
+   "group": "en",
+   "language": "en",
+   "text": "I have Rs 50, need to reach Wakad by 8 am, and don't want to walk much",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Wakad",
+    "budget": 50.0,
+    "deadline": "08:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_008",
+   "group": "en",
+   "language": "en",
+   "text": "Going from Koregaon Park to college, max 250 bucks, by 6 PM",
+   "expected": {
+    "origin": "Koregaon Park",
+    "destination": "COEP Technological University",
+    "budget": 250.0,
+    "deadline": "18:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_009",
+   "group": "en",
+   "language": "en",
+   "text": "Laxmi Road by 8:00 AM please, avoid crowded buses",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Laxmi Road",
+    "budget": null,
+    "deadline": "08:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_010",
+   "group": "en",
+   "language": "en",
+   "text": "Fastest route to Laxmi Road from Deccan",
+   "expected": {
+    "origin": "Deccan Gymkhana",
+    "destination": "Laxmi Road",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_011",
+   "group": "en",
+   "language": "en",
+   "text": "I'm at Deccan. Want to go to Magarpatta by 10:30 AM.",
+   "expected": {
+    "origin": "Deccan Gymkhana",
+    "destination": "Magarpatta City",
+    "budget": null,
+    "deadline": "10:30",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_012",
+   "group": "en",
+   "language": "en",
+   "text": "Need to be at Sassoon Hospital before 9:00, I can spend Rs. 50",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Sassoon General Hospital",
+    "budget": 50.0,
+    "deadline": "09:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_013",
+   "group": "en",
+   "language": "en",
+   "text": "route to Aga Khan Palace",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Aga Khan Palace",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_014",
+   "group": "en",
+   "language": "en",
+   "text": "Can you plan Phoenix Mall to Magarpatta with 200 bucks?",
+   "expected": {
+    "origin": "Phoenix Marketcity",
+    "destination": "Magarpatta City",
+    "budget": 200.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_015",
+   "group": "en",
+   "language": "en",
+   "text": "Exam at Pune Station by 6 PM, leaving from Pune Airport",
+   "expected": {
+    "origin": "Pune Airport",
+    "destination": "Pune Railway Station",
+    "budget": null,
+    "deadline": "18:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_016",
+   "group": "en",
+   "language": "en",
+   "text": "get me to Pune Station cheap, under a hundred rupees",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Pune Railway Station",
+    "budget": 100.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_017",
+   "group": "en",
+   "language": "en",
+   "text": "near Swargate, by half past eight",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Swargate Bus Stand",
+    "budget": null,
+    "deadline": "08:30",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_018",
+   "group": "en",
+   "language": "en",
+   "text": "I want to go somewhere by 8:00 AM",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": "08:00",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "en_019",
+   "group": "en",
+   "language": "en",
+   "text": "from Fergusson College, before 8:45",
+   "expected": {
+    "origin": "Fergusson College",
+    "destination": null,
+    "budget": null,
+    "deadline": "08:45",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "en_020",
+   "group": "en",
+   "language": "en",
+   "text": "from Laxmi Road to Phoenix Mall by 11 AM",
+   "expected": {
+    "origin": "Laxmi Road",
+    "destination": "Phoenix Marketcity",
+    "budget": null,
+    "deadline": "11:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_021",
+   "group": "en",
+   "language": "en",
+   "text": "I want to reach Magarpatta by 11:00 AM, budget 40 rupees",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Magarpatta City",
+    "budget": 40.0,
+    "deadline": "11:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_022",
+   "group": "en",
+   "language": "en",
+   "text": "Kasba Ganpati to Pimpri, cheapest option please",
+   "expected": {
+    "origin": "Kasba Ganpati Temple",
+    "destination": "Pimpri Chinchwad",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_023",
+   "group": "en",
+   "language": "en",
+   "text": "Need to get to Laxmi Road from Kasba Ganpati by half past ten",
+   "expected": {
+    "origin": "Kasba Ganpati Temple",
+    "destination": "Laxmi Road",
+    "budget": null,
+    "deadline": "10:30",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_024",
+   "group": "en",
+   "language": "en",
+   "text": "How do I go to Laxmi Road? I have 500 rupees",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Laxmi Road",
+    "budget": 500.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_025",
+   "group": "en",
+   "language": "en",
+   "text": "take me to Hinjewadi Phase 1",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Hinjewadi Phase 1",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_026",
+   "group": "en",
+   "language": "en",
+   "text": "I have 40 rupees, need to reach Magarpatta by 8:15 AM, and don't want to walk much",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Magarpatta City",
+    "budget": 40.0,
+    "deadline": "08:15",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_027",
+   "group": "en",
+   "language": "en",
+   "text": "Going from Civil Court metro to Pune Airport, max Rs 250, by 9:00 AM",
+   "expected": {
+    "origin": "Civil Court Metro Station",
+    "destination": "Pune Airport",
+    "budget": 250.0,
+    "deadline": "09:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_028",
+   "group": "en",
+   "language": "en",
+   "text": "Hinjewadi Phase 1 before 8:00 please, avoid crowded buses",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Hinjewadi Phase 1",
+    "budget": null,
+    "deadline": "08:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_029",
+   "group": "en",
+   "language": "en",
+   "text": "Fastest route to Hadapsar from Swargate",
+   "expected": {
+    "origin": "Swargate Bus Stand",
+    "destination": "Hadapsar",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_030",
+   "group": "en",
+   "language": "en",
+   "text": "I'm at Sarasbaug. Want to go to Pune University by 9:00 AM.",
+   "expected": {
+    "origin": "Sarasbaug",
+    "destination": "Savitribai Phule Pune University",
+    "budget": null,
+    "deadline": "09:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_031",
+   "group": "en",
+   "language": "en",
+   "text": "Need to be at Laxmi Road before 9:00, I can spend 80 bucks",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Laxmi Road",
+    "budget": 80.0,
+    "deadline": "09:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_032",
+   "group": "en",
+   "language": "en",
+   "text": "route to Sassoon Hospital",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Sassoon General Hospital",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_033",
+   "group": "en",
+   "language": "en",
+   "text": "Can you plan Swargate to Fergusson College with 200 rupees?",
+   "expected": {
+    "origin": "Swargate Bus Stand",
+    "destination": "Fergusson College",
+    "budget": 200.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_034",
+   "group": "en",
+   "language": "en",
+   "text": "Exam at Aga Khan Palace by 6:00 PM, leaving from Viman Nagar",
+   "expected": {
+    "origin": "Viman Nagar",
+    "destination": "Aga Khan Palace",
+    "budget": null,
+    "deadline": "18:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_035",
+   "group": "en",
+   "language": "en",
+   "text": "get me to Sarasbaug cheap, under 50 rupees",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Sarasbaug",
+    "budget": 50.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_036",
+   "group": "en",
+   "language": "en",
+   "text": "near Hinjewadi Phase 1, by 11 AM",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Hinjewadi Phase 1",
+    "budget": null,
+    "deadline": "11:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_037",
+   "group": "en",
+   "language": "en",
+   "text": "I want to go somewhere by 10 am",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": "10:00",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "en_038",
+   "group": "en",
+   "language": "en",
+   "text": "from Aga Khan Palace, by half past ten",
+   "expected": {
+    "origin": "Aga Khan Palace",
+    "destination": null,
+    "budget": null,
+    "deadline": "10:30",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "en_039",
+   "group": "en",
+   "language": "en",
+   "text": "from Baner to Pimpri by 10 AM",
+   "expected": {
+    "origin": "Baner",
+    "destination": "Pimpri Chinchwad",
+    "budget": null,
+    "deadline": "10:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_040",
+   "group": "en",
+   "language": "en",
+   "text": "I want to reach Pune Airport before 8:00, budget Rs. 50",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Pune Airport",
+    "budget": 50.0,
+    "deadline": "08:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_041",
+   "group": "en",
+   "language": "en",
+   "text": "Deccan to Koregaon Park, cheapest option please",
+   "expected": {
+    "origin": "Deccan Gymkhana",
+    "destination": "Koregaon Park",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_042",
+   "group": "en",
+   "language": "en",
+   "text": "Need to get to Fergusson College from Magarpatta by quarter to nine",
+   "expected": {
+    "origin": "Magarpatta City",
+    "destination": "Fergusson College",
+    "budget": null,
+    "deadline": "08:45",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_043",
+   "group": "en",
+   "language": "en",
+   "text": "How do I go to Aga Khan Palace? I have ₹40",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Aga Khan Palace",
+    "budget": 40.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_044",
+   "group": "en",
+   "language": "en",
+   "text": "take me to Deccan",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Deccan Gymkhana",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_045",
+   "group": "en",
+   "language": "en",
+   "text": "I have 50 rupees, need to reach Swargate by 11 AM, and don't want to walk much",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Swargate Bus Stand",
+    "budget": 50.0,
+    "deadline": "11:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_046",
+   "group": "en",
+   "language": "en",
+   "text": "Going from Pune University to Pune Station, max 250 rupees, by 11 am",
+   "expected": {
+    "origin": "Savitribai Phule Pune University",
+    "destination": "Pune Railway Station",
+    "budget": 250.0,
+    "deadline": "11:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_047",
+   "group": "en",
+   "language": "en",
+   "text": "Kothrud by 9 AM please, avoid crowded buses",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Kothrud",
+    "budget": null,
+    "deadline": "09:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_048",
+   "group": "en",
+   "language": "en",
+   "text": "Fastest route to Kothrud from Koregaon Park",
+   "expected": {
+    "origin": "Koregaon Park",
+    "destination": "Kothrud",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_049",
+   "group": "en",
+   "language": "en",
+   "text": "I'm at Sarasbaug. Want to go to Pimpri before 8:00.",
+   "expected": {
+    "origin": "Sarasbaug",
+    "destination": "Pimpri Chinchwad",
+    "budget": null,
+    "deadline": "08:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_050",
+   "group": "en",
+   "language": "en",
+   "text": "Need to be at Deccan by 10:30 AM, I can spend Rs 200",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Deccan Gymkhana",
+    "budget": 200.0,
+    "deadline": "10:30",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_051",
+   "group": "en",
+   "language": "en",
+   "text": "route to Wakad",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Wakad",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_052",
+   "group": "en",
+   "language": "en",
+   "text": "Can you plan Magarpatta to Viman Nagar with Rs 50?",
+   "expected": {
+    "origin": "Magarpatta City",
+    "destination": "Viman Nagar",
+    "budget": 50.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_053",
+   "group": "en",
+   "language": "en",
+   "text": "Exam at Shivajinagar Station by 8:30 AM, leaving from Hinjewadi Phase 1",
+   "expected": {
+    "origin": "Hinjewadi Phase 1",
+    "destination": "Shivajinagar Railway Station",
+    "budget": null,
+    "deadline": "08:30",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_054",
+   "group": "en",
+   "language": "en",
+   "text": "get me to Kothrud cheap, under Rs. 40",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Kothrud",
+    "budget": 40.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_055",
+   "group": "en",
+   "language": "en",
+   "text": "near Aga Khan Palace, before 8:30",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Aga Khan Palace",
+    "budget": null,
+    "deadline": "08:30",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_056",
+   "group": "en",
+   "language": "en",
+   "text": "I want to go somewhere by quarter past nine",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": "09:15",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "en_057",
+   "group": "en",
+   "language": "en",
+   "text": "from Deccan, before 8:00",
+   "expected": {
+    "origin": "Deccan Gymkhana",
+    "destination": null,
+    "budget": null,
+    "deadline": "08:00",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "en_058",
+   "group": "en",
+   "language": "en",
+   "text": "from Swargate to Dagdusheth Ganpati by 10:00 AM",
+   "expected": {
+    "origin": "Swargate Bus Stand",
+    "destination": "Shreemant Dagdusheth Halwai Ganpati Temple",
+    "budget": null,
+    "deadline": "10:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_059",
+   "group": "en",
+   "language": "en",
+   "text": "I want to reach Sarasbaug by 9:30 AM, budget Rs. 120",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Sarasbaug",
+    "budget": 120.0,
+    "deadline": "09:30",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_060",
+   "group": "en",
+   "language": "en",
+   "text": "Kasba Ganpati to Kothrud, cheapest option please",
+   "expected": {
+    "origin": "Kasba Ganpati Temple",
+    "destination": "Kothrud",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_061",
+   "group": "en",
+   "language": "en",
+   "text": "Need to get to college from Pune University by quarter past eight",
+   "expected": {
+    "origin": "Savitribai Phule Pune University",
+    "destination": "COEP Technological University",
+    "budget": null,
+    "deadline": "08:15",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_062",
+   "group": "en",
+   "language": "en",
+   "text": "How do I go to Sassoon Hospital? I have Rs. 30",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Sassoon General Hospital",
+    "budget": 30.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_063",
+   "group": "en",
+   "language": "en",
+   "text": "take me to Baner",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Baner",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "en_064",
+   "group": "en",
+   "language": "en",
+   "text": "I have 60 rupees, need to reach Baner by half past nine, and don't want to walk much",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Baner",
+    "budget": 60.0,
+    "deadline": "09:30",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_001",
+   "group": "hi",
+   "language": "hi",
+   "text": "मुझे कोथरूड से कॉलेज जाना है सुबह 9:00 बजे तक",
+   "expected": {
+    "origin": "Kothrud",
+    "destination": "COEP Technological University",
+    "budget": null,
+    "deadline": "09:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_002",
+   "group": "hi",
+   "language": "hi",
+   "text": "कोरेगांव पार्क जाना है, 40 रुपये में",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Koregaon Park",
+    "budget": 40.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_003",
+   "group": "hi",
+   "language": "hi",
+   "text": "डेक्कन जिमखाना से स्वारगेट तक का सबसे सस्ता रास्ता बताओ",
+   "expected": {
+    "origin": "Deccan Gymkhana",
+    "destination": "Swargate Bus Stand",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_004",
+   "group": "hi",
+   "language": "hi",
+   "text": "मुझे लक्ष्मी रोड पहुँचना है साढ़े दस बजे तक, बजट 120 रुपये",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Laxmi Road",
+    "budget": 120.0,
+    "deadline": "10:30",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_005",
+   "group": "hi",
+   "language": "hi",
+   "text": "शिवाजीनगर स्टेशन कैसे जाऊँ? मेरे पास 40 रुपये हैं",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Shivajinagar Railway Station",
+    "budget": 40.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_006",
+   "group": "hi",
+   "language": "hi",
+   "text": "शनिवार वाड़ा से बाणेर, सुबह 8:15 बजे तक, ज़्यादा पैदल नहीं चलना",
+   "expected": {
+    "origin": "Shaniwar Wada",
+    "destination": "Baner",
+    "budget": null,
+    "deadline": "08:15",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_007",
+   "group": "hi",
+   "language": "hi",
+   "text": "मुझे ससून जनरल अस्पताल जाना है",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Sassoon General Hospital",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_008",
+   "group": "hi",
+   "language": "hi",
+   "text": "दगडूशेठ गणपति के लिए सबसे तेज़ रास्ता, विमान नगर से",
+   "expected": {
+    "origin": "Viman Nagar",
+    "destination": "Shreemant Dagdusheth Halwai Ganpati Temple",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_009",
+   "group": "hi",
+   "language": "hi",
+   "text": "१०:00 तक लक्ष्मी रोड पहुँचना है, ₹250 तक खर्च कर सकता हूँ",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Laxmi Road",
+    "budget": 250.0,
+    "deadline": "10:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_010",
+   "group": "hi",
+   "language": "hi",
+   "text": "भीड़ कम वाला रास्ता पुणे विश्वविद्यालय से ससून जनरल अस्पताल",
+   "expected": {
+    "origin": "Savitribai Phule Pune University",
+    "destination": "Sassoon General Hospital",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_011",
+   "group": "hi",
+   "language": "hi",
+   "text": "लक्ष्मी रोड के पास जाना है सुबह 8:15 बजे तक",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Laxmi Road",
+    "budget": null,
+    "deadline": "08:15",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_012",
+   "group": "hi",
+   "language": "hi",
+   "text": "मुझे कहीं जाना है सुबह 9:00 बजे तक",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": "09:00",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "hi_013",
+   "group": "hi",
+   "language": "hi",
+   "text": "हिंजवडी फेज 1 से निकलना है",
+   "expected": {
+    "origin": "Hinjewadi Phase 1",
+    "destination": null,
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "hi_014",
+   "group": "hi",
+   "language": "hi",
+   "text": "पुणे हवाई अड्डा पहुँचना है सुबह 8:45 बजे तक",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Pune Airport",
+    "budget": null,
+    "deadline": "08:45",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_015",
+   "group": "hi",
+   "language": "hi",
+   "text": "मुझे हिंजवडी फेज 1 से विमान नगर जाना है 6 बजे तक",
+   "expected": {
+    "origin": "Hinjewadi Phase 1",
+    "destination": "Viman Nagar",
+    "budget": null,
+    "deadline": "18:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_016",
+   "group": "hi",
+   "language": "hi",
+   "text": "मगरपट्टा सिटी जाना है, तीन सौ रुपये में",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Magarpatta City",
+    "budget": 300.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_017",
+   "group": "hi",
+   "language": "hi",
+   "text": "हिंजवडी फेज 3 से कोरेगांव पार्क तक का सबसे सस्ता रास्ता बताओ",
+   "expected": {
+    "origin": "Hinjewadi Phase 3",
+    "destination": "Koregaon Park",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_018",
+   "group": "hi",
+   "language": "hi",
+   "text": "मुझे पुणे हवाई अड्डा पहुँचना है सुबह ग्यारह बजे तक, बजट 40 रुपये",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Pune Airport",
+    "budget": 40.0,
+    "deadline": "11:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_019",
+   "group": "hi",
+   "language": "hi",
+   "text": "हिंजवडी फेज 3 कैसे जाऊँ? मेरे पास १२० रुपये हैं",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Hinjewadi Phase 3",
+    "budget": 120.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_020",
+   "group": "hi",
+   "language": "hi",
+   "text": "ससून जनरल अस्पताल से वाकड, ८:30 तक, ज़्यादा पैदल नहीं चलना",
+   "expected": {
+    "origin": "Sassoon General Hospital",
+    "destination": "Wakad",
+    "budget": null,
+    "deadline": "08:30",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_021",
+   "group": "hi",
+   "language": "hi",
+   "text": "मुझे विमान नगर जाना है",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Viman Nagar",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_022",
+   "group": "hi",
+   "language": "hi",
+   "text": "पुणे स्टेशन के लिए सबसे तेज़ रास्ता, स्वारगेट से",
+   "expected": {
+    "origin": "Swargate Bus Stand",
+    "destination": "Pune Railway Station",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_023",
+   "group": "hi",
+   "language": "hi",
+   "text": "सुबह ग्यारह बजे तक लक्ष्मी रोड पहुँचना है, ₹60 तक खर्च कर सकता हूँ",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Laxmi Road",
+    "budget": 60.0,
+    "deadline": "11:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_024",
+   "group": "hi",
+   "language": "hi",
+   "text": "भीड़ कम वाला रास्ता कोरेगांव पार्क से लक्ष्मी रोड",
+   "expected": {
+    "origin": "Koregaon Park",
+    "destination": "Laxmi Road",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_025",
+   "group": "hi",
+   "language": "hi",
+   "text": "वाकड के पास जाना है साढ़े आठ बजे तक",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Wakad",
+    "budget": null,
+    "deadline": "08:30",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_026",
+   "group": "hi",
+   "language": "hi",
+   "text": "मुझे कहीं जाना है सवा आठ बजे तक",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": "08:15",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "hi_027",
+   "group": "hi",
+   "language": "hi",
+   "text": "ससून जनरल अस्पताल से निकलना है",
+   "expected": {
+    "origin": "Sassoon General Hospital",
+    "destination": null,
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "hi_028",
+   "group": "hi",
+   "language": "hi",
+   "text": "कसबा गणपति मंदिर पहुँचना है शाम 6:00 बजे तक",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Kasba Ganpati Temple",
+    "budget": null,
+    "deadline": "18:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_029",
+   "group": "hi",
+   "language": "hi",
+   "text": "मुझे स्वारगेट से सिविल कोर्ट मेट्रो स्टेशन जाना है ११:00 तक",
+   "expected": {
+    "origin": "Swargate Bus Stand",
+    "destination": "Civil Court Metro Station",
+    "budget": null,
+    "deadline": "11:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_030",
+   "group": "hi",
+   "language": "hi",
+   "text": "ससून जनरल अस्पताल जाना है, 200 रुपये में",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Sassoon General Hospital",
+    "budget": 200.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_031",
+   "group": "hi",
+   "language": "hi",
+   "text": "बाणेर से कसबा गणपति मंदिर तक का सबसे सस्ता रास्ता बताओ",
+   "expected": {
+    "origin": "Baner",
+    "destination": "Kasba Ganpati Temple",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_032",
+   "group": "hi",
+   "language": "hi",
+   "text": "मुझे वाकड पहुँचना है सुबह 8:00 बजे तक, बजट डेढ़ सौ रुपये",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Wakad",
+    "budget": 150.0,
+    "deadline": "08:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_033",
+   "group": "hi",
+   "language": "hi",
+   "text": "फर्ग्युसन कॉलेज कैसे जाऊँ? मेरे पास ₹60 हैं",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Fergusson College",
+    "budget": 60.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_034",
+   "group": "hi",
+   "language": "hi",
+   "text": "शिवाजीनगर स्टेशन से दगडूशेठ गणपति, सुबह नौ बजे तक, ज़्यादा पैदल नहीं चलना",
+   "expected": {
+    "origin": "Shivajinagar Railway Station",
+    "destination": "Shreemant Dagdusheth Halwai Ganpati Temple",
+    "budget": null,
+    "deadline": "09:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_035",
+   "group": "hi",
+   "language": "hi",
+   "text": "मुझे सारसबाग जाना है",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Sarasbaug",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_036",
+   "group": "hi",
+   "language": "hi",
+   "text": "शिवाजीनगर स्टेशन के लिए सबसे तेज़ रास्ता, आगा खान पैलेस से",
+   "expected": {
+    "origin": "Aga Khan Palace",
+    "destination": "Shivajinagar Railway Station",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_037",
+   "group": "hi",
+   "language": "hi",
+   "text": "६:00 तक हिंजवडी फेज 1 पहुँचना है, ₹40 तक खर्च कर सकता हूँ",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Hinjewadi Phase 1",
+    "budget": 40.0,
+    "deadline": "18:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_038",
+   "group": "hi",
+   "language": "hi",
+   "text": "भीड़ कम वाला रास्ता फर्ग्युसन कॉलेज से फीनिक्स मार्केटसिटी",
+   "expected": {
+    "origin": "Fergusson College",
+    "destination": "Phoenix Marketcity",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_039",
+   "group": "hi",
+   "language": "hi",
+   "text": "हिंजवडी फेज 1 के पास जाना है सुबह 8:30 बजे तक",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Hinjewadi Phase 1",
+    "budget": null,
+    "deadline": "08:30",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_040",
+   "group": "hi",
+   "language": "hi",
+   "text": "मुझे कहीं जाना है ९:00 तक",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": "09:00",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "hi_041",
+   "group": "hi",
+   "language": "hi",
+   "text": "हिंजवडी फेज 1 से निकलना है",
+   "expected": {
+    "origin": "Hinjewadi Phase 1",
+    "destination": null,
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "hi_042",
+   "group": "hi",
+   "language": "hi",
+   "text": "फर्ग्युसन कॉलेज पहुँचना है ८:15 तक",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Fergusson College",
+    "budget": null,
+    "deadline": "08:15",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_043",
+   "group": "hi",
+   "language": "hi",
+   "text": "मुझे मगरपट्टा सिटी से पुणे स्टेशन जाना है सुबह 9:00 बजे तक",
+   "expected": {
+    "origin": "Magarpatta City",
+    "destination": "Pune Railway Station",
+    "budget": null,
+    "deadline": "09:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_044",
+   "group": "hi",
+   "language": "hi",
+   "text": "रूबी हॉल क्लिनिक जाना है, ₹50 में",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Ruby Hall Clinic",
+    "budget": 50.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_045",
+   "group": "hi",
+   "language": "hi",
+   "text": "शिवाजीनगर स्टेशन से कॉलेज तक का सबसे सस्ता रास्ता बताओ",
+   "expected": {
+    "origin": "Shivajinagar Railway Station",
+    "destination": "COEP Technological University",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_046",
+   "group": "hi",
+   "language": "hi",
+   "text": "मुझे कोरेगांव पार्क पहुँचना है सुबह 9:00 बजे तक, बजट ₹40",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Koregaon Park",
+    "budget": 40.0,
+    "deadline": "09:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_047",
+   "group": "hi",
+   "language": "hi",
+   "text": "विमान नगर कैसे जाऊँ? मेरे पास ₹500 हैं",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Viman Nagar",
+    "budget": 500.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_048",
+   "group": "hi",
+   "language": "hi",
+   "text": "पिंपरी चिंचवड़ से सिविल कोर्ट मेट्रो स्टेशन, सुबह 8:15 बजे तक, ज़्यादा पैदल नहीं चलना",
+   "expected": {
+    "origin": "Pimpri Chinchwad",
+    "destination": "Civil Court Metro Station",
+    "budget": null,
+    "deadline": "08:15",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_049",
+   "group": "hi",
+   "language": "hi",
+   "text": "मुझे पुणे हवाई अड्डा जाना है",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Pune Airport",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_050",
+   "group": "hi",
+   "language": "hi",
+   "text": "हिंजवडी फेज 3 के लिए सबसे तेज़ रास्ता, रूबी हॉल क्लिनिक से",
+   "expected": {
+    "origin": "Ruby Hall Clinic",
+    "destination": "Hinjewadi Phase 3",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_051",
+   "group": "hi",
+   "language": "hi",
+   "text": "सुबह ग्यारह बजे तक फर्ग्युसन कॉलेज पहुँचना है, १५० रुपये तक खर्च कर सकता हूँ",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Fergusson College",
+    "budget": 150.0,
+    "deadline": "11:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_052",
+   "group": "hi",
+   "language": "hi",
+   "text": "भीड़ कम वाला रास्ता फर्ग्युसन कॉलेज से शिवाजीनगर स्टेशन",
+   "expected": {
+    "origin": "Fergusson College",
+    "destination": "Shivajinagar Railway Station",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_053",
+   "group": "hi",
+   "language": "hi",
+   "text": "सारसबाग के पास जाना है साढ़े दस बजे तक",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Sarasbaug",
+    "budget": null,
+    "deadline": "10:30",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_054",
+   "group": "hi",
+   "language": "hi",
+   "text": "मुझे कहीं जाना है 8 बजे तक",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": "08:00",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "hi_055",
+   "group": "hi",
+   "language": "hi",
+   "text": "मगरपट्टा सिटी से निकलना है",
+   "expected": {
+    "origin": "Magarpatta City",
+    "destination": null,
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "hi_056",
+   "group": "hi",
+   "language": "hi",
+   "text": "स्वारगेट पहुँचना है सुबह 8:15 बजे तक",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Swargate Bus Stand",
+    "budget": null,
+    "deadline": "08:15",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_057",
+   "group": "hi",
+   "language": "hi",
+   "text": "मुझे पुणे विश्वविद्यालय से कोथरूड जाना है सवा नौ बजे तक",
+   "expected": {
+    "origin": "Savitribai Phule Pune University",
+    "destination": "Kothrud",
+    "budget": null,
+    "deadline": "09:15",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_058",
+   "group": "hi",
+   "language": "hi",
+   "text": "सारसबाग जाना है, 250 रुपये में",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Sarasbaug",
+    "budget": 250.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_059",
+   "group": "hi",
+   "language": "hi",
+   "text": "रूबी हॉल क्लिनिक से हडपसर तक का सबसे सस्ता रास्ता बताओ",
+   "expected": {
+    "origin": "Ruby Hall Clinic",
+    "destination": "Hadapsar",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_060",
+   "group": "hi",
+   "language": "hi",
+   "text": "मुझे लक्ष्मी रोड पहुँचना है सुबह 8:15 बजे तक, बजट ढाई सौ रुपये",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Laxmi Road",
+    "budget": 250.0,
+    "deadline": "08:15",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_061",
+   "group": "hi",
+   "language": "hi",
+   "text": "कसबा गणपति मंदिर कैसे जाऊँ? मेरे पास ₹300 हैं",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Kasba Ganpati Temple",
+    "budget": 300.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_062",
+   "group": "hi",
+   "language": "hi",
+   "text": "कोरेगांव पार्क से हडपसर, शाम 6:00 बजे तक, ज़्यादा पैदल नहीं चलना",
+   "expected": {
+    "origin": "Koregaon Park",
+    "destination": "Hadapsar",
+    "budget": null,
+    "deadline": "18:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_063",
+   "group": "hi",
+   "language": "hi",
+   "text": "मुझे कोरेगांव पार्क जाना है",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Koregaon Park",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hi_064",
+   "group": "hi",
+   "language": "hi",
+   "text": "पिंपरी चिंचवड़ के लिए सबसे तेज़ रास्ता, वाकड से",
+   "expected": {
+    "origin": "Wakad",
+    "destination": "Pimpri Chinchwad",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_001",
+   "group": "mr",
+   "language": "mr",
+   "text": "मला हडपसरहून स्वारगेटला जायचे आहे ११:00 वाजेपर्यंत",
+   "expected": {
+    "origin": "Hadapsar",
+    "destination": "Swargate Bus Stand",
+    "budget": null,
+    "deadline": "11:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_002",
+   "group": "mr",
+   "language": "mr",
+   "text": "कोरेगाव पार्कला जायचे आहे, अडीचशे रुपयांत",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Koregaon Park",
+    "budget": 250.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_003",
+   "group": "mr",
+   "language": "mr",
+   "text": "स्वारगेटवरून कसबा गणपतीपर्यंत स्वस्त मार्ग सांगा",
+   "expected": {
+    "origin": "Swargate Bus Stand",
+    "destination": "Kasba Ganpati Temple",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_004",
+   "group": "mr",
+   "language": "mr",
+   "text": "मला स्वारगेटला १०:00 वाजेपर्यंत पोहोचायचे आहे, बजेट दोनशे रुपयांत",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Swargate Bus Stand",
+    "budget": 200.0,
+    "deadline": "10:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_005",
+   "group": "mr",
+   "language": "mr",
+   "text": "सारसबागला कसे जायचे? माझ्याकडे अडीचशे रुपयांत आहेत",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Sarasbaug",
+    "budget": 250.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_006",
+   "group": "mr",
+   "language": "mr",
+   "text": "कसबा गणपती ते कॉलेज, ८:00 वाजेपर्यंत, जास्त चालायचे नाही",
+   "expected": {
+    "origin": "Kasba Ganpati Temple",
+    "destination": "COEP Technological University",
+    "budget": null,
+    "deadline": "08:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_007",
+   "group": "mr",
+   "language": "mr",
+   "text": "मला पुणे विद्यापीठला जायचे आहे",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Savitribai Phule Pune University",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_008",
+   "group": "mr",
+   "language": "mr",
+   "text": "शिवाजीनगर स्टेशनजवळ जायचे आहे ८:15 वाजेपर्यंत",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Shivajinagar Railway Station",
+    "budget": null,
+    "deadline": "08:15",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_009",
+   "group": "mr",
+   "language": "mr",
+   "text": "वाकडहून कोरेगाव पार्कला लवकर जायचे आहे",
+   "expected": {
+    "origin": "Wakad",
+    "destination": "Koregaon Park",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_010",
+   "group": "mr",
+   "language": "mr",
+   "text": "गर्दी नको, दगडूशेठ गणपती ते ससून",
+   "expected": {
+    "origin": "Shreemant Dagdusheth Halwai Ganpati Temple",
+    "destination": "Sassoon General Hospital",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_011",
+   "group": "mr",
+   "language": "mr",
+   "text": "मला कुठेतरी जायचे आहे ९:30 वाजेपर्यंत",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": "09:30",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "mr_012",
+   "group": "mr",
+   "language": "mr",
+   "text": "सकाळी 9:30 पर्यंत मगरपट्टा सिटीला पोहोचायचे आहे",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Magarpatta City",
+    "budget": null,
+    "deadline": "09:30",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_013",
+   "group": "mr",
+   "language": "mr",
+   "text": "आगाखान पॅलेसला जायचंय, १२० रुपयांत, बस नको",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Aga Khan Palace",
+    "budget": 120.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_014",
+   "group": "mr",
+   "language": "mr",
+   "text": "मला आगाखान पॅलेसहून सिव्हिल कोर्टला जायचे आहे दहा वाजेपर्यंत",
+   "expected": {
+    "origin": "Aga Khan Palace",
+    "destination": "Civil Court Metro Station",
+    "budget": null,
+    "deadline": "10:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_015",
+   "group": "mr",
+   "language": "mr",
+   "text": "पुणे स्टेशनला जायचे आहे, १२० रुपयांत",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Pune Railway Station",
+    "budget": 120.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_016",
+   "group": "mr",
+   "language": "mr",
+   "text": "वाकडवरून पुणे स्टेशनपर्यंत स्वस्त मार्ग सांगा",
+   "expected": {
+    "origin": "Wakad",
+    "destination": "Pune Railway Station",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_017",
+   "group": "mr",
+   "language": "mr",
+   "text": "मला दगडूशेठ गणपतीला ८:30 वाजेपर्यंत पोहोचायचे आहे, बजेट 50 रुपयांत",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Shreemant Dagdusheth Halwai Ganpati Temple",
+    "budget": 50.0,
+    "deadline": "08:30",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_018",
+   "group": "mr",
+   "language": "mr",
+   "text": "पुणे स्टेशनला कसे जायचे? माझ्याकडे १५० रुपयांत आहेत",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Pune Railway Station",
+    "budget": 150.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_019",
+   "group": "mr",
+   "language": "mr",
+   "text": "आगाखान पॅलेस ते डेक्कन जिमखाना, सव्वा नऊपर्यंत, जास्त चालायचे नाही",
+   "expected": {
+    "origin": "Aga Khan Palace",
+    "destination": "Deccan Gymkhana",
+    "budget": null,
+    "deadline": "09:15",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_020",
+   "group": "mr",
+   "language": "mr",
+   "text": "मला कसबा गणपतीला जायचे आहे",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Kasba Ganpati Temple",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_021",
+   "group": "mr",
+   "language": "mr",
+   "text": "मगरपट्टा सिटीजवळ जायचे आहे सकाळी 8:00 पर्यंत",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Magarpatta City",
+    "budget": null,
+    "deadline": "08:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_022",
+   "group": "mr",
+   "language": "mr",
+   "text": "डेक्कन जिमखानाहून कसबा गणपतीला लवकर जायचे आहे",
+   "expected": {
+    "origin": "Deccan Gymkhana",
+    "destination": "Kasba Ganpati Temple",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_023",
+   "group": "mr",
+   "language": "mr",
+   "text": "गर्दी नको, पुणे स्टेशन ते बाणेर",
+   "expected": {
+    "origin": "Pune Railway Station",
+    "destination": "Baner",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_024",
+   "group": "mr",
+   "language": "mr",
+   "text": "मला कुठेतरी जायचे आहे ६:00 वाजेपर्यंत",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": "18:00",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "mr_025",
+   "group": "mr",
+   "language": "mr",
+   "text": "संध्याकाळी 6 वाजता कोरेगाव पार्कला पोहोचायचे आहे",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Koregaon Park",
+    "budget": null,
+    "deadline": "18:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_026",
+   "group": "mr",
+   "language": "mr",
+   "text": "शनिवार वाडाला जायचंय, ₹100 मध्ये, बस नको",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Shaniwar Wada",
+    "budget": 100.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_027",
+   "group": "mr",
+   "language": "mr",
+   "text": "मला दगडूशेठ गणपतीहून कॉलेजला जायचे आहे सकाळी 9:15 पर्यंत",
+   "expected": {
+    "origin": "Shreemant Dagdusheth Halwai Ganpati Temple",
+    "destination": "COEP Technological University",
+    "budget": null,
+    "deadline": "09:15",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_028",
+   "group": "mr",
+   "language": "mr",
+   "text": "पिंपरीला जायचे आहे, १२० रुपयांत",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Pimpri Chinchwad",
+    "budget": 120.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_029",
+   "group": "mr",
+   "language": "mr",
+   "text": "वाकडवरून स्वारगेटपर्यंत स्वस्त मार्ग सांगा",
+   "expected": {
+    "origin": "Wakad",
+    "destination": "Swargate Bus Stand",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_030",
+   "group": "mr",
+   "language": "mr",
+   "text": "मला आगाखान पॅलेसला सकाळी 10 वाजता पोहोचायचे आहे, बजेट ₹80 मध्ये",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Aga Khan Palace",
+    "budget": 80.0,
+    "deadline": "10:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_031",
+   "group": "mr",
+   "language": "mr",
+   "text": "विमान नगरला कसे जायचे? माझ्याकडे दीडशे रुपयांत आहेत",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Viman Nagar",
+    "budget": 150.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_032",
+   "group": "mr",
+   "language": "mr",
+   "text": "हिंजवडी फेज १ ते शिवाजीनगर स्टेशन, सकाळी 8 वाजता, जास्त चालायचे नाही",
+   "expected": {
+    "origin": "Hinjewadi Phase 1",
+    "destination": "Shivajinagar Railway Station",
+    "budget": null,
+    "deadline": "08:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_033",
+   "group": "mr",
+   "language": "mr",
+   "text": "मला बाणेरला जायचे आहे",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Baner",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_034",
+   "group": "mr",
+   "language": "mr",
+   "text": "दगडूशेठ गणपतीजवळ जायचे आहे सव्वा नऊपर्यंत",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Shreemant Dagdusheth Halwai Ganpati Temple",
+    "budget": null,
+    "deadline": "09:15",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_035",
+   "group": "mr",
+   "language": "mr",
+   "text": "फर्ग्युसन महाविद्यालयहून डेक्कन जिमखानाला लवकर जायचे आहे",
+   "expected": {
+    "origin": "Fergusson College",
+    "destination": "Deccan Gymkhana",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_036",
+   "group": "mr",
+   "language": "mr",
+   "text": "गर्दी नको, स्वारगेट ते सिव्हिल कोर्ट",
+   "expected": {
+    "origin": "Swargate Bus Stand",
+    "destination": "Civil Court Metro Station",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_037",
+   "group": "mr",
+   "language": "mr",
+   "text": "मला कुठेतरी जायचे आहे ११:00 वाजेपर्यंत",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": "11:00",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "mr_038",
+   "group": "mr",
+   "language": "mr",
+   "text": "सकाळी 8:45 पर्यंत हिंजवडी फेज ३ला पोहोचायचे आहे",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Hinjewadi Phase 3",
+    "budget": null,
+    "deadline": "08:45",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_039",
+   "group": "mr",
+   "language": "mr",
+   "text": "कोथरूडला जायचंय, 80 रुपयांत, बस नको",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Kothrud",
+    "budget": 80.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_040",
+   "group": "mr",
+   "language": "mr",
+   "text": "मला आगाखान पॅलेसहून शनिवार वाडाला जायचे आहे संध्याकाळी 6 वाजता",
+   "expected": {
+    "origin": "Aga Khan Palace",
+    "destination": "Shaniwar Wada",
+    "budget": null,
+    "deadline": "18:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_041",
+   "group": "mr",
+   "language": "mr",
+   "text": "हडपसरला जायचे आहे, ३० रुपयांत",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Hadapsar",
+    "budget": 30.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_042",
+   "group": "mr",
+   "language": "mr",
+   "text": "शनिवार वाडावरून शिवाजीनगर स्टेशनपर्यंत स्वस्त मार्ग सांगा",
+   "expected": {
+    "origin": "Shaniwar Wada",
+    "destination": "Shivajinagar Railway Station",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_043",
+   "group": "mr",
+   "language": "mr",
+   "text": "मला पुणे विद्यापीठला ९:30 वाजेपर्यंत पोहोचायचे आहे, बजेट 30 रुपयांत",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Savitribai Phule Pune University",
+    "budget": 30.0,
+    "deadline": "09:30",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_044",
+   "group": "mr",
+   "language": "mr",
+   "text": "पुणे विमानतळला कसे जायचे? माझ्याकडे दीडशे रुपयांत आहेत",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Pune Airport",
+    "budget": 150.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_045",
+   "group": "mr",
+   "language": "mr",
+   "text": "वाकड ते पिंपरी, पावणे नऊच्या आधी, जास्त चालायचे नाही",
+   "expected": {
+    "origin": "Wakad",
+    "destination": "Pimpri Chinchwad",
+    "budget": null,
+    "deadline": "08:45",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_046",
+   "group": "mr",
+   "language": "mr",
+   "text": "मला वाकडला जायचे आहे",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Wakad",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_047",
+   "group": "mr",
+   "language": "mr",
+   "text": "वाकडजवळ जायचे आहे सहा वाजेपर्यंत",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Wakad",
+    "budget": null,
+    "deadline": "18:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_048",
+   "group": "mr",
+   "language": "mr",
+   "text": "हिंजवडी फेज ३हून वाकडला लवकर जायचे आहे",
+   "expected": {
+    "origin": "Hinjewadi Phase 3",
+    "destination": "Wakad",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_049",
+   "group": "mr",
+   "language": "mr",
+   "text": "गर्दी नको, पुणे स्टेशन ते शिवाजीनगर स्टेशन",
+   "expected": {
+    "origin": "Pune Railway Station",
+    "destination": "Shivajinagar Railway Station",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_050",
+   "group": "mr",
+   "language": "mr",
+   "text": "मला कुठेतरी जायचे आहे साडे नऊच्या आत",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": "09:30",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "mr_051",
+   "group": "mr",
+   "language": "mr",
+   "text": "८:15 वाजेपर्यंत शिवाजीनगर स्टेशनला पोहोचायचे आहे",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Shivajinagar Railway Station",
+    "budget": null,
+    "deadline": "08:15",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_052",
+   "group": "mr",
+   "language": "mr",
+   "text": "कोरेगाव पार्कला जायचंय, ₹150 मध्ये, बस नको",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Koregaon Park",
+    "budget": 150.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_053",
+   "group": "mr",
+   "language": "mr",
+   "text": "मला वाकडहून आगाखान पॅलेसला जायचे आहे सकाळी 9:00 पर्यंत",
+   "expected": {
+    "origin": "Wakad",
+    "destination": "Aga Khan Palace",
+    "budget": null,
+    "deadline": "09:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_054",
+   "group": "mr",
+   "language": "mr",
+   "text": "शिवाजीनगर स्टेशनला जायचे आहे, 300 रुपयांत",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Shivajinagar Railway Station",
+    "budget": 300.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_055",
+   "group": "mr",
+   "language": "mr",
+   "text": "सिव्हिल कोर्टवरून पुणे विद्यापीठपर्यंत स्वस्त मार्ग सांगा",
+   "expected": {
+    "origin": "Civil Court Metro Station",
+    "destination": "Savitribai Phule Pune University",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_056",
+   "group": "mr",
+   "language": "mr",
+   "text": "मला विमान नगरला ६:00 वाजेपर्यंत पोहोचायचे आहे, बजेट 250 रुपयांत",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Viman Nagar",
+    "budget": 250.0,
+    "deadline": "18:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_057",
+   "group": "mr",
+   "language": "mr",
+   "text": "हडपसरला कसे जायचे? माझ्याकडे 60 रुपयांत आहेत",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Hadapsar",
+    "budget": 60.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_058",
+   "group": "mr",
+   "language": "mr",
+   "text": "हडपसर ते कसबा गणपती, सकाळी 9:15 पर्यंत, जास्त चालायचे नाही",
+   "expected": {
+    "origin": "Hadapsar",
+    "destination": "Kasba Ganpati Temple",
+    "budget": null,
+    "deadline": "09:15",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_059",
+   "group": "mr",
+   "language": "mr",
+   "text": "मला हडपसरला जायचे आहे",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Hadapsar",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_060",
+   "group": "mr",
+   "language": "mr",
+   "text": "दगडूशेठ गणपतीजवळ जायचे आहे आठ वाजेपर्यंत",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Shreemant Dagdusheth Halwai Ganpati Temple",
+    "budget": null,
+    "deadline": "08:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_061",
+   "group": "mr",
+   "language": "mr",
+   "text": "शिवाजीनगर स्टेशनहून दगडूशेठ गणपतीला लवकर जायचे आहे",
+   "expected": {
+    "origin": "Shivajinagar Railway Station",
+    "destination": "Shreemant Dagdusheth Halwai Ganpati Temple",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_062",
+   "group": "mr",
+   "language": "mr",
+   "text": "गर्दी नको, हिंजवडी फेज १ ते आगाखान पॅलेस",
+   "expected": {
+    "origin": "Hinjewadi Phase 1",
+    "destination": "Aga Khan Palace",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_063",
+   "group": "mr",
+   "language": "mr",
+   "text": "मला कुठेतरी जायचे आहे नऊ वाजेपर्यंत",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": "09:00",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "mr_064",
+   "group": "mr",
+   "language": "mr",
+   "text": "पावणे नऊच्या आधी रुबी हॉल क्लिनिकला पोहोचायचे आहे",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Ruby Hall Clinic",
+    "budget": null,
+    "deadline": "08:45",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_001",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Dagdusheth Ganpati se Koregaon Park jaana hai 9:00 tak",
+   "expected": {
+    "origin": "Shreemant Dagdusheth Halwai Ganpati Temple",
+    "destination": "Koregaon Park",
+    "budget": null,
+    "deadline": "09:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_002",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "mujhe Aga Khan Palace jaana hai, budget 50 rupaye",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Aga Khan Palace",
+    "budget": 50.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_003",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Phoenix Mall kaise jaun? 500 rs hai mere paas",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Phoenix Marketcity",
+    "budget": 500.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_004",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Deccan se Pune University sabse sasta route batao",
+   "expected": {
+    "origin": "Deccan Gymkhana",
+    "destination": "Savitribai Phule Pune University",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_005",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Pimpri pahunchna hai 9:30 tak, zyada chalna nahi",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Pimpri Chinchwad",
+    "budget": null,
+    "deadline": "09:30",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_006",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Kasba Ganpati to Hadapsar jaldi wala route sava aath tak",
+   "expected": {
+    "origin": "Kasba Ganpati Temple",
+    "destination": "Hadapsar",
+    "budget": null,
+    "deadline": "08:15",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_007",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Shivajinagar Station ke paas drop chahiye, 120 rupaye",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Shivajinagar Railway Station",
+    "budget": 120.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_008",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "mujhe kahin jaana hai 8:45 tak",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": "08:45",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "hinglish_009",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "bhai Ruby Hall se Phoenix Mall ka route, dedh sau rupaye max",
+   "expected": {
+    "origin": "Ruby Hall Clinic",
+    "destination": "Phoenix Marketcity",
+    "budget": 150.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_010",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Pune University se Koregaon Park jaana hai 9:00 tak",
+   "expected": {
+    "origin": "Savitribai Phule Pune University",
+    "destination": "Koregaon Park",
+    "budget": null,
+    "deadline": "09:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_011",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "mujhe Kasba Ganpati jaana hai, budget Rs 60",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Kasba Ganpati Temple",
+    "budget": 60.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_012",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Shivajinagar Station kaise jaun? 500 rupaye hai mere paas",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Shivajinagar Railway Station",
+    "budget": 500.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_013",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Shaniwar Wada se Baner sabse sasta route batao",
+   "expected": {
+    "origin": "Shaniwar Wada",
+    "destination": "Baner",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_014",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Shaniwar Wada pahunchna hai 11:00 baje tak, zyada chalna nahi",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Shaniwar Wada",
+    "budget": null,
+    "deadline": "11:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_015",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Sarasbaug to Hadapsar jaldi wala route 8:45 tak",
+   "expected": {
+    "origin": "Sarasbaug",
+    "destination": "Hadapsar",
+    "budget": null,
+    "deadline": "08:45",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_016",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Pune Airport ke paas drop chahiye, Rs 100",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Pune Airport",
+    "budget": 100.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_017",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "mujhe kahin jaana hai sava nau tak",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": "09:15",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "hinglish_018",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "bhai Dagdusheth Ganpati se Sarasbaug ka route, 250 rs max",
+   "expected": {
+    "origin": "Shreemant Dagdusheth Halwai Ganpati Temple",
+    "destination": "Sarasbaug",
+    "budget": 250.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_019",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Pune Station se Phoenix Mall jaana hai 8:45 baje tak",
+   "expected": {
+    "origin": "Pune Railway Station",
+    "destination": "Phoenix Marketcity",
+    "budget": null,
+    "deadline": "08:45",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_020",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "mujhe Koregaon Park jaana hai, budget Rs 300",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Koregaon Park",
+    "budget": 300.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_021",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Magarpatta kaise jaun? 30 rs hai mere paas",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Magarpatta City",
+    "budget": 30.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_022",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Swargate se Kasba Ganpati sabse sasta route batao",
+   "expected": {
+    "origin": "Swargate Bus Stand",
+    "destination": "Kasba Ganpati Temple",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_023",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Shivajinagar Station pahunchna hai sava nau tak, zyada chalna nahi",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Shivajinagar Railway Station",
+    "budget": null,
+    "deadline": "09:15",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_024",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Pune Airport to Phoenix Mall jaldi wala route 10:00 tak",
+   "expected": {
+    "origin": "Pune Airport",
+    "destination": "Phoenix Marketcity",
+    "budget": null,
+    "deadline": "10:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_025",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Phoenix Mall ke paas drop chahiye, Rs 40",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Phoenix Marketcity",
+    "budget": 40.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_026",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "mujhe kahin jaana hai saade das baje tak",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": "10:30",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "hinglish_027",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "bhai Hadapsar se Hinjewadi Phase 3 ka route, Rs 300 max",
+   "expected": {
+    "origin": "Hadapsar",
+    "destination": "Hinjewadi Phase 3",
+    "budget": 300.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_028",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Aga Khan Palace se Dagdusheth Ganpati jaana hai saade das baje tak",
+   "expected": {
+    "origin": "Aga Khan Palace",
+    "destination": "Shreemant Dagdusheth Halwai Ganpati Temple",
+    "budget": null,
+    "deadline": "10:30",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_029",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "mujhe Aga Khan Palace jaana hai, budget 80 rs",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Aga Khan Palace",
+    "budget": 80.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_030",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Pune University kaise jaun? Rs 150 hai mere paas",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Savitribai Phule Pune University",
+    "budget": 150.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_031",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Magarpatta se Pune Station sabse sasta route batao",
+   "expected": {
+    "origin": "Magarpatta City",
+    "destination": "Pune Railway Station",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_032",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Deccan pahunchna hai 8:00 tak, zyada chalna nahi",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Deccan Gymkhana",
+    "budget": null,
+    "deadline": "08:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_033",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Phoenix Mall to Viman Nagar jaldi wala route 8:30 baje tak",
+   "expected": {
+    "origin": "Phoenix Marketcity",
+    "destination": "Viman Nagar",
+    "budget": null,
+    "deadline": "08:30",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_034",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Pune Station ke paas drop chahiye, 250 rs",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Pune Railway Station",
+    "budget": 250.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_035",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "mujhe kahin jaana hai saade das baje tak",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": "10:30",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "hinglish_036",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "bhai Civil Court metro se Sarasbaug ka route, 250 rs max",
+   "expected": {
+    "origin": "Civil Court Metro Station",
+    "destination": "Sarasbaug",
+    "budget": 250.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_037",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Shivajinagar Station se Magarpatta jaana hai 11:00 tak",
+   "expected": {
+    "origin": "Shivajinagar Railway Station",
+    "destination": "Magarpatta City",
+    "budget": null,
+    "deadline": "11:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_038",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "mujhe Pune Airport jaana hai, budget 100 rs",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Pune Airport",
+    "budget": 100.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_039",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Baner kaise jaun? Rs 500 hai mere paas",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Baner",
+    "budget": 500.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_040",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Hinjewadi Phase 1 se Pune Station sabse sasta route batao",
+   "expected": {
+    "origin": "Hinjewadi Phase 1",
+    "destination": "Pune Railway Station",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_041",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Wakad pahunchna hai 6 baje tak, zyada chalna nahi",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Wakad",
+    "budget": null,
+    "deadline": "18:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_042",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Sarasbaug to Civil Court metro jaldi wala route 9 baje tak",
+   "expected": {
+    "origin": "Sarasbaug",
+    "destination": "Civil Court Metro Station",
+    "budget": null,
+    "deadline": "09:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_043",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Laxmi Road ke paas drop chahiye, 500 rs",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Laxmi Road",
+    "budget": 500.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_044",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "mujhe kahin jaana hai 8:45 baje tak",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": "08:45",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "hinglish_045",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "bhai Koregaon Park se Kothrud ka route, Rs 40 max",
+   "expected": {
+    "origin": "Koregaon Park",
+    "destination": "Kothrud",
+    "budget": 40.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_046",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Hinjewadi Phase 1 se Magarpatta jaana hai 9:15 tak",
+   "expected": {
+    "origin": "Hinjewadi Phase 1",
+    "destination": "Magarpatta City",
+    "budget": null,
+    "deadline": "09:15",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_047",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "mujhe Shaniwar Wada jaana hai, budget 300 rupaye",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Shaniwar Wada",
+    "budget": 300.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_048",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Sassoon Hospital kaise jaun? Rs 200 hai mere paas",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Sassoon General Hospital",
+    "budget": 200.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_049",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Fergusson College se Pimpri sabse sasta route batao",
+   "expected": {
+    "origin": "Fergusson College",
+    "destination": "Pimpri Chinchwad",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_050",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Fergusson College pahunchna hai 11 baje tak, zyada chalna nahi",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Fergusson College",
+    "budget": null,
+    "deadline": "11:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_051",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Fergusson College to Phoenix Mall jaldi wala route 8:45 tak",
+   "expected": {
+    "origin": "Fergusson College",
+    "destination": "Phoenix Marketcity",
+    "budget": null,
+    "deadline": "08:45",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_052",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Fergusson College ke paas drop chahiye, Rs 40",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Fergusson College",
+    "budget": 40.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_053",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "mujhe kahin jaana hai 8:15 baje tak",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": "08:15",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "hinglish_054",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "bhai Ruby Hall se Pune Airport ka route, Rs 500 max",
+   "expected": {
+    "origin": "Ruby Hall Clinic",
+    "destination": "Pune Airport",
+    "budget": 500.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_055",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Kasba Ganpati se Pimpri jaana hai 9:15 baje tak",
+   "expected": {
+    "origin": "Kasba Ganpati Temple",
+    "destination": "Pimpri Chinchwad",
+    "budget": null,
+    "deadline": "09:15",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_056",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "mujhe Aga Khan Palace jaana hai, budget Rs 120",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Aga Khan Palace",
+    "budget": 120.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_057",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Deccan kaise jaun? 300 rs hai mere paas",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Deccan Gymkhana",
+    "budget": 300.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_058",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Kothrud se college sabse sasta route batao",
+   "expected": {
+    "origin": "Kothrud",
+    "destination": "COEP Technological University",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_059",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Pune Airport pahunchna hai 9:00 baje tak, zyada chalna nahi",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Pune Airport",
+    "budget": null,
+    "deadline": "09:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_060",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Baner to Shaniwar Wada jaldi wala route 8:15 baje tak",
+   "expected": {
+    "origin": "Baner",
+    "destination": "Shaniwar Wada",
+    "budget": null,
+    "deadline": "08:15",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_061",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Shivajinagar Station ke paas drop chahiye, 200 rs",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Shivajinagar Railway Station",
+    "budget": 200.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_062",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "mujhe kahin jaana hai 8:00 baje tak",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": "08:00",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "hinglish_063",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "bhai Dagdusheth Ganpati se Pune Station ka route, Rs 60 max",
+   "expected": {
+    "origin": "Shreemant Dagdusheth Halwai Ganpati Temple",
+    "destination": "Pune Railway Station",
+    "budget": 60.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hinglish_064",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Phoenix Mall se Pune Station jaana hai 8:45 baje tak",
+   "expected": {
+    "origin": "Phoenix Marketcity",
+    "destination": "Pune Railway Station",
+    "budget": null,
+    "deadline": "08:45",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_001",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala Baner varun Sarasbaug la jayche aahe 9:30 vajta",
+   "expected": {
+    "origin": "Baner",
+    "destination": "Sarasbaug",
+    "budget": null,
+    "deadline": "09:30",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_002",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Kothrud la jayche aahe, Rs 150 madhye",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Kothrud",
+    "budget": 150.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_003",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Dagdusheth Ganpati te Swargate swasta route sanga",
+   "expected": {
+    "origin": "Shreemant Dagdusheth Halwai Ganpati Temple",
+    "destination": "Swargate Bus Stand",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_004",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala Sarasbaug la 9:30 paryant pohochaycha aahe",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Sarasbaug",
+    "budget": null,
+    "deadline": "09:30",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_005",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Laxmi Road javal jayche aahe",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Laxmi Road",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_006",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala kuthetari jayche aahe saade aath paryant",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": "08:30",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "mr_latin_007",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Hinjewadi Phase 3 pasun Civil Court metro paryant, 40 rupayat, bus nako",
+   "expected": {
+    "origin": "Hinjewadi Phase 3",
+    "destination": "Civil Court Metro Station",
+    "budget": 40.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_008",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala Aga Khan Palace varun Deccan la jayche aahe 8:15 paryant",
+   "expected": {
+    "origin": "Aga Khan Palace",
+    "destination": "Deccan Gymkhana",
+    "budget": null,
+    "deadline": "08:15",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_009",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "college la jayche aahe, pachshe rupayat",
+   "expected": {
+    "origin": "current_location",
+    "destination": "COEP Technological University",
+    "budget": 500.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_010",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Hinjewadi Phase 3 te Pune Airport swasta route sanga",
+   "expected": {
+    "origin": "Hinjewadi Phase 3",
+    "destination": "Pune Airport",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_011",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala Pune University la 8:45 vajta pohochaycha aahe",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Savitribai Phule Pune University",
+    "budget": null,
+    "deadline": "08:45",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_012",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Shivajinagar Station javal jayche aahe",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Shivajinagar Railway Station",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_013",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala kuthetari jayche aahe 8 vajeparyant",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": "08:00",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "mr_latin_014",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Pune University pasun Koregaon Park paryant, shambhar rupayat, bus nako",
+   "expected": {
+    "origin": "Savitribai Phule Pune University",
+    "destination": "Koregaon Park",
+    "budget": 100.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_015",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala Magarpatta varun Fergusson College la jayche aahe 10:30 vajta",
+   "expected": {
+    "origin": "Magarpatta City",
+    "destination": "Fergusson College",
+    "budget": null,
+    "deadline": "10:30",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_016",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "college la jayche aahe, Rs 30 madhye",
+   "expected": {
+    "origin": "current_location",
+    "destination": "COEP Technological University",
+    "budget": 30.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_017",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Pimpri te Koregaon Park swasta route sanga",
+   "expected": {
+    "origin": "Pimpri Chinchwad",
+    "destination": "Koregaon Park",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_018",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala Kasba Ganpati la 9:15 paryant pohochaycha aahe",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Kasba Ganpati Temple",
+    "budget": null,
+    "deadline": "09:15",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_019",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Kothrud javal jayche aahe",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Kothrud",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_020",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala kuthetari jayche aahe 9:00 paryant",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": "09:00",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "mr_latin_021",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Hadapsar pasun Koregaon Park paryant, donshe rupayat, bus nako",
+   "expected": {
+    "origin": "Hadapsar",
+    "destination": "Koregaon Park",
+    "budget": 200.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_022",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala Shivajinagar Station varun Kasba Ganpati la jayche aahe 8:00 vajta",
+   "expected": {
+    "origin": "Shivajinagar Railway Station",
+    "destination": "Kasba Ganpati Temple",
+    "budget": null,
+    "deadline": "08:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_023",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Hinjewadi Phase 1 la jayche aahe, 300 rupayat",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Hinjewadi Phase 1",
+    "budget": 300.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_024",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Pune Airport te Magarpatta swasta route sanga",
+   "expected": {
+    "origin": "Pune Airport",
+    "destination": "Magarpatta City",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_025",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala Sassoon Hospital la 8 vajeparyant pohochaycha aahe",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Sassoon General Hospital",
+    "budget": null,
+    "deadline": "08:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_026",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Shivajinagar Station javal jayche aahe",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Shivajinagar Railway Station",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_027",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala kuthetari jayche aahe 9:30 vajta",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": "09:30",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "mr_latin_028",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Shivajinagar Station pasun Pimpri paryant, shambhar rupayat, bus nako",
+   "expected": {
+    "origin": "Shivajinagar Railway Station",
+    "destination": "Pimpri Chinchwad",
+    "budget": 100.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_029",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala Pune Airport varun Pune Station la jayche aahe 9:15 vajta",
+   "expected": {
+    "origin": "Pune Airport",
+    "destination": "Pune Railway Station",
+    "budget": null,
+    "deadline": "09:15",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_030",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Pune Airport la jayche aahe, 500 rupayat",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Pune Airport",
+    "budget": 500.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_031",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Pune University te Pune Station swasta route sanga",
+   "expected": {
+    "origin": "Savitribai Phule Pune University",
+    "destination": "Pune Railway Station",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_032",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala Hadapsar la 8:15 paryant pohochaycha aahe",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Hadapsar",
+    "budget": null,
+    "deadline": "08:15",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_033",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "college javal jayche aahe",
+   "expected": {
+    "origin": "current_location",
+    "destination": "COEP Technological University",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_034",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala kuthetari jayche aahe 9:00 vajta",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": "09:00",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "mr_latin_035",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Hinjewadi Phase 1 pasun Baner paryant, 60 rupayat, bus nako",
+   "expected": {
+    "origin": "Hinjewadi Phase 1",
+    "destination": "Baner",
+    "budget": 60.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_036",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala Sarasbaug varun Koregaon Park la jayche aahe 8:30 vajta",
+   "expected": {
+    "origin": "Sarasbaug",
+    "destination": "Koregaon Park",
+    "budget": null,
+    "deadline": "08:30",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_037",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Pune University la jayche aahe, 40 rupayat",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Savitribai Phule Pune University",
+    "budget": 40.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_038",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Viman Nagar te Deccan swasta route sanga",
+   "expected": {
+    "origin": "Viman Nagar",
+    "destination": "Deccan Gymkhana",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_039",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala Kothrud la 11:00 paryant pohochaycha aahe",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Kothrud",
+    "budget": null,
+    "deadline": "11:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_040",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Phoenix Mall javal jayche aahe",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Phoenix Marketcity",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_041",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala kuthetari jayche aahe 9:00 vajta",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": "09:00",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "mr_latin_042",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Swargate pasun Fergusson College paryant, 300 rupayat, bus nako",
+   "expected": {
+    "origin": "Swargate Bus Stand",
+    "destination": "Fergusson College",
+    "budget": 300.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_043",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala Pune Airport varun Kothrud la jayche aahe 11:00 paryant",
+   "expected": {
+    "origin": "Pune Airport",
+    "destination": "Kothrud",
+    "budget": null,
+    "deadline": "11:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_044",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Pimpri la jayche aahe, Rs 250 madhye",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Pimpri Chinchwad",
+    "budget": 250.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_045",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Ruby Hall te Hadapsar swasta route sanga",
+   "expected": {
+    "origin": "Ruby Hall Clinic",
+    "destination": "Hadapsar",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_046",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala Wakad la 8 vajeparyant pohochaycha aahe",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Wakad",
+    "budget": null,
+    "deadline": "08:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_047",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Wakad javal jayche aahe",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Wakad",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_048",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala kuthetari jayche aahe 11:00 paryant",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": "11:00",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "mr_latin_049",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Sarasbaug pasun Swargate paryant, Rs 80 madhye, bus nako",
+   "expected": {
+    "origin": "Sarasbaug",
+    "destination": "Swargate Bus Stand",
+    "budget": 80.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_050",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala Pimpri varun Phoenix Mall la jayche aahe 9:00 paryant",
+   "expected": {
+    "origin": "Pimpri Chinchwad",
+    "destination": "Phoenix Marketcity",
+    "budget": null,
+    "deadline": "09:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_051",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Kasba Ganpati la jayche aahe, Rs 120 madhye",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Kasba Ganpati Temple",
+    "budget": 120.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_052",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Pimpri te Sarasbaug swasta route sanga",
+   "expected": {
+    "origin": "Pimpri Chinchwad",
+    "destination": "Sarasbaug",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_053",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala Hadapsar la 8:45 vajta pohochaycha aahe",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Hadapsar",
+    "budget": null,
+    "deadline": "08:45",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_054",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Magarpatta javal jayche aahe",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Magarpatta City",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_055",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala kuthetari jayche aahe 10:30 paryant",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": "10:30",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "mr_latin_056",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Shivajinagar Station pasun college paryant, Rs 120 madhye, bus nako",
+   "expected": {
+    "origin": "Shivajinagar Railway Station",
+    "destination": "COEP Technological University",
+    "budget": 120.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_057",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala Viman Nagar varun Shivajinagar Station la jayche aahe saade aath paryant",
+   "expected": {
+    "origin": "Viman Nagar",
+    "destination": "Shivajinagar Railway Station",
+    "budget": null,
+    "deadline": "08:30",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_058",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Koregaon Park la jayche aahe, shambhar rupayat",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Koregaon Park",
+    "budget": 100.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_059",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Civil Court metro te Sassoon Hospital swasta route sanga",
+   "expected": {
+    "origin": "Civil Court Metro Station",
+    "destination": "Sassoon General Hospital",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_060",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala college la 6 vajeparyant pohochaycha aahe",
+   "expected": {
+    "origin": "current_location",
+    "destination": "COEP Technological University",
+    "budget": null,
+    "deadline": "18:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_061",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Magarpatta javal jayche aahe",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Magarpatta City",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_062",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala kuthetari jayche aahe 11:00 paryant",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": "11:00",
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "mr_latin_063",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Hinjewadi Phase 3 pasun Pune University paryant, Rs 200 madhye, bus nako",
+   "expected": {
+    "origin": "Hinjewadi Phase 3",
+    "destination": "Savitribai Phule Pune University",
+    "budget": 200.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "mr_latin_064",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala Wakad varun Hinjewadi Phase 3 la jayche aahe 6:00 vajta",
+   "expected": {
+    "origin": "Wakad",
+    "destination": "Hinjewadi Phase 3",
+    "budget": null,
+    "deadline": "18:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hand_001",
+   "group": "en",
+   "language": "en",
+   "text": "I have Rs 100, need to reach college by 9 AM, and don't want to walk much",
+   "expected": {
+    "origin": "current_location",
+    "destination": "COEP Technological University",
+    "budget": 100.0,
+    "deadline": "09:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hand_002",
+   "group": "en",
+   "language": "en",
+   "text": "Interview at Magarpatta at 10:30, starting from Wakad, can spend up to 300",
+   "expected": {
+    "origin": "Wakad",
+    "destination": "Magarpatta City",
+    "budget": 300.0,
+    "deadline": "10:30",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hand_003",
+   "group": "en",
+   "language": "en",
+   "text": "my train leaves Pune Station at 8:45, I'm in Kothrud",
+   "expected": {
+    "origin": "Kothrud",
+    "destination": "Pune Railway Station",
+    "budget": null,
+    "deadline": "08:45",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hand_004",
+   "group": "en",
+   "language": "en",
+   "text": "safest way to Koregaon Park tonight, money is not an issue",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Koregaon Park",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hand_005",
+   "group": "en",
+   "language": "en",
+   "text": "drop me near Dagdusheth by quarter past ten",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Shreemant Dagdusheth Halwai Ganpati Temple",
+    "budget": null,
+    "deadline": "10:15",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hand_006",
+   "group": "en",
+   "language": "en",
+   "text": "what's the weather like?",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "hand_007",
+   "group": "en",
+   "language": "en",
+   "text": "Hinjewadi Ph 3 to Shivajinagar station, under Rs.80 please",
+   "expected": {
+    "origin": "Hinjewadi Phase 3",
+    "destination": "Shivajinagar Railway Station",
+    "budget": 80.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hand_008",
+   "group": "hi",
+   "language": "hi",
+   "text": "मुझे सुबह नौ बजे तक पुणे विश्वविद्यालय पहुँचना है, सौ रुपये से ज़्यादा नहीं",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Savitribai Phule Pune University",
+    "budget": 100.0,
+    "deadline": "09:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hand_009",
+   "group": "hi",
+   "language": "hi",
+   "text": "स्वारगेट से हडपसर, डेढ़ सौ रुपये में, भीड़ नहीं चाहिए",
+   "expected": {
+    "origin": "Swargate Bus Stand",
+    "destination": "Hadapsar",
+    "budget": 150.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hand_010",
+   "group": "hi",
+   "language": "hi",
+   "text": "कॉलेज जाना है साढ़े आठ बजे तक",
+   "expected": {
+    "origin": "current_location",
+    "destination": "COEP Technological University",
+    "budget": null,
+    "deadline": "08:30",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hand_011",
+   "group": "hi",
+   "language": "hi",
+   "text": "रात को सुरक्षित रास्ता चाहिए, पुणे स्टेशन से कोरेगांव पार्क, पैसे की चिंता नहीं",
+   "expected": {
+    "origin": "Pune Railway Station",
+    "destination": "Koregaon Park",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hand_012",
+   "group": "hi",
+   "language": "hi",
+   "text": "दगडूशेठ के पास जाना है, ₹६० तक",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Shreemant Dagdusheth Halwai Ganpati Temple",
+    "budget": 60.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hand_013",
+   "group": "hi",
+   "language": "hi",
+   "text": "कितना समय लगेगा?",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "hand_014",
+   "group": "mr",
+   "language": "mr",
+   "text": "मला शंभर रुपयांत नऊ वाजेपर्यंत कॉलेजला पोहोचायचे आहे, जास्त चालायचे नाही",
+   "expected": {
+    "origin": "current_location",
+    "destination": "COEP Technological University",
+    "budget": 100.0,
+    "deadline": "09:00",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hand_015",
+   "group": "mr",
+   "language": "mr",
+   "text": "स्वारगेटहून शनिवार वाड्याला जायचे आहे",
+   "expected": {
+    "origin": "Swargate Bus Stand",
+    "destination": "Shaniwar Wada",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hand_016",
+   "group": "mr",
+   "language": "mr",
+   "text": "मला दगडूशेठजवळ जायचे आहे, दोनशे रुपयांत, बस नको",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Shreemant Dagdusheth Halwai Ganpati Temple",
+    "budget": 200.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hand_017",
+   "group": "mr",
+   "language": "mr",
+   "text": "पावणे दहाच्या आधी पुणे विमानतळावर पोहोचायचे आहे",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Pune Airport",
+    "budget": null,
+    "deadline": "09:45",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hand_018",
+   "group": "mr",
+   "language": "mr",
+   "text": "हिंजवडी फेज ३ हून बाणेरला, १२० रुपयांपर्यंत",
+   "expected": {
+    "origin": "Hinjewadi Phase 3",
+    "destination": "Baner",
+    "budget": 120.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hand_019",
+   "group": "mr",
+   "language": "mr",
+   "text": "तुम्ही कोण आहात?",
+   "expected": {
+    "origin": "current_location",
+    "destination": null,
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": true
+   }
+  },
+  {
+   "id": "hand_020",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "yaar 9:30 tak Phoenix mall pahunchna hai, Viman Nagar se, 100 rs max",
+   "expected": {
+    "origin": "Viman Nagar",
+    "destination": "Phoenix Marketcity",
+    "budget": 100.0,
+    "deadline": "09:30",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hand_021",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "college jaana hai sava nau tak, sasta wala",
+   "expected": {
+    "origin": "current_location",
+    "destination": "COEP Technological University",
+    "budget": null,
+    "deadline": "09:15",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hand_022",
+   "group": "hinglish",
+   "language": "hi",
+   "text": "Laxmi Road se Ruby Hall, do sau rupaye tak",
+   "expected": {
+    "origin": "Laxmi Road",
+    "destination": "Ruby Hall Clinic",
+    "budget": 200.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hand_023",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "mala college la saade nau paryant pohochaycha aahe, shambhar rupayat",
+   "expected": {
+    "origin": "current_location",
+    "destination": "COEP Technological University",
+    "budget": 100.0,
+    "deadline": "09:30",
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hand_024",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Swargate varun Deccan la jayche aahe, lavkar",
+   "expected": {
+    "origin": "Swargate Bus Stand",
+    "destination": "Deccan Gymkhana",
+    "budget": null,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  },
+  {
+   "id": "hand_025",
+   "group": "mr_latin",
+   "language": "mr",
+   "text": "Kasba Ganpati javal sodha, donshe rupayat",
+   "expected": {
+    "origin": "current_location",
+    "destination": "Kasba Ganpati Temple",
+    "budget": 200.0,
+    "deadline": null,
+    "needs_clarification": false
+   }
+  }
+ ]
+}

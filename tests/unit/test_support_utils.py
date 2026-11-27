@@ -187,6 +187,20 @@ def test_media_purge_after_24h(media_dir: Path) -> None:
     assert not (media_dir / "voice" / "u_old").exists()
 
 
+def test_tts_files_are_signed_purged_and_deleted_with_the_user(media_dir: Path) -> None:
+    rel = media.save_tts("u_abc123", b"RIFFtts")
+    assert rel.startswith("tts/u_abc123/") and rel.endswith(".wav") and media.resolve(rel) is not None
+    voice = media.save_voice("u_abc123", "wav", b"RIFFv")
+    assert media.delete_user_media("u_abc123") == 2  # Delete my data removes voice and TTS files
+    assert media.resolve(rel) is None and media.resolve(voice) is None
+    old = media.save_tts("u_old", b"RIFF")
+    two_days = time.time() - 2 * 86400
+    os.utime(media_dir / old, (two_days, two_days))
+    assert media.purge_voice_media() == 1 and media.resolve(old) is None
+    with pytest.raises(ValueError):
+        media.save_voice("u_x", "wav", b"x", "../etc")
+
+
 def test_save_voice_rejects_bad_user_id(media_dir: Path) -> None:
     with pytest.raises(ValueError):
         media.save_voice("../u_x", "wav", b"x")

@@ -106,6 +106,7 @@ class FinalResponse(Contract):
     latency_ms: int = Field(ge=0)
     clarification_question: str | None = None
     latest_safe_departure: ISTDatetime | None = None
+    transcript: str | None = None  # (+) voice input: what ASR heard, for the app's echo (Frontend §9)
 
     @model_validator(mode="after")
     def _clarify_has_question(self) -> FinalResponse:

@@ -41,3 +41,17 @@ def client() -> Iterator[TestClient]:
 
     with TestClient(create_app()) as c:
         yield c
+
+
+@pytest.fixture(autouse=True)
+def _no_live_llm(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
+    """Tests never call a real LLM, whatever .env says (LANG_EVAL_LIVE=1 opts the language eval in)."""
+    import os
+
+    from app.clients import llm_client
+    from app.core.config import get_settings
+
+    if os.environ.get("LANG_EVAL_LIVE") != "1":
+        monkeypatch.setattr(get_settings(), "LLM_PROVIDER", "none")
+    monkeypatch.setattr(llm_client, "_client", None)
+    yield

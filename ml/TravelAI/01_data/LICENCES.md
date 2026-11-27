@@ -28,7 +28,7 @@ the data may be stored and whether it may be used for training. Download scripts
 | D12 | Safety signals (OSM) | OpenStreetMap (D3 extract) | ODbL 1.0 | yes | yes | 2026-11-27 | `d12_safety.py`; lamps, police, hospitals, 24/7 shops, lit ways, footways |
 | D13 | Crime / incident statistics | | | | | | |
 | D14 | Accessibility tags (OSM kerb, wheelchair) | OpenStreetMap (D3 extract) | ODbL 1.0 | yes | yes | 2026-11-27 | part of osm_features |
-| D15 | Language data (AI4Bharat, Common Voice) | | | | | | |
+| D15 | Language evaluation set: 345 travel queries (en, hi, mr, Hinglish, Marathi-English) | Own work (`scripts/build_language_eval.py` -> `tests/fixtures/language_eval.json`) | Own data | yes | yes | 2026-11-27 | written from hand-written patterns x the D5 manual gazetteer + hand-written queries; not training data. AI4Bharat / Common Voice downloads still to do |
 | D16 | App usage logs (own app) | — | Own data, anonymised | yes | yes | | |
 
 ## Runtime APIs (called while planning; not datasets)
@@ -38,3 +38,18 @@ the data may be stored and whether it may be used for training. Download scripts
 | Open-Meteo forecast | weather input of the crowd, delay, eta and lastmile models | https://api.open-meteo.com/v1/forecast | CC BY 4.0, attribution "Weather data by Open-Meteo.com"; free API for non-commercial use only (commercial: paid API key) | Redis 1 h per city and hour | Phase 7 |
 | TomTom Routing (optional, `TRAFFIC_PROVIDER=tomtom`) | api_eta_min for auto / cab legs | https://api.tomtom.com/routing/1/calculateRoute | TomTom developer terms; check the caching / storage clause of the plan before enabling | Redis 15 min per corridor and slot | Phase 7, off until a key is set |
 | HERE Routing v8 (optional, `TRAFFIC_PROVIDER=here`) | same as TomTom | https://router.hereapi.com/v8/routes | HERE developer terms; check the caching clause of the plan before enabling | Redis 15 min per corridor and slot | Phase 7, off until a key is set |
+
+## Pre-trained models (language service, Phase 9; downloaded at run time, not in Git)
+
+| Model | Used for | Source | Licence | Notes |
+|-------|----------|--------|---------|-------|
+| Whisper "small" via faster-whisper (CTranslate2 weights `Systran/faster-whisper-small`) | ASR en / hi / mr | https://github.com/SYSTRAN/faster-whisper | MIT (code and weights) | CPU int8 by default |
+| IndicTrans2 distilled 200M (`ai4bharat/indictrans2-en-indic-dist-200M`, `-indic-en-dist-200M`) + IndicTransToolkit | translation for an English-only parser | https://github.com/AI4Bharat/IndicTrans2 | MIT | gated on Hugging Face: accept the terms, set HF_TOKEN |
+| Indic Parler-TTS (`ai4bharat/indic-parler-tts`) + parler-tts | spoken explanations hi / mr / en | https://huggingface.co/ai4bharat/indic-parler-tts | Apache-2.0 | gated on Hugging Face; ~3.8 GB; GPU recommended |
+| espeak-ng | TTS fallback | https://github.com/espeak-ng/espeak-ng | GPL-3.0 (run as a separate program, not linked) | Debian package in the lang-service image |
+
+## LLM API (optional, `LLM_PROVIDER`)
+
+| API | Used for | Terms | Data sent |
+|-----|----------|-------|-----------|
+| Anthropic Messages API (`anthropic`) or an OpenAI-compatible endpoint | parsing the request text; wording the explanation from the facts list | the provider's commercial terms / usage policy | the user's request text, language, time and (for answers) the partial parse; the explanation facts. No user id, no phone, no coordinates |
