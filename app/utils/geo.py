@@ -1,12 +1,15 @@
-"""Distance and coordinate helpers (pure Python, no GIS dependency).
+"""Distance and coordinate helpers (pure Python, no GIS dependency) and PostGIS helpers.
 
 haversine_m is accurate to well under 1% at city scale. GridIndex answers "what is near this point" over a few
 thousand points (stops, POIs, auto stands) without PostGIS, for loaders and in-memory lookups; the API uses
-PostGIS (ST_DWithin / KNN) once data is in the database.
+PostGIS (ST_DWithin / KNN) once data is in the database: ewkt_point / ewkt_linestring build the geometry
+literals those queries take (app/data/reference.py), always SRID 4326 with lon before lat.
+Polylines: Google encoded polyline format (OTP legGeometry), precision 5.
 """
 
 from __future__ import annotations
 
+import itertools
 import math
 from collections import defaultdict
 from collections.abc import Iterable
@@ -132,3 +135,38 @@ def thin_polyline(
             kept.append(p)
     kept.append(points[-1])
     return kept
+
+
+def encode_polyline(points: Iterable[tuple[float, float]], precision: int = 5) -> str:
+    """[(lat, lon), ...] -> Google encoded polyline (inverse of decode_polyline)."""
+    factor = 10**precision
+    out: list[str] = []
+    prev_lat = prev_lon = 0
+    for lat, lon in points:
+        ilat, ilon = round(lat * factor), round(lon * factor)
+        for delta in (ilat - prev_lat, ilon - prev_lon):
+            value = ~(delta << 1) if delta < 0 else delta << 1
+            while value >= 0x20:
+                out.append(chr((0x20 | (value & 0x1F)) + 63))
+                value >>= 5
+            out.append(chr(value + 63))
+        prev_lat, prev_lon = ilat, ilon
+    return "".join(out)
+
+
+def polyline_length_m(points: list[tuple[float, float]]) -> float:
+    return sum(haversine_m(*a, *b) for a, b in itertools.pairwise(points))
+
+
+# ---------------------------------------------------------------- PostGIS helpers
+def ewkt_point(lat: float, lon: float) -> str:
+    """EWKT for ST_GeomFromEWKT: SRID=4326;POINT(lon lat)."""
+    return f"SRID=4326;POINT({lon:.6f} {lat:.6f})"
+
+
+def ewkt_linestring(points: list[tuple[float, float]]) -> str:
+    """EWKT linestring; a single point is repeated so PostGIS accepts it."""
+    if not points:
+        raise ValueError("linestring needs at least one point")
+    pts = points if len(points) > 1 else [points[0], points[0]]
+    return "SRID=4326;LINESTRING(" + ", ".join(f"{lon:.6f} {lat:.6f}" for lat, lon in pts) + ")"

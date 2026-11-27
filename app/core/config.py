@@ -38,6 +38,7 @@ class Settings(BaseSettings):
     OTP_TIMEOUT_MS: int = 400  # route planner budget (Backend Guide §12); mode-set queries run in parallel
     OTP_NUM_ITINERARIES: int = 5
     OTP_WARMUP: bool = True  # one background warm-up query set at API startup
+    REFERENCE_WARMUP: bool = True  # open the first DB connection + load holidays at API startup
     REDIS_URL: str = "redis://localhost:6380/0"
     DATABASE_URL: str = "postgresql+psycopg://travel:travel@localhost:5433/travel"
 
@@ -86,6 +87,21 @@ class Settings(BaseSettings):
 
     # Health probes (GET /health, voice_enabled in /v1/config)
     HEALTH_TIMEOUT_MS: int = 500
+
+    # Weather (Open-Meteo forecast, CC BY 4.0; free tier non-commercial, WEATHER_API_KEY for the paid host).
+    # Cached weather:{city}:{hour} 1 h; any failure gives the dry 27 °C default (Backend Guide §12).
+    WEATHER_ENABLED: bool = True
+    WEATHER_URL: str = "https://api.open-meteo.com/v1/forecast"
+    WEATHER_TIMEOUT_MS: int = 300
+
+    # Traffic ETA for road legs (api_eta_min). none / missing key = distance x hour-speed table and the
+    # traffic_unavailable warning. Cached per corridor and 15-minute slot.
+    TRAFFIC_PROVIDER: Literal["tomtom", "here", "none"] = "tomtom"
+    TRAFFIC_TIMEOUT_MS: int = 300
+
+    # Last-mile agent: an auto variant is added when a first/last walk exceeds the user's max_walk_m, or
+    # this many metres when the user set no limit (low walking as a soft wish only raises the walk weight).
+    AUTO_VARIANT_WALK_M: float = 1000.0
 
     # Decision parameters
     DEFAULT_SLACK_MIN: int = 15

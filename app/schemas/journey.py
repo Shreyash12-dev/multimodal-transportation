@@ -69,6 +69,10 @@ class Leg(Contract):
     # (+) first transit leg of the best options: the next departures at the boarding stop on the same route,
     # ascending, the leg's own trip first (Agent 6 compares them). Doc 2 Agent 3 rule "next 3 departures".
     alternatives: list[LegDeparture] | None = None
+    # O3 display + scoring: thinned path of walk / auto / cab legs (safety of the segment, accessibility)
+    polyline: list[LatLon] | None = None
+    # (+) Agent 4: step_free / footpath_quality of this leg (walk legs: OSM tags; metro: stations step-free)
+    accessibility: Accessibility | None = None
 
     @model_validator(mode="after")
     def _consistent(self) -> Leg:
@@ -91,6 +95,7 @@ class MileSegment(Contract):
     duration_min: NonNegFloat
     cost_inr: NonNegFloat
     wait_p50_min: NonNegFloat = 0
+    wait_p90_min: NonNegFloat | None = None  # (+) lastmile model p90, used for time_min_p90
     availability_prob: Probability | None = None
     accessibility: Accessibility | None = None
     is_estimate: bool | None = None
@@ -106,6 +111,8 @@ class Journey(Contract):
     first_mile: MileSegment | None = None
     last_mile: MileSegment | None = None
     variants: list[str] | None = None
+    # (+) Agent 4: an auto variant points at the journey it was made from (both stay in the list)
+    variant_of: JourneyId | None = None
     # O3 display: one polyline for the whole journey
     polyline: list[LatLon] | None = None
 

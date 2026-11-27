@@ -5,6 +5,8 @@
     journeys:{request_id}                   2 h     geocode:{normalised_query}  24 h
     rate:{user_id}:{minute}                 rate-limit counter for that minute
     (+) otp:{phone_hash}                    5 min   hashed OTP; otp_fail:/otp_send: are its attempt counters
+    (+) traffic:{from}:{to}:{slot}          15 min  traffic ETA per corridor (3-decimal ends) and 15-min slot
+    (+) live:{trip_id}                      {"delay_min": x}, written by GTFS-Realtime pollers (later)
 
 Graceful degradation: Redis is a cache, never a dependency. Any Redis error is logged and the call behaves
 as a cache miss (get -> None, set -> False, rate counter -> 0). After an error Redis is skipped for a short
@@ -41,6 +43,7 @@ TTL: Final[dict[str, int]] = {
     "rate": 60,
 }
 OTP_SEND_WINDOW_S: Final = 15 * 60  # (+) otp_send:{phone_hash} counter window
+TRAFFIC_TTL_S: Final = 15 * 60  # (+) traffic:{corridor}:{slot}
 COOLDOWN_S: Final = 5.0
 SOCKET_TIMEOUT_S: Final = 0.2
 
@@ -99,6 +102,18 @@ def otp_send_key(phone_hash: str) -> str:
     return f"otp_send:{phone_hash}"
 
 
+def live_key(trip_id: str) -> str:
+    return f"live:{trip_id}"
+
+
+def traffic_key(from_lat: float, from_lon: float, to_lat: float, to_lon: float, slot: datetime) -> str:
+    """Corridor = both ends rounded to 3 decimals (~100 m); slot = start of the 15-minute window (IST)."""
+    return (
+        f"traffic:{from_lat:.3f},{from_lon:.3f}:{to_lat:.3f},{to_lon:.3f}:"
+        f"{slot.astimezone(IST).strftime('%Y-%m-%dT%H:%M')}"
+    )
+
+
 def current_minute(now: float | None = None) -> int:
     return int((time.time() if now is None else now) // 60)
 
@@ -142,6 +157,35 @@ class Cache:
             await self._client.set(key, orjson.dumps(value), ex=ttl_s)
         except (RedisError, OSError) as exc:
             self._failed("set", key, exc)
+            return False
+        return True
+
+    async def get_many(self, keys: list[str]) -> list[Any | None]:
+        """MGET: one round trip for many keys; all None when Redis is unavailable."""
+        if not keys:
+            return []
+        if not self.available:
+            return [None] * len(keys)
+        try:
+            raws = await self._client.mget(keys)
+        except (RedisError, OSError) as exc:
+            self._failed("mget", keys[0], exc)
+            return [None] * len(keys)
+        return [None if raw is None else orjson.loads(raw) for raw in raws]
+
+    async def set_many(self, values: dict[str, Any], ttl_s: int) -> bool:
+        """SET with the same TTL for many keys in one pipeline."""
+        if not values:
+            return True
+        if not self.available:
+            return False
+        try:
+            async with self._client.pipeline(transaction=False) as pipe:
+                for key, value in values.items():
+                    pipe.set(key, orjson.dumps(value), ex=ttl_s)
+                await pipe.execute()
+        except (RedisError, OSError) as exc:
+            self._failed("mset", next(iter(values)), exc)
             return False
         return True
 

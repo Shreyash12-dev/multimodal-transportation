@@ -200,6 +200,19 @@
           "default": null,
           "title": "Variants"
         },
+        "variant_of": {
+          "anyOf": [
+            {
+              "pattern": "^j_[A-Za-z0-9_]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Variant Of"
+        },
         "polyline": {
           "anyOf": [
             {
@@ -391,6 +404,32 @@
           ],
           "default": null,
           "title": "Alternatives"
+        },
+        "polyline": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/LatLon"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Polyline"
+        },
+        "accessibility": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Accessibility"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
@@ -650,6 +689,19 @@
           "minimum": 0,
           "title": "Wait P50 Min",
           "type": "number"
+        },
+        "wait_p90_min": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wait P90 Min"
         },
         "availability_prob": {
           "anyOf": [

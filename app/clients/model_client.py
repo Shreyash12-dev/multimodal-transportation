@@ -208,3 +208,21 @@ class ModelClient:
         await self.drain()
         if self._owns_http and self.http is not None:
             await self.http.aclose()
+
+
+_client: ModelClient | None = None
+
+
+def get_model_client() -> ModelClient:
+    """Process-wide ModelClient (one keep-alive HTTP client for ml-serving)."""
+    global _client
+    if _client is None:
+        _client = ModelClient()
+    return _client
+
+
+async def close_model_client() -> None:
+    global _client
+    if _client is not None:
+        await _client.aclose()
+        _client = None

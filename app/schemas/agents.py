@@ -50,6 +50,17 @@ class LastMileInput(Contract):
     candidates: list[Journey]
     time: ISTDatetime
     preferences: Weights
+    # (+) constraints.max_walk_m: a first/last walk beyond it gets an auto variant (else AUTO_VARIANT_WALK_M)
+    max_walk_m: float | None = Field(default=None, ge=0)
+    # (+) constraints.modes_allowed: auto variants only when auto is allowed (None = allowed)
+    modes_allowed: list[Mode] | None = None
+
+
+class LastMileOutput(Contract):
+    """(+) Agent 4 output: every candidate enriched (first_mile, last_mile, variants), auto variants added."""
+
+    journeys: list[Journey]
+    warnings: list[str] = Field(default_factory=list)
 
 
 class LastMileEnrichment(Contract):
@@ -66,6 +77,15 @@ class ScoringInput(Contract):
     journeys: list[Journey]
     constraints: Constraints
     now: ISTDatetime
+    night_mode: bool | None = None  # (+) ui_overrides.night_mode; None = automatic (after sunset)
+
+
+class ScoringOutput(Contract):
+    """(+) Agent 5 output: one ScoredJourney per input journey (never dropped), warnings, night mode."""
+
+    scored: list[ScoredJourney]
+    warnings: list[str] = Field(default_factory=list)
+    night_mode: bool = False
 
 
 # Agent 6

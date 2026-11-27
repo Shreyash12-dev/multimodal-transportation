@@ -30,3 +30,11 @@ the data may be stored and whether it may be used for training. Download scripts
 | D14 | Accessibility tags (OSM kerb, wheelchair) | OpenStreetMap (D3 extract) | ODbL 1.0 | yes | yes | 2026-11-27 | part of osm_features |
 | D15 | Language data (AI4Bharat, Common Voice) | | | | | | |
 | D16 | App usage logs (own app) | — | Own data, anonymised | yes | yes | | |
+
+## Runtime APIs (called while planning; not datasets)
+
+| API | Used for | URL | Licence / terms | Caching | Since |
+|-----|----------|-----|-----------------|---------|-------|
+| Open-Meteo forecast | weather input of the crowd, delay, eta and lastmile models | https://api.open-meteo.com/v1/forecast | CC BY 4.0, attribution "Weather data by Open-Meteo.com"; free API for non-commercial use only (commercial: paid API key) | Redis 1 h per city and hour | Phase 7 |
+| TomTom Routing (optional, `TRAFFIC_PROVIDER=tomtom`) | api_eta_min for auto / cab legs | https://api.tomtom.com/routing/1/calculateRoute | TomTom developer terms; check the caching / storage clause of the plan before enabling | Redis 15 min per corridor and slot | Phase 7, off until a key is set |
+| HERE Routing v8 (optional, `TRAFFIC_PROVIDER=here`) | same as TomTom | https://router.hereapi.com/v8/routes | HERE developer terms; check the caching clause of the plan before enabling | Redis 15 min per corridor and slot | Phase 7, off until a key is set |

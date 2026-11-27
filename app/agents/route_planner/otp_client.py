@@ -6,7 +6,8 @@ PMPML:125_0750_01 -> PUN:125_0750_01.
 Modes: WALK -> walk, BUS/COACH/TROLLEYBUS -> bus, SUBWAY/TRAM/MONORAIL/FUNICULAR -> metro, RAIL -> train,
 CAR -> auto (inside an auto + metro combination) or the direct auto / cab journeys built by the agent.
 Display fields (O3): stop_name/lat/lon on stop endpoints, route_short_name on transit legs, one thinned
-polyline per journey; stop_sequence / stops_total from the trip's stop times; intermediate stops on transit
+polyline per journey and one per walk / auto / cab leg (segment safety and accessibility in Agents 4-5);
+stop_sequence / stops_total from the trip's stop times; intermediate stops on transit
 legs.
 """
 
@@ -47,6 +48,8 @@ MODE_MAP: Final[dict[str, str]] = {
 }
 POLYLINE_SPACING_M: Final = 30.0
 MAX_POLYLINE_POINTS: Final = 400
+MAX_LEG_POLYLINE_POINTS: Final = 100
+STREET_MODES: Final = frozenset({"walk", "auto", "cab"})
 
 
 class UnsupportedItinerary(ValueError):
@@ -146,6 +149,8 @@ def convert_leg(
         data["stop_sequence"], data["stops_total"] = seq, total
         inter = [endpoint(p, city) for p in raw.get("intermediatePlaces") or [] if p.get("stop")]
         data["intermediate_stops"] = inter or None
+    if mode in STREET_MODES:
+        data["polyline"] = thinned([leg_points(raw)], MAX_LEG_POLYLINE_POINTS)
     return Leg.model_validate(data)
 
 
@@ -156,19 +161,23 @@ def leg_points(raw: dict[str, Any]) -> list[tuple[float, float]]:
     return [(raw["from"]["lat"], raw["from"]["lon"]), (raw["to"]["lat"], raw["to"]["lon"])]
 
 
-def journey_polyline(raw_legs: Iterable[dict[str, Any]]) -> list[LatLon]:
+def thinned(segments: Iterable[list[tuple[float, float]]], max_points: int) -> list[LatLon]:
+    """Join segments (dropping repeated joints), thin to POLYLINE_SPACING_M, widen until max_points fit."""
     pts: list[tuple[float, float]] = []
-    for raw in raw_legs:
-        seg = leg_points(raw)
+    for seg in segments:
         if pts and seg and haversine_m(*pts[-1], *seg[0]) < 1:
             seg = seg[1:]
         pts.extend(seg)
     spacing = POLYLINE_SPACING_M
     thin = thin_polyline(pts, spacing)
-    while len(thin) > MAX_POLYLINE_POINTS:
+    while len(thin) > max_points:
         spacing *= 2
         thin = thin_polyline(pts, spacing)
     return [LatLon(lat=round(a, 5), lon=round(b, 5)) for a, b in thin]
+
+
+def journey_polyline(raw_legs: Iterable[dict[str, Any]]) -> list[LatLon]:
+    return thinned((leg_points(raw) for raw in raw_legs), MAX_POLYLINE_POINTS)
 
 
 def _drop_empty_walks(raw_legs: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -237,7 +246,11 @@ def direct_road_journey(
     city = city_for_point(*origin)
     journey = build_journey([raw], city, mode_overrides={0: mode}, journey_id=journey_id)
     if len(itinerary["legs"]) > 1:
-        journey = journey.model_copy(update={"polyline": journey_polyline(itinerary["legs"])})
+        line = journey_polyline(itinerary["legs"])
+        leg = journey.legs[0].model_copy(
+            update={"polyline": thinned([[(p.lat, p.lon) for p in line]], MAX_LEG_POLYLINE_POINTS)}
+        )
+        journey = journey.model_copy(update={"polyline": line, "legs": [leg]})
     return journey
 
 

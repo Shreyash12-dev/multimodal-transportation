@@ -18,28 +18,35 @@ from app.api import (
     routes_user,
     routes_voice,
 )
+from app.clients.model_client import close_model_client
 from app.clients.routing_client import close_routing_client, get_routing_client
 from app.core.config import get_settings
 from app.core.errors import install_error_handlers
 from app.core.logging import request_id_var, setup_logging
+from app.data.reference import get_reference_data
 
 REQUEST_ID_HEADER = "X-Request-ID"
 
 
 @contextlib.asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
-    """Startup: warm OTP in the background (Backend Guide §12). Shutdown: close the keep-alive client."""
-    warm: asyncio.Task[bool] | None = None
+    """Startup: warm OTP and the reference-data DB connection in the background (Backend Guide §12).
+    Shutdown: close the keep-alive clients."""
+    warm: list[asyncio.Task[bool]] = []
     if get_settings().OTP_WARMUP:
-        warm = asyncio.create_task(get_routing_client().warm_up())
+        warm.append(asyncio.create_task(get_routing_client().warm_up()))
+    if get_settings().REFERENCE_WARMUP:
+        warm.append(asyncio.create_task(get_reference_data().warm_up()))
     try:
         yield
     finally:
-        if warm is not None and not warm.done():
-            warm.cancel()
-            with contextlib.suppress(asyncio.CancelledError):
-                await warm
+        for task in warm:
+            if not task.done():
+                task.cancel()
+                with contextlib.suppress(asyncio.CancelledError):
+                    await task
         await close_routing_client()
+        await close_model_client()
 
 
 def create_app() -> FastAPI:

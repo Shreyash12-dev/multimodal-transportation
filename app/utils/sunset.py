@@ -68,3 +68,14 @@ def is_night(city: str, when: datetime) -> bool:
     local = when.astimezone(IST)
     rise, sett = city_sun_times(city, local.date())
     return local < rise or local >= sett
+
+
+def sunset(city: str, day: date) -> datetime:
+    """Sunset in IST for a city and local date."""
+    return city_sun_times(city, day)[1]
+
+
+def night_mode_active(city: str, when: datetime, override: bool | None = None) -> bool:
+    """Night mode (Backend Guide §10.3): the user's ui_overrides.night_mode when given, else after sunset
+    (or before sunrise) in the city. The safety model still receives the real time of day."""
+    return override if override is not None else is_night(city, when)

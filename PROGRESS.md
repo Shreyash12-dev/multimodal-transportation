@@ -1,6 +1,6 @@
 # PROGRESS
 
-Last updated: 2026-11-27 · Current phase: **6 done** (support API) + fixed host ports · Next: **Phase 7** (per your phase prompts)
+Last updated: 2026-11-27 · Current phase: **7 done** (last-mile and scoring) · Next: **Phase 8** (per your phase prompts)
 
 **Ports are fixed** (CLAUDE.md "Ports"): api 8001, postgres 5433, redis 6380, otp 8081, ml-serving 9001,
 lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do not change them.
@@ -27,8 +27,8 @@ lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do no
 - [x] 6 — Support API: auth (demo OTP, JWT access + refresh), rate limiter, /v1/config, preferences + saved places,
   Delete my data, device token, /v1/places/suggest, voice upload + signed media, **feedback endpoint**, /health,
   /v1/models/status, /internal/live-events intake, export_feedback.py, frontend fixtures
-- [ ] (next) Last-mile agent (walking, accessibility, auto variants; auto_stands loaded)
-- [ ] 7 — Scoring agent + aggregate rules, weather/traffic clients, holidays wiring, sunset / night mode
+- [x] 7 — Last-mile agent (walking, accessibility, auto variants) and Scoring agent (aggregate rules,
+  weather / traffic clients, holidays wiring, sunset / night mode)
 - [ ] 8 — Decision agent (filter, Pareto, ranker, reasons, template explanation), LangGraph orchestrator, /v1/plan (form), e2e demo
 - [ ] 9 — Conversation agent (LLM parse, never-invent check, geocode, clarification + partial parse)
 - [ ] 10 — Next-bus rule and What-If (peak hours, latest_safe_departure)
@@ -403,6 +403,144 @@ Sources: Backend Guide §6, §13; Frontend Guide §7 (and §5 S03/S04/S06/S14/S1
 - Totals: **531 passed in the api container** (1 skipped: the Phase 8 demo). The venv: 493 passed, 39 skipped
   (DB). ruff, ruff format and mypy (strict) are clean. Migration 0003 is applied to the compose DB.
 
+## Phase 7 — last-mile and scoring (done 2026-11-27)
+
+Sources: Doc 2 §5 Agents 4–5; Backend Guide §9 Agents 4–5, §10.2, §10.3 (and §5 cache keys, §12 budgets and
+fallbacks).
+
+**Clients.**
+- `app/clients/weather_client.py`: Open-Meteo hourly forecast per city centre (never a user location).
+  - One call per city and day (`start_date` = `end_date`); all 24 hours go to Redis `weather:{city}:{hour}` (1 h).
+  - Any failure gives the default, dry and 27 °C, which is not cached; a real error pauses the API for 60 s.
+  - A request waits at most `WEATHER_TIMEOUT_MS` (300 ms). A slower fetch (a cold TLS connection takes 1–3 s)
+    returns the default now and finishes in the background to fill the cache (one in-flight fetch per city-day).
+  - Worker job `warm_weather_job` refreshes today and tomorrow for all cities every 30 min (and at startup), so
+    plan requests normally read Redis.
+  - Checked live in the container: the cold request got the default after 358 ms, the background fetch finished
+    3.1 s later and the next request read 21.3 °C from Redis in 1 ms.
+- `app/clients/traffic_client.py`: TomTom (`calculateRoute`, traffic=true) or HERE (routes v8) with
+  `TRAFFIC_API_KEY`.
+  - Cache `traffic:{from}:{to}:{slot}`: corridor ends rounded to 3 decimals, 15-minute slot, 15 min TTL.
+  - Coordinates are sent rounded to 4 decimals; a future departure is sent as departAt / departureTime.
+  - No key, provider `none`, timeout or a bad answer: distance / typical speed for the vehicle and hour band (the
+    eta stub's `FALLBACK_SPEED`, one table for both) and the warning `traffic_unavailable`.
+  - All corridors are queried concurrently within `TRAFFIC_TIMEOUT_MS` (300 ms).
+- `app/clients/_tls.py`: one TLS context per process (building one costs about 0.5 s on Windows).
+- `get_model_client()`: process-wide ModelClient, closed on API shutdown.
+
+**utils.**
+- `time.py`: `minutes_between`, `add_minutes`, `floor_to_minutes`, `local_hour`.
+- `geo.py`: `encode_polyline` (Google's reference example passes both ways), `polyline_length_m`, PostGIS EWKT
+  literals (`ewkt_point`, `ewkt_linestring`, lon before lat).
+- `sunset.py`: `sunset(city, day)`, `night_mode_active(city, when, override)` (NOAA formula, already there).
+- `i18n.py` skeleton: `t(key, lang)` with English fallback; every warning code, "estimate", "Demo ticket" and the
+  night-mode banner in en/hi/mr. The explanation templates come in Phase 11.
+
+**Reference data (`app/data/reference.py`, new).** One interface for what the agents read from Postgres/PostGIS:
+holidays calendar, headways, `routes.bus_type`, nearest auto stand distance (KNN `<->` + geography distance),
+OSM features within 25 m of a walk path (`&&` bbox prefilter + `ST_DWithin` geography), stop coordinates.
+- One SQL statement per call for the whole batch (`unnest ... WITH ORDINALITY`).
+- Never raises: an error gives empty results and a 10 s pause; a timeout (0.4 s) gives empty results without
+  the pause.
+- Holidays, bus types and headways stay in memory for 1 h.
+- `warm_up()` runs at API startup (`REFERENCE_WARMUP`): the first connection of a process took 670–830 ms in the
+  container, more than the request budget; warm queries take 5–9 ms.
+- `StaticReferenceData` gives the same answers from memory (tests, fixed demo data in Phase 8).
+
+**Last-mile agent (`app/agents/last_mile/`, async `run(LastMileInput) -> LastMileOutput`).**
+- `walking.py`: walk distance = OTP's street distance of the walk leg, else the straight line x 1.3 (stop-only
+  ends located from `stops`); time = distance / `WALK_SPEED_M_PER_MIN`.
+- `accessibility.py`: per leg, from `osm_features` kinds footway, kerb, wheelchair, steps near the path.
+  - step_free: False for steps, a raised kerb or wheelchair=no. True for a lowered / flush / rolled kerb or
+    wheelchair=yes/limited with no blocker. Otherwise unknown (None), never guessed.
+  - footpath_quality: worst of surface, smoothness and the wheelchair tag.
+  - Metro legs are step-free (stations); bus, train, auto and cab legs are unknown.
+- Auto variants. A first or last walk of a transit journey over the limit gets a copy `<id>_a` that takes an auto
+  for it. The limit is the user's `max_walk_m`, else `AUTO_VARIANT_WALK_M` (1000 m): low walking as a soft wish
+  only raises the walk weight.
+  - Both journeys are kept, carry the same `variants` list (`walk_first_mile`/`auto_first_mile` and/or
+    `walk_last_mile`/`auto_last_mile`), and the copy has `variant_of` = the original id.
+  - If no single end walk is too long but the total walk is, the longer end walk is replaced. Walks under 300 m
+    are never replaced, and no variant is made when auto is not in `modes_allowed`.
+  - Auto leg times: the last mile leaves when the previous leg arrives; the first mile arrives when the walk did,
+    so the same bus is caught. The ride comes from the traffic table; the pickup wait sits in
+    first_mile / last_mile, not in the leg times.
+- Every auto/cab first or last mile (variants, auto + metro, direct auto/cab) goes into **one lastmile batch**
+  (pickup point, `nearest_auto_stand_m` from PostGIS (400 m when no stand is known), weather, is_holiday), then
+  **one fare batch** (wait_min = the lastmile wait_p50).
+- `first_mile` / `last_mile` describe the first and last leg when it is a walk, auto or cab leg, exactly as Doc 2.
+  A single-leg journey has only first_mile. `is_estimate` is true when the fare is an estimate or the wait came
+  from the rules version.
+- If a batch fails, the journey is kept with a conservative generic fare and the `fare_is_estimate` warning.
+
+**Scoring agent (`app/agents/scoring/`, async `run(ScoringInput) -> ScoringOutput`).**
+- Context gathered concurrently: holidays (is_holiday, event_flag, day type), headways (prev/next bus gap,
+  default 15 min), bus_type (default `standard`), weather per city and hour, live delay `live:{trip_id}` from
+  Redis (else 0), traffic ETA per road leg.
+- Model inputs exactly as §10.2, each built through the contract's Pydantic input model:
+  - crowd: bus boarding stops;
+  - delay: every transit leg, with the journey's slack_min;
+  - eta: auto/cab legs with api_eta_min;
+  - fare: every paid leg incl. the last mile, with the pickup wait for auto/cab;
+  - safety: boarding and alighting stops at that leg's time, and each walk / road leg as a polyline.
+- **One batch call per model**, all five concurrently. Identical items are sent once (a journey and its auto
+  variant share the bus leg).
+- Metro and train crowd: rule table by mode and hour band (O6), Mumbai suburban trains heavier, version
+  `crowd-v0.1.0-mode-rules`, always `crowd_is_estimate`.
+- Cache: crowd (`crowd:{route}:{stop}:{hour}:{daytype}`, 1 h) and safety (`safety:{entity}:{hour}`, 6 h; a walk or
+  road segment's entity is a hash of its path) answers **from a real model** are cached, and hits are left out of
+  the batch. Stub answers are not cached: the stub is faster than Redis, and a cached stub answer would hide a
+  model switched on later.
+- Never drops a journey. ModelClient already falls back to the stub; if a batch still cannot be used (an
+  unexpected error, a wrong length, a leg the contract cannot express such as a bus leg without stop ids), the
+  affected legs get conservative defaults and the matching estimate warning, with version `<model>-v0-default`.
+- `aggregate.py`: the §10.3 rules, documented in its docstring (time p50/p90 with scheduled boarding and transfer
+  gaps plus pickup waits, slack, p_on_time, worst-leg crowd, cab-only Low/0/1, min safety plus its factors (O4),
+  walk sum, accessibility, cost sum + cost_is_estimate).
+- `model_versions` per journey: only the models that journey used (crowd = the version of the worst leg).
+- Night mode: `ScoringInput.night_mode` (ui override), else after sunset in the city of the first departure. The
+  safety model always gets the real time; the night weights are applied by the decision step (Phase 8).
+
+**Route planner change.** Walk, auto and cab legs now carry their own thinned polyline (`Leg.polyline`, O3, at
+most 100 points) for segment safety and accessibility.
+
+**Schema additions (optional fields, contracts re-exported: journey.json, final_response.json).**
+`Leg.polyline`, `Leg.accessibility`, `MileSegment.wait_p90_min`, `Journey.variant_of`; agent I/O
+`LastMileInput.max_walk_m / modes_allowed`, `LastMileOutput`, `ScoringInput.night_mode`, `ScoringOutput`.
+
+**Live check (api container, live OTP + PostGIS + Redis, demo pair at 07:40 on a Thursday).** Last-mile + scoring
+took 15 + 11 ms warm. Results:
+- the 680 m walk to the PUN:125 stop got an auto first-mile variant (Rs 30, wait 6.4 min from the real stand
+  distance of 146 m);
+- every journey was scored, with no journey dropped;
+- the warnings were the stub ones plus `traffic_unavailable` (no traffic key).
+
+**Tests.**
+- `tests/unit/test_aggregate.py`: 61 table-driven cases, every §10.3 rule with edge cases. Covers waits,
+  negative slack, the curve at and beyond p50/p90 and p90 == p50, walk-only, mixed road + transit, cab-only and
+  walk-only crowd, empty safety, unknown versus blocking accessibility.
+- `tests/unit/test_last_mile.py`: variant creation (last, first, both, total-walk rule, 300 m floor, default
+  limit, auto not allowed, walk-only and cab never), mile segments, **exactly one lastmile and one fare call**
+  (spy), stand distance into the model, model errors keep every journey, accessibility rules and the OSM lookup,
+  walking fallbacks.
+- `tests/unit/test_scoring.py`:
+  - **exactly one call per model** for a mixed candidate list (spy), and none for a model without items;
+  - ml-serving down falls back to the stubs with the warnings; unusable batches get defaults and nothing is
+    dropped;
+  - §10.2 inputs: headways, bus_type, live delay, exam event, rain, holiday, slack with the last-mile wait,
+    traffic ETA, pickup wait into the fare, stops and segments for safety;
+  - metro rule table; cab-only metrics; contract validation of every ScoredJourney;
+  - crowd/safety cache reuse for a real model and no caching of stub answers;
+  - night mode (sunset, override both ways, real time to the safety model).
+- `tests/unit/test_weather_traffic.py`: Open-Meteo parsing, one call per city-day with 24 cached hours, default +
+  cool-down, timeout, disabled, API key, background fill after a slow fetch, warm_weather, the worker cron;
+  TomTom / HERE parsing, the corridor/slot cache, departAt only for future times, fallbacks with
+  traffic_unavailable.
+- `tests/unit/test_reference_static.py`, `tests/unit/test_utils_phase7.py`, and
+  `tests/integration/test_reference_db.py` (needs_services: KNN stand distance, ST_DWithin features, bus types,
+  headways, stops, calendar, error handling).
+- Totals: **701 passed in the api container** (1 skipped: the Phase 8 demo; 170 new). The venv: 660 passed, 42 skipped (DB). ruff, ruff format and mypy (strict) are clean.
+
 ## Decisions and deviations
 
 - `USE_STUB_FARE=true` in `.env.example` (docs say false) until ml-serving is up — per Phase 0 instruction.
@@ -523,12 +661,34 @@ Sources: Backend Guide §6, §13; Frontend Guide §7 (and §5 S03/S04/S06/S14/S1
     `config.json` fixture had slightly different illustrative boxes and was regenerated.
   - The live-events handler (alerts) is left for later; the endpoint validates and accepts (202, `handled: false`).
 
+- Phase 7 choices:
+  - Agents 4 and 5 return small wrappers (`LastMileOutput {journeys, warnings}`, `ScoringOutput {scored, warnings,
+    night_mode}`) so warnings travel with the result, like `RoutePlannerOutput`. Doc 2's outputs (enriched
+    journeys, a list of ScoredJourney) are their main fields.
+  - An auto variant replaces every end walk that is over the limit in **one** copy (not one copy per end), so a
+    journey yields at most two candidates.
+  - Both agents call the fare model: Agent 4 for the displayed cost of auto/cab miles, Agent 5 for every paid leg
+    (§10.2 "every paid leg including last mile"). The inputs are the same, so the numbers agree; each is one
+    batch.
+  - Waits in time_min = scheduled boarding/transfer gaps + first/last-mile pickup waits. §10.3 names the
+    last-mile wait; the gaps at stops are part of door-to-door time too.
+  - step_free is True only when **every** leg is known to be step-free (§10.3 literally). Buses, autos and
+    untagged walks are unknown, so most journeys show unknown rather than a guessed "yes".
+  - Walk-only journeys use the road curve for p_on_time (p50 = p90, so 0.98 / 0.5 / 0.02).
+  - Mixed road + transit journeys take p_on_time from the transit legs only, as §10.3 says; their slower road
+    time still shows in time_min_p50, and the decision filter checks the p50 arrival (Phase 8).
+  - safety_factors (O4) are the factors of the lowest-scoring stop or segment, so they explain the score shown.
+  - Additions: cache keys `live:{trip_id}` (GTFS-Realtime later) and `traffic:{corridor}:{slot}`; settings
+    WEATHER_*, TRAFFIC_PROVIDER / TRAFFIC_TIMEOUT_MS, AUTO_VARIANT_WALK_M, REFERENCE_WARMUP; modules
+    `app/data/reference.py` and `app/clients/_tls.py` (helpers beside the Backend Guide §3 files, like media.py).
+
 ## Known issues
 
 0. **(Phase 4) The demo date 2026-11-10 is Diwali Balipratipada, a Maharashtra public holiday**
    (officeholidays.com; GAD list). With holidays_events loaded, `day_type` for the demo is `holiday` and the stubs'
-   hour band is off-peak. Phase 4 changes no behaviour (holidays are wired in Phase 7, and the e2e demo uses fixed
-   stub data), but a decision is needed (see Needs from user).
+   hour band is off-peak. Since Phase 7 the holidays reach every model input (is_holiday, event_flag, day
+   type), so a live demo request on that date is scored as a holiday. The e2e demo uses fixed stub data
+   (Phase 8), but a decision is needed (see Needs from user).
 
 1. **Windows Smart App Control blocks unsigned compiled wheels** in `.venv`:
    - SQLAlchemy Cython extensions and mypyc-compiled mypy → fixed by reinstalling both as pure Python
@@ -589,8 +749,26 @@ Sources: Backend Guide §6, §13; Frontend Guide §7 (and §5 S03/S04/S06/S14/S1
     lying header is caught later by the language service.
 16. (Phase 6) export_feedback.py is a script; scheduling it nightly in the worker is part of the worker phase.
 
+17. (Phase 7) **Accessibility data is thin.** Pune osm_features has 34 kerbs and 482 wheelchair tags, and no
+    `steps` kind (`d3_osm.py` does not extract `highway=steps` or footway `surface`). Most walk legs come out
+    unknown. Fix in a data pass: extract steps, footway surface/smoothness and sidewalk tags, then reload.
+18. (Phase 7) **Road times without a traffic key** use the eta stub's typical speeds (17 km/h at 07:40, shoulder).
+    That is much slower than OTP's free-flow car time (19 min for the 15.7 km demo pair against about 59 min). An
+    auto + metro journey can then look as if the auto misses the metro on p50 while p_on_time (transit legs
+    only, §10.3) stays high. The decision filter's p50 arrival check catches it; a traffic key fixes the numbers.
+19. (Phase 7) With no traffic key every road journey carries `traffic_unavailable`. The eta passthrough also
+    flags it whenever its rules version answers, even with live traffic (the §10.1 rule kept from Phase 3).
+20. (Phase 7) After a restart, the first request for a city-day gets the default weather (dry 27 °C) until the
+    background fetch or the worker fills Redis (about 3 s).
+
 ## Needs from user
 
+- [ ] (Phase 7) Traffic: a TomTom or HERE key (`TRAFFIC_PROVIDER`, `TRAFFIC_API_KEY`) for live road times.
+      Check the plan's terms on caching results (we cache 15 min per corridor) before enabling.
+- [ ] (Phase 7) Weather: the free Open-Meteo API is for non-commercial use. A commercial launch needs their API
+      key (`WEATHER_API_KEY` + the customer-api host). The app must show "Weather data by Open-Meteo.com" (CC BY
+      4.0); this goes in the About screen in the frontend phase.
+- [ ] (Phase 7) A native speaker to review the Hindi and Marathi strings in `app/utils/i18n.py`.
 - [ ] `PROMPTS_FULL.md` (phase list above is provisional).
 - [ ] **Decide the demo-date holiday** (Known issue 0). 2026-11-10 is a public holiday (Diwali). Either the
       acceptance demo ignores holidays in DEMO_MODE (recommended: keeps the "weekday morning peak" story), or the
@@ -648,6 +826,10 @@ Sources: Backend Guide §6, §13; Frontend Guide §7 (and §5 S03/S04/S06/S14/S1
   feedback; bookings list and alerts come with the booking phase.
 - Frontend Guide §14 prerequisite: auth_tokens.json and voice_upload.json fixtures + contracts added; config.json now
   carries the slider presets (Frontend §7), so the app can read them instead of hard-coding them.
+
+- Backend Guide §18 (Phase 7): open items O3 (leg polylines for walk / road legs), O4 (`metrics.safety_factors`)
+  and O6 (metro / train crowd rule) implemented. Doc 2 §5 Agents 4 and 5 rules: one batch call per model, stub on
+  failure, never drop a journey, cost_is_estimate from any fare estimate, night mode after sunset.
 
 ## Phase 4 verification (2026-11-27, before Phase 5)
 
