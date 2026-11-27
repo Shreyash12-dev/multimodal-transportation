@@ -1,6 +1,9 @@
 # PROGRESS
 
-Last updated: 2026-11-27 · Current phase: **6 done** (support API) · Next: **Phase 7** (per your phase prompts)
+Last updated: 2026-11-27 · Current phase: **6 done** (support API) + fixed host ports · Next: **Phase 7** (per your phase prompts)
+
+**Ports are fixed** (CLAUDE.md "Ports"): api 8001, postgres 5433, redis 6380, otp 8081, ml-serving 9001,
+lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do not change them.
 
 ## Phases
 
@@ -246,7 +249,7 @@ Sources: Doc 2 §5 Agent 3, Backend Guide §9 Agent 3 and §12.
   2. Runs the official `opentripplanner/opentripplanner:2.6.0` with `--build --save`: `graph.obj` is 24.5 MB
      and takes about 40 s.
   3. Starts the compose `otp` service (`--load --serve`, `-Xmx2g`, `mem_limit 3g`, TCP healthcheck, host port
-     `OTP_HOST_PORT`).
+     `OTP_PORT`, 8081).
   The script ran end to end on this PC. RAM figures are in `routing/README.md`: about 2.5 GB heap to build and
   1.5–2 GB to serve; Docker needs at least 4 GB.
 - `.gitignore` now covers `routing/**` data. Makefile target `otp`.
@@ -489,7 +492,18 @@ Sources: Backend Guide §6, §13; Frontend Guide §7 (and §5 S03/S04/S06/S14/S1
     15 km), which is correct.
   - Bus distances are straight lines between stops, because the built GTFS has no shapes.txt (16.6 km for the
     125 ride vs 18.3 km of `shape_dist_traveled`). Fares use the leg's `distance_m` from OTP.
-  - This PC's `.env` sets `OTP_HOST_PORT=8081` / `OTP_URL=http://localhost:8081` (the other stack holds 8080).
+  - OTP's host port is 8081 (`OTP_PORT`; the other stack holds 8080). See "Ports" below.
+
+- Ports (after Phase 6): every host port is fixed and configurable in `.env` as `API_PORT` 8001, `PG_PORT` 5433,
+  `REDIS_PORT` 6380, `OTP_PORT` 8081, `ML_PORT` 9001, `LANG_PORT` 9100 (replacing `POSTGRES_HOST_PORT`,
+  `REDIS_HOST_PORT`, `OTP_HOST_PORT`, `API_HOST_PORT`). The Expo dev server will use 8082.
+  - The request asked for project name `travel-agent` with api 8000 and ml 9000. The other stack on this PC
+    (`C:\projects\travel-agent`) already runs as compose project `travel-agent` on 8000 / 9000, so you chose to
+    keep the unique name and use 8001 / 9001 instead; both stacks run side by side.
+  - `app/core/config.py` and `.env.example` defaults point at these host ports (DATABASE_URL :5433, REDIS_URL
+    :6380, OTP_URL :8081, MODEL_BASE_URL :9001, PUBLIC_BASE_URL :8001, CORS :8082). Inside compose the
+    services keep their internal ports (`x-app-env`). CI keeps its own service ports (5432 / 6379).
+  - `tasks.ps1 run` / `make run` serve on `API_PORT` (8001), the same port as the api container: run one at a time.
 
 - Phase 6 choices:
   - Refresh tokens are tracked in a new `refresh_tokens` table (migration 0003, cascade on user delete), so they
@@ -529,10 +543,9 @@ Sources: Backend Guide §6, §13; Frontend Guide §7 (and §5 S03/S04/S06/S14/S1
    `travel-agent-postgres-1` and `travel-agent-redis-1` created by this repo still need to be stopped/removed by you
    (see "Needs from user"). Volume `travel-agent_redisdata` was created by this repo on 2026-11-27 and can be deleted.
 3. Node v26 is installed; CLAUDE.md specifies Node 20 LTS (matters from Phase 15).
-4. The other stack (`C:\projects\travel-agent`) also publishes ports 8000, 8080 and 9000, so `.\tasks.ps1 run` (8000)
-   and the OTP/ml-serving services here clash with it while it runs. Stop that stack while working on this repo.
-   Workaround since Phase 3: host ports are configurable (`POSTGRES_HOST_PORT`, `REDIS_HOST_PORT`,
-   `API_HOST_PORT`). This PC's local `.env` uses 5433 / 6380 / 8001, and this repo's own containers
+4. **Resolved (fixed ports).** The other stack (`C:\projects\travel-agent`) publishes 8000, 5432, 6379, 8080 and
+   9000. This repo's host ports are now fixed defaults that avoid all of them (api 8001, postgres 5433, redis 6380,
+   otp 8081, ml-serving 9001, lang-service 9100; CLAUDE.md "Ports"), so both stacks run at once. This repo's containers
    `multimodal-transportation-postgres-1` / `-redis-1` (fresh volumes) run there. The old-name containers on
    5432/6379 are untouched and still need removing (Needs from user).
 5. (Phase 4) The Pune GTFS is **built from published data**, not an official feed:

@@ -33,9 +33,9 @@ multimodal-transportation/          (= travel-agent/ from the docs)
   contracts/models/  contracts/agents/
   app/  (main.py, api/, core/, schemas/, agents/<9 agents>/, clients/, stubs/, data/, utils/)  — exactly Backend Guide §3
   alembic/  routing/ (OTP config; GTFS/OSM not in Git)  models_cache/ (not in Git)
-  ml/                ML person's area: serving/ (FastAPI :9000), TravelAI/ (local mirror of the Drive tree in Doc 1 §7:
+  ml/                ML person's area: serving/ (FastAPI, host :9001), TravelAI/ (local mirror of the Drive tree in Doc 1 §7:
                      00_docs, 01_data, 02_features, 03_models, 04_notebooks, 05_logs, 06_serving_bundle), training/
-  lang_service/      ASR + translation + TTS FastAPI on :9100 (ASR_URL, TRANSLATE_URL, TTS_URL)
+  lang_service/      ASR + translation + TTS FastAPI on host :9100 (ASR_URL, TRANSLATE_URL, TTS_URL)
   worker/            arq jobs: pollers, monitoring, nightly export, cache warm-up
   frontend/          Expo React Native app = travel-app/ from Frontend Guide §10
   tests/ (unit, contract, integration, e2e, fixtures)  scripts/  docs/  deploy/
@@ -63,11 +63,30 @@ Expect: status ok; Metro + auto (~Rs 120) in `removed` as `over_budget`; Bus PUN
 `explanation_text` exists in the facts list; latency < 2 s. Test: `tests/e2e/test_demo_request.py` (runs with fixed stub data).
 `DEMO_MODE=true` allows the fixed 2026 demo time (skips the 5-minute clock check).
 
+## Ports (fixed: never change them in any phase)
+Another project runs on this PC at the same time (compose name `travel-agent`, holding 8000, 5432, 6379, 8080, 9000).
+This repo always uses the host ports below. Each is overridable in `.env` (defaults in `docker-compose.yml`,
+`.env.example`, `app/core/config.py`), but the defaults stay as listed. Containers keep their internal ports, so
+compose service URLs (`postgres:5432`, `redis:6379`, `otp:8080`, `ml-serving:9000`, `lang-service:9100`) never change.
+
+| Service | Host port | `.env` var | Container port |
+|---------|-----------|------------|----------------|
+| api | 8001 | `API_PORT` | 8000 |
+| postgres | 5433 | `PG_PORT` | 5432 |
+| redis | 6380 | `REDIS_PORT` | 6379 |
+| otp | 8081 | `OTP_PORT` | 8080 |
+| ml-serving | 9001 | `ML_PORT` | 9000 |
+| lang-service | 9100 | `LANG_PORT` | 9100 |
+| Expo dev server | 8082 | - | - |
+
+Compose project name is `multimodal-transportation`; never rename it to `travel-agent` (it would take over the other
+stack's containers and volumes).
+
 ## Commands
 - Services: `docker compose up -d postgres redis otp` (add `--profile ml --profile lang` for model and language services)
-- API: `uvicorn app.main:app --reload --port 8000` · Worker: `arq worker.main.WorkerSettings`
+- API: `uvicorn app.main:app --reload --port 8001` (or the `api` container on 8001) · Worker: `arq worker.main.WorkerSettings`
 - Tests: `pytest -q` · Lint: `ruff check . ; mypy app`
-- App: `cd frontend; npx expo start`
+- App: `cd frontend; npx expo start --port 8082`
 
 ## Git commits
 - Commits are authored by the repo owner only. Do NOT add any "Co-Authored-By" trailer, "Generated with Claude Code" line, or session link to commit messages or PR descriptions. Plain, descriptive commit messages only.

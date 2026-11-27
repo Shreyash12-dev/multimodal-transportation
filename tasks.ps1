@@ -14,6 +14,13 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 $py = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
+# Host API port (fixed default 8001, see Ports in CLAUDE.md): environment, then .env, then the default.
+$apiPort = $env:API_PORT
+if (-not $apiPort -and (Test-Path '.env')) {
+    $line = Select-String -Path '.env' -Pattern '^\s*API_PORT\s*=\s*(\d+)' | Select-Object -First 1
+    if ($line) { $apiPort = $line.Matches[0].Groups[1].Value }
+}
+if (-not $apiPort) { $apiPort = '8001' }
 if (-not (Test-Path $py) -and $Task -notin @('setup', 'up', 'down', 'migrate', 'test-services', 'sync-drive', 'otp', 'help')) {
     throw "Missing .venv. Run: .\tasks.ps1 setup"
 }
@@ -37,7 +44,8 @@ switch ($Task) {
                           '--no-deps', 'sqlalchemy>=2.0,<3', 'mypy>=1.13,<2')
         if (-not (Test-Path '.env')) { Copy-Item '.env.example' '.env' }
     }
-    'run'    { Invoke-Step $py @('-m', 'uvicorn', 'app.main:app', '--reload', '--port', '8000') }
+    # API from .venv on API_PORT (8001, see Ports in CLAUDE.md); stop the api container first, it uses the same port
+    'run'    { Invoke-Step $py @('-m', 'uvicorn', 'app.main:app', '--reload', '--port', $apiPort) }
     'test'    { Invoke-Step $py @('-m', 'pytest', '-q') }
     'lint'    {
         Invoke-Step $py @('-m', 'ruff', 'check', '.')
@@ -66,7 +74,7 @@ switch ($Task) {
     # Reference data for Pune (Backend Guide §11 order); add -Download via scripts\load_all.ps1 directly.
     'load'    { & (Join-Path $PSScriptRoot 'scripts\load_all.ps1') -City pune; if (-not $?) { exit 1 } }
     'sync-drive' { & (Join-Path $PSScriptRoot 'ml\scripts\sync_drive.ps1') }
-    # OpenTripPlanner: copy GTFS + OSM into routing/pune, build graph.obj, serve on OTP_HOST_PORT
+    # OpenTripPlanner: copy GTFS + OSM into routing/pune, build graph.obj, serve on OTP_PORT (8081)
     'otp'     { & (Join-Path $PSScriptRoot 'scripts\build_otp_graph.ps1') -City pune; if (-not $?) { exit 1 } }
     'help'    { Write-Output 'Targets: setup, run, test, lint, schemas, seed, demo, up, down, migrate, test-services, load, sync-drive, otp' }
 }

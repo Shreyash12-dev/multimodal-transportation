@@ -1,10 +1,11 @@
 # Linux / CI task runner. Windows: use tasks.ps1 with the same target names.
 PY ?= .venv/bin/python
+API_PORT ?= 8001  # fixed host ports: see Ports in CLAUDE.md
 
 .PHONY: run test lint schemas seed demo up down migrate test-services load otp
 
 run:
-	$(PY) -m uvicorn app.main:app --reload --port 8000
+	$(PY) -m uvicorn app.main:app --reload --port $(API_PORT)
 
 test:
 	$(PY) -m pytest -q

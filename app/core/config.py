@@ -19,11 +19,11 @@ class Settings(BaseSettings):
     APP_ENV: Literal["dev", "test", "staging", "prod"] = "dev"
     LOG_LEVEL: str = "INFO"
     CORS_ORIGINS: Annotated[list[str], NoDecode] = Field(
-        default_factory=lambda: ["http://localhost:8081", "http://localhost:19006"]
+        default_factory=lambda: ["http://localhost:8082", "http://localhost:19006"]
     )
 
     # ML serving and stubs (true = use the rule-based stub)
-    MODEL_BASE_URL: str = "http://localhost:9000"
+    MODEL_BASE_URL: str = "http://localhost:9001"
     MODEL_TIMEOUT_MS: int = 300
     USE_STUB_CROWD: bool = True
     USE_STUB_DELAY: bool = True
@@ -34,12 +34,12 @@ class Settings(BaseSettings):
     USE_STUB_RANK: bool = True
 
     # Services
-    OTP_URL: str = "http://localhost:8080"
+    OTP_URL: str = "http://localhost:8081"
     OTP_TIMEOUT_MS: int = 400  # route planner budget (Backend Guide §12); mode-set queries run in parallel
     OTP_NUM_ITINERARIES: int = 5
     OTP_WARMUP: bool = True  # one background warm-up query set at API startup
-    REDIS_URL: str = "redis://localhost:6379/0"
-    DATABASE_URL: str = "postgresql+psycopg://travel:travel@localhost:5432/travel"
+    REDIS_URL: str = "redis://localhost:6380/0"
+    DATABASE_URL: str = "postgresql+psycopg://travel:travel@localhost:5433/travel"
 
     # External keys (never committed)
     LLM_PROVIDER: str = "none"
@@ -71,7 +71,7 @@ class Settings(BaseSettings):
 
     # Voice uploads and signed media links (Backend Guide §6, §13)
     MEDIA_DIR: str = "media"
-    PUBLIC_BASE_URL: str = "http://localhost:8000"  # audio_url = PUBLIC_BASE_URL/media/<signed>
+    PUBLIC_BASE_URL: str = "http://localhost:8001"  # audio_url = PUBLIC_BASE_URL/media/<signed>
     MEDIA_URL_TTL_S: int = 24 * 3600
     VOICE_MAX_BYTES: int = 5 * 1024 * 1024
     VOICE_MAX_SECONDS: float = 30.0

@@ -2,9 +2,15 @@
 #   docker compose up -d postgres redis                   # databases only (API runs from .venv)
 #   docker compose up -d                                  # + api and worker containers
 #   docker compose --profile routing up -d otp            # OTP (graph built in Phase 5)
-#   docker compose --profile ml --profile lang up -d      # ML serving :9000, language service :9100
+#   docker compose --profile ml --profile lang up -d      # ML serving, language service
+#
+# Host ports (fixed; see "Ports" in CLAUDE.md / README). Override in .env only if one is taken:
+#   API_PORT 8001 -> api:8000      PG_PORT 5433 -> postgres:5432   REDIS_PORT 6380 -> redis:6379
+#   OTP_PORT 8081 -> otp:8080      ML_PORT 9001 -> ml-serving:9000 LANG_PORT 9100 -> lang-service:9100
+# They avoid the other local stack ("travel-agent": 8000, 5432, 6379, 8080, 9000). Containers talk to each other
+# on the internal ports below, so changing a host port never changes x-app-env.
 
-# Unique project name: another local stack already uses "travel-agent" (shared names would share volumes/network).
+# Unique project name: the other local stack already uses "travel-agent" (shared names would share volumes/network).
 name: multimodal-transportation
 
 x-app-env: &app-env
@@ -25,7 +31,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-travel}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-travel}
       POSTGRES_DB: ${POSTGRES_DB:-travel}
-    ports: ["${POSTGRES_HOST_PORT:-5432}:5432"]
+    ports: ["${PG_PORT:-5433}:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-travel} -d ${POSTGRES_DB:-travel}"]
@@ -35,7 +41,7 @@ services:
 
   redis:
     image: redis:7
-    ports: ["${REDIS_HOST_PORT:-6379}:6379"]
+    ports: ["${REDIS_PORT:-6380}:6379"]
     volumes: [redisdata:/data]
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -47,7 +53,7 @@ services:
     build: { context: ., dockerfile: deploy/Dockerfile }
     <<: *app-env
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000
-    ports: ["${API_HOST_PORT:-8000}:8000"]
+    ports: ["${API_PORT:-8001}:8000"]
     volumes: [mediadata:/srv/media]  # voice uploads, shared with the worker (purged after 24 h)
     depends_on:
       postgres: { condition: service_healthy }
@@ -67,7 +73,7 @@ services:
     image: opentripplanner/opentripplanner:2.6.0
     profiles: [routing]
     command: --load --serve
-    ports: ["${OTP_HOST_PORT:-8080}:8080"]
+    ports: ["${OTP_PORT:-8081}:8080"]
     volumes: ["./routing/pune:/var/opentripplanner"]
     environment:
       JAVA_TOOL_OPTIONS: -Xmx2g
@@ -86,7 +92,7 @@ services:
   ml-serving:
     build: { context: ., dockerfile: ml/serving/Dockerfile }
     profiles: [ml]
-    ports: ["9000:9000"]
+    ports: ["${ML_PORT:-9001}:9000"]
     volumes:
       - ./ml/TravelAI/03_models:/srv/ml/TravelAI/03_models:ro
       - ./ml/TravelAI/06_serving_bundle:/srv/ml/TravelAI/06_serving_bundle:ro
@@ -97,7 +103,7 @@ services:
   lang-service:
     build: { context: lang_service }
     profiles: [lang]
-    ports: ["9100:9100"]
+    ports: ["${LANG_PORT:-9100}:9100"]
     volumes: [hfcache:/root/.cache/huggingface]
 
 volumes:

@@ -12,7 +12,7 @@
   1.5-2 GB (compose: -Xmx2g, mem_limit 3g). Docker Desktop needs at least 4 GB; 6-8 GB is comfortable.
   The data files and graph.obj are not committed (.gitignore).
 .EXAMPLE
-  .\scripts\build_otp_graph.ps1                     # Pune: copy, build, serve on OTP_HOST_PORT (default 8080)
+  .\scripts\build_otp_graph.ps1                     # Pune: copy, build, serve on OTP_PORT (default 8081)
   .\scripts\build_otp_graph.ps1 -NoServe
 #>
 param(

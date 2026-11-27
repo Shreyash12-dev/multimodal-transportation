@@ -23,9 +23,8 @@ Data and the graph are not in Git (`*.zip`, `*.pbf`, `graph.obj`).
    (about 25 MB, about 40 s).
 4. It starts the compose service `otp` (`--load --serve`, profile `routing`) and waits for its healthcheck.
 
-GraphQL (GTFS API): `POST http://localhost:${OTP_HOST_PORT:-8080}/otp/gtfs/v1`. Server info: `GET /otp/`.
-On this PC `OTP_HOST_PORT=8081`, because another local stack uses 8080. Inside compose the API uses
-`http://otp:8080`.
+GraphQL (GTFS API): `POST http://localhost:8081/otp/gtfs/v1` (host port `OTP_PORT`, default 8081; 8080 belongs to
+another local stack). Server info: `GET /otp/`. Inside compose the API uses `http://otp:8080`.
 
 Feed ids map to city prefixes in `app/agents/route_planner/otp_client.py` (`FEED_CITY`): for example
 `PMPML:S_2231` becomes `PUN:S_2231`. A new feed (e.g. `pune_rail`) needs an entry in `build-config.json` and in
