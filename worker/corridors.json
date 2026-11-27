@@ -1,0 +1,48 @@
+{
+  "description": "Road corridors polled every 15 minutes for D9 (Doc 1 §6 D8/D9): rows timestamp, corridor_id, api_eta_min, distance_km in ml/TravelAI/01_data/raw/traffic/traffic_<city>_<date>.csv. Pune ends are the D5 manual gazetteer coordinates; Mumbai and Nashik ends are approximate (~200 m) landmark points to check before relying on them. Edit freely; ids must stay stable once data is collected.",
+  "cities": {
+    "pune": [
+      {"id": "PUN-C01", "name": "Hinjewadi Phase 1 - Swargate", "from": [18.5913, 73.7389], "to": [18.5018, 73.8636]},
+      {"id": "PUN-C02", "name": "Hinjewadi Phase 1 - COEP", "from": [18.5913, 73.7389], "to": [18.5293, 73.8568]},
+      {"id": "PUN-C03", "name": "Hinjewadi Phase 3 - Wakad", "from": [18.5840, 73.6930], "to": [18.5990, 73.7620]},
+      {"id": "PUN-C04", "name": "Wakad - Pune University", "from": [18.5990, 73.7620], "to": [18.5525, 73.8245]},
+      {"id": "PUN-C05", "name": "Baner - Shivajinagar Station", "from": [18.5590, 73.7868], "to": [18.5317, 73.8478]},
+      {"id": "PUN-C06", "name": "Kothrud - Deccan Gymkhana", "from": [18.5074, 73.8077], "to": [18.5167, 73.8414]},
+      {"id": "PUN-C07", "name": "Deccan Gymkhana - Pune Station", "from": [18.5167, 73.8414], "to": [18.5285, 73.8743]},
+      {"id": "PUN-C08", "name": "Swargate - Pune Station", "from": [18.5018, 73.8636], "to": [18.5285, 73.8743]},
+      {"id": "PUN-C09", "name": "Pune Station - Viman Nagar", "from": [18.5285, 73.8743], "to": [18.5679, 73.9143]},
+      {"id": "PUN-C10", "name": "Viman Nagar - Pune Airport", "from": [18.5679, 73.9143], "to": [18.5793, 73.9089]},
+      {"id": "PUN-C11", "name": "Koregaon Park - EON IT Park Kharadi", "from": [18.5362, 73.8930], "to": [18.5520, 73.9440]},
+      {"id": "PUN-C12", "name": "Hadapsar - Magarpatta City", "from": [18.5089, 73.9260], "to": [18.5150, 73.9270]},
+      {"id": "PUN-C13", "name": "Swargate - Hadapsar", "from": [18.5018, 73.8636], "to": [18.5089, 73.9260]},
+      {"id": "PUN-C14", "name": "Pimpri Chinchwad - Shivajinagar Bus Stand", "from": [18.6279, 73.8009], "to": [18.5340, 73.8530]},
+      {"id": "PUN-C15", "name": "Pimpri Chinchwad - Hinjewadi Phase 1", "from": [18.6279, 73.8009], "to": [18.5913, 73.7389]}
+    ],
+    "mumbai": [
+      {"id": "MUM-C01", "name": "CSMT - Dadar", "from": [18.9398, 72.8355], "to": [19.0176, 72.8436]},
+      {"id": "MUM-C02", "name": "Churchgate - Bandra", "from": [18.9353, 72.8270], "to": [19.0544, 72.8406]},
+      {"id": "MUM-C03", "name": "Bandra - Andheri", "from": [19.0544, 72.8406], "to": [19.1197, 72.8468]},
+      {"id": "MUM-C04", "name": "Andheri - Borivali", "from": [19.1197, 72.8468], "to": [19.2290, 72.8573]},
+      {"id": "MUM-C05", "name": "Dadar - BKC", "from": [19.0176, 72.8436], "to": [19.0660, 72.8650]},
+      {"id": "MUM-C06", "name": "BKC - Airport T2", "from": [19.0660, 72.8650], "to": [19.0974, 72.8745]},
+      {"id": "MUM-C07", "name": "Andheri - Powai", "from": [19.1197, 72.8468], "to": [19.1176, 72.9060]},
+      {"id": "MUM-C08", "name": "Ghatkopar - Thane", "from": [19.0860, 72.9081], "to": [19.1860, 72.9750]},
+      {"id": "MUM-C09", "name": "Kurla - Vashi", "from": [19.0650, 72.8790], "to": [19.0771, 72.9986]},
+      {"id": "MUM-C10", "name": "Lower Parel - Colaba", "from": [18.9953, 72.8300], "to": [18.9067, 72.8147]},
+      {"id": "MUM-C11", "name": "Powai - Thane", "from": [19.1176, 72.9060], "to": [19.1860, 72.9750]},
+      {"id": "MUM-C12", "name": "Dadar - Lower Parel", "from": [19.0176, 72.8436], "to": [18.9953, 72.8300]}
+    ],
+    "nashik": [
+      {"id": "NSK-C01", "name": "CBS - Nashik Road Station", "from": [19.9987, 73.7898], "to": [19.9467, 73.8410]},
+      {"id": "NSK-C02", "name": "CBS - Panchavati", "from": [19.9987, 73.7898], "to": [20.0071, 73.7928]},
+      {"id": "NSK-C03", "name": "CBS - Ambad MIDC", "from": [19.9987, 73.7898], "to": [19.9530, 73.7380]},
+      {"id": "NSK-C04", "name": "CBS - Satpur MIDC", "from": [19.9987, 73.7898], "to": [20.0110, 73.7380]},
+      {"id": "NSK-C05", "name": "College Road - Nashik Road Station", "from": [20.0050, 73.7640], "to": [19.9467, 73.8410]},
+      {"id": "NSK-C06", "name": "Indira Nagar - CBS", "from": [19.9780, 73.7850], "to": [19.9987, 73.7898]},
+      {"id": "NSK-C07", "name": "Gangapur Road - CBS", "from": [20.0150, 73.7550], "to": [19.9987, 73.7898]},
+      {"id": "NSK-C08", "name": "Dwarka Circle - Nashik Road Station", "from": [19.9900, 73.8050], "to": [19.9467, 73.8410]},
+      {"id": "NSK-C09", "name": "Panchavati - Nashik Road Station", "from": [20.0071, 73.7928], "to": [19.9467, 73.8410]},
+      {"id": "NSK-C10", "name": "Trimbak Naka - Satpur MIDC", "from": [20.0000, 73.7800], "to": [20.0110, 73.7380]}
+    ]
+  }
+}

@@ -267,7 +267,8 @@ async def test_service_token(api: httpx.AsyncClient) -> None:
     ok = await api.post(
         "/internal/live-events", json=body, headers={"X-Service-Token": get_settings().SERVICE_TOKEN}
     )
-    assert ok.status_code == 202 and ok.json() == {"accepted": 1, "handled": False}
+    assert ok.status_code == 202  # handled by the monitoring agent since Phase 10 (no such booking: no alert)
+    assert ok.json() == {"accepted": 1, "handled": True, "alerts": 0, "feedback_saved": False}
 
 
 # ---------------------------------------------------------------- config and preferences

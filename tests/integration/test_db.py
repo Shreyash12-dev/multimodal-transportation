@@ -43,7 +43,7 @@ async def test_extensions_tables_and_revision(conn: AsyncConnection) -> None:
     assert set(db.TABLE_NAMES) <= tables
     assert len(db.TABLE_NAMES) == 21  # 19 from 0001 + saved_places (0002) + refresh_tokens (0003)
     rev = (await conn.execute(text("SELECT version_num FROM alembic_version"))).scalar_one()
-    assert rev == "0003_refresh_tokens"
+    assert rev == "0004_booking_journey"
 
 
 async def test_all_declared_indexes_exist(conn: AsyncConnection) -> None:

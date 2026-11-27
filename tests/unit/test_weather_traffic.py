@@ -300,4 +300,4 @@ def test_worker_schedules_the_weather_warm_up() -> None:
     assert warm_weather_job in WorkerSettings.functions
     jobs = {job.name: job for job in WorkerSettings.cron_jobs}
     job = jobs["cron:warm_weather_job"]
-    assert job.minute == {0, 30} and job.run_at_startup is True
+    assert job.minute == {0} and job.run_at_startup is True  # hourly (Phase 10 weather poller)

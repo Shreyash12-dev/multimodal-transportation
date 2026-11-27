@@ -63,8 +63,12 @@ services:
     build: { context: ., dockerfile: deploy/Dockerfile }
     <<: *app-env
     command: arq worker.main.WorkerSettings
-    volumes: [mediadata:/srv/media]
+    # media: voice / TTS purge; raw: D6 weather, D8 live bus, D9 traffic, nightly exports (gitignored on the host)
+    volumes:
+      - mediadata:/srv/media
+      - ./ml/TravelAI/01_data/raw:/srv/ml/TravelAI/01_data/raw
     depends_on:
+      postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
 
   # OpenTripPlanner 2 for Pune. Build the graph first: scripts/build_otp_graph.ps1 (writes routing/pune/graph.obj).

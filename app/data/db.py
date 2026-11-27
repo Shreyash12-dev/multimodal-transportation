@@ -34,6 +34,7 @@ from sqlalchemy import (
     Text,
     func,
 )
+from sqlalchemy.dialects.postgresql import ARRAY as PG_ARRAY
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
@@ -194,12 +195,20 @@ class Booking(Base):
     valid_from: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     valid_to: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     created_at: Mapped[datetime] = _created_at()
+    # (+) revision 0004: the journey copied at booking time (plan_results expires after 24 h)
+    journey: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    route_ids: Mapped[list[str]] = mapped_column(PG_ARRAY(Text), server_default="{}", nullable=False)
+    trip_ids: Mapped[list[str]] = mapped_column(PG_ARRAY(Text), server_default="{}", nullable=False)
+    arrive_by: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # the user's deadline
+    city: Mapped[str | None] = mapped_column(String(8))
 
     __table_args__ = (
         CheckConstraint("status IN ('confirmed', 'cancelled')", name="status"),
         CheckConstraint("passengers BETWEEN 1 AND 4", name="passengers"),
         Index("ix_bookings_user_id", "user_id"),
         Index("ix_bookings_request_id", "request_id"),
+        Index("ix_bookings_route_ids", "route_ids", postgresql_using="gin"),
+        Index("ix_bookings_valid_to", "valid_to"),
     )
 
 

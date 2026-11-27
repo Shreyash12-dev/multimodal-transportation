@@ -1,6 +1,6 @@
 # PROGRESS
 
-Last updated: 2026-11-27 · Current phase: **9 done** (conversation agent, language service, explanations) · Next: **Phase 10** (per your phase prompts)
+Last updated: 2026-11-27 · Current phase: **10 done** (booking, monitoring, worker, push) · Next: **Phase 11** (per your phase prompts)
 
 **Ports are fixed** (CLAUDE.md "Ports"): api 8001, postgres 5433, redis 6380, otp 8081, ml-serving 9001,
 lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do not change them.
@@ -20,6 +20,7 @@ lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do no
 > removed from the later lines.
 > Your Phase 9 prompt also covered the language service and voice path (provisional Phase 12) and the LLM
 > explanation wording (provisional Phase 11).
+> Your Phase 10 prompt was the booking demo, monitoring, alerts, push and the worker jobs (provisional Phase 13).
 
 - [x] 0 — Structure, config, tooling
 - [x] 1 — Contracts (models + agents JSON Schemas) and Pydantic schemas, fixtures, contract tests
@@ -41,8 +42,8 @@ lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do no
 - [x] 10 — (delivered in Phase 8)
 - [x] 11 — (delivered in Phase 9)
 - [x] 12 — (delivered in Phase 9)
-- [ ] 13 — Booking demo, bookings list, alerts, Monitoring agent, worker jobs (nightly export schedule), live-events
-  handler (your Phase 6 prompt says Phase 10), FCM sending
+- [x] 13 — (delivered in Phase 10: booking demo, bookings list, alerts, Monitoring agent, live-events handler,
+  FCM push, worker jobs incl. the nightly export schedule)
 - [ ] 14 — ML: simulated data, training pipeline, trained-model loaders in ml/serving (download scripts done in 4)
 - [ ] 15 — Frontend I: Expo scaffold, generated types, mock server, i18n, S01–S08, S14
 - [ ] 16 — Frontend II: S09–S13, S15–S16, voice, Maestro e2e
@@ -728,6 +729,117 @@ Never-invent (`app/utils/numbers.py`, new):
 - Totals: **914 passed in the api container** (0 skipped); the venv: 868 passed, 46 skipped (DB/Redis). ruff,
   ruff format and mypy (strict) are clean.
 
+## Phase 10 — booking, monitoring, worker, push (done 2026-11-27)
+
+Sources: Doc 2 §5 Agents 8-9; Backend Guide §9 Agents 8-9, §10.5, §11 step 7, §13; Doc 1 §6 D6, D8, D9.
+
+**Booking (Agent 8, `app/agents/booking/`, `app/api/routes_booking.py`).**
+- `POST /v1/book`:
+  - The plan comes from plan_results by request_id + journey_id. 404 when the plan is missing, expired (24 h),
+    another user's, or the journey is not one of its recommendations.
+  - A confirmed booking of the same plan option is returned again (safe retry).
+  - booking_id is `b_` + 8 hex; qr_payload `TKT|booking_id|journey_id`.
+  - valid_from = first departure - 10 min; valid_to = arrival + max(30, p90 late tail) + 30 min. Both are
+    rounded outwards to whole minutes.
+  - total = cost x passengers. `is_demo` is always true (no payment or operator integration; tickets always say
+    Demo).
+  - Writes bookings (with the journey snapshot) and route_choices (request_id, chosen journey, rank, weights; no
+    user id).
+- `GET /v1/bookings?when=upcoming|past|all` and `GET /v1/bookings/{id}` (own only, else 404). Each booking
+  carries `journey`, `phase` (upcoming / active / past) and `rated` (S15 "Rate this ride"); these are optional
+  contract fields (re-exported).
+- Migration **0004_booking_journey** (additive) adds `journey` JSONB, `route_ids` / `trip_ids` (GIN-indexed),
+  `arrive_by` and `city` to bookings, plus an index on valid_to. Applied to the compose DB.
+- Booking immediately after planning works: `/v1/plan` persists after the response, so `/v1/book` waits up to
+  3 s for an in-flight save of that request_id in this process (`app/data/plans.py`). The live check found this
+  race.
+
+**Monitoring (Agent 9, `app/agents/monitoring/`, `app/api/routes_alerts.py`, `/internal/live-events`).**
+- `alerts.py`:
+  - A delay of 5 min or more on a leg the user has not finished alerts every **active** booking on that route.
+    Active = confirmed, from 60 min before valid_from until valid_to.
+  - The message is in the user's language (en / hi / mr), with the route as the app shows it ("Bus 125",
+    "बस 125"); the delay is rounded up to 5 min. The same message is never stored twice for a booking.
+  - `suggested_action: rebook` when scheduled arrival + delay is after the user's `arrive_by`; otherwise none.
+- `agent.py`:
+  - `run()` handles live events, plus crowd feedback in the same input.
+  - `sweep()` reads Redis `live:{trip_id}` (GTFS-Realtime) on the trips of every active booking.
+  - `deliver()` pushes **after** the alerts are committed and deletes tokens FCM rejects.
+- `/internal/live-events` (service token): runs the agent, commits, pushes in the background. Answers
+  `{accepted, handled: true, alerts, feedback_saved}`.
+- `GET /v1/alerts?booking_id=`: the unread alerts of one of the caller's bookings, oldest first, then marked
+  read (S13 polls every 30 s). Another user's booking -> 404.
+
+**Push (`app/clients/push_client.py`).** FCM HTTP v1 with a Firebase service account.
+- The client signs an RS256 JWT with the account's key, exchanges it for an OAuth2 token (scope
+  firebase.messaging, cached about 1 h) and sends one message per device token. The data values are strings
+  (type, booking_id, alert_id, suggested_action).
+- `FCM_SERVICE_ACCOUNT_FILE` empty -> logged no-op. Unregistered tokens are reported back and deleted.
+- The legacy `FCM_SERVER_KEY` stays only so old .env files load.
+
+**Worker (`worker/`, arq, timezone IST, compose service `worker` with Postgres + Redis and a bind mount of
+`ml/TravelAI/01_data/raw`).**
+
+| Job | When | What |
+|---|---|---|
+| `warm_weather_job` | hourly | weather cache for today + tomorrow, all cities |
+| `weather_archive_job` | 00:20 | D6: yesterday's 24 h per city -> `raw/weather/weather_<city>_<date>.csv` (same columns as d6_weather.py) |
+| `traffic_poll_job` | every 15 min | D9: `worker/corridors.json` (Pune 15 from the gazetteer, Mumbai 12, Nashik 10 approximate) -> rows timestamp, corridor_id, api_eta_min, distance_km in `raw/traffic/traffic_<city>_<date>.csv`. **Only real TomTom / HERE answers**: no key -> skipped |
+| `live_bus_poll_job` | every minute | D8: GTFS-Realtime per operator (`GTFS_RT_FEEDS`, `app/clients/gtfs_rt.py`) -> vehicle rows (timestamp, vehicle_id, route_id, trip_id, lat, lon) in `raw/live_bus/`; trip delays -> Redis `live:{trip_id}` (10 min). No feed -> skipped |
+| `monitoring_sweep_job` | every 2 min | live trip delays on active bookings -> alerts -> pushes |
+| `nightly_export_job` | 02:10 | yesterday's crowd_feedback (D10) and **anonymised route_choices** (D16: hour, weekday, chosen journey, rank, six weights; no request id, user id or timestamp) -> raw files -> `rclone copy` (skipped when rclone / the remote is missing) |
+| `retention_job` | 03:00 | plan_results past expiry, plan_requests older than 90 days |
+| `cache_warmup_job` | 04:30 | §11 step 7: crowd per (bus route, stop, hour) from headways and safety per (stop, hour) for today, 500 items per batch, cached until the end of each hour; only for models not on their stub (scoring never reads cached stub answers), never caching a stub fallback |
+| `purge_voice_media_job` | hourly | voice uploads and TTS files older than 24 h |
+
+`scripts/export_feedback.py` gained the route_choices export (`export_day()` is shared with the worker). The
+traffic client now also returns the route distance (`corridor_route`).
+
+**Live checks.**
+- The worker on the rebuilt image ran the startup jobs (weather for 3 cities), skipped the live-bus poller (no
+  feed) and ran the monitoring sweep against Postgres (0 alerts).
+- Running the daily jobs once by hand in the worker container:
+  - nightly export: both files written to the host raw folder; uploads skipped because rclone is not in the
+    image;
+  - weather archive: 24 rows per city;
+  - traffic: skipped (no key);
+  - retention ran; cache warm-up skipped (models on stubs).
+- API, with the demo user on the demo pair:
+  - plan -> book at once: 200, `b_6b792744`, Rs 40, valid 07:30-09:29 (before rounding), phase past;
+  - retries return the same booking;
+  - the bookings list and lookup work, and an unknown plan is 404.
+- Two demo bookings now exist in the compose DB from this check.
+
+**Tests (57 new).**
+- `test_booking_monitoring.py`:
+  - ticket ids and window, phases;
+  - alert rules (threshold, rounding, rebook vs informative, hi / mr messages, a finished leg, push data);
+  - FCM: no-op, a real RS256 signature verified against the public key, send URL / headers / string data, an
+    unregistered token reported, token cache, auth failure;
+  - GTFS-Realtime parsing and config;
+  - the plan-save wait.
+- `test_worker_jobs.py`:
+  - traffic rows (one failing corridor skipped, appended, no rows without a key) and the corridor config (10-20
+    per city);
+  - live bus rows + `live:` cache with TTL, one operator failing, off without feeds;
+  - weather archive (never rewritten, one city failing);
+  - nightly export columns (route_choices anonymised) and the upload calls, files kept on a re-run;
+  - cache warm-up: skipped on stubs, TTL until the end of each hour, past hours skipped, a stub fallback never
+    cached;
+  - retention, the schedule, append_csv.
+- `tests/integration/test_api_booking.py` (needs_services):
+  - booking rows and the route_choice (no user id), safe retry;
+  - 404 for an unknown journey, another user's plan and an expired plan; 422 payment mode;
+  - lists and lookup, rating -> rated;
+  - live events -> alerts (no repeat, rebook in Marathi), pushes with the device token, `/v1/alerts` then empty,
+    other users 404, the service token;
+  - feedback through live events; the sweep from Redis `live:`;
+  - Delete my data removes bookings and alerts while route_choices stay.
+- Updated: the Phase 6 service-token test (real handler answer), the DB revision pin (0004), the weather cron
+  (hourly).
+- Totals: **952 passed in the api container** (0 skipped); the venv: 896 passed, 56 skipped (DB / Redis). ruff, ruff format and mypy (strict,
+  now including `worker/`) are clean.
+
 ## Decisions and deviations
 
 - `USE_STUB_FARE=true` in `.env.example` (docs say false) until ml-serving is up — per Phase 0 instruction.
@@ -927,6 +1039,21 @@ Never-invent (`app/utils/numbers.py`, new):
   - New warning codes: `asr_unavailable`, `asr_low_confidence`. Additions: `FinalResponse.transcript`,
     `UserContext.voice_replies`, media folder `tts/`, settings LLM_* / ASR_* / TRANSLATE_* / TTS_*.
 
+- Phase 10 choices:
+  - Bookings keep a snapshot of the booked journey (migration 0004): plan_results expires after 24 h, but the
+    trip timeline, history and monitoring need it longer.
+  - Only journeys the plan recommended can be booked (their metrics give the price); removed options cannot.
+  - `is_demo` is always true, not only under DEMO_MODE: no real booking exists yet.
+  - Alerts: no action when the deadline still holds (the trip works); rebook only when arrive_by is threatened,
+    so a trip without a deadline only gets informative alerts.
+  - `GET /v1/alerts` marks what it returns as read (the spec's "unread, mark read").
+  - Booking right after planning waits for the in-process plan save (up to 3 s) instead of making persistence
+    synchronous.
+  - The worker writes D9 and D8 rows only from real provider / feed answers, never estimated values.
+  - Route-level cache warm-up: the crowd cache key has no trip, so warm items use a synthetic `<route>_warm` trip
+    and stop_sequence 0 / stops_total 1 (the stops' order along a route is not in the DB yet).
+  - The weather job runs hourly (spec) instead of every 30 min.
+
 ## Known issues
 
 0. **(Phase 4) The demo date 2026-11-10 is Diwali Balipratipada, a Maharashtra public holiday**
@@ -1031,9 +1158,32 @@ Never-invent (`app/utils/numbers.py`, new):
     recommended speakers from memory; check them once the model is downloaded.
 30. (Phase 9) The eval patterns, hi / mr clarification questions and prompts need a native speaker's review
     (Needs from user).
+31. (Phase 10) **No traffic key: the D9 corridor poller records nothing.** Doc 1 asks for 4-6 weeks of rows
+    before ETA / delay models can train, so the key is time-critical.
+32. (Phase 10) No GTFS-Realtime feed is known for PMPML, Pune Metro, BEST or Nashik city buses: the live bus
+    poller is off, `live:` delays stay empty, so crowd `live_delay_min` is 0 and next-bus is schedule-based.
+33. (Phase 10) rclone is not in the worker image: the nightly files are written to `ml/TravelAI/01_data/raw/` on
+    the host, and the Drive upload is skipped. Run `ml/scripts/sync_drive.ps1` on the host, or add rclone and
+    its config to the worker.
+34. (Phase 10) Push is a no-op until a Firebase service account is configured; the app's 30 s alert polling
+    covers it meanwhile.
+35. (Phase 10) The plan-save wait in `/v1/book` is per API process. With several processes, a booking that
+    reaches another process within milliseconds of the plan can still get a 404, and the app should retry.
+36. (Phase 10) Mumbai and Nashik corridor end points are approximate landmark coordinates; check them before
+    their data is used.
 
 ## Needs from user
 
+- [ ] (Phase 10) **Traffic key now** (TomTom or HERE, `TRAFFIC_PROVIDER` + `TRAFFIC_API_KEY`): the D9 poller
+      needs weeks of rows before the ETA model can train. Check the plan's terms on storing results.
+- [ ] (Phase 10) A Firebase project and a service-account JSON key for FCM HTTP v1: put the file outside the repo,
+      mount it into the api and worker containers and set `FCM_SERVICE_ACCOUNT_FILE` (and `FCM_PROJECT_ID` if it
+      differs).
+- [ ] (Phase 10) GTFS-Realtime URLs (vehicle positions and / or trip updates) for any operator that publishes them
+      -> `GTFS_RT_FEEDS`.
+- [ ] (Phase 10) Drive upload of the nightly exports: rclone + the `gdrive` remote in the worker, or a host task
+      running `ml/scripts/sync_drive.ps1` after 02:10.
+- [ ] (Phase 10) Check the Mumbai and Nashik corridor coordinates in `worker/corridors.json`.
 - [ ] (Phase 9) **An LLM**: `LLM_PROVIDER=anthropic` + `LLM_API_KEY` (optionally `LLM_MODEL`; the default is
       `claude-opus-5-5`), or `LLM_PROVIDER=openai` + `LLM_BASE_URL` + `LLM_MODEL` for an OpenAI-compatible or
       self-hosted model. Then measure the parse against the 600 ms budget (`LLM_PARSE_TIMEOUT_MS`); a faster
@@ -1127,6 +1277,12 @@ Never-invent (`app/utils/numbers.py`, new):
   queries); the per-language report runs on synthetic answers until a real LLM is recorded.
 - Doc 1 §9 D15: [~] step 3 (own evaluation queries) done; AI4Bharat / Common Voice downloads not done.
 - Frontend Guide §9: the backend returns `transcript` (echo) and `audio_url` (speaker button) as described.
+
+- Backend Guide §18 (Phase 10): [x] Auth, rate limit and demo booking working with the Demo label. [~] Feedback
+  endpoint live; nightly export to the ML person's Drive: export scheduled and tested, the Drive upload waits for
+  rclone. Doc 2 §5 Agent 8 / 9 outputs as specified (booking, alerts, feedback_saved).
+- Doc 1 §6 D6 (daily job), D8 (live bus poller), D9 (15-minute corridor poller): built; D8 / D9 collect once a
+  feed / key exists.
 
 ## Phase 4 verification (2026-11-27, before Phase 5)
 

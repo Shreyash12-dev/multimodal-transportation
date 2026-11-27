@@ -1,46 +1,89 @@
-"""arq worker entry point: `arq worker.main.WorkerSettings`.
+"""arq worker entry point: `arq worker.main.WorkerSettings` (compose service `worker`).
 
-Jobs so far: heartbeat, the hourly voice-media purge (files older than 24 h, CLAUDE.md rule 10) and the
-weather cache warm-up every 30 minutes (today and tomorrow per city; plan requests read it from Redis).
-Pollers, monitoring events and the nightly feedback export schedule are added in later phases.
+Schedule (IST: WorkerSettings.timezone, whatever the container's clock zone is):
+    warm_weather_job        hourly at :00 (and at startup)
+    weather_archive_job     00:20
+    traffic_poll_job        :00 :15 :30 :45
+    live_bus_poll_job       every minute
+    monitoring_sweep_job    every 2 minutes
+    retention_job           03:00
+    nightly_export_job      02:10
+    cache_warmup_job        04:30
+    purge_voice_media_job   hourly at :07 (and at startup)
+Job details: worker/jobs.py.
 """
 
 from __future__ import annotations
 
-import asyncio
-from datetime import timedelta
+import logging
 from typing import Any, ClassVar
 
+import httpx
 from arq import cron
 from arq.connections import RedisSettings
 
-from app.clients.weather_client import warm_weather
+from app.clients.model_client import close_model_client
 from app.core.config import get_settings
-from app.data.cache import get_cache
-from app.data.media import purge_voice_media
-from app.utils.geo import CITY_CENTER
-from app.utils.time import now_ist
+from app.core.logging import setup_logging
+from app.utils.time import IST
+from worker.jobs import (
+    cache_warmup_job,
+    live_bus_poll_job,
+    monitoring_sweep_job,
+    nightly_export_job,
+    purge_voice_media_job,
+    retention_job,
+    traffic_poll_job,
+    warm_weather_job,
+    weather_archive_job,
+)
 
 
 async def heartbeat(ctx: dict[str, Any]) -> str:
     return "ok"
 
 
-async def purge_voice_media_job(ctx: dict[str, Any]) -> int:
-    """Delete uploaded voice audio older than MEDIA_URL_TTL_S (24 h)."""
-    return await asyncio.to_thread(purge_voice_media)
+async def startup(ctx: dict[str, Any]) -> None:
+    setup_logging(get_settings().LOG_LEVEL)
+    logging.getLogger("arq").propagate = False  # arq prints its own job lines; do not print them twice
+    ctx["http"] = httpx.AsyncClient(timeout=10)
 
 
-async def warm_weather_job(ctx: dict[str, Any]) -> int:
-    """Refresh weather:{city}:{hour} for today and tomorrow (Open-Meteo, one call per city-day)."""
-    today = now_ist().date()
-    return await warm_weather(tuple(CITY_CENTER), (today, today + timedelta(days=1)), get_cache())
+async def shutdown(ctx: dict[str, Any]) -> None:
+    http = ctx.pop("http", None)
+    if http is not None:
+        await http.aclose()
+    await close_model_client()
+
+
+JOBS: list[Any] = [
+    heartbeat,
+    warm_weather_job,
+    weather_archive_job,
+    traffic_poll_job,
+    live_bus_poll_job,
+    monitoring_sweep_job,
+    nightly_export_job,
+    cache_warmup_job,
+    retention_job,
+    purge_voice_media_job,
+]
 
 
 class WorkerSettings:
-    functions: ClassVar[list[Any]] = [heartbeat, purge_voice_media_job, warm_weather_job]
+    functions: ClassVar[list[Any]] = JOBS
     cron_jobs: ClassVar[list[Any]] = [
+        cron(warm_weather_job, minute={0}, run_at_startup=True),
+        cron(weather_archive_job, hour={0}, minute={20}),
+        cron(traffic_poll_job, minute={0, 15, 30, 45}),
+        cron(live_bus_poll_job, second={0}),
+        cron(monitoring_sweep_job, minute=set(range(0, 60, 2))),
+        cron(nightly_export_job, hour={2}, minute={10}),
+        cron(retention_job, hour={3}, minute={0}),
+        cron(cache_warmup_job, hour={4}, minute={30}),
         cron(purge_voice_media_job, minute={7}, run_at_startup=True),
-        cron(warm_weather_job, minute={0, 30}, run_at_startup=True),
     ]
+    on_startup = startup
+    on_shutdown = shutdown
     redis_settings = RedisSettings.from_dsn(get_settings().REDIS_URL)
+    timezone = IST  # cron times above are Indian Standard Time

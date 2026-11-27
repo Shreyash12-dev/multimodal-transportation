@@ -7,6 +7,11 @@ with columns city, route_id, stop_id, time, crowd, could_board, then
 The upload is skipped (exit 0) when rclone or the remote is missing, like ml/scripts/sync_drive.ps1. The ML
 person maps Empty and Seats to Low, Standing to Medium and Packed to High.
 
+Also (Backend Guide §10.5, dataset D16) the anonymised route choices of the same day:
+    ml/TravelAI/01_data/raw/app_usage/route_choices_YYYY-MM-DD.csv
+with columns hour, weekday, chosen_journey_id, rank_position and the six weights (w_time ... w_on_time). No
+request id, user id or exact time: a row cannot be linked back to a plan or a person.
+
 An existing file for the day is kept (raw files are never overwritten) unless --force is given.
 
     python scripts/export_feedback.py                    # yesterday (IST)
@@ -36,6 +41,22 @@ from app.utils.time import IST, now_ist  # noqa: E402
 COLUMNS: Final = ("city", "route_id", "stop_id", "time", "crowd", "could_board")
 OUT_DIR: Final = ROOT / "ml" / "TravelAI" / "01_data" / "raw" / "crowd_feedback"
 DRIVE_DIR: Final = "TravelAI/01_data/raw/crowd_feedback/"
+WEIGHT_KEYS: Final = ("time", "cost", "safety", "crowd", "walk", "on_time")
+CHOICE_COLUMNS: Final = (
+    "hour",
+    "weekday",
+    "chosen_journey_id",
+    "rank_position",
+    *(f"w_{k}" for k in WEIGHT_KEYS),
+)
+CHOICES_DIR: Final = ROOT / "ml" / "TravelAI" / "01_data" / "raw" / "app_usage"
+CHOICES_DRIVE_DIR: Final = "TravelAI/01_data/raw/app_usage/"
+CHOICES_SQL: Final = """
+SELECT chosen_journey_id, rank_position, weights, created_at
+FROM route_choices
+WHERE created_at >= :start AND created_at < :end
+ORDER BY created_at, id
+"""
 
 SQL: Final = """
 SELECT city, route_id, stop_id, time, crowd, could_board
@@ -81,6 +102,47 @@ def write_csv(rows: Iterable[Mapping[str, Any]], path: Path) -> int:
     return n
 
 
+def choices_path(day: date, out_dir: Path = CHOICES_DIR) -> Path:
+    return out_dir / f"route_choices_{day.isoformat()}.csv"
+
+
+def to_choice_row(r: Mapping[str, Any]) -> dict[str, str]:
+    """Anonymised: local hour and weekday only (no request id, no timestamp)."""
+    created = r["created_at"]
+    local = created.astimezone(IST) if isinstance(created, datetime) else datetime.fromisoformat(str(created))
+    weights = r.get("weights") or {}
+    row = {
+        "hour": str(local.hour),
+        "weekday": str(local.weekday()),
+        "chosen_journey_id": str(r["chosen_journey_id"]),
+        "rank_position": "" if r.get("rank_position") is None else str(r["rank_position"]),
+    }
+    row.update({f"w_{k}": "" if weights.get(k) is None else f"{float(weights[k]):.4f}" for k in WEIGHT_KEYS})
+    return row
+
+
+def write_choices_csv(rows: Iterable[Mapping[str, Any]], path: Path) -> int:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".csv.part")
+    n = 0
+    with tmp.open("w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=CHOICE_COLUMNS)
+        w.writeheader()
+        for r in rows:
+            w.writerow(to_choice_row(r))
+            n += 1
+    tmp.replace(path)
+    return n
+
+
+async def fetch_choice_rows(conn: Any, day: date) -> list[dict[str, Any]]:
+    from sqlalchemy import text
+
+    start, end = day_window(day)
+    result = await conn.execute(text(CHOICES_SQL), {"start": start, "end": end})
+    return [dict(m) for m in result.mappings()]
+
+
 async def fetch_rows(conn: Any, day: date) -> list[dict[str, Any]]:
     """Rows of crowd_feedback received on `day` (IST). `conn` is an SQLAlchemy AsyncConnection."""
     from sqlalchemy import text
@@ -90,18 +152,35 @@ async def fetch_rows(conn: Any, day: date) -> list[dict[str, Any]]:
     return [dict(m) for m in result.mappings()]
 
 
-async def _fetch(day: date) -> list[dict[str, Any]]:
+async def _fetch(day: date) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     from app.data.db import create_engine
 
     engine = create_engine()
     try:
         async with engine.connect() as conn:
-            return await fetch_rows(conn, day)
+            return await fetch_rows(conn, day), await fetch_choice_rows(conn, day)
     finally:
         await engine.dispose()
 
 
-def rclone_copy(path: Path, remote: str) -> str:
+async def export_day(
+    conn: Any, day: date, out_dir: Path = OUT_DIR, choices_dir: Path = CHOICES_DIR, force: bool = False
+) -> dict[str, Any]:
+    """Both exports for one IST day on an open connection (the worker's nightly job). Existing files are kept
+    unless force."""
+    out: dict[str, Any] = {}
+    for name, path, fetcher, writer in (
+        ("crowd_feedback", out_path(day, out_dir), fetch_rows, write_csv),
+        ("route_choices", choices_path(day, choices_dir), fetch_choice_rows, write_choices_csv),
+    ):
+        if path.exists() and not force:
+            out[name] = {"path": str(path), "rows": None, "kept": True}
+            continue
+        out[name] = {"path": str(path), "rows": writer(await fetcher(conn, day), path), "kept": False}
+    return out
+
+
+def rclone_copy(path: Path, remote: str, drive_dir: str = DRIVE_DIR) -> str:
     """'uploaded', or 'skipped: <why>' when rclone / the remote is not set up."""
     exe = shutil.which("rclone")
     if not exe:
@@ -109,7 +188,7 @@ def rclone_copy(path: Path, remote: str) -> str:
     listed = subprocess.run([exe, "listremotes"], capture_output=True, text=True, check=False)
     if listed.returncode != 0 or f"{remote}:" not in listed.stdout.split():
         return f"skipped: rclone remote {remote!r} not configured"
-    subprocess.run([exe, "copy", str(path), f"{remote}:{DRIVE_DIR}"], check=True)
+    subprocess.run([exe, "copy", str(path), f"{remote}:{drive_dir}"], check=True)
     return "uploaded"
 
 
@@ -124,13 +203,18 @@ def main(argv: list[str] | None = None) -> int:
 
     day: date = args.date or (now_ist().date() - timedelta(days=1))
     path = out_path(day, args.out_dir)
-    if path.exists() and not args.force:
-        print(f"{path} exists (use --force to rewrite)")
+    cpath = choices_path(day)
+    if path.exists() and cpath.exists() and not args.force:
+        print(f"{path} and {cpath} exist (use --force to rewrite)")
     else:
-        n = write_csv(asyncio.run(_fetch(day)), path)
-        print(f"wrote {n} rows to {path}")
+        feedback, choices = asyncio.run(_fetch(day))
+        if args.force or not path.exists():
+            print(f"wrote {write_csv(feedback, path)} rows to {path}")
+        if args.force or not cpath.exists():
+            print(f"wrote {write_choices_csv(choices, cpath)} rows to {cpath}")
     if not args.no_upload:
         print(f"rclone: {rclone_copy(path, args.remote)}")
+        print(f"rclone: {rclone_copy(cpath, args.remote, CHOICES_DRIVE_DIR)}")
     return 0
 
 

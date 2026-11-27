@@ -95,7 +95,8 @@ def _depart_param(q: RoadQuery) -> str | None:
     return q.depart.isoformat(timespec="seconds") if q.depart > now_ist() else None
 
 
-async def _tomtom(client: httpx.AsyncClient, q: RoadQuery, key: str) -> float:
+async def _tomtom_route(client: httpx.AsyncClient, q: RoadQuery, key: str) -> tuple[float, float]:
+    """(minutes with traffic, km) from TomTom calculateRoute."""
     path = f"{_c(q.from_lat)},{_c(q.from_lon)}:{_c(q.to_lat)},{_c(q.to_lon)}"
     params: dict[str, str] = {"key": key, "traffic": "true", "travelMode": "car", "routeType": "fastest"}
     if (depart := _depart_param(q)) is not None:
@@ -103,10 +104,12 @@ async def _tomtom(client: httpx.AsyncClient, q: RoadQuery, key: str) -> float:
     resp = await client.get(f"{TOMTOM_URL}/{path}/json", params=params)
     resp.raise_for_status()
     body: dict[str, Any] = resp.json()
-    return float(body["routes"][0]["summary"]["travelTimeInSeconds"]) / 60.0
+    summary = body["routes"][0]["summary"]
+    return float(summary["travelTimeInSeconds"]) / 60.0, float(summary.get("lengthInMeters") or 0) / 1000.0
 
 
-async def _here(client: httpx.AsyncClient, q: RoadQuery, key: str) -> float:
+async def _here_route(client: httpx.AsyncClient, q: RoadQuery, key: str) -> tuple[float, float]:
+    """(minutes with traffic, km) from HERE routes v8."""
     params: dict[str, str] = {
         "transportMode": "car",
         "origin": f"{_c(q.from_lat)},{_c(q.from_lon)}",
@@ -119,7 +122,34 @@ async def _here(client: httpx.AsyncClient, q: RoadQuery, key: str) -> float:
     resp = await client.get(HERE_URL, params=params)
     resp.raise_for_status()
     sections = resp.json()["routes"][0]["sections"]
-    return sum(float(s["summary"]["duration"]) for s in sections) / 60.0
+    minutes = sum(float(s["summary"]["duration"]) for s in sections) / 60.0
+    km = sum(float(s["summary"].get("length") or 0) for s in sections) / 1000.0
+    return minutes, km
+
+
+async def _tomtom(client: httpx.AsyncClient, q: RoadQuery, key: str) -> float:
+    return (await _tomtom_route(client, q, key))[0]
+
+
+async def _here(client: httpx.AsyncClient, q: RoadQuery, key: str) -> float:
+    return (await _here_route(client, q, key))[0]
+
+
+async def corridor_route(client: httpx.AsyncClient, q: RoadQuery) -> tuple[float, float] | None:
+    """(api_eta_min, distance_km) from the configured provider, or None (not configured / failed). Used by the
+    worker's corridor poller (D9): it records only real provider answers, never the fallback table."""
+    s = get_settings()
+    if not provider_enabled():
+        return None
+    fetch = _tomtom_route if s.TRAFFIC_PROVIDER == "tomtom" else _here_route
+    try:
+        minutes, km = await fetch(client, q, s.TRAFFIC_API_KEY)
+    except Exception as exc:  # HTTP, JSON, shape: no row for this corridor
+        log.warning(
+            "corridor_poll_failed", extra={"provider": s.TRAFFIC_PROVIDER, "error": type(exc).__name__}
+        )
+        return None
+    return (round(minutes, 1), round(km, 2)) if minutes > 0 else None
 
 
 async def _query(client: httpx.AsyncClient, q: RoadQuery) -> RoadEta:

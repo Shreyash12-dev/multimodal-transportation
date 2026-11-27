@@ -152,6 +152,10 @@ class BookingResponse(Contract):
     request_id: RequestId | None = None
     passengers: int | None = Field(default=None, ge=1, le=4)
     created_at: ISTDatetime | None = None
+    # (+) trip timeline (S13) and history (S15): the journey as booked, where the trip stands, rated or not
+    journey: Journey | None = None
+    phase: Literal["upcoming", "active", "past"] | None = None
+    rated: bool | None = None
 
 
 class BookingsResponse(Contract):

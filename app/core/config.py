@@ -57,7 +57,11 @@ class Settings(BaseSettings):
     TRAFFIC_API_KEY: str = ""
     WEATHER_API_KEY: str = ""
     TRANSITLAND_API_KEY: str = ""
-    FCM_SERVER_KEY: str = ""
+    FCM_SERVER_KEY: str = ""  # legacy FCM API (shut down by Google); unused, kept so old .env files load
+    # Push: FCM HTTP v1 with a Firebase service account (JSON key file). Empty = push is a logged no-op.
+    FCM_SERVICE_ACCOUNT_FILE: str = ""
+    FCM_PROJECT_ID: str = ""  # default: project_id from the service account file
+    PUSH_TIMEOUT_MS: int = 3000
 
     # Language service
     ASR_URL: str = "http://localhost:9100/asr"
@@ -110,6 +114,13 @@ class Settings(BaseSettings):
     # traffic_unavailable warning. Cached per corridor and 15-minute slot.
     TRAFFIC_PROVIDER: Literal["tomtom", "here", "none"] = "tomtom"
     TRAFFIC_TIMEOUT_MS: int = 300
+
+    # Worker (Phase 10): raw data files for the ML person (Doc 1 D6, D8, D9) and the pollers
+    RAW_DATA_DIR: str = "ml/TravelAI/01_data/raw"
+    TRAFFIC_CORRIDORS_FILE: str = "worker/corridors.json"
+    GTFS_RT_FEEDS: str = ""  # JSON list, see app/clients/gtfs_rt.py; empty = live bus poller off
+    LIVE_DELAY_TTL_S: int = 600  # live:{trip_id} entries written by the GTFS-Realtime poller
+    RCLONE_REMOTE: str = "gdrive"
 
     # Last-mile agent: an auto variant is added when a first/last walk exceeds the user's max_walk_m, or
     # this many metres when the user set no limit (low walking as a soft wish only raises the walk weight).

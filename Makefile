@@ -13,7 +13,7 @@ test:
 lint:
 	$(PY) -m ruff check .
 	$(PY) -m ruff format --check .
-	$(PY) -m mypy app scripts ml/serving ml/scripts
+	$(PY) -m mypy app scripts worker ml/serving ml/scripts
 
 schemas:
 	$(PY) scripts/export_schemas.py

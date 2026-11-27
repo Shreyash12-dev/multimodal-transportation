@@ -7,8 +7,8 @@ status ok (db, redis and otp up) or degraded. ml and lang are optional: the stub
 /v1/models/status: the registry (from ml-serving /registry, else the local registry.json), the USE_STUB flags,
 the rules versions, and the recent stub rate per model from model_call_log.
 
-/internal/live-events (service token only) validates and accepts delay events; the handler that turns them
-into alerts is wired in Phase 10.
+/internal/live-events (service token only): delay events from the worker or an operator feed become alerts on
+the active bookings of that route (Agent 9), pushed through FCM.
 """
 
 from __future__ import annotations
@@ -20,12 +20,14 @@ from pathlib import Path
 from typing import Annotated, Any, Final, get_args
 
 import httpx
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, BackgroundTasks, Depends, Query
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.agents.monitoring import agent as monitoring
 from app.api.deps import CacheDep, SessionDep, require_service_token
+from app.api.routes_alerts import PushDep
 from app.clients.service_health import http_ok, lang_service_up, timed
 from app.core.config import get_settings
 from app.core.logging import get_logger
@@ -33,6 +35,7 @@ from app.data import db
 from app.schemas.agents import MonitoringInput
 from app.schemas.common import ModelName
 from app.stubs import RULES_VERSIONS
+from app.utils.time import now_ist
 
 router = APIRouter(tags=["admin"])
 log = get_logger(__name__)
@@ -155,7 +158,26 @@ async def models_status(
 
 
 @router.post("/internal/live-events", dependencies=[Depends(require_service_token)], status_code=202)
-async def live_events(body: MonitoringInput) -> JSONResponse:
-    """Accepts {booking_id?, live_events: [{type, route_id, delay_min}]}. Alerts are created in Phase 10."""
-    log.info("live_events_received", extra={"count": len(body.live_events)})
-    return JSONResponse({"accepted": len(body.live_events), "handled": False}, status_code=202)
+async def live_events(
+    body: MonitoringInput, session: SessionDep, push: PushDep, background: BackgroundTasks
+) -> JSONResponse:
+    """{booking_id?, live_events: [{type, route_id, delay_min}], feedback?} -> alerts for the active bookings
+    on
+    those routes (Agent 9), committed, then pushed through FCM after the response."""
+    result = await monitoring.run(body, session, now_ist())
+    await session.commit()  # alerts are stored before any push goes out
+    if result.notifications:
+        background.add_task(monitoring.deliver, result.notifications, push)
+    log.info(
+        "live_events_handled",
+        extra={"count": len(body.live_events), "alerts": len(result.output.alerts)},
+    )
+    return JSONResponse(
+        {
+            "accepted": len(body.live_events),
+            "handled": True,
+            "alerts": len(result.output.alerts),
+            "feedback_saved": result.output.feedback_saved,
+        },
+        status_code=202,
+    )

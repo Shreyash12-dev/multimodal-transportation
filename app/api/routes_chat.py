@@ -71,6 +71,15 @@ async def save_outcome(outcome: PlanOutcome, user_id: str, input_type: str, cach
         )
 
 
+async def _save_then_release(
+    saver: Saver, outcome: PlanOutcome, user_id: str, input_type: str, cache: Cache
+) -> None:
+    try:
+        await saver(outcome, user_id, input_type, cache)
+    finally:
+        plans.mark_saved(outcome.response.request_id)  # a waiting POST /v1/book may go on
+
+
 def saver_dep() -> Saver:
     """Overridable in tests (the rolled-back test session)."""
     return save_outcome
@@ -116,7 +125,8 @@ async def plan(
     outcome = await orchestrator.run(request, await user_context(session, user.id))
     response = outcome.response.model_copy(update={"latency_ms": int((time.perf_counter() - t0) * 1000)})
     outcome.response = response
-    background.add_task(saver, outcome, user.id, body.input_type, cache)
+    plans.mark_pending(body.request_id)
+    background.add_task(_save_then_release, saver, outcome, user.id, body.input_type, cache)
     log.info(
         "plan_done",
         extra={

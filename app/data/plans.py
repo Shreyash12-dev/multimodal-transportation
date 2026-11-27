@@ -9,6 +9,7 @@ plan_results    the final response and every candidate journey (after the last m
 
 from __future__ import annotations
 
+import asyncio
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Any, Final
@@ -23,6 +24,34 @@ from app.schemas.request import ParsedRequest
 from app.schemas.response import FinalResponse
 
 RESULT_TTL: Final = timedelta(hours=24)
+PENDING_WAIT_S: Final = 3.0
+
+# Plans whose rows are still being written (POST /v1/plan persists after the response). POST /v1/book waits
+# for one of these instead of answering 404 to a client that books immediately. Per process: with several API
+# processes a booking can still land elsewhere first, and the app then retries.
+_pending: dict[str, asyncio.Event] = {}
+
+
+def mark_pending(request_id: str) -> None:
+    _pending.setdefault(request_id, asyncio.Event())
+
+
+def mark_saved(request_id: str) -> None:
+    event = _pending.pop(request_id, None)
+    if event is not None:
+        event.set()
+
+
+async def wait_saved(request_id: str, timeout_s: float = PENDING_WAIT_S) -> bool:
+    """True when a save of this request was in flight and has finished (or was not pending at all: False)."""
+    event = _pending.get(request_id)
+    if event is None:
+        return False
+    try:
+        await asyncio.wait_for(event.wait(), timeout_s)
+    except TimeoutError:
+        return False
+    return True
 
 
 @dataclass(frozen=True)

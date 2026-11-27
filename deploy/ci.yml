@@ -41,7 +41,7 @@ jobs:
           ruff check .
           ruff format --check .
       - name: Mypy
-        run: mypy app scripts ml/serving ml/scripts
+        run: mypy app scripts worker ml/serving ml/scripts
       - name: Migrate
         run: alembic upgrade head
       - name: Pytest (unit, contract, integration with Postgres/Redis, e2e on stubs, ML serving)

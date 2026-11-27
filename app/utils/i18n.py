@@ -112,6 +112,18 @@ MESSAGES: Final[dict[str, dict[str, str]]] = {
         "mr": "माफ करा, नीट ऐकू आले नाही. कृपया कुठे जायचे आहे ते लिहून सांगा.",
     },
     "place.current_location": {"en": "My location", "hi": "मेरा स्थान", "mr": "माझे ठिकाण"},
+    # ------------------------------------------------------------ trip alerts (Agent 9)
+    "alert.title": {"en": "Trip update", "hi": "यात्रा अपडेट", "mr": "प्रवास अपडेट"},
+    "alert.delay": {
+        "en": "{route} is running about {delay} min late.",
+        "hi": "{route} लगभग {delay} मिनट देरी से चल रही है।",
+        "mr": "{route} सुमारे {delay} मिनिटे उशिराने धावत आहे.",
+    },
+    "alert.delay_rebook": {
+        "en": "{route} is running about {delay} min late, so you may miss your {deadline} arrival. Find another route?",
+        "hi": "{route} लगभग {delay} मिनट देरी से चल रही है, आप {deadline} तक शायद न पहुँचें। दूसरा रास्ता देखें?",
+        "mr": "{route} सुमारे {delay} मिनिटे उशिराने धावत आहे, तुम्ही {deadline} पर्यंत कदाचित पोहोचणार नाही. दुसरा मार्ग पाहायचा?",
+    },
     "error.routing_unavailable": {
         "en": "Route planning is temporarily unavailable. Please try again in a minute.",
         "hi": "रूट प्लानिंग अभी उपलब्ध नहीं है। कृपया एक मिनट बाद फिर कोशिश करें।",
