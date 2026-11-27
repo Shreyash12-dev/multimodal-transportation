@@ -43,6 +43,14 @@ class LegEndpoint(Contract):
         return self
 
 
+class LegDeparture(Contract):
+    """(+) One departure of the same route from the same boarding stop (Agent 3 -> Agent 6 next-bus)."""
+
+    trip_id: PrefixedId
+    depart: ISTDatetime
+    arrive: ISTDatetime | None = None  # at the leg's alighting stop
+
+
 class Leg(Contract):
     leg_id: str = Field(min_length=1)
     mode: Mode
@@ -56,6 +64,11 @@ class Leg(Contract):
     stop_sequence: int | None = Field(default=None, ge=0)
     stops_total: int | None = Field(default=None, ge=1)
     route_short_name: str | None = None  # O3 display
+    # (+) transit legs only: stops passed between from and to (display, per-stop scoring)
+    intermediate_stops: list[LegEndpoint] | None = None
+    # (+) first transit leg of the best options: the next departures at the boarding stop on the same route,
+    # ascending, the leg's own trip first (Agent 6 compares them). Doc 2 Agent 3 rule "next 3 departures".
+    alternatives: list[LegDeparture] | None = None
 
     @model_validator(mode="after")
     def _consistent(self) -> Leg:

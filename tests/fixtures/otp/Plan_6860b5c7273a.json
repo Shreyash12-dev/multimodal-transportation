@@ -1,0 +1,354 @@
+{
+ "request": {
+  "operationName": "Plan",
+  "query": "\nquery Plan($from: InputCoordinates!, $to: InputCoordinates!, $date: String!, $time: String!,\n           $arriveBy: Boolean, $modes: [TransportMode], $n: Int, $searchWindow: Long) {\n  plan(from: $from, to: $to, date: $date, time: $time, arriveBy: $arriveBy, transportModes: $modes,\n       numItineraries: $n, searchWindow: $searchWindow) {\n    routingErrors { code description }\n    itineraries {\n      startTime endTime duration walkDistance\n      legs {\n        mode startTime endTime distance duration transitLeg serviceDate\n        from { name lat lon stop { gtfsId name code } }\n        to { name lat lon stop { gtfsId name code } }\n        route { gtfsId shortName longName }\n        trip { gtfsId directionId stoptimes { stop { gtfsId } stopPosition } }\n        intermediatePlaces { name lat lon stop { gtfsId name } }\n        legGeometry { points }\n      }\n    }\n  }\n}\n",
+  "variables": {
+   "from": {
+    "lat": 18.5913,
+    "lon": 73.7389
+   },
+   "to": {
+    "lat": 18.5293,
+    "lon": 73.8568
+   },
+   "date": "2026-11-10",
+   "time": "07:40",
+   "arriveBy": false,
+   "modes": [
+    {
+     "mode": "BUS"
+    },
+    {
+     "mode": "WALK"
+    }
+   ],
+   "n": 1,
+   "searchWindow": 4800
+  }
+ },
+ "response": {
+  "data": {
+   "plan": {
+    "routingErrors": [],
+    "itineraries": [
+     {
+      "startTime": 1794276658000,
+      "endTime": 1794279566000,
+      "duration": 2908,
+      "walkDistance": 791.91,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1794276658000,
+        "endTime": 1794277200000,
+        "distance": 680.11,
+        "duration": 542.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 18.5913,
+         "lon": 73.7389,
+         "stop": null
+        },
+        "to": {
+         "name": "Hinjewadi Phase 1 (Shivaji Chowk)",
+         "lat": 18.5899,
+         "lon": 73.7405,
+         "stop": {
+          "gtfsId": "PMPML:S_2231",
+          "name": "Hinjewadi Phase 1 (Shivaji Chowk)",
+          "code": null
+         }
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "sbnpB}baaMF@DMBMBQF_@HeADo@FqAB_@`Au@v@_@`Bw@DCHIpAu@zAIHAPA?R?h@A|@EfAALAFGBo@ECLCDI@aBKE?AE@IYC"
+        }
+       },
+       {
+        "mode": "BUS",
+        "startTime": 1794277200000,
+        "endTime": 1794279480000,
+        "distance": 16592.8,
+        "duration": 2280.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-10",
+        "from": {
+         "name": "Hinjewadi Phase 1 (Shivaji Chowk)",
+         "lat": 18.5899,
+         "lon": 73.7405,
+         "stop": {
+          "gtfsId": "PMPML:S_2231",
+          "name": "Hinjewadi Phase 1 (Shivaji Chowk)",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "COEP Hostel",
+         "lat": 18.5285,
+         "lon": 73.8555,
+         "stop": {
+          "gtfsId": "PMPML:S_3302",
+          "name": "COEP Hostel",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "PMPML:125",
+         "shortName": "125",
+         "longName": "Hinjewadi Maan Phase 3 - Pune Station via Wakad Aundh University Shivajinagar COEP"
+        },
+        "trip": {
+         "gtfsId": "PMPML:125_0750_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2201"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2215"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2245"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2250"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2262"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2270"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2276"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2280"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2295"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3240"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3262"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3288"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3295"
+           },
+           "stopPosition": 14
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3302"
+           },
+           "stopPosition": 15
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3310"
+           },
+           "stopPosition": 16
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3010"
+           },
+           "stopPosition": 17
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Bhumkar Chowk",
+          "lat": 18.5952,
+          "lon": 73.7525,
+          "stop": {
+           "gtfsId": "PMPML:S_2245",
+           "name": "Bhumkar Chowk"
+          }
+         },
+         {
+          "name": "Wakad Bridge",
+          "lat": 18.5975,
+          "lon": 73.77,
+          "stop": {
+           "gtfsId": "PMPML:S_2250",
+           "name": "Wakad Bridge"
+          }
+         },
+         {
+          "name": "Kaspate Vasti",
+          "lat": 18.5905,
+          "lon": 73.782,
+          "stop": {
+           "gtfsId": "PMPML:S_2262",
+           "name": "Kaspate Vasti"
+          }
+         },
+         {
+          "name": "Jagtap Dairy",
+          "lat": 18.593,
+          "lon": 73.7885,
+          "stop": {
+           "gtfsId": "PMPML:S_2270",
+           "name": "Jagtap Dairy"
+          }
+         },
+         {
+          "name": "Pimple Saudagar (Rakshak Chowk)",
+          "lat": 18.58,
+          "lon": 73.7995,
+          "stop": {
+           "gtfsId": "PMPML:S_2276",
+           "name": "Pimple Saudagar (Rakshak Chowk)"
+          }
+         },
+         {
+          "name": "Sangvi Phata",
+          "lat": 18.5715,
+          "lon": 73.81,
+          "stop": {
+           "gtfsId": "PMPML:S_2280",
+           "name": "Sangvi Phata"
+          }
+         },
+         {
+          "name": "Aundh (Parihar Chowk)",
+          "lat": 18.558,
+          "lon": 73.808,
+          "stop": {
+           "gtfsId": "PMPML:S_2295",
+           "name": "Aundh (Parihar Chowk)"
+          }
+         },
+         {
+          "name": "Pune University Chowk",
+          "lat": 18.55,
+          "lon": 73.828,
+          "stop": {
+           "gtfsId": "PMPML:S_3240",
+           "name": "Pune University Chowk"
+          }
+         },
+         {
+          "name": "Agriculture College",
+          "lat": 18.537,
+          "lon": 73.8425,
+          "stop": {
+           "gtfsId": "PMPML:S_3262",
+           "name": "Agriculture College"
+          }
+         },
+         {
+          "name": "Shivajinagar Station",
+          "lat": 18.5314,
+          "lon": 73.8446,
+          "stop": {
+           "gtfsId": "PMPML:S_3288",
+           "name": "Shivajinagar Station"
+          }
+         },
+         {
+          "name": "Shivajinagar (Sancheti Hospital)",
+          "lat": 18.531,
+          "lon": 73.8515,
+          "stop": {
+           "gtfsId": "PMPML:S_3295",
+           "name": "Shivajinagar (Sancheti Hospital)"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "{ympBcmaaMa`@_jA??mMklB??xj@_jA??uNsg@??hpAucA??`t@u`A??jsAnK??~p@_|B??fpAsyA??~a@cL??pAcj@??pN_X"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1794279480000,
+        "endTime": 1794279566000,
+        "distance": 111.8,
+        "duration": 86.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "COEP Hostel",
+         "lat": 18.5285,
+         "lon": 73.8555,
+         "stop": {
+          "gtfsId": "PMPML:S_3302",
+          "name": "COEP Hostel",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 18.5293,
+         "lon": 73.8568,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "czapB{{waMQCPeAVmALw@"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

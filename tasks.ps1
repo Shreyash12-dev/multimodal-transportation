@@ -7,14 +7,14 @@
 param(
     [Parameter(Position = 0)]
     [ValidateSet('setup', 'run', 'test', 'lint', 'schemas', 'seed', 'demo', 'up', 'down', 'migrate',
-                 'test-services', 'load', 'sync-drive', 'help')]
+                 'test-services', 'load', 'sync-drive', 'otp', 'help')]
     [string]$Task = 'help'
 )
 
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 $py = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
-if (-not (Test-Path $py) -and $Task -notin @('setup', 'up', 'down', 'migrate', 'test-services', 'sync-drive', 'help')) {
+if (-not (Test-Path $py) -and $Task -notin @('setup', 'up', 'down', 'migrate', 'test-services', 'sync-drive', 'otp', 'help')) {
     throw "Missing .venv. Run: .\tasks.ps1 setup"
 }
 
@@ -66,5 +66,7 @@ switch ($Task) {
     # Reference data for Pune (Backend Guide §11 order); add -Download via scripts\load_all.ps1 directly.
     'load'    { & (Join-Path $PSScriptRoot 'scripts\load_all.ps1') -City pune; if (-not $?) { exit 1 } }
     'sync-drive' { & (Join-Path $PSScriptRoot 'ml\scripts\sync_drive.ps1') }
-    'help'    { Write-Output 'Targets: setup, run, test, lint, schemas, seed, demo, up, down, migrate, test-services, load, sync-drive' }
+    # OpenTripPlanner: copy GTFS + OSM into routing/pune, build graph.obj, serve on OTP_HOST_PORT
+    'otp'     { & (Join-Path $PSScriptRoot 'scripts\build_otp_graph.ps1') -City pune; if (-not $?) { exit 1 } }
+    'help'    { Write-Output 'Targets: setup, run, test, lint, schemas, seed, demo, up, down, migrate, test-services, load, sync-drive, otp' }
 }

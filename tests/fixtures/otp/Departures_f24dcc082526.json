@@ -1,0 +1,2454 @@
+{
+ "request": {
+  "operationName": "Departures",
+  "query": "\nquery Departures($stop: String!, $start: Long!, $range: Int!, $n: Int!) {\n  stop(id: $stop) {\n    gtfsId name\n    stoptimesForPatterns(startTime: $start, timeRange: $range, numberOfDepartures: $n, omitNonPickups: true) {\n      pattern { code directionId route { gtfsId shortName } }\n      stoptimes {\n        scheduledDeparture serviceDay stopPosition\n        trip { gtfsId stoptimes { stop { gtfsId } scheduledArrival } }\n      }\n    }\n  }\n}\n",
+  "variables": {
+   "stop": "PMPML:S_2231",
+   "start": 1794277140,
+   "range": 10800,
+   "n": 4
+  }
+ },
+ "response": {
+  "data": {
+   "stop": {
+    "gtfsId": "PMPML:S_2231",
+    "name": "Hinjewadi Phase 1 (Shivaji Chowk)",
+    "stoptimesForPatterns": [
+     {
+      "pattern": {
+       "code": "PMPML:125:0:01",
+       "directionId": 0,
+       "route": {
+        "gtfsId": "PMPML:125",
+        "shortName": "125"
+       }
+      },
+      "stoptimes": [
+       {
+        "scheduledDeparture": 30900,
+        "serviceDay": 1794249000,
+        "stopPosition": 3,
+        "trip": {
+         "gtfsId": "PMPML:125_0835_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2201"
+           },
+           "scheduledArrival": 30240
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2215"
+           },
+           "scheduledArrival": 30480
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 30900
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2245"
+           },
+           "scheduledArrival": 31080
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2250"
+           },
+           "scheduledArrival": 31320
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2262"
+           },
+           "scheduledArrival": 31560
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2270"
+           },
+           "scheduledArrival": 31620
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2276"
+           },
+           "scheduledArrival": 31920
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2280"
+           },
+           "scheduledArrival": 32100
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2295"
+           },
+           "scheduledArrival": 32280
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3240"
+           },
+           "scheduledArrival": 32640
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3262"
+           },
+           "scheduledArrival": 32880
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3288"
+           },
+           "scheduledArrival": 33000
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3295"
+           },
+           "scheduledArrival": 33120
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3302"
+           },
+           "scheduledArrival": 33180
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3310"
+           },
+           "scheduledArrival": 33240
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3010"
+           },
+           "scheduledArrival": 33420
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 30000,
+        "serviceDay": 1794249000,
+        "stopPosition": 3,
+        "trip": {
+         "gtfsId": "PMPML:125_0820_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2201"
+           },
+           "scheduledArrival": 29340
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2215"
+           },
+           "scheduledArrival": 29580
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 30000
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2245"
+           },
+           "scheduledArrival": 30180
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2250"
+           },
+           "scheduledArrival": 30420
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2262"
+           },
+           "scheduledArrival": 30660
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2270"
+           },
+           "scheduledArrival": 30720
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2276"
+           },
+           "scheduledArrival": 31020
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2280"
+           },
+           "scheduledArrival": 31200
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2295"
+           },
+           "scheduledArrival": 31380
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3240"
+           },
+           "scheduledArrival": 31740
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3262"
+           },
+           "scheduledArrival": 31980
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3288"
+           },
+           "scheduledArrival": 32100
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3295"
+           },
+           "scheduledArrival": 32220
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3302"
+           },
+           "scheduledArrival": 32280
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3310"
+           },
+           "scheduledArrival": 32340
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3010"
+           },
+           "scheduledArrival": 32520
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 29100,
+        "serviceDay": 1794249000,
+        "stopPosition": 3,
+        "trip": {
+         "gtfsId": "PMPML:125_0805_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2201"
+           },
+           "scheduledArrival": 28440
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2215"
+           },
+           "scheduledArrival": 28680
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 29100
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2245"
+           },
+           "scheduledArrival": 29280
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2250"
+           },
+           "scheduledArrival": 29520
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2262"
+           },
+           "scheduledArrival": 29760
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2270"
+           },
+           "scheduledArrival": 29820
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2276"
+           },
+           "scheduledArrival": 30120
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2280"
+           },
+           "scheduledArrival": 30300
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2295"
+           },
+           "scheduledArrival": 30480
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3240"
+           },
+           "scheduledArrival": 30840
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3262"
+           },
+           "scheduledArrival": 31080
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3288"
+           },
+           "scheduledArrival": 31200
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3295"
+           },
+           "scheduledArrival": 31320
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3302"
+           },
+           "scheduledArrival": 31380
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3310"
+           },
+           "scheduledArrival": 31440
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3010"
+           },
+           "scheduledArrival": 31620
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 28200,
+        "serviceDay": 1794249000,
+        "stopPosition": 3,
+        "trip": {
+         "gtfsId": "PMPML:125_0750_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2201"
+           },
+           "scheduledArrival": 27540
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2215"
+           },
+           "scheduledArrival": 27780
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 28200
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2245"
+           },
+           "scheduledArrival": 28380
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2250"
+           },
+           "scheduledArrival": 28620
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2262"
+           },
+           "scheduledArrival": 28860
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2270"
+           },
+           "scheduledArrival": 28920
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2276"
+           },
+           "scheduledArrival": 29220
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2280"
+           },
+           "scheduledArrival": 29400
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2295"
+           },
+           "scheduledArrival": 29580
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3240"
+           },
+           "scheduledArrival": 29940
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3262"
+           },
+           "scheduledArrival": 30180
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3288"
+           },
+           "scheduledArrival": 30300
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3295"
+           },
+           "scheduledArrival": 30420
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3302"
+           },
+           "scheduledArrival": 30480
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3310"
+           },
+           "scheduledArrival": 30540
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3010"
+           },
+           "scheduledArrival": 30720
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "pattern": {
+       "code": "PMPML:125:1:01",
+       "directionId": 1,
+       "route": {
+        "gtfsId": "PMPML:125",
+        "shortName": "125"
+       }
+      },
+      "stoptimes": [
+       {
+        "scheduledDeparture": 31320,
+        "serviceDay": 1794249000,
+        "stopPosition": 15,
+        "trip": {
+         "gtfsId": "PMPML:125_0800_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3010"
+           },
+           "scheduledArrival": 28800
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3310"
+           },
+           "scheduledArrival": 28980
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3302"
+           },
+           "scheduledArrival": 29100
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3295"
+           },
+           "scheduledArrival": 29160
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3288"
+           },
+           "scheduledArrival": 29220
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3262"
+           },
+           "scheduledArrival": 29340
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3240"
+           },
+           "scheduledArrival": 29640
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2295"
+           },
+           "scheduledArrival": 29940
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2280"
+           },
+           "scheduledArrival": 30120
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2276"
+           },
+           "scheduledArrival": 30360
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2270"
+           },
+           "scheduledArrival": 30600
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2262"
+           },
+           "scheduledArrival": 30720
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2250"
+           },
+           "scheduledArrival": 30900
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2245"
+           },
+           "scheduledArrival": 31140
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 31320
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2215"
+           },
+           "scheduledArrival": 31740
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2201"
+           },
+           "scheduledArrival": 32040
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 30420,
+        "serviceDay": 1794249000,
+        "stopPosition": 15,
+        "trip": {
+         "gtfsId": "PMPML:125_0745_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3010"
+           },
+           "scheduledArrival": 27900
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3310"
+           },
+           "scheduledArrival": 28080
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3302"
+           },
+           "scheduledArrival": 28200
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3295"
+           },
+           "scheduledArrival": 28260
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3288"
+           },
+           "scheduledArrival": 28320
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3262"
+           },
+           "scheduledArrival": 28440
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3240"
+           },
+           "scheduledArrival": 28740
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2295"
+           },
+           "scheduledArrival": 29040
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2280"
+           },
+           "scheduledArrival": 29220
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2276"
+           },
+           "scheduledArrival": 29460
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2270"
+           },
+           "scheduledArrival": 29700
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2262"
+           },
+           "scheduledArrival": 29820
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2250"
+           },
+           "scheduledArrival": 30000
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2245"
+           },
+           "scheduledArrival": 30240
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 30420
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2215"
+           },
+           "scheduledArrival": 30840
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2201"
+           },
+           "scheduledArrival": 31140
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 29520,
+        "serviceDay": 1794249000,
+        "stopPosition": 15,
+        "trip": {
+         "gtfsId": "PMPML:125_0730_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3010"
+           },
+           "scheduledArrival": 27000
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3310"
+           },
+           "scheduledArrival": 27180
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3302"
+           },
+           "scheduledArrival": 27300
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3295"
+           },
+           "scheduledArrival": 27360
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3288"
+           },
+           "scheduledArrival": 27420
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3262"
+           },
+           "scheduledArrival": 27540
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3240"
+           },
+           "scheduledArrival": 27840
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2295"
+           },
+           "scheduledArrival": 28140
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2280"
+           },
+           "scheduledArrival": 28320
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2276"
+           },
+           "scheduledArrival": 28560
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2270"
+           },
+           "scheduledArrival": 28800
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2262"
+           },
+           "scheduledArrival": 28920
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2250"
+           },
+           "scheduledArrival": 29100
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2245"
+           },
+           "scheduledArrival": 29340
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 29520
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2215"
+           },
+           "scheduledArrival": 29940
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2201"
+           },
+           "scheduledArrival": 30240
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 28620,
+        "serviceDay": 1794249000,
+        "stopPosition": 15,
+        "trip": {
+         "gtfsId": "PMPML:125_0715_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3010"
+           },
+           "scheduledArrival": 26100
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3310"
+           },
+           "scheduledArrival": 26280
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3302"
+           },
+           "scheduledArrival": 26400
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3295"
+           },
+           "scheduledArrival": 26460
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3288"
+           },
+           "scheduledArrival": 26520
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3262"
+           },
+           "scheduledArrival": 26640
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3240"
+           },
+           "scheduledArrival": 26940
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2295"
+           },
+           "scheduledArrival": 27240
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2280"
+           },
+           "scheduledArrival": 27420
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2276"
+           },
+           "scheduledArrival": 27660
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2270"
+           },
+           "scheduledArrival": 27900
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2262"
+           },
+           "scheduledArrival": 28020
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2250"
+           },
+           "scheduledArrival": 28200
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2245"
+           },
+           "scheduledArrival": 28440
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 28620
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2215"
+           },
+           "scheduledArrival": 29040
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2201"
+           },
+           "scheduledArrival": 29340
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "pattern": {
+       "code": "PMPML:C10:0:01",
+       "directionId": 0,
+       "route": {
+        "gtfsId": "PMPML:C10",
+        "shortName": "C10"
+       }
+      },
+      "stoptimes": [
+       {
+        "scheduledDeparture": 32160,
+        "serviceDay": 1794249000,
+        "stopPosition": 9,
+        "trip": {
+         "gtfsId": "PMPML:C10_0740_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3070"
+           },
+           "scheduledArrival": 27600
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3075"
+           },
+           "scheduledArrival": 27900
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3010"
+           },
+           "scheduledArrival": 28860
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3288"
+           },
+           "scheduledArrival": 29460
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3240"
+           },
+           "scheduledArrival": 29940
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2295"
+           },
+           "scheduledArrival": 30360
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2280"
+           },
+           "scheduledArrival": 30660
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2250"
+           },
+           "scheduledArrival": 31560
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 32160
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2215"
+           },
+           "scheduledArrival": 32640
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 30960,
+        "serviceDay": 1794249000,
+        "stopPosition": 9,
+        "trip": {
+         "gtfsId": "PMPML:C10_0720_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3070"
+           },
+           "scheduledArrival": 26400
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3075"
+           },
+           "scheduledArrival": 26700
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3010"
+           },
+           "scheduledArrival": 27660
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3288"
+           },
+           "scheduledArrival": 28260
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3240"
+           },
+           "scheduledArrival": 28740
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2295"
+           },
+           "scheduledArrival": 29160
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2280"
+           },
+           "scheduledArrival": 29460
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2250"
+           },
+           "scheduledArrival": 30360
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 30960
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2215"
+           },
+           "scheduledArrival": 31440
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 29760,
+        "serviceDay": 1794249000,
+        "stopPosition": 9,
+        "trip": {
+         "gtfsId": "PMPML:C10_0700_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3070"
+           },
+           "scheduledArrival": 25200
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3075"
+           },
+           "scheduledArrival": 25500
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3010"
+           },
+           "scheduledArrival": 26460
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3288"
+           },
+           "scheduledArrival": 27060
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3240"
+           },
+           "scheduledArrival": 27540
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2295"
+           },
+           "scheduledArrival": 27960
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2280"
+           },
+           "scheduledArrival": 28260
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2250"
+           },
+           "scheduledArrival": 29160
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 29760
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2215"
+           },
+           "scheduledArrival": 30240
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 28560,
+        "serviceDay": 1794249000,
+        "stopPosition": 9,
+        "trip": {
+         "gtfsId": "PMPML:C10_0640_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3070"
+           },
+           "scheduledArrival": 24000
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3075"
+           },
+           "scheduledArrival": 24300
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3010"
+           },
+           "scheduledArrival": 25260
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3288"
+           },
+           "scheduledArrival": 25860
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3240"
+           },
+           "scheduledArrival": 26340
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2295"
+           },
+           "scheduledArrival": 26760
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2280"
+           },
+           "scheduledArrival": 27060
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2250"
+           },
+           "scheduledArrival": 27960
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 28560
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2215"
+           },
+           "scheduledArrival": 29040
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "pattern": {
+       "code": "PMPML:C10:1:01",
+       "directionId": 1,
+       "route": {
+        "gtfsId": "PMPML:C10",
+        "shortName": "C10"
+       }
+      },
+      "stoptimes": [
+       {
+        "scheduledDeparture": 31140,
+        "serviceDay": 1794249000,
+        "stopPosition": 2,
+        "trip": {
+         "gtfsId": "PMPML:C10_0830_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2215"
+           },
+           "scheduledArrival": 30600
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 31140
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2250"
+           },
+           "scheduledArrival": 31740
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2280"
+           },
+           "scheduledArrival": 32640
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2295"
+           },
+           "scheduledArrival": 32880
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3240"
+           },
+           "scheduledArrival": 33300
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3288"
+           },
+           "scheduledArrival": 33780
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3010"
+           },
+           "scheduledArrival": 34380
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3075"
+           },
+           "scheduledArrival": 35400
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3070"
+           },
+           "scheduledArrival": 35640
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 30240,
+        "serviceDay": 1794249000,
+        "stopPosition": 2,
+        "trip": {
+         "gtfsId": "PMPML:C10_0815_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2215"
+           },
+           "scheduledArrival": 29700
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 30240
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2250"
+           },
+           "scheduledArrival": 30840
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2280"
+           },
+           "scheduledArrival": 31740
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2295"
+           },
+           "scheduledArrival": 31980
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3240"
+           },
+           "scheduledArrival": 32400
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3288"
+           },
+           "scheduledArrival": 32880
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3010"
+           },
+           "scheduledArrival": 33480
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3075"
+           },
+           "scheduledArrival": 34500
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3070"
+           },
+           "scheduledArrival": 34740
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 29340,
+        "serviceDay": 1794249000,
+        "stopPosition": 2,
+        "trip": {
+         "gtfsId": "PMPML:C10_0800_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2215"
+           },
+           "scheduledArrival": 28800
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 29340
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2250"
+           },
+           "scheduledArrival": 29940
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2280"
+           },
+           "scheduledArrival": 30840
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2295"
+           },
+           "scheduledArrival": 31080
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3240"
+           },
+           "scheduledArrival": 31500
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3288"
+           },
+           "scheduledArrival": 31980
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3010"
+           },
+           "scheduledArrival": 32580
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3075"
+           },
+           "scheduledArrival": 33600
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3070"
+           },
+           "scheduledArrival": 33840
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 28140,
+        "serviceDay": 1794249000,
+        "stopPosition": 2,
+        "trip": {
+         "gtfsId": "PMPML:C10_0740_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2215"
+           },
+           "scheduledArrival": 27600
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 28140
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2250"
+           },
+           "scheduledArrival": 28740
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2280"
+           },
+           "scheduledArrival": 29640
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2295"
+           },
+           "scheduledArrival": 29880
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3240"
+           },
+           "scheduledArrival": 30300
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3288"
+           },
+           "scheduledArrival": 30780
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3010"
+           },
+           "scheduledArrival": 31380
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3075"
+           },
+           "scheduledArrival": 32400
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3070"
+           },
+           "scheduledArrival": 32640
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "pattern": {
+       "code": "PMPML:C07:0:01",
+       "directionId": 0,
+       "route": {
+        "gtfsId": "PMPML:C07",
+        "shortName": "C07"
+       }
+      },
+      "stoptimes": [
+       {
+        "scheduledDeparture": 31500,
+        "serviceDay": 1794249000,
+        "stopPosition": 1,
+        "trip": {
+         "gtfsId": "PMPML:C07_0845_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 31500
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2245"
+           },
+           "scheduledArrival": 31740
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2265"
+           },
+           "scheduledArrival": 32280
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3146"
+           },
+           "scheduledArrival": 32760
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3142"
+           },
+           "scheduledArrival": 33300
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3140"
+           },
+           "scheduledArrival": 33420
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 30600,
+        "serviceDay": 1794249000,
+        "stopPosition": 1,
+        "trip": {
+         "gtfsId": "PMPML:C07_0830_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 30600
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2245"
+           },
+           "scheduledArrival": 30840
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2265"
+           },
+           "scheduledArrival": 31380
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3146"
+           },
+           "scheduledArrival": 31860
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3142"
+           },
+           "scheduledArrival": 32400
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3140"
+           },
+           "scheduledArrival": 32520
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 29700,
+        "serviceDay": 1794249000,
+        "stopPosition": 1,
+        "trip": {
+         "gtfsId": "PMPML:C07_0815_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 29700
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2245"
+           },
+           "scheduledArrival": 29940
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2265"
+           },
+           "scheduledArrival": 30480
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3146"
+           },
+           "scheduledArrival": 30960
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3142"
+           },
+           "scheduledArrival": 31500
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3140"
+           },
+           "scheduledArrival": 31620
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 28800,
+        "serviceDay": 1794249000,
+        "stopPosition": 1,
+        "trip": {
+         "gtfsId": "PMPML:C07_0800_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 28800
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2245"
+           },
+           "scheduledArrival": 29040
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2265"
+           },
+           "scheduledArrival": 29580
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3146"
+           },
+           "scheduledArrival": 30060
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3142"
+           },
+           "scheduledArrival": 30600
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3140"
+           },
+           "scheduledArrival": 30720
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "pattern": {
+       "code": "PMPML:C03:1:01",
+       "directionId": 1,
+       "route": {
+        "gtfsId": "PMPML:C03",
+        "shortName": "C03"
+       }
+      },
+      "stoptimes": [
+       {
+        "scheduledDeparture": 31620,
+        "serviceDay": 1794249000,
+        "stopPosition": 9,
+        "trip": {
+         "gtfsId": "PMPML:C03_0748_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3001"
+           },
+           "scheduledArrival": 28080
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3020"
+           },
+           "scheduledArrival": 28620
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3205"
+           },
+           "scheduledArrival": 28740
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3288"
+           },
+           "scheduledArrival": 28920
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3240"
+           },
+           "scheduledArrival": 29400
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3120"
+           },
+           "scheduledArrival": 30240
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3125"
+           },
+           "scheduledArrival": 30480
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2250"
+           },
+           "scheduledArrival": 31080
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 31620
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 30540,
+        "serviceDay": 1794249000,
+        "stopPosition": 9,
+        "trip": {
+         "gtfsId": "PMPML:C03_0730_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3001"
+           },
+           "scheduledArrival": 27000
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3020"
+           },
+           "scheduledArrival": 27540
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3205"
+           },
+           "scheduledArrival": 27660
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3288"
+           },
+           "scheduledArrival": 27840
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3240"
+           },
+           "scheduledArrival": 28320
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3120"
+           },
+           "scheduledArrival": 29160
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3125"
+           },
+           "scheduledArrival": 29400
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2250"
+           },
+           "scheduledArrival": 30000
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 30540
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 29460,
+        "serviceDay": 1794249000,
+        "stopPosition": 9,
+        "trip": {
+         "gtfsId": "PMPML:C03_0712_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3001"
+           },
+           "scheduledArrival": 25920
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3020"
+           },
+           "scheduledArrival": 26460
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3205"
+           },
+           "scheduledArrival": 26580
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3288"
+           },
+           "scheduledArrival": 26760
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3240"
+           },
+           "scheduledArrival": 27240
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3120"
+           },
+           "scheduledArrival": 28080
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3125"
+           },
+           "scheduledArrival": 28320
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2250"
+           },
+           "scheduledArrival": 28920
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 29460
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 28380,
+        "serviceDay": 1794249000,
+        "stopPosition": 9,
+        "trip": {
+         "gtfsId": "PMPML:C03_0654_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3001"
+           },
+           "scheduledArrival": 24840
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3020"
+           },
+           "scheduledArrival": 25380
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3205"
+           },
+           "scheduledArrival": 25500
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3288"
+           },
+           "scheduledArrival": 25680
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3240"
+           },
+           "scheduledArrival": 26160
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3120"
+           },
+           "scheduledArrival": 27000
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3125"
+           },
+           "scheduledArrival": 27240
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2250"
+           },
+           "scheduledArrival": 27840
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 28380
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "pattern": {
+       "code": "PMPML:C03:0:01",
+       "directionId": 0,
+       "route": {
+        "gtfsId": "PMPML:C03",
+        "shortName": "C03"
+       }
+      },
+      "stoptimes": [
+       {
+        "scheduledDeparture": 31320,
+        "serviceDay": 1794249000,
+        "stopPosition": 1,
+        "trip": {
+         "gtfsId": "PMPML:C03_0842_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 31320
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2250"
+           },
+           "scheduledArrival": 31920
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3125"
+           },
+           "scheduledArrival": 32460
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3120"
+           },
+           "scheduledArrival": 32700
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3240"
+           },
+           "scheduledArrival": 33540
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3288"
+           },
+           "scheduledArrival": 34020
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3205"
+           },
+           "scheduledArrival": 34200
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3020"
+           },
+           "scheduledArrival": 34380
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3001"
+           },
+           "scheduledArrival": 34860
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 30600,
+        "serviceDay": 1794249000,
+        "stopPosition": 1,
+        "trip": {
+         "gtfsId": "PMPML:C03_0830_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 30600
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2250"
+           },
+           "scheduledArrival": 31200
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3125"
+           },
+           "scheduledArrival": 31740
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3120"
+           },
+           "scheduledArrival": 31980
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3240"
+           },
+           "scheduledArrival": 32820
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3288"
+           },
+           "scheduledArrival": 33300
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3205"
+           },
+           "scheduledArrival": 33480
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3020"
+           },
+           "scheduledArrival": 33660
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3001"
+           },
+           "scheduledArrival": 34140
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 29880,
+        "serviceDay": 1794249000,
+        "stopPosition": 1,
+        "trip": {
+         "gtfsId": "PMPML:C03_0818_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 29880
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2250"
+           },
+           "scheduledArrival": 30480
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3125"
+           },
+           "scheduledArrival": 31020
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3120"
+           },
+           "scheduledArrival": 31260
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3240"
+           },
+           "scheduledArrival": 32100
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3288"
+           },
+           "scheduledArrival": 32580
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3205"
+           },
+           "scheduledArrival": 32760
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3020"
+           },
+           "scheduledArrival": 32940
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3001"
+           },
+           "scheduledArrival": 33420
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 29160,
+        "serviceDay": 1794249000,
+        "stopPosition": 1,
+        "trip": {
+         "gtfsId": "PMPML:C03_0806_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 29160
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2250"
+           },
+           "scheduledArrival": 29760
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3125"
+           },
+           "scheduledArrival": 30300
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3120"
+           },
+           "scheduledArrival": 30540
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3240"
+           },
+           "scheduledArrival": 31380
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3288"
+           },
+           "scheduledArrival": 31860
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3205"
+           },
+           "scheduledArrival": 32040
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3020"
+           },
+           "scheduledArrival": 32220
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3001"
+           },
+           "scheduledArrival": 32700
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "pattern": {
+       "code": "PMPML:C07:1:01",
+       "directionId": 1,
+       "route": {
+        "gtfsId": "PMPML:C07",
+        "shortName": "C07"
+       }
+      },
+      "stoptimes": [
+       {
+        "scheduledDeparture": 31620,
+        "serviceDay": 1794249000,
+        "stopPosition": 6,
+        "trip": {
+         "gtfsId": "PMPML:C07_0815_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3140"
+           },
+           "scheduledArrival": 29700
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3142"
+           },
+           "scheduledArrival": 29880
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3146"
+           },
+           "scheduledArrival": 30360
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2265"
+           },
+           "scheduledArrival": 30840
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2245"
+           },
+           "scheduledArrival": 31380
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 31620
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 30720,
+        "serviceDay": 1794249000,
+        "stopPosition": 6,
+        "trip": {
+         "gtfsId": "PMPML:C07_0800_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3140"
+           },
+           "scheduledArrival": 28800
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3142"
+           },
+           "scheduledArrival": 28980
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3146"
+           },
+           "scheduledArrival": 29460
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2265"
+           },
+           "scheduledArrival": 29940
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2245"
+           },
+           "scheduledArrival": 30480
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 30720
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 29520,
+        "serviceDay": 1794249000,
+        "stopPosition": 6,
+        "trip": {
+         "gtfsId": "PMPML:C07_0740_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3140"
+           },
+           "scheduledArrival": 27600
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3142"
+           },
+           "scheduledArrival": 27780
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3146"
+           },
+           "scheduledArrival": 28260
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2265"
+           },
+           "scheduledArrival": 28740
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2245"
+           },
+           "scheduledArrival": 29280
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 29520
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 28320,
+        "serviceDay": 1794249000,
+        "stopPosition": 6,
+        "trip": {
+         "gtfsId": "PMPML:C07_0720_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3140"
+           },
+           "scheduledArrival": 26400
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3142"
+           },
+           "scheduledArrival": 26580
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3146"
+           },
+           "scheduledArrival": 27060
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2265"
+           },
+           "scheduledArrival": 27540
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2245"
+           },
+           "scheduledArrival": 28080
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_2231"
+           },
+           "scheduledArrival": 28320
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

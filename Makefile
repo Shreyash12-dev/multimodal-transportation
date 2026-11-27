@@ -1,7 +1,7 @@
 # Linux / CI task runner. Windows: use tasks.ps1 with the same target names.
 PY ?= .venv/bin/python
 
-.PHONY: run test lint schemas seed demo up down migrate test-services load
+.PHONY: run test lint schemas seed demo up down migrate test-services load otp
 
 run:
 	$(PY) -m uvicorn app.main:app --reload --port 8000
@@ -48,3 +48,10 @@ load: migrate
 	$(PY) scripts/load_holidays.py
 	$(PY) scripts/load_osm_features.py --city $(CITY)
 	$(PY) scripts/seed_db.py
+
+# OpenTripPlanner for Pune: build routing/pune/graph.obj (data copied by scripts/build_otp_graph.ps1 on Windows;
+# on Linux copy the GTFS zips + pune.osm.pbf into routing/pune/ first), then serve
+OTP_IMAGE ?= opentripplanner/opentripplanner:2.6.0
+otp:
+	docker run --rm -v "$(CURDIR)/routing/pune:/var/opentripplanner" -e JAVA_TOOL_OPTIONS=-Xmx3g $(OTP_IMAGE) --build --save
+	docker compose --profile routing up -d --wait otp

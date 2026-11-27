@@ -1,6 +1,6 @@
 # PROGRESS
 
-Last updated: 2026-11-27 · Current phase: **4 done** (data pipeline and loaders, Pune) · Next: **Phase 5** (per your phase prompts)
+Last updated: 2026-11-27 · Current phase: **5 done** (OpenTripPlanner and route planner) · Next: **Phase 6** (per your phase prompts)
 
 ## Phases
 
@@ -18,7 +18,7 @@ Last updated: 2026-11-27 · Current phase: **4 done** (data pipeline and loaders
 - [x] 4 — Data pipeline and loaders (Pune): D1–D12 download scripts, Pune GTFS fallback, loaders + load_all.ps1,
   gazetteer / holidays / headways lookups, saved places + demo seed, demo data fixtures, rclone helper
 - [ ] (pending) Auth (demo OTP, JWT, refresh), rate limit, /v1/config, preferences, **feedback endpoint**, frontend fixtures
-- [ ] 5 — Routing: OTP graph (GTFS zips + Pune OSM clip in routing/), routing_client, Route planner agent, dedupe
+- [x] 5 — Routing: OTP 2.6 graph for Pune (routing/pune), routing_client (GraphQL), Route planner agent, dedupe
 - [ ] 6 — Last-mile agent (walking, accessibility, auto variants; auto_stands loaded), /v1/places/suggest (gazetteer ready)
 - [ ] 7 — Scoring agent + aggregate rules, weather/traffic clients, holidays wiring, sunset / night mode
 - [ ] 8 — Decision agent (filter, Pareto, ranker, reasons, template explanation), LangGraph orchestrator, /v1/plan (form), e2e demo
@@ -224,6 +224,98 @@ trips from the built feed, a fixture-only Line 3 metro (Balewadi Stadium → Civ
 
 ruff, ruff format and mypy (strict) are clean.
 
+## Phase 5 — OpenTripPlanner and route planner (done 2026-11-27)
+
+Sources: Doc 2 §5 Agent 3, Backend Guide §9 Agent 3 and §12.
+
+**OTP setup.**
+- `routing/pune/build-config.json` declares feeds `PMPML` and `PUNEMETRO` (fixed feed ids, so ids map to
+  `PUN:`), `pune.osm.pbf`, timezone Asia/Kolkata and a transit service window of -1 y / +2 y.
+- `routing/pune/router-config.json` sets walk 1.33 m/s (= `WALK_SPEED_M_PER_MIN` 80), 5 itineraries, a 1 h search
+  window, 2 min transfer slack, a 1 s street-routing timeout and a 3 s API timeout. OTP refuses to start if the
+  street timeout is not shorter than the API timeout.
+- `scripts/build_otp_graph.ps1` (`.\tasks.ps1 otp`):
+  1. Copies the newest GTFS zip per feed (an operator feed wins over the built one) and the clipped OSM into
+     `routing/pune/`.
+  2. Runs the official `opentripplanner/opentripplanner:2.6.0` with `--build --save`: `graph.obj` is 24.5 MB
+     and takes about 40 s.
+  3. Starts the compose `otp` service (`--load --serve`, `-Xmx2g`, `mem_limit 3g`, TCP healthcheck, host port
+     `OTP_HOST_PORT`).
+  The script ran end to end on this PC. RAM figures are in `routing/README.md`: about 2.5 GB heap to build and
+  1.5–2 GB to serve; Docker needs at least 4 GB.
+- `.gitignore` now covers `routing/**` data. Makefile target `otp`.
+
+**`app/clients/routing_client.py`.** An OTP GTFS GraphQL client (`/otp/gtfs/v1`) on one keep-alive httpx
+client:
+
+| Method | What it does |
+|---|---|
+| `plan()` | mode set, depart-after / arrive-by, numItineraries, searchWindow. Legs carry stops, intermediate stops, trip stop times, route / trip ids and the legGeometry polyline. |
+| `departures()` | next N trips of a route at a stop, ascending, filtered to trips that reach the alighting stop (OTP returns newest first, and a route serves a stop in both directions). |
+| `nearest_stations()` | nearest metro / rail stations. |
+| `server_version()` | from `GET /otp/` (2.6 has no `serverInfo` in GraphQL). |
+| `warm_up()` | run in the background at API startup (`app/main.py` lifespan, `OTP_WARMUP`). |
+
+Failure handling: connection errors raise `OTPUnavailable`; timeouts and GraphQL errors raise `OTPQueryError`.
+New settings: `OTP_TIMEOUT_MS` (400), `OTP_NUM_ITINERARIES` (5), `OTP_WARMUP`.
+
+**Route planner (`app/agents/route_planner/`, async `run()`).**
+
+Round 1 runs in parallel:
+- walk, bus, rail (SUBWAY / RAIL as allowed), mixed transit (only when more than one transit mode is allowed)
+  and CAR;
+- the nearest stations to the origin and the destination.
+
+The CAR result gives a direct **auto** and a direct **cab** journey.
+
+Round 2 runs in the remaining budget:
+- **auto + metro**: when the nearest station is beyond 1.2 km, a CAR leg to or from it is joined with a metro +
+  walk plan from or to it. OTP drops these itself (worse than direct car), so the agent builds them. Metro
+  departures the auto cannot catch are discarded.
+- **next departures** for the top 3 transit options that have fewer than 3.
+
+Conversion (`otp_client.py`):
+- ids: `PMPML:S_2231` becomes `PUN:S_2231` (feed → city map);
+- modes: SUBWAY → metro, RAIL → train, CAR → auto/cab;
+- `stop_sequence` / `stops_total` from the trip stop times;
+- O3 display fields: stop_name, lat, lon, route_short_name, one thinned polyline;
+- intermediate stops on transit legs.
+
+`dedupe.py`: same ordered non-walk legs (mode, route, boarding stop, alighting stop) count as duplicates. Other
+runs of the same route become `alternatives` (own trip first, ascending). Results are sorted by arrival, given
+ids `j_001`.., and capped at max_results (30). No LLM is used.
+
+**Schema additions (optional fields, contracts re-exported).**
+- `Leg.intermediate_stops`;
+- `Leg.alternatives: [LegDeparture{trip_id, depart, arrive}]`, the "next 3 departures" for Agent 6;
+- `RoutePlannerOutput.status / error_code / message / warnings`.
+
+**Fallback.** OTP unreachable, or no journey at all, gives `status="error"` with code `routing_unavailable` or
+`no_routes` and a retry message; the orchestrator (Phase 8) maps it to FinalResponse status=error. A single
+mode-set timeout only adds a warning (`routing_partial:<set>`).
+
+**Demo pair on the live Pune graph**, 191–255 ms warm with the real 400 ms budget:
+
+| Journey | Legs |
+|---|---|
+| j_001 | auto 07:40–07:59 |
+| j_002 | cab 07:40–07:59 |
+| j_003 | walk 680 m → **PUN:125** 07:50–08:28 (Hinjewadi Ph1 → COEP Hostel) → walk; alternatives 07:50 / 08:05 / 08:20 / 08:35 |
+| j_004 | auto to PCMC Metro 07:40–07:52 → **Purple Line** 08:00–08:28 → walk 133 m to COEP |
+
+The 680 m is the street walk to the stop, which is 229 m in a straight line.
+
+**Tests.**
+- `tests/unit/test_route_planner.py`: 26 tests on recorded OTP responses in `tests/fixtures/otp/` (16 files,
+  289 KB, recorded by `scripts/record_otp_fixtures.py`; replay helper `tests/otp_replay.py`). Covers conversion,
+  display fields, PUN: prefixing, dedupe, next departures (merged and queried), direct auto / cab, auto + metro
+  feasibility, mode sets, the cap, OTP down (fatal), one mode set timing out (not fatal), no routes and GraphQL
+  errors.
+- `tests/integration/test_otp_routing.py` (needs_services; skipped when OTP is down): the demo pair on the
+  live graph and a warm call within budget.
+- Totals: **467 passed in the api container** (1 skipped: Phase 8 demo); venv 454 passed, 14 skipped
+  (DB/Redis). ruff, ruff format and mypy are clean.
+
 ## Decisions and deviations
 
 - `USE_STUB_FARE=true` in `.env.example` (docs say false) until ml-serving is up — per Phase 0 instruction.
@@ -303,6 +395,18 @@ ruff, ruff format and mypy (strict) are clean.
   - `seed` and `load` in tasks.ps1 run in the api container (libpq is blocked in the venv). One integration
     test now scopes its stop search to its own rows, because real stops are loaded.
 
+- Phase 5 choices:
+  - `route_planner.run()` is `async` (the routing client is async); the other agents are still placeholders.
+  - Auto + metro candidates are built by the planner, not OTP. OTP's car-pickup access returned only the direct car
+    (the legacy `plan` API cannot set access mode separately, and OTP removes transit worse than car).
+  - Next departures live on the leg (`Leg.alternatives`) rather than as separate journeys, so Agent 6 reads them
+    where it needs them; duplicates from OTP feed them for free, and a departures query fills the rest.
+  - The walk-only set is always queried. OTP returns nothing beyond its 2 h direct-walk cap (the demo pair is
+    15 km), which is correct.
+  - Bus distances are straight lines between stops, because the built GTFS has no shapes.txt (16.6 km for the
+    125 ride vs 18.3 km of `shape_dist_traveled`). Fares use the leg's `distance_m` from OTP.
+  - This PC's `.env` sets `OTP_HOST_PORT=8081` / `OTP_URL=http://localhost:8081` (the other stack holds 8080).
+
 ## Known issues
 
 0. **(Phase 4) The demo date 2026-11-10 is Diwali Balipratipada, a Maharashtra public holiday**
@@ -352,6 +456,13 @@ ruff, ruff format and mypy (strict) are clean.
    and exam windows are `provisional`.
 9. (Phase 4) The safety stub still uses its 0.6 defaults. `processed/safety_features.csv` (the factors) is the ML
    person's step; Phase 4 delivers the raw OSM signals (osm_features, safety_grid).
+10. (Phase 5) `test_predict_many_runs_concurrently` and the OTP latency test are timing-based. Their bounds
+    leave room for a loaded Docker host, but very slow machines can still flake.
+11. (Phase 5) OTP's first query after start takes about 1.5 s. The API warms OTP in the background at startup,
+    so a request arriving in the first seconds can exceed the 400 ms budget. The planner then drops the slow
+    mode sets with `routing_partial` warnings; the request still succeeds if any set answered.
+12. (Phase 5) The built Pune GTFS has no shapes, so bus polylines are straight lines between stops and leg
+    distances are shorter than road distances. A real PMPML feed with shapes.txt fixes both.
 
 ## Needs from user
 

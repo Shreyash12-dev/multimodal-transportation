@@ -1,0 +1,1286 @@
+{
+ "request": {
+  "operationName": "Plan",
+  "query": "\nquery Plan($from: InputCoordinates!, $to: InputCoordinates!, $date: String!, $time: String!,\n           $arriveBy: Boolean, $modes: [TransportMode], $n: Int, $searchWindow: Long) {\n  plan(from: $from, to: $to, date: $date, time: $time, arriveBy: $arriveBy, transportModes: $modes,\n       numItineraries: $n, searchWindow: $searchWindow) {\n    routingErrors { code description }\n    itineraries {\n      startTime endTime duration walkDistance\n      legs {\n        mode startTime endTime distance duration transitLeg serviceDate\n        from { name lat lon stop { gtfsId name code } }\n        to { name lat lon stop { gtfsId name code } }\n        route { gtfsId shortName longName }\n        trip { gtfsId directionId stoptimes { stop { gtfsId } stopPosition } }\n        intermediatePlaces { name lat lon stop { gtfsId name } }\n        legGeometry { points }\n      }\n    }\n  }\n}\n",
+  "variables": {
+   "from": {
+    "lat": 18.6293,
+    "lon": 73.8026
+   },
+   "to": {
+    "lat": 18.5293,
+    "lon": 73.8568
+   },
+   "date": "2026-11-10",
+   "time": "07:56",
+   "arriveBy": false,
+   "modes": [
+    {
+     "mode": "SUBWAY"
+    },
+    {
+     "mode": "RAIL"
+    },
+    {
+     "mode": "WALK"
+    }
+   ],
+   "n": 5,
+   "searchWindow": null
+  }
+ },
+ "response": {
+  "data": {
+   "plan": {
+    "routingErrors": [],
+    "itineraries": [
+     {
+      "startTime": 1794277800000,
+      "endTime": 1794279702000,
+      "duration": 1902,
+      "walkDistance": 122.68,
+      "legs": [
+       {
+        "mode": "SUBWAY",
+        "startTime": 1794277800000,
+        "endTime": 1794279480000,
+        "distance": 13570.4,
+        "duration": 1680.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-10",
+        "from": {
+         "name": "PCMC Metro",
+         "lat": 18.6293,
+         "lon": 73.8026,
+         "stop": {
+          "gtfsId": "PUNEMETRO:M_P01",
+          "name": "PCMC Metro",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Civil Court Metro (Interchange)",
+         "lat": 18.5283,
+         "lon": 73.8561,
+         "stop": {
+          "gtfsId": "PUNEMETRO:M_CC",
+          "name": "Civil Court Metro (Interchange)",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "PUNEMETRO:PL",
+         "shortName": "Purple",
+         "longName": "Pune Metro Purple Line (Line 1) PCMC - Swargate"
+        },
+        "trip": {
+         "gtfsId": "PUNEMETRO:PL_0800_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P01"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P02"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P03"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P04"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P05"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P06"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P07"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P08"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P09"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P10"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_CC"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P12"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P13"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P14"
+           },
+           "stopPosition": 14
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Sant Tukaram Nagar Metro",
+          "lat": 18.6195,
+          "lon": 73.8155,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P02",
+           "name": "Sant Tukaram Nagar Metro"
+          }
+         },
+         {
+          "name": "Bhosari (Nashik Phata) Metro",
+          "lat": 18.613,
+          "lon": 73.825,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P03",
+           "name": "Bhosari (Nashik Phata) Metro"
+          }
+         },
+         {
+          "name": "Kasarwadi Metro",
+          "lat": 18.607,
+          "lon": 73.832,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P04",
+           "name": "Kasarwadi Metro"
+          }
+         },
+         {
+          "name": "Phugewadi Metro",
+          "lat": 18.596,
+          "lon": 73.838,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P05",
+           "name": "Phugewadi Metro"
+          }
+         },
+         {
+          "name": "Dapodi Metro",
+          "lat": 18.5845,
+          "lon": 73.837,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P06",
+           "name": "Dapodi Metro"
+          }
+         },
+         {
+          "name": "Bopodi Metro",
+          "lat": 18.5725,
+          "lon": 73.837,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P07",
+           "name": "Bopodi Metro"
+          }
+         },
+         {
+          "name": "Khadki Metro",
+          "lat": 18.563,
+          "lon": 73.841,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P08",
+           "name": "Khadki Metro"
+          }
+         },
+         {
+          "name": "Range Hill Metro",
+          "lat": 18.552,
+          "lon": 73.8395,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P09",
+           "name": "Range Hill Metro"
+          }
+         },
+         {
+          "name": "Shivaji Nagar Metro",
+          "lat": 18.5335,
+          "lon": 73.849,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P10",
+           "name": "Shivaji Nagar Metro"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "cpupBgqmaMh|@soA??pg@kz@??nd@uj@??vcAod@??|fAdE??|iA???lz@}W??tcAhH??rrBkz@??n_@kk@"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1794279480000,
+        "endTime": 1794279702000,
+        "distance": 122.68,
+        "duration": 222.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Civil Court Metro (Interchange)",
+         "lat": 18.5283,
+         "lon": 73.8561,
+         "stop": {
+          "gtfsId": "PUNEMETRO:M_CC",
+          "name": "Civil Court Metro (Interchange)",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 18.5293,
+         "lon": 73.8568,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "{xapBs_xaMHBIn@YCMAVmALw@"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1794278280000,
+      "endTime": 1794280182000,
+      "duration": 1902,
+      "walkDistance": 122.68,
+      "legs": [
+       {
+        "mode": "SUBWAY",
+        "startTime": 1794278280000,
+        "endTime": 1794279960000,
+        "distance": 13570.4,
+        "duration": 1680.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-10",
+        "from": {
+         "name": "PCMC Metro",
+         "lat": 18.6293,
+         "lon": 73.8026,
+         "stop": {
+          "gtfsId": "PUNEMETRO:M_P01",
+          "name": "PCMC Metro",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Civil Court Metro (Interchange)",
+         "lat": 18.5283,
+         "lon": 73.8561,
+         "stop": {
+          "gtfsId": "PUNEMETRO:M_CC",
+          "name": "Civil Court Metro (Interchange)",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "PUNEMETRO:PL",
+         "shortName": "Purple",
+         "longName": "Pune Metro Purple Line (Line 1) PCMC - Swargate"
+        },
+        "trip": {
+         "gtfsId": "PUNEMETRO:PL_0808_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P01"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P02"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P03"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P04"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P05"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P06"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P07"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P08"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P09"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P10"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_CC"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P12"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P13"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P14"
+           },
+           "stopPosition": 14
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Sant Tukaram Nagar Metro",
+          "lat": 18.6195,
+          "lon": 73.8155,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P02",
+           "name": "Sant Tukaram Nagar Metro"
+          }
+         },
+         {
+          "name": "Bhosari (Nashik Phata) Metro",
+          "lat": 18.613,
+          "lon": 73.825,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P03",
+           "name": "Bhosari (Nashik Phata) Metro"
+          }
+         },
+         {
+          "name": "Kasarwadi Metro",
+          "lat": 18.607,
+          "lon": 73.832,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P04",
+           "name": "Kasarwadi Metro"
+          }
+         },
+         {
+          "name": "Phugewadi Metro",
+          "lat": 18.596,
+          "lon": 73.838,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P05",
+           "name": "Phugewadi Metro"
+          }
+         },
+         {
+          "name": "Dapodi Metro",
+          "lat": 18.5845,
+          "lon": 73.837,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P06",
+           "name": "Dapodi Metro"
+          }
+         },
+         {
+          "name": "Bopodi Metro",
+          "lat": 18.5725,
+          "lon": 73.837,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P07",
+           "name": "Bopodi Metro"
+          }
+         },
+         {
+          "name": "Khadki Metro",
+          "lat": 18.563,
+          "lon": 73.841,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P08",
+           "name": "Khadki Metro"
+          }
+         },
+         {
+          "name": "Range Hill Metro",
+          "lat": 18.552,
+          "lon": 73.8395,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P09",
+           "name": "Range Hill Metro"
+          }
+         },
+         {
+          "name": "Shivaji Nagar Metro",
+          "lat": 18.5335,
+          "lon": 73.849,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P10",
+           "name": "Shivaji Nagar Metro"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "cpupBgqmaMh|@soA??pg@kz@??nd@uj@??vcAod@??|fAdE??|iA???lz@}W??tcAhH??rrBkz@??n_@kk@"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1794279960000,
+        "endTime": 1794280182000,
+        "distance": 122.68,
+        "duration": 222.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Civil Court Metro (Interchange)",
+         "lat": 18.5283,
+         "lon": 73.8561,
+         "stop": {
+          "gtfsId": "PUNEMETRO:M_CC",
+          "name": "Civil Court Metro (Interchange)",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 18.5293,
+         "lon": 73.8568,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "{xapBs_xaMHBIn@YCMAVmALw@"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1794278760000,
+      "endTime": 1794280662000,
+      "duration": 1902,
+      "walkDistance": 122.68,
+      "legs": [
+       {
+        "mode": "SUBWAY",
+        "startTime": 1794278760000,
+        "endTime": 1794280440000,
+        "distance": 13570.4,
+        "duration": 1680.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-10",
+        "from": {
+         "name": "PCMC Metro",
+         "lat": 18.6293,
+         "lon": 73.8026,
+         "stop": {
+          "gtfsId": "PUNEMETRO:M_P01",
+          "name": "PCMC Metro",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Civil Court Metro (Interchange)",
+         "lat": 18.5283,
+         "lon": 73.8561,
+         "stop": {
+          "gtfsId": "PUNEMETRO:M_CC",
+          "name": "Civil Court Metro (Interchange)",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "PUNEMETRO:PL",
+         "shortName": "Purple",
+         "longName": "Pune Metro Purple Line (Line 1) PCMC - Swargate"
+        },
+        "trip": {
+         "gtfsId": "PUNEMETRO:PL_0816_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P01"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P02"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P03"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P04"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P05"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P06"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P07"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P08"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P09"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P10"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_CC"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P12"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P13"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P14"
+           },
+           "stopPosition": 14
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Sant Tukaram Nagar Metro",
+          "lat": 18.6195,
+          "lon": 73.8155,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P02",
+           "name": "Sant Tukaram Nagar Metro"
+          }
+         },
+         {
+          "name": "Bhosari (Nashik Phata) Metro",
+          "lat": 18.613,
+          "lon": 73.825,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P03",
+           "name": "Bhosari (Nashik Phata) Metro"
+          }
+         },
+         {
+          "name": "Kasarwadi Metro",
+          "lat": 18.607,
+          "lon": 73.832,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P04",
+           "name": "Kasarwadi Metro"
+          }
+         },
+         {
+          "name": "Phugewadi Metro",
+          "lat": 18.596,
+          "lon": 73.838,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P05",
+           "name": "Phugewadi Metro"
+          }
+         },
+         {
+          "name": "Dapodi Metro",
+          "lat": 18.5845,
+          "lon": 73.837,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P06",
+           "name": "Dapodi Metro"
+          }
+         },
+         {
+          "name": "Bopodi Metro",
+          "lat": 18.5725,
+          "lon": 73.837,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P07",
+           "name": "Bopodi Metro"
+          }
+         },
+         {
+          "name": "Khadki Metro",
+          "lat": 18.563,
+          "lon": 73.841,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P08",
+           "name": "Khadki Metro"
+          }
+         },
+         {
+          "name": "Range Hill Metro",
+          "lat": 18.552,
+          "lon": 73.8395,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P09",
+           "name": "Range Hill Metro"
+          }
+         },
+         {
+          "name": "Shivaji Nagar Metro",
+          "lat": 18.5335,
+          "lon": 73.849,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P10",
+           "name": "Shivaji Nagar Metro"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "cpupBgqmaMh|@soA??pg@kz@??nd@uj@??vcAod@??|fAdE??|iA???lz@}W??tcAhH??rrBkz@??n_@kk@"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1794280440000,
+        "endTime": 1794280662000,
+        "distance": 122.68,
+        "duration": 222.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Civil Court Metro (Interchange)",
+         "lat": 18.5283,
+         "lon": 73.8561,
+         "stop": {
+          "gtfsId": "PUNEMETRO:M_CC",
+          "name": "Civil Court Metro (Interchange)",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 18.5293,
+         "lon": 73.8568,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "{xapBs_xaMHBIn@YCMAVmALw@"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1794279240000,
+      "endTime": 1794281142000,
+      "duration": 1902,
+      "walkDistance": 122.68,
+      "legs": [
+       {
+        "mode": "SUBWAY",
+        "startTime": 1794279240000,
+        "endTime": 1794280920000,
+        "distance": 13570.4,
+        "duration": 1680.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-10",
+        "from": {
+         "name": "PCMC Metro",
+         "lat": 18.6293,
+         "lon": 73.8026,
+         "stop": {
+          "gtfsId": "PUNEMETRO:M_P01",
+          "name": "PCMC Metro",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Civil Court Metro (Interchange)",
+         "lat": 18.5283,
+         "lon": 73.8561,
+         "stop": {
+          "gtfsId": "PUNEMETRO:M_CC",
+          "name": "Civil Court Metro (Interchange)",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "PUNEMETRO:PL",
+         "shortName": "Purple",
+         "longName": "Pune Metro Purple Line (Line 1) PCMC - Swargate"
+        },
+        "trip": {
+         "gtfsId": "PUNEMETRO:PL_0824_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P01"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P02"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P03"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P04"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P05"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P06"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P07"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P08"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P09"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P10"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_CC"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P12"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P13"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P14"
+           },
+           "stopPosition": 14
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Sant Tukaram Nagar Metro",
+          "lat": 18.6195,
+          "lon": 73.8155,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P02",
+           "name": "Sant Tukaram Nagar Metro"
+          }
+         },
+         {
+          "name": "Bhosari (Nashik Phata) Metro",
+          "lat": 18.613,
+          "lon": 73.825,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P03",
+           "name": "Bhosari (Nashik Phata) Metro"
+          }
+         },
+         {
+          "name": "Kasarwadi Metro",
+          "lat": 18.607,
+          "lon": 73.832,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P04",
+           "name": "Kasarwadi Metro"
+          }
+         },
+         {
+          "name": "Phugewadi Metro",
+          "lat": 18.596,
+          "lon": 73.838,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P05",
+           "name": "Phugewadi Metro"
+          }
+         },
+         {
+          "name": "Dapodi Metro",
+          "lat": 18.5845,
+          "lon": 73.837,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P06",
+           "name": "Dapodi Metro"
+          }
+         },
+         {
+          "name": "Bopodi Metro",
+          "lat": 18.5725,
+          "lon": 73.837,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P07",
+           "name": "Bopodi Metro"
+          }
+         },
+         {
+          "name": "Khadki Metro",
+          "lat": 18.563,
+          "lon": 73.841,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P08",
+           "name": "Khadki Metro"
+          }
+         },
+         {
+          "name": "Range Hill Metro",
+          "lat": 18.552,
+          "lon": 73.8395,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P09",
+           "name": "Range Hill Metro"
+          }
+         },
+         {
+          "name": "Shivaji Nagar Metro",
+          "lat": 18.5335,
+          "lon": 73.849,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P10",
+           "name": "Shivaji Nagar Metro"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "cpupBgqmaMh|@soA??pg@kz@??nd@uj@??vcAod@??|fAdE??|iA???lz@}W??tcAhH??rrBkz@??n_@kk@"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1794280920000,
+        "endTime": 1794281142000,
+        "distance": 122.68,
+        "duration": 222.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Civil Court Metro (Interchange)",
+         "lat": 18.5283,
+         "lon": 73.8561,
+         "stop": {
+          "gtfsId": "PUNEMETRO:M_CC",
+          "name": "Civil Court Metro (Interchange)",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 18.5293,
+         "lon": 73.8568,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "{xapBs_xaMHBIn@YCMAVmALw@"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1794279720000,
+      "endTime": 1794281622000,
+      "duration": 1902,
+      "walkDistance": 122.68,
+      "legs": [
+       {
+        "mode": "SUBWAY",
+        "startTime": 1794279720000,
+        "endTime": 1794281400000,
+        "distance": 13570.4,
+        "duration": 1680.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-10",
+        "from": {
+         "name": "PCMC Metro",
+         "lat": 18.6293,
+         "lon": 73.8026,
+         "stop": {
+          "gtfsId": "PUNEMETRO:M_P01",
+          "name": "PCMC Metro",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Civil Court Metro (Interchange)",
+         "lat": 18.5283,
+         "lon": 73.8561,
+         "stop": {
+          "gtfsId": "PUNEMETRO:M_CC",
+          "name": "Civil Court Metro (Interchange)",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "PUNEMETRO:PL",
+         "shortName": "Purple",
+         "longName": "Pune Metro Purple Line (Line 1) PCMC - Swargate"
+        },
+        "trip": {
+         "gtfsId": "PUNEMETRO:PL_0832_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P01"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P02"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P03"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P04"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P05"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P06"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P07"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P08"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P09"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P10"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_CC"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P12"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P13"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_P14"
+           },
+           "stopPosition": 14
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Sant Tukaram Nagar Metro",
+          "lat": 18.6195,
+          "lon": 73.8155,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P02",
+           "name": "Sant Tukaram Nagar Metro"
+          }
+         },
+         {
+          "name": "Bhosari (Nashik Phata) Metro",
+          "lat": 18.613,
+          "lon": 73.825,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P03",
+           "name": "Bhosari (Nashik Phata) Metro"
+          }
+         },
+         {
+          "name": "Kasarwadi Metro",
+          "lat": 18.607,
+          "lon": 73.832,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P04",
+           "name": "Kasarwadi Metro"
+          }
+         },
+         {
+          "name": "Phugewadi Metro",
+          "lat": 18.596,
+          "lon": 73.838,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P05",
+           "name": "Phugewadi Metro"
+          }
+         },
+         {
+          "name": "Dapodi Metro",
+          "lat": 18.5845,
+          "lon": 73.837,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P06",
+           "name": "Dapodi Metro"
+          }
+         },
+         {
+          "name": "Bopodi Metro",
+          "lat": 18.5725,
+          "lon": 73.837,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P07",
+           "name": "Bopodi Metro"
+          }
+         },
+         {
+          "name": "Khadki Metro",
+          "lat": 18.563,
+          "lon": 73.841,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P08",
+           "name": "Khadki Metro"
+          }
+         },
+         {
+          "name": "Range Hill Metro",
+          "lat": 18.552,
+          "lon": 73.8395,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P09",
+           "name": "Range Hill Metro"
+          }
+         },
+         {
+          "name": "Shivaji Nagar Metro",
+          "lat": 18.5335,
+          "lon": 73.849,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_P10",
+           "name": "Shivaji Nagar Metro"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "cpupBgqmaMh|@soA??pg@kz@??nd@uj@??vcAod@??|fAdE??|iA???lz@}W??tcAhH??rrBkz@??n_@kk@"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1794281400000,
+        "endTime": 1794281622000,
+        "distance": 122.68,
+        "duration": 222.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Civil Court Metro (Interchange)",
+         "lat": 18.5283,
+         "lon": 73.8561,
+         "stop": {
+          "gtfsId": "PUNEMETRO:M_CC",
+          "name": "Civil Court Metro (Interchange)",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 18.5293,
+         "lon": 73.8568,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "{xapBs_xaMHBIn@YCMAVmALw@"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

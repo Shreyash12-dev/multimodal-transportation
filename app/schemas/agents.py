@@ -37,6 +37,12 @@ class RoutePlannerOutput(Contract):
     candidates: list[Journey]
     engine: str
     engine_version: str
+    # (+) status=error only when OTP is unreachable or returns no journey at all (Backend Guide §12, the only
+    # fatal case); the orchestrator turns it into FinalResponse status=error with `message` as the retry text.
+    status: Literal["ok", "error"] = "ok"
+    error_code: str | None = None
+    message: str | None = None
+    warnings: list[str] = Field(default_factory=list)
 
 
 # Agent 4

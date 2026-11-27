@@ -62,3 +62,62 @@ class GridIndex(Generic[T]):
     def nearest(self, lat: float, lon: float, max_m: float = 2000.0) -> tuple[float, T] | None:
         hits = self.near(lat, lon, max_m)
         return hits[0] if hits else None
+
+
+# min_lon, min_lat, max_lon, max_lat (same boxes as data_download/_dl.py CITY_BBOX)
+CITY_BBOX: dict[str, tuple[float, float, float, float]] = {
+    "pune": (73.70, 18.40, 74.05, 18.70),
+    "mumbai": (72.77, 18.89, 73.13, 19.30),
+    "nashik": (73.68, 19.92, 73.90, 20.08),
+}
+CITY_CENTER: dict[str, tuple[float, float]] = {
+    "pune": (18.5204, 73.8567),
+    "mumbai": (19.0760, 72.8777),
+    "nashik": (19.9975, 73.7898),
+}
+
+
+def city_for_point(lat: float, lon: float) -> str:
+    """City whose box contains the point, else the nearest city centre."""
+    for city, (min_lon, min_lat, max_lon, max_lat) in CITY_BBOX.items():
+        if min_lat <= lat <= max_lat and min_lon <= lon <= max_lon:
+            return city
+    return min(CITY_CENTER, key=lambda c: haversine_m(lat, lon, *CITY_CENTER[c]))
+
+
+def decode_polyline(encoded: str, precision: int = 5) -> list[tuple[float, float]]:
+    """Google encoded polyline (OTP legGeometry.points) -> [(lat, lon), ...]."""
+    coords: list[tuple[float, float]] = []
+    index = lat = lon = 0
+    factor = 10**precision
+    while index < len(encoded):
+        for is_lon in (False, True):
+            shift = result = 0
+            while True:
+                b = ord(encoded[index]) - 63
+                index += 1
+                result |= (b & 0x1F) << shift
+                shift += 5
+                if b < 0x20:
+                    break
+            delta = ~(result >> 1) if result & 1 else result >> 1
+            if is_lon:
+                lon += delta
+            else:
+                lat += delta
+        coords.append((lat / factor, lon / factor))
+    return coords
+
+
+def thin_polyline(
+    points: list[tuple[float, float]], min_spacing_m: float = 30.0
+) -> list[tuple[float, float]]:
+    """Drop points closer than min_spacing_m to the last kept one (always keeps both ends)."""
+    if len(points) <= 2:
+        return list(points)
+    kept = [points[0]]
+    for p in points[1:-1]:
+        if haversine_m(*kept[-1], *p) >= min_spacing_m:
+            kept.append(p)
+    kept.append(points[-1])
+    return kept

@@ -17,10 +17,11 @@ htmlcov/
 *.sqlite3
 
 # Routing data and graphs (OTP)
-routing/*.pbf
-routing/*.zip
-routing/graphs/
-routing/*.obj
+routing/**/*.pbf
+routing/**/*.zip
+routing/**/graphs/
+routing/**/*.obj
+routing/**/report/
 
 # Models (download from 06_serving_bundle)
 models_cache/*

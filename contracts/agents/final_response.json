@@ -361,6 +361,36 @@
           ],
           "default": null,
           "title": "Route Short Name"
+        },
+        "intermediate_stops": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/LegEndpoint"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Intermediate Stops"
+        },
+        "alternatives": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/LegDeparture"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alternatives"
         }
       },
       "required": [
@@ -373,6 +403,49 @@
         "distance_m"
       ],
       "title": "Leg",
+      "type": "object"
+    },
+    "LegDeparture": {
+      "additionalProperties": false,
+      "description": "(+) One departure of the same route from the same boarding stop (Agent 3 -> Agent 6 next-bus).",
+      "properties": {
+        "trip_id": {
+          "pattern": "^(PUN|MUM|NSK):\\S+$",
+          "title": "Trip Id",
+          "type": "string"
+        },
+        "depart": {
+          "examples": [
+            "2026-11-10T07:40:00+05:30"
+          ],
+          "format": "date-time",
+          "pattern": "\\+05:30$",
+          "title": "Depart",
+          "type": "string"
+        },
+        "arrive": {
+          "anyOf": [
+            {
+              "examples": [
+                "2026-11-10T07:40:00+05:30"
+              ],
+              "format": "date-time",
+              "pattern": "\\+05:30$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Arrive"
+        }
+      },
+      "required": [
+        "trip_id",
+        "depart"
+      ],
+      "title": "LegDeparture",
       "type": "object"
     },
     "LegEndpoint": {

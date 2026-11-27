@@ -34,6 +34,9 @@ class Settings(BaseSettings):
 
     # Services
     OTP_URL: str = "http://localhost:8080"
+    OTP_TIMEOUT_MS: int = 400  # route planner budget (Backend Guide §12); mode-set queries run in parallel
+    OTP_NUM_ITINERARIES: int = 5
+    OTP_WARMUP: bool = True  # one background warm-up query set at API startup
     REDIS_URL: str = "redis://localhost:6379/0"
     DATABASE_URL: str = "postgresql+psycopg://travel:travel@localhost:5432/travel"
 

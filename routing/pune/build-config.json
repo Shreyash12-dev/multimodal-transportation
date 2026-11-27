@@ -1,0 +1,27 @@
+{
+  "configVersion": "pune-v1",
+  "transitModelTimeZone": "Asia/Kolkata",
+  "transitServiceStart": "-P1Y",
+  "transitServiceEnd": "P2Y",
+  "areaVisibility": true,
+  "embedRouterConfig": false,
+  "transitFeeds": [
+    {
+      "type": "gtfs",
+      "feedId": "PMPML",
+      "source": "pmpml.gtfs.zip"
+    },
+    {
+      "type": "gtfs",
+      "feedId": "PUNEMETRO",
+      "source": "punemetro.gtfs.zip"
+    }
+  ],
+  "osm": [
+    {
+      "source": "pune.osm.pbf",
+      "osmTagMapping": "default",
+      "timeZone": "Asia/Kolkata"
+    }
+  ]
+}

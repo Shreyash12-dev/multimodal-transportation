@@ -59,15 +59,25 @@ services:
     depends_on:
       redis: { condition: service_healthy }
 
-  # Placeholder until Phase 5: needs routing/graph.obj built from GTFS + OSM in routing/.
+  # OpenTripPlanner 2 for Pune. Build the graph first: scripts/build_otp_graph.ps1 (writes routing/pune/graph.obj).
+  # RAM: serving the Pune graph needs ~1.5-2 GB heap; the build (separate container) peaks at ~2.5 GB.
   otp:
     image: opentripplanner/opentripplanner:2.6.0
     profiles: [routing]
     command: --load --serve
-    ports: ["8080:8080"]
-    volumes: ["./routing:/var/opentripplanner"]
+    ports: ["${OTP_HOST_PORT:-8080}:8080"]
+    volumes: ["./routing/pune:/var/opentripplanner"]
     environment:
-      JAVA_TOOL_OPTIONS: -Xmx4g
+      JAVA_TOOL_OPTIONS: -Xmx2g
+    mem_limit: 3g
+    restart: unless-stopped
+    healthcheck:
+      # the image has bash but no curl: a TCP connect to the HTTP port means the graph is loaded and serving
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080"]
+      interval: 10s
+      timeout: 5s
+      start_period: 90s
+      retries: 30
 
   # Rules versions (stubs) until trained models are approved; registry + bundle mounted so approvals need
   # only a restart. Data dir mounted for fare_rules.csv and later precomputed OSM features.
