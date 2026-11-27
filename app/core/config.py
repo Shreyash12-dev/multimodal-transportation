@@ -54,6 +54,7 @@ class Settings(BaseSettings):
     # Auth
     JWT_SECRET: str = "change-me-dev-only"
     SERVICE_TOKEN: str = "change-me-dev-only"
+    PHONE_HASH_SECRET: str = "change-me-dev-only"  # HMAC key for users.phone_hash (never store raw numbers)
     DEMO_MODE: bool = True
     DEMO_OTP: str = "123456"
 

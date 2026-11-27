@@ -131,3 +131,15 @@ class Weights(Contract):
 
     def total(self) -> float:
         return float(sum(getattr(self, k) for k in WEIGHT_KEYS))
+
+
+# App default weights (GET /v1/config default_weights, seeded user preferences). Balanced between the Frontend
+# Guide §7 presets; the backend owns the final values.
+DEFAULT_WEIGHTS: Final[dict[str, float]] = {
+    "time": 0.25,
+    "cost": 0.20,
+    "safety": 0.15,
+    "crowd": 0.15,
+    "walk": 0.15,
+    "on_time": 0.10,
+}

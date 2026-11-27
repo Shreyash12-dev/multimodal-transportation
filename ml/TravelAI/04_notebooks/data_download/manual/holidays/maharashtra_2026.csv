@@ -1,0 +1,29 @@
+date,end_date,city,kind,name,event_flag,source_url,verification,notes
+# D7 Maharashtra 2026: public holidays (GAD notification, 24 days), festivals, events and exam periods. city empty = all cities. end_date expands a range (inclusive). verification: official | news | provisional (lunar-calendar dates and exam windows must be checked against the GAD notification / board timetables).,,,,,,,,
+2026-01-26,,,public_holiday,Republic Day,none,https://gad.maharashtra.gov.in,provisional,fixed date
+2026-02-15,,,public_holiday,Mahashivratri,festival,https://gad.maharashtra.gov.in,provisional,
+2026-02-19,,,public_holiday,Chhatrapati Shivaji Maharaj Jayanti,festival,https://gad.maharashtra.gov.in,provisional,fixed date
+2026-03-04,,,public_holiday,Holi (Dhulivandan),festival,https://gad.maharashtra.gov.in,provisional,lunar date - check
+2026-03-19,,,public_holiday,Gudhi Padwa,festival,https://gad.maharashtra.gov.in,provisional,lunar date - check
+2026-03-21,,,public_holiday,Ramzan Id (Id-ul-Fitr),festival,https://gad.maharashtra.gov.in,provisional,moon sighting
+2026-03-26,,,public_holiday,Ram Navami,festival,https://gad.maharashtra.gov.in,provisional,lunar date - check
+2026-03-31,,,public_holiday,Mahavir Jayanti,none,https://gad.maharashtra.gov.in,provisional,lunar date - check
+2026-04-03,,,public_holiday,Good Friday,none,https://gad.maharashtra.gov.in,provisional,
+2026-04-14,,,public_holiday,Dr. Babasaheb Ambedkar Jayanti,festival,https://gad.maharashtra.gov.in,provisional,fixed date
+2026-05-01,,,public_holiday,Maharashtra Din / Buddha Pournima,none,https://gad.maharashtra.gov.in,provisional,Buddha Pournima reported on the same day
+2026-05-27,,,public_holiday,Bakri Id (Id-uz-Zuha),festival,https://gad.maharashtra.gov.in,provisional,moon sighting
+2026-06-26,,,public_holiday,Muharram,none,https://gad.maharashtra.gov.in,provisional,moon sighting
+2026-08-15,,,public_holiday,Independence Day,none,https://gad.maharashtra.gov.in,provisional,fixed date
+2026-08-26,,,public_holiday,Id-e-Milad,none,https://gad.maharashtra.gov.in,provisional,moon sighting
+2026-09-14,,,public_holiday,Ganesh Chaturthi,festival_major,https://gad.maharashtra.gov.in,provisional,lunar date - check
+2026-10-02,,,public_holiday,Mahatma Gandhi Jayanti,none,https://gad.maharashtra.gov.in,provisional,fixed date
+2026-10-20,,,public_holiday,Dussehra,festival,https://gad.maharashtra.gov.in,provisional,lunar date - check
+2026-11-08,,,public_holiday,Diwali Amavasya (Laxmi Pujan),festival_major,https://www.officeholidays.com/countries/india/maharashtra/2026,news,
+2026-11-10,,,public_holiday,Diwali (Balipratipada),festival_major,https://www.officeholidays.com/countries/india/maharashtra/2026,news,SAME DATE AS THE ACCEPTANCE DEMO (2026-11-10)
+2026-11-11,,,state_office_holiday,Bhaubeej,festival,https://www.sakshipost.com/news/national/maharashtra-govt-issues-2026-public-holiday-list-bhaubeej-earns-additional-holiday,news,additional holiday for state government offices only
+2026-11-24,,,public_holiday,Guru Nanak Jayanti,none,https://gad.maharashtra.gov.in,provisional,lunar date - check
+2026-12-25,,,public_holiday,Christmas,none,https://gad.maharashtra.gov.in,provisional,fixed date
+2026-09-15,2026-09-24,pune,festival,Ganeshotsav (Pune pandals and immersion),festival_major,https://punemetrorail.org,provisional,heavy crowds in central Pune peths; road closures on immersion day
+2026-07-09,2026-07-11,pune,event,Palkhi (Wari) passes through Pune,event,https://pmc.gov.in,provisional,dates follow Ashadhi Ekadashi - check
+2026-02-10,2026-03-18,,exam,HSC and SSC board exams (Maharashtra Board),exam,https://mahahsscboard.in,provisional,morning peak student travel
+2026-11-16,2026-12-18,pune,exam,SPPU semester exams,exam,https://unipune.ac.in,provisional,window approximate

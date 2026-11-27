@@ -1,0 +1,21 @@
+route_id,short_name,long_name,agency,mode,bus_type,stops,headway_peak_min,headway_offpeak_min,speed_kmh,anchor_stop,first_anchor,number_verified,notes
+# Curated Pune corridors for build_gtfs_pune.py. Corridors and stop order follow published PMPML / Maha-Metro services; route numbers other than 125 (fixed by the project spec) are corridor codes (Cxx) because the official PMPML numbers were not verified. Timetables are headway-based (peak 08-11 and 17-20 on weekdays); speed_kmh is an assumed scheduled average incl. dwell. Replace with the real PMPML GTFS when available.,,,,,,,,,,,,,
+125,125,Hinjewadi Maan Phase 3 - Pune Station via Wakad Aundh University Shivajinagar COEP,PMPML,bus,,S_2201|S_2215|S_2231|S_2245|S_2250|S_2262|S_2270|S_2276|S_2280|S_2295|S_3240|S_3262|S_3288|S_3295|S_3302|S_3310|S_3010,15,15,29,S_2231,06:20,true,number from project spec (acceptance demo); Aundh-Ravet BRTS / highway corridor
+C02,C02,Katraj - Shivajinagar Station via Swargate Mandai Shaniwar Wada,PMPML,bus,,S_3050|S_3052|S_3001|S_3035|S_3038|S_3030|S_3195|S_3295|S_3288,10,15,18,,,false,
+C03,C03,Hinjewadi Phase 1 - Swargate via Balewadi Baner University Deccan,PMPML,bus,,S_2231|S_2250|S_3125|S_3120|S_3240|S_3288|S_3205|S_3020|S_3001,12,18,22,,,false,
+C04,C04,Kothrud Depot - Hadapsar via Karve Road Deccan Swargate,PMPML,bus,,S_3100|S_3105|S_3020|S_3001|S_3062|S_3072|S_3070,10,15,18,,,false,
+C05,C05,Pune Station - Kharadi EON IT Park via Yerawada Kalyani Nagar,PMPML,bus,,S_3010|S_3087|S_3090|S_3210|S_3088|S_3082|S_3080,10,15,20,,,false,
+C06,C06,Nigdi - Katraj via Pimpri Dapodi Shivajinagar Swargate,PMPML,bus,,S_3140|S_3142|S_3146|S_3150|S_3152|S_3160|S_3165|S_3288|S_3195|S_3001|S_3052|S_3050,10,15,22,,,false,
+C07,C07,Hinjewadi Phase 1 - Nigdi via Wakad Chinchwad,PMPML,bus,,S_2231|S_2245|S_2265|S_3146|S_3142|S_3140,15,20,22,,,false,
+C08,C08,Pune Station - Alandi via Yerawada Vishrantwadi,PMPML,bus,,S_3010|S_3090|S_3170|S_3172|S_3175,15,20,22,,,false,
+C09,C09,Swargate - Wagholi via Pune Station Nagar Road,PMPML,bus,,S_3001|S_3010|S_3087|S_3090|S_3088|S_3082|S_3180,12,18,20,,,false,
+C10,C10,Hadapsar - Hinjewadi Phase 2 via Magarpatta Pune Station University Aundh,PMPML,bus,,S_3070|S_3075|S_3010|S_3288|S_3240|S_2295|S_2280|S_2250|S_2231|S_2215,15,20,22,,,false,
+C11,C11,Kothrud Depot - Pune Station via Deccan Fergusson College COEP,PMPML,bus,,S_3100|S_3105|S_3020|S_3205|S_3295|S_3302|S_3310|S_3010,10,15,18,,,false,
+C12,C12,Warje Malwadi - Pune Station via Karve Road Shaniwar Wada,PMPML,bus,,S_3110|S_3112|S_3105|S_3020|S_3030|S_3195|S_3310|S_3010,12,18,18,,,false,
+C13,C13,Kondhwa - Shivajinagar Station via Market Yard Swargate Mandai,PMPML,bus,,S_3185|S_3060|S_3001|S_3035|S_3038|S_3030|S_3195|S_3288,15,20,18,,,false,
+C14,C14,Bhosari - Swargate via Dapodi Khadki Shivajinagar,PMPML,bus,,S_3155|S_3152|S_3160|S_3165|S_3288|S_3195|S_3030|S_3035|S_3001,12,18,20,,,false,
+C15,C15,Pashan - Pune Station via University COEP,PMPML,bus,,S_3130|S_3240|S_3262|S_3288|S_3295|S_3302|S_3310|S_3010,15,20,20,,,false,
+C16,C16,Viman Nagar - Swargate via Yerawada Pune Station Pulgate,PMPML,bus,,S_3085|S_3210|S_3090|S_3087|S_3010|S_3062|S_3001,12,18,20,,,false,
+C17,C17,Katraj - Hadapsar via Kondhwa Wanowrie Fatimanagar,PMPML,bus,,S_3050|S_3185|S_3186|S_3072|S_3070,15,20,20,,,false,
+PL,Purple,Pune Metro Purple Line (Line 1) PCMC - Swargate,MahaMetro,metro,,M_P01|M_P02|M_P03|M_P04|M_P05|M_P06|M_P07|M_P08|M_P09|M_P10|M_CC|M_P12|M_P13|M_P14,8,12,33,,,true,line and station order as published by Maha-Metro; timetable headway-based (d2_metro_rail.py replaces it with the official timetable when typed)
+AL,Aqua,Pune Metro Aqua Line (Line 2) Vanaz - Ramwadi,MahaMetro,metro,,M_A01|M_A02|M_A03|M_A04|M_A05|M_A06|M_A07|M_A08|M_CC|M_A10|M_A11|M_A12|M_A13|M_A14|M_A15|M_A16,8,12,33,,,true,line and station order as published by Maha-Metro; timetable headway-based

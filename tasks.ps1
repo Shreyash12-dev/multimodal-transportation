@@ -7,14 +7,14 @@
 param(
     [Parameter(Position = 0)]
     [ValidateSet('setup', 'run', 'test', 'lint', 'schemas', 'seed', 'demo', 'up', 'down', 'migrate',
-                 'test-services', 'help')]
+                 'test-services', 'load', 'sync-drive', 'help')]
     [string]$Task = 'help'
 )
 
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 $py = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
-if (-not (Test-Path $py) -and $Task -notin @('setup', 'up', 'down', 'migrate', 'test-services', 'help')) {
+if (-not (Test-Path $py) -and $Task -notin @('setup', 'up', 'down', 'migrate', 'test-services', 'sync-drive', 'help')) {
     throw "Missing .venv. Run: .\tasks.ps1 setup"
 }
 
@@ -45,7 +45,11 @@ switch ($Task) {
         Invoke-Step $py @('-m', 'mypy', 'app', 'scripts', 'ml/serving', 'ml/scripts')
     }
     'schemas' { Invoke-Step $py @('scripts/export_schemas.py') }
-    'seed'    { Invoke-Step $py @('scripts/seed_db.py') }
+    'seed'    {
+        Invoke-Step 'docker' @('compose', 'up', '-d', '--wait', 'postgres', 'redis')
+        Invoke-Step 'docker' @('compose', 'run', '--rm', '--no-deps', '-v', "${PSScriptRoot}:/srv", 'api',
+                               'python', 'scripts/seed_db.py')
+    }
     'demo'    { Invoke-Step $py @('scripts/run_demo.py') }
     'up'      { Invoke-Step 'docker' @('compose', 'up', '-d', 'postgres', 'redis') }
     'down'    { Invoke-Step 'docker' @('compose', 'down') }
@@ -59,5 +63,8 @@ switch ($Task) {
         Invoke-Step 'docker' @('compose', 'run', '--rm', '--build', '--no-deps', '-v', "${PSScriptRoot}:/srv",
                                'api', 'python', '-m', 'pytest', '-q', '-p', 'no:cacheprovider')
     }
-    'help'    { Write-Output 'Targets: setup, run, test, lint, schemas, seed, demo, up, down, migrate, test-services' }
+    # Reference data for Pune (Backend Guide §11 order); add -Download via scripts\load_all.ps1 directly.
+    'load'    { & (Join-Path $PSScriptRoot 'scripts\load_all.ps1') -City pune; if (-not $?) { exit 1 } }
+    'sync-drive' { & (Join-Path $PSScriptRoot 'ml\scripts\sync_drive.ps1') }
+    'help'    { Write-Output 'Targets: setup, run, test, lint, schemas, seed, demo, up, down, migrate, test-services, load, sync-drive' }
 }

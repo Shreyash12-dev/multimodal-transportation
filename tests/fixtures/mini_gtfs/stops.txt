@@ -1,0 +1,7 @@
+stop_id,stop_name,stop_lat,stop_lon,location_type
+S1,Alpha College,18.53,73.85,0
+S2,Beta Chowk,18.531,73.86,0
+S3,Gamma Station,18.532,73.87,0
+PUN:S4,Hinjewadi Phase 1 Gate,18.59,73.74,0
+M1,Metro One,18.54,73.85,0
+M2,Metro Two,18.545,73.855,0

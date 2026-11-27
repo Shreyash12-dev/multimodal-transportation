@@ -1,0 +1,3 @@
+table_name,field_name,language,translation,record_id,field_value
+stops,stop_name,mr,अल्फा कॉलेज,S1,
+stops,stop_name,hi,बीटा चौक,,Beta Chowk

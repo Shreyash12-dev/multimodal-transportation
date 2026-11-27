@@ -1,0 +1,19 @@
+line,station,sequence,lat,lon,name_mr,name_hi
+# Pune-Lonavala suburban stations in running order (Central Railway). Coordinates approximate (typed, ~200-400 m); snap to OSM railway=station before use. Timetable: type pune/rail_timetable.csv from the official Central Railway suburban timetable.,,,,,,
+Pune-Lonavala local,Pune Junction,1,18.5285,73.8743,पुणे जंक्शन,पुणे जंक्शन
+Pune-Lonavala local,Shivajinagar,2,18.5317,73.8478,शिवाजीनगर,शिवाजीनगर
+Pune-Lonavala local,Khadki,3,18.5640,73.8400,खडकी,खडकी
+Pune-Lonavala local,Dapodi,4,18.5850,73.8330,दापोडी,दापोडी
+Pune-Lonavala local,Kasarwadi,5,18.6050,73.8220,कासारवाडी,कासारवाड़ी
+Pune-Lonavala local,Pimpri,6,18.6230,73.8060,पिंपरी,पिंपरी
+Pune-Lonavala local,Chinchwad,7,18.6385,73.7900,चिंचवड,चिंचवड
+Pune-Lonavala local,Akurdi,8,18.6485,73.7680,आकुर्डी,आकुर्डी
+Pune-Lonavala local,Dehu Road,9,18.6800,73.7330,देहू रोड,देहू रोड
+Pune-Lonavala local,Begdewadi,10,18.6950,73.7180,बेगडेवाडी,बेगडेवाड़ी
+Pune-Lonavala local,Ghorawadi,11,18.7090,73.7040,घोरावाडी,घोरावाड़ी
+Pune-Lonavala local,Talegaon,12,18.7270,73.6830,तळेगाव,तलेगांव
+Pune-Lonavala local,Vadgaon,13,18.7380,73.6500,वडगाव,वडगांव
+Pune-Lonavala local,Kanhe,14,18.7480,73.6200,कान्हे,कान्हे
+Pune-Lonavala local,Kamshet,15,18.7640,73.5560,कामशेत,कामशेत
+Pune-Lonavala local,Malavli,16,18.7800,73.4820,मळवली,मलवली
+Pune-Lonavala local,Lonavala,17,18.7500,73.4070,लोणावळा,लोनावला

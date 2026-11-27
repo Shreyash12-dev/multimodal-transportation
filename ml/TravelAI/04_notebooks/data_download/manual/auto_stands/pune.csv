@@ -1,0 +1,17 @@
+city,name,lat,lon,vehicle,source,notes
+# Seed list of auto-rickshaw stands at Pune transit hubs (stands exist at every major station and bus stand). Coordinates approximate (~100 m); replace/extend with the D11 field survey and OSM amenity=taxi.,,,,,,
+pune,Pune Station auto stand,18.5290,73.8750,auto,manual,prepaid auto booth at the station forecourt
+pune,Swargate auto stand,18.5015,73.8640,auto,manual,
+pune,Shivajinagar Station auto stand,18.5318,73.8470,auto,manual,
+pune,Shivajinagar Bus Stand auto stand,18.5338,73.8525,auto,manual,
+pune,Civil Court Metro auto stand,18.5288,73.8566,auto,manual,
+pune,Hinjewadi Phase 1 (Shivaji Chowk) auto stand,18.5905,73.7400,auto,manual,
+pune,Wakad Bridge auto stand,18.5978,73.7695,auto,manual,
+pune,Deccan Gymkhana auto stand,18.5170,73.8418,auto,manual,
+pune,Kothrud Depot auto stand,18.5068,73.7960,auto,manual,
+pune,Hadapsar Gadital auto stand,18.5032,73.9325,auto,manual,
+pune,Phoenix Marketcity auto stand,18.5618,73.9160,auto,manual,
+pune,PCMC Metro auto stand,18.6290,73.8030,auto,manual,
+pune,Katraj auto stand,18.4580,73.8590,auto,manual,
+pune,Ramwadi Metro auto stand,18.5528,73.9105,auto,manual,
+pune,Pune University Chowk auto stand,18.5502,73.8285,auto,manual,

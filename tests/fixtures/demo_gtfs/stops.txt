@@ -1,0 +1,21 @@
+stop_id,stop_name,stop_lat,stop_lon,location_type
+S_2201,Hinjewadi Phase 3 (Maan),18.584000,73.693000,0
+S_2215,Hinjewadi Phase 2 (Wipro Circle),18.586500,73.712500,0
+S_2231,Hinjewadi Phase 1 (Shivaji Chowk),18.589900,73.740500,0
+S_2245,Bhumkar Chowk,18.595200,73.752500,0
+S_2250,Wakad Bridge,18.597500,73.770000,0
+S_2262,Kaspate Vasti,18.590500,73.782000,0
+S_2270,Jagtap Dairy,18.593000,73.788500,0
+S_2276,Pimple Saudagar (Rakshak Chowk),18.580000,73.799500,0
+S_2280,Sangvi Phata,18.571500,73.810000,0
+S_2295,Aundh (Parihar Chowk),18.558000,73.808000,0
+S_3010,Pune Station,18.528500,73.874500,0
+S_3240,Pune University Chowk,18.550000,73.828000,0
+S_3262,Agriculture College,18.537000,73.842500,0
+S_3288,Shivajinagar Station,18.531400,73.844600,0
+S_3295,Shivajinagar (Sancheti Hospital),18.531000,73.851500,0
+S_3302,COEP Hostel,18.528500,73.855500,0
+S_3310,RTO (Mangalwar Peth),18.527000,73.862500,0
+F_BALEWADI,Balewadi Stadium Metro (fixture),18.577000,73.777000,0
+F_UNIV,Pune University Metro (fixture),18.552000,73.826000,0
+M_CC,Civil Court Metro (Interchange),18.528300,73.856100,0

@@ -1,0 +1,20 @@
+city,mode,kind,max_km,base_fare,base_km,per_km,night_pct,min_fare,effective_date,source_url,verification,notes
+# D4 Mumbai fares (same columns as pune.csv). Mumbai is not loaded until the Mumbai phase; kept here so the fare stub has a table.,,,,,,,,,,,,
+mumbai,bus,slab,5,10,,,0,10,2025-05-01,https://www.bestundertaking.com,provisional,BEST fares (approx)
+mumbai,bus,slab,10,15,,,0,10,2025-05-01,https://www.bestundertaking.com,provisional,
+mumbai,bus,slab,15,20,,,0,10,2025-05-01,https://www.bestundertaking.com,provisional,
+mumbai,bus,slab,20,30,,,0,10,2025-05-01,https://www.bestundertaking.com,provisional,
+mumbai,bus,slab,999,40,,,0,10,2025-05-01,https://www.bestundertaking.com,provisional,
+mumbai,metro,slab,3,10,,,0,10,2023-01-01,https://mmrda.maharashtra.gov.in,provisional,MMRDA metro fare chart (approx)
+mumbai,metro,slab,12,20,,,0,10,2023-01-01,https://mmrda.maharashtra.gov.in,provisional,
+mumbai,metro,slab,18,30,,,0,10,2023-01-01,https://mmrda.maharashtra.gov.in,provisional,
+mumbai,metro,slab,24,40,,,0,10,2023-01-01,https://mmrda.maharashtra.gov.in,provisional,
+mumbai,metro,slab,30,50,,,0,10,2023-01-01,https://mmrda.maharashtra.gov.in,provisional,
+mumbai,metro,slab,999,60,,,0,10,2023-01-01,https://mmrda.maharashtra.gov.in,provisional,
+mumbai,train,slab,10,5,,,0,5,2024-01-01,https://enquiry.indianrail.gov.in,provisional,Mumbai suburban second class single (approx)
+mumbai,train,slab,20,10,,,0,5,2024-01-01,https://enquiry.indianrail.gov.in,provisional,
+mumbai,train,slab,45,15,,,0,5,2024-01-01,https://enquiry.indianrail.gov.in,provisional,
+mumbai,train,slab,70,20,,,0,5,2024-01-01,https://enquiry.indianrail.gov.in,provisional,
+mumbai,train,slab,999,25,,,0,5,2024-01-01,https://enquiry.indianrail.gov.in,provisional,
+mumbai,auto,meter,,27,1.5,18.22,25,27,2026-09-01,https://www.freepressjournal.in/mumbai/mumbai-taxi-auto-fares-to-rise-from-september-1-minimum-fares-to-increase-from-31-to-33-and-26-to-27,news,MMRTA revision from 1 Sep 2026 (Khatua formula): auto Rs 27 then Rs 18.22/km
+mumbai,taxi,meter,,33,1.5,21.90,25,33,2026-09-01,https://www.freepressjournal.in/mumbai/mumbai-taxi-auto-fares-to-rise-from-september-1-minimum-fares-to-increase-from-31-to-33-and-26-to-27,news,black-and-yellow taxi Rs 33 then Rs 21.90/km

@@ -1,0 +1,25 @@
+{
+  "description": "Acceptance demo expectations checked by tests/e2e/test_demo_data.py against this fixture GTFS + fare_rules.csv",
+  "origin": {"name": "Hinjewadi Phase 1", "lat": 18.5913, "lon": 73.7389},
+  "destination": {"name": "COEP", "lat": 18.5293, "lon": 73.8568},
+  "now": "2026-11-10T07:40:00+05:30",
+  "budget_inr": 100,
+  "walk_m_per_min": 75,
+  "road_factor": 1.3,
+  "bus": {
+    "route_id": "PUN:125",
+    "board_stop_id": "PUN:S_2231",
+    "alight_stop_id": "PUN:S_3302",
+    "first_trip_id": "PUN:125_0750_01",
+    "max_board_dist_m": 350,
+    "ride_min": 38,
+    "ride_min_tolerance": 3,
+    "fare_inr": 35
+  },
+  "metro_auto": {
+    "auto_to_stop_id": "PUN:F_BALEWADI",
+    "metro_to_stop_id": "PUN:M_CC",
+    "total_inr": 120,
+    "total_tolerance_inr": 10
+  }
+}

@@ -193,6 +193,8 @@ def test_lastmile_area_type(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 # ---------------------------------------------------------------- fare
+# Fare tests use the fixture-only demo fare table (tests/fixtures/demo_gtfs/fare_rules.csv) so they do not
+# change when the D4 table in processed/fare_rules.csv is updated.
 def fare(**over: Any) -> dict[str, Any]:
     base = {"city": "pune", "mode": "bus", "distance_km": 18.6, "time": f"{TUE}T07:50:00+05:30",
             "from_stop_id": "PUN:S_2231", "to_stop_id": "PUN:S_3302", "wait_min": None}  # fmt: skip
@@ -200,6 +202,7 @@ def fare(**over: Any) -> dict[str, Any]:
     return out
 
 
+@pytest.mark.usefixtures("demo_fares")
 def test_fare_transit_slabs() -> None:
     demo_bus = fare()
     assert demo_bus["fare_inr"] == 35 and demo_bus["is_estimate"] is False  # acceptance demo: bus ~Rs 35
@@ -215,6 +218,7 @@ def test_fare_transit_slabs() -> None:
     )
 
 
+@pytest.mark.usefixtures("demo_fares")
 def test_fare_auto_meter_min_and_night() -> None:
     road = {"mode": "auto", "from_stop_id": None, "to_stop_id": None, "wait_min": 3}
     short = fare(distance_km=1.0, **road)
@@ -226,6 +230,7 @@ def test_fare_auto_meter_min_and_night() -> None:
     assert night["fare_inr"] == sum(night["breakdown"].values())
 
 
+@pytest.mark.usefixtures("demo_fares")
 def test_fare_cab_surge_bounds() -> None:
     road = {"mode": "cab", "from_stop_id": None, "to_stop_id": None}
     off = fare(distance_km=10, time=f"{TUE}T13:00:00+05:30", wait_min=0, **road)
@@ -235,6 +240,7 @@ def test_fare_cab_surge_bounds() -> None:
     assert worst["breakdown"]["surge"] == round(meter * 0.3)  # capped at 1.3
 
 
+@pytest.mark.usefixtures("demo_fares")
 def test_fare_missing_rule_is_estimate() -> None:
     nashik_metro = fare(
         city="nashik", mode="metro", distance_km=6, from_stop_id="NSK:S_1", to_stop_id="NSK:S_2"
@@ -243,6 +249,7 @@ def test_fare_missing_rule_is_estimate() -> None:
     assert nashik_metro["fare_inr"] == 20
 
 
+@pytest.mark.usefixtures("demo_fares")
 def test_fare_rules_can_come_from_db() -> None:
     try:
         fare_stub.set_fare_rules(
@@ -251,7 +258,8 @@ def test_fare_rules_can_come_from_db() -> None:
         assert fare()["fare_inr"] == 12
     finally:
         fare_stub.reset_fare_rules()
-    assert fare()["fare_inr"] == 35
+    real = fare()  # back to processed/fare_rules.csv (D4 table, not the demo table)
+    assert real["fare_inr"] != 12 and real["is_estimate"] is False
 
 
 # ---------------------------------------------------------------- rank

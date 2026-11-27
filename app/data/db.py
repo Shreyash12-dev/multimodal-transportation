@@ -108,6 +108,23 @@ class DeviceToken(Base):
     created_at: Mapped[datetime] = _created_at()
 
 
+class SavedPlace(Base):
+    """(+) A user's saved places ("college", "home", "work" ...): lets "reach college" resolve without asking.
+
+    Added in revision 0002. User-owned: removed by Delete my data (cascade)."""
+
+    __tablename__ = "saved_places"
+
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    label: Mapped[str] = mapped_column(String(32), primary_key=True)
+    name: Mapped[str] = mapped_column(Text, nullable=False)
+    city: Mapped[str | None] = mapped_column(String(8))
+    geom: Mapped[Any] = mapped_column(_point(), nullable=False)
+    created_at: Mapped[datetime] = _created_at()
+
+    __table_args__ = (CheckConstraint(f"city IS NULL OR city IN {CITIES_SQL}", name="city"),)
+
+
 class PlanRequest(Base):
     """One row per /v1/plan call. Kept 90 days (retention)."""
 

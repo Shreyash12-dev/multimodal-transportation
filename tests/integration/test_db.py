@@ -41,9 +41,9 @@ async def test_extensions_tables_and_revision(conn: AsyncConnection) -> None:
     assert {"postgis", "pg_trgm"} <= set(ext)
     tables = await conn.run_sync(lambda c: set(inspect(c).get_table_names()))
     assert set(db.TABLE_NAMES) <= tables
-    assert len(db.TABLE_NAMES) == 19
+    assert len(db.TABLE_NAMES) == 20  # 19 from 0001 + saved_places (0002)
     rev = (await conn.execute(text("SELECT version_num FROM alembic_version"))).scalar_one()
-    assert rev == "0001_initial"
+    assert rev == "0002_saved_places"
 
 
 async def test_all_declared_indexes_exist(conn: AsyncConnection) -> None:
@@ -147,6 +147,7 @@ async def test_trigram_search_names_aliases_and_marathi(session: AsyncSession) -
     stop = await session.execute(
         select(db.Stop.stop_id)
         .where(db.Stop.name.op("%")("shivaji nagar"))
+        .where(db.Stop.stop_id.like("PUN:T\\_%"))  # only this test's rows (real stops may be loaded)
         .order_by(func.similarity(db.Stop.name, "shivaji nagar").desc())
     )
     assert stop.scalars().first() == "PUN:T_SHV"
@@ -178,6 +179,7 @@ async def test_delete_my_data_cascades(session: AsyncSession) -> None:
         [
             db.UserPreferences(user_id=uid, weights={"time": 1.0}),
             db.DeviceToken(user_id=uid, fcm_token="tok"),
+            db.SavedPlace(user_id=uid, label="college", name="COEP", geom="SRID=4326;POINT(73.8568 18.5293)"),
             db.PlanRequest(request_id=f"r_{uid}", user_id=uid, input_type="text", status="ok"),
             db.Booking(booking_id=f"b_{uid[2:]}", user_id=uid, request_id=f"r_{uid}", journey_id="j_001",
                        status="confirmed", total_cost_inr=35, qr_payload="TKT|b|j", valid_from=NOW,
@@ -193,6 +195,7 @@ async def test_delete_my_data_cascades(session: AsyncSession) -> None:
     for model, col in (
         (db.UserPreferences, db.UserPreferences.user_id),
         (db.DeviceToken, db.DeviceToken.user_id),
+        (db.SavedPlace, db.SavedPlace.user_id),
         (db.PlanRequest, db.PlanRequest.user_id),
         (db.Booking, db.Booking.user_id),
     ):

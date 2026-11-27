@@ -1,0 +1,11 @@
+city,mode,kind,max_km,base_fare,base_km,per_km,night_pct,min_fare,effective_date,source_url,verification,notes
+# D4 Nashik fares (same columns as pune.csv). All provisional: no Nashik notice was found; type from the Citilinc fare chart and the Nashik RTA tariff.,,,,,,,,,,,,
+nashik,bus,slab,4,10,,,0,10,2025-01-01,https://www.citilinc.in,provisional,Nashik city bus (Citilinc) approx
+nashik,bus,slab,8,15,,,0,10,2025-01-01,https://www.citilinc.in,provisional,
+nashik,bus,slab,14,20,,,0,10,2025-01-01,https://www.citilinc.in,provisional,
+nashik,bus,slab,999,30,,,0,10,2025-01-01,https://www.citilinc.in,provisional,
+nashik,train,slab,15,10,,,0,10,2024-01-01,https://enquiry.indianrail.gov.in,provisional,IR unreserved second class (approx)
+nashik,train,slab,40,15,,,0,10,2024-01-01,https://enquiry.indianrail.gov.in,provisional,
+nashik,train,slab,999,25,,,0,10,2024-01-01,https://enquiry.indianrail.gov.in,provisional,
+nashik,auto,meter,,23,1.5,15.5,25,23,2025-02-01,https://rto.maharashtra.gov.in,provisional,Nashik RTA auto tariff (approx)
+nashik,taxi,meter,,32,1.5,21,25,32,2025-02-01,https://rto.maharashtra.gov.in,provisional,cab base (approx)

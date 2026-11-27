@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import csv
 import json
 from collections.abc import Iterator
 from pathlib import Path
@@ -10,10 +11,28 @@ from fastapi.testclient import TestClient
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "tests" / "fixtures"
+DEMO_GTFS = FIXTURES / "demo_gtfs"
+MINI_GTFS = FIXTURES / "mini_gtfs"
 
 
 def load_fixture(name: str) -> Any:
     return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
+
+
+def demo_fare_rows() -> list[dict[str, str]]:
+    """Fixture-only demo fare table (keeps the acceptance-demo numbers fixed: bus 18.6 km = Rs 35)."""
+    with (DEMO_GTFS / "fare_rules.csv").open(encoding="utf-8", newline="") as fh:
+        return [r for r in csv.DictReader(fh) if not r["city"].startswith("#")]
+
+
+@pytest.fixture
+def demo_fares() -> Iterator[None]:
+    """Fare stub uses the demo fare table for the test, then goes back to processed/fare_rules.csv."""
+    from app.stubs import fare_stub
+
+    fare_stub.set_fare_rules(demo_fare_rows())
+    yield
+    fare_stub.reset_fare_rules()
 
 
 @pytest.fixture

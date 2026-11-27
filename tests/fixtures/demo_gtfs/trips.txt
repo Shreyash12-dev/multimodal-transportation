@@ -1,0 +1,25 @@
+route_id,service_id,trip_id,trip_headsign,direction_id
+125,WK,125_0705_01,Pune Station,0
+125,WK,125_0720_01,Pune Station,0
+125,WK,125_0735_01,Pune Station,0
+125,WK,125_0750_01,Pune Station,0
+125,WK,125_0805_01,Pune Station,0
+125,WK,125_0820_01,Pune Station,0
+125,WK,125_0835_01,Pune Station,0
+125,WK,125_0850_01,Pune Station,0
+L3F,WK,L3F_0700_01,Civil Court,0
+L3F,WK,L3F_0710_01,Civil Court,0
+L3F,WK,L3F_0720_01,Civil Court,0
+L3F,WK,L3F_0730_01,Civil Court,0
+L3F,WK,L3F_0740_01,Civil Court,0
+L3F,WK,L3F_0750_01,Civil Court,0
+L3F,WK,L3F_0800_01,Civil Court,0
+L3F,WK,L3F_0810_01,Civil Court,0
+L3F,WK,L3F_0820_01,Civil Court,0
+L3F,WK,L3F_0830_01,Civil Court,0
+L3F,WK,L3F_0840_01,Civil Court,0
+L3F,WK,L3F_0850_01,Civil Court,0
+L3F,WK,L3F_0900_01,Civil Court,0
+L3F,WK,L3F_0910_01,Civil Court,0
+L3F,WK,L3F_0920_01,Civil Court,0
+L3F,WK,L3F_0930_01,Civil Court,0

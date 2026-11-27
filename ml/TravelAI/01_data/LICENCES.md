@@ -1,23 +1,32 @@
 # Data sources and licences
 
-Record every dataset before it is used (CLAUDE.md rule 13, Doc 1 §5). One row per source.
-State whether the data may be stored and used for training.
+Record every dataset before it is used (CLAUDE.md rule 13, Doc 1 §5). One row per source. Each row says whether
+the data may be stored and whether it may be used for training. Download scripts are in
+`04_notebooks/data_download/`; typed sheets are in `04_notebooks/data_download/manual/`.
 
 | ID | Dataset | Source URL | Licence / terms | Storage allowed | Training allowed | Downloaded on | Notes |
 |----|---------|------------|-----------------|-----------------|------------------|---------------|-------|
-| D1 | Bus GTFS (PMPML, BEST, Nashik) | | | | | | |
-| D2 | Metro and rail timetables | | | | | | |
-| D3 | OpenStreetMap extracts | https://download.geofabrik.de | ODbL 1.0 (attribution, share-alike) | yes | yes | | |
-| D4 | Fare tables (RTO, operators) | | | | | | |
-| D5 | Place gazetteer | | | | | | |
-| D6 | Weather (Open-Meteo) | https://open-meteo.com | CC BY 4.0 (non-commercial free tier) | | | | |
-| D7 | Holidays and events | | | | | | |
+| D1 | Bus GTFS: Transitland search (PMPML, BEST, Nashik) | https://transit.land (REST v2, `TRANSITLAND_API_KEY`) | Per-feed licence shown by Transitland; Transitland API terms | per feed licence | per feed licence | not yet (no key) | `d1_gtfs.py`. Record each feed's licence here when downloaded |
+| D1 | Pune GTFS **built from published data** (fallback) | PMPML routes (https://pmpml.org) and Maha-Metro line maps (https://www.punemetrorail.org), typed into `manual/pune/` | Own compilation of public facts (stop names, corridors, station order); coordinates approximate, timetable headway-based | yes | yes (mark as built, not official) | 2026-11-27 | `build_gtfs_pune.py`; `is_built_from_published_data=true`; route numbers other than 125 are corridor codes |
+| D2 | Metro and suburban rail timetables | https://www.punemetrorail.org, https://enquiry.indianrail.gov.in (NTES) | Official pages; no public API. NTES scraping not permitted without checking terms, so timetables are typed by hand | yes (typed copies) | yes | templates 2026-11-27 | `d2_metro_rail.py`; Pune-Lonavala station list in `manual/pune/rail_stations.csv`; timetable not typed yet |
+| D3 | OpenStreetMap: Geofabrik India Western Zone | https://download.geofabrik.de/asia/india/western-zone/western-zone-latest.osm.pbf (link checked on https://download.geofabrik.de/asia/india.html) | ODbL 1.0: attribution "(c) OpenStreetMap contributors"; share-alike on derived databases | yes | yes | 2026-11-27 | `d3_osm.py`; 223 MB PBF; Pune features extracted with pyosmium |
+| D3 | OpenStreetMap: Overpass API (alternative) | https://overpass-api.de | ODbL 1.0; Overpass usage policy (light use, no bulk) | yes | yes | not used (servers at capacity on 2026-11-27) | `d3_osm.py --engine overpass` |
+| D4 | PMPML fares (stages from 1 Jun 2025) | https://www.punekarnews.in/pune-pmpml-fare-hike-comes-into-effect-from-today-daily-and-monthly-passes-get-costlier/, https://pmpml.org | Public tariff (facts) | yes | yes | typed 2026-11-27 | verification `news` / `provisional`: press reports conflict; type the official chart |
+| D4 | Pune Metro fare slabs | https://yometro.com/pune-metro-fare, https://www.punemetrorail.org | Public tariff | yes | yes | typed 2026-11-27 | Rs 10-35 slabs, `news` |
+| D4 | Pune / PCMC RTA auto tariff (from 1 Sep 2026) | https://www.punekarnews.in/?p=243708 | Public notice (facts) | yes | yes | typed 2026-11-27 | Rs 30 for 1.5 km + Rs 20/km, 25% night; `news` |
+| D4 | MMRTA auto / taxi tariff (from 1 Sep 2026) | https://www.freepressjournal.in/mumbai/mumbai-taxi-auto-fares-to-rise-from-september-1-minimum-fares-to-increase-from-31-to-33-and-26-to-27 | Public notice | yes | yes | typed 2026-11-27 | auto Rs 27 + 18.22/km, taxi Rs 33 + 21.90/km; `news` |
+| D4 | BEST, Mumbai metro, Mumbai suburban, IR second class, Nashik bus/auto, Pune taxi | operator / RTO sites (see `manual/fares/*.csv` source_url) | Public tariffs | yes | yes | typed 2026-11-27 | `provisional`: not checked against notices |
+| D5 | Place gazetteer: manual sheet | Own work (`manual/gazetteer/pune.csv`) | Own data | yes | yes | 2026-11-27 | en/mr/hi names + aliases; 38 Pune landmarks |
+| D5 | Place gazetteer: OSM landmarks | OpenStreetMap (D3 extract) | ODbL 1.0 | yes | yes | 2026-11-27 | `d5_gazetteer.py`; 1,487 OSM rows for Pune |
+| D6 | Weather history (Open-Meteo archive, ERA5) | https://archive-api.open-meteo.com | CC BY 4.0, attribution "Open-Meteo.com"; free tier for non-commercial use | yes | yes | 2026-11-27 | `d6_weather.py`; Pune hourly precipitation + temperature_2m, Nov 2025-Oct 2026 |
+| D7 | Maharashtra 2026 holidays | GAD notification (https://gad.maharashtra.gov.in); dates cross-checked on https://www.officeholidays.com/countries/india/maharashtra/2026 | Public notification (facts) | yes | yes | typed 2026-11-27 | `d7_holidays.py`; Diwali dates `news`, other lunar dates `provisional` |
+| D7 | Festivals, events, exam periods | PMC, Maharashtra Board, SPPU sites (see sheet) | Public facts | yes | yes | typed 2026-11-27 | windows approximate (`provisional`) |
 | D8 | Live bus positions | | | | | | |
 | D9 | Road traffic travel times | | Check API terms on caching/storage | | | | |
 | D10 | Crowd feedback (own app) | — | Own data, anonymised, no user id | yes | yes | | |
-| D11 | Auto/cab wait survey | — | Own field survey | yes | yes | | |
-| D12 | Safety signals (OSM) | | ODbL 1.0 | yes | yes | | |
+| D11 | Auto stands: seed list + OSM amenity=taxi + field survey | Own work, OSM (ODbL 1.0) | Own data / ODbL | yes | yes | 2026-11-27 | `d11_auto_stands.py`; survey templates in raw/lastmile_survey/ |
+| D12 | Safety signals (OSM) | OpenStreetMap (D3 extract) | ODbL 1.0 | yes | yes | 2026-11-27 | `d12_safety.py`; lamps, police, hospitals, 24/7 shops, lit ways, footways |
 | D13 | Crime / incident statistics | | | | | | |
-| D14 | Accessibility tags | | | | | | |
+| D14 | Accessibility tags (OSM kerb, wheelchair) | OpenStreetMap (D3 extract) | ODbL 1.0 | yes | yes | 2026-11-27 | part of osm_features |
 | D15 | Language data (AI4Bharat, Common Voice) | | | | | | |
 | D16 | App usage logs (own app) | — | Own data, anonymised | yes | yes | | |

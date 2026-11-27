@@ -1,0 +1,3 @@
+route_id,agency_id,route_short_name,route_long_name,route_type,bus_type
+R1,A,1,Alpha - Hinjewadi,3,ac
+M,A,M,Metro,1,
