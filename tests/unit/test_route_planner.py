@@ -283,6 +283,17 @@ async def test_no_journey_at_all_is_an_error() -> None:
     assert out.status == "error" and out.error_code == "no_routes" and out.candidates == []
 
 
+async def test_every_query_timing_out_asks_for_a_retry() -> None:
+    def all_slow(request: httpx.Request) -> httpx.Response | None:
+        if request.method == "POST":
+            raise httpx.ReadTimeout("warming up", request=request)
+        return None
+
+    out = await plan(otp=client(all_slow))
+    assert out.status == "error" and out.error_code == "routing_unavailable"
+    assert "try again" in (out.message or "") and any(w.startswith("routing_partial:") for w in out.warnings)
+
+
 async def test_graphql_errors_raise_query_error() -> None:
     def gql_error(request: httpx.Request) -> httpx.Response:
         return httpx.Response(200, json={"errors": [{"message": "Validation error"}]})

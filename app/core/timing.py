@@ -25,6 +25,24 @@ NODE_BUDGET_MS: Final[dict[str, int]] = {
 
 MODEL_BATCH_TIMEOUT_MS: Final = 300
 
+# Hard per-node timeouts of the orchestrator graph (the budgets above plus room for the agent's own fallback:
+# the planner stops OTP at 400 ms itself, a model batch falls back to its stub at 300 ms). Always capped by
+# what is left of the global deadline.
+NODE_TIMEOUT_MS: Final[dict[str, int]] = {
+    "start": 150,
+    "conversation": 700,
+    "clarify": 150,
+    "route_planner": 600,
+    "last_mile": 450,
+    "transit_scoring": 450,
+    "finish_scoring": 450,
+    "next_bus_whatif": 300,
+    "decision": 300,
+    "enrich": 150,
+}
+# What-if needs at least this much of the global deadline left (it still has to leave time for the decision).
+WHATIF_MIN_REMAINING_MS: Final = 500
+
 
 class Deadline:
     """Monotonic deadline for one request."""
@@ -46,6 +64,10 @@ class Deadline:
     def node_timeout_ms(self, node: str) -> int:
         """Timeout for a node: its own budget, never past the global deadline."""
         return min(NODE_BUDGET_MS.get(node, self.budget_ms), self.remaining_ms())
+
+    def graph_timeout_ms(self, node: str) -> int:
+        """Hard timeout of an orchestrator graph node (NODE_TIMEOUT_MS), never past the global deadline."""
+        return min(NODE_TIMEOUT_MS.get(node, self.budget_ms), self.remaining_ms())
 
 
 async def run_with_budget(

@@ -100,12 +100,16 @@ class NextBusWhatIfInput(Contract):
     weights: Weights
     max_extra_wait_min: int = Field(default=10, ge=0)
     offsets: list[WhatIfOffset] = Field(default_factory=lambda: list(DEFAULT_WHATIF_OFFSETS))
+    # (+) the Journey objects of top_journeys (legs, boarding stop, next departures); matched by journey_id
+    journeys: list[Journey] = Field(default_factory=list)
+    language: Language = "en"  # (+) what-if labels
 
 
 class NextBusWhatIfOutput(Contract):
     next_bus_advice: NextBusAdvice | None = None
     what_if: list[WhatIfItem] = Field(default_factory=list)
     latest_safe_departure: ISTDatetime | None = None
+    warnings: list[str] = Field(default_factory=list)  # (+) live_bus_missing and the model estimate codes
 
 
 # Agent 7
@@ -116,6 +120,10 @@ class DecisionInput(Contract):
     what_if: list[WhatIfItem] = Field(default_factory=list)
     next_bus_advice: NextBusAdvice | None = None
     language: Language
+    # (+) the Journey objects (start time for the p50 arrival check, labels for the explanation)
+    journeys: list[Journey] = Field(default_factory=list)
+    # (+) request time: arrival check without a Journey, lateness scale, rank model context
+    now: ISTDatetime | None = None
 
 
 class RankedItem(Contract):
@@ -125,11 +133,20 @@ class RankedItem(Contract):
     reasons: list[str] = Field(default_factory=list)
 
 
+class ExplanationFact(Contract):
+    """(+) One fact the explanation may use: key and its display value (every number in the text is one)."""
+
+    key: str
+    value: str
+
+
 class DecisionOutput(Contract):
     ranked: list[RankedItem]
     removed: list[Removed] = Field(default_factory=list)
     explanation_text: str
     language: Language
+    facts: list[ExplanationFact] = Field(default_factory=list)  # (+) built in code (step 7)
+    no_result: bool = False  # (+) nothing passed the filters: ranked holds the closest options
 
 
 # Agent 9

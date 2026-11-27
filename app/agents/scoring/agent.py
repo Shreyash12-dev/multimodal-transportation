@@ -27,6 +27,12 @@ cached stub answer would hide a model switched on later).
 Never drops a journey: ModelClient falls back to the stub on any model error, and if a batch still cannot be
 used (unexpected error, wrong length) every affected leg gets a conservative default and the matching
 estimate warning. Night mode: the ui override, else after sunset in the city of the first departure.
+
+Orchestrator fork (Backend Guide §8 steps 4-5): score_transit() runs beside the Last-mile agent and sends the
+crowd and delay batches for the planner's transit legs (one call each). run() then gets them through
+ScoringDeps.prefetch: an item identical to a prefetched one (same leg, time, weather, slack) takes that answer
+and is not sent again; only items that changed after the last mile (a new auto variant's slack, for example)
+go into run()'s own crowd / delay batches with fare, eta and safety.
 """
 
 from __future__ import annotations
@@ -151,6 +157,13 @@ class ModelBatch:
                 self.cache_keys[len(self.items) - 1] = cache_key
         return self._index[key]
 
+    def item_keys(self) -> list[bytes]:
+        """Key of each item, by position."""
+        keys: list[bytes] = [b""] * len(self.items)
+        for key, k in self._index.items():
+            keys[k] = key
+        return keys
+
     def answer(self, k: int | None) -> dict[str, Any] | None:
         if k is None or k >= len(self.answers):
             return None
@@ -168,6 +181,25 @@ class ScoringDeps:
     traffic: Any = None  # async (queries, cache) -> TrafficBatch; default traffic_client.road_etas
     request_id: str | None = None
     use_cache: bool = True  # False: no Redis at all (tests, fixed demo data)
+    prefetch: TransitPrefetch | None = None  # crowd / delay answers from score_transit (orchestrator fork)
+
+    def resolved(self) -> tuple[ModelClient, ReferenceData, Cache | None]:
+        return (
+            self.models or get_model_client(),
+            self.reference or get_reference_data(),
+            (self.cache if self.cache is not None else get_cache()) if self.use_cache else None,
+        )
+
+
+@dataclass
+class TransitPrefetch:
+    """crowd / delay answers keyed by the exact item sent (orjson, sorted keys), plus the batch warnings."""
+
+    answers: dict[str, dict[bytes, tuple[dict[str, Any], bool]]] = field(default_factory=dict)
+    warnings: dict[str, list[str]] = field(default_factory=dict)
+
+    def get(self, model: str, key: bytes) -> tuple[dict[str, Any], bool] | None:
+        return self.answers.get(model, {}).get(key)
 
 
 @dataclass
@@ -237,8 +269,14 @@ def _fallback_eta(q: RoadQuery) -> RoadEta:
 
 
 async def gather_context(
-    journeys: list[Journey], reference: ReferenceData, cache: Cache | None, weather_fn: Any, traffic_fn: Any
+    journeys: list[Journey],
+    reference: ReferenceData,
+    cache: Cache | None,
+    weather_fn: Any,
+    traffic_fn: Any,
+    road: bool = True,
 ) -> tuple[Context, list[str]]:
+    """Context for the model inputs. road=False skips the traffic ETAs (transit-only scoring)."""
     calendar: HolidayCalendar = await _guard("holidays", reference.calendar(), HolidayCalendar())
     bus_legs = [leg for j in journeys for leg in j.legs if leg.mode == "bus"]
     bus_routes = sorted({leg.route_id for leg in bus_legs if leg.route_id})
@@ -250,7 +288,7 @@ async def gather_context(
     for ji, j in enumerate(journeys):
         for li, leg in enumerate(j.legs):
             a, b = endpoint_point(leg.from_), endpoint_point(leg.to)
-            if leg.mode not in ROAD_MODES or a is None or b is None:
+            if not road or leg.mode not in ROAD_MODES or a is None or b is None:
                 continue
             road_refs.append((ji, li))
             is_holiday = calendar.is_holiday(leg.depart, j.city)
@@ -414,13 +452,25 @@ async def resolve_batches(
     cache: Cache | None,
     settings: Settings,
     request_id: str | None,
+    prefetch: TransitPrefetch | None = None,
 ) -> None:
-    """Fill batch.answers: cache hits first (crowd / safety, real model only), then ONE call per model."""
+    """Fill batch.answers: prefetched answers (orchestrator fork), cache hits (crowd / safety, real model
+    only), then ONE call per model for the rest."""
     sends: dict[str, list[int]] = {}
     for name, batch in batches.items():
         batch.answers = [None] * len(batch.items)
         batch.from_stub = [False] * len(batch.items)
         todo = list(range(len(batch.items)))
+        if prefetch is not None and name in prefetch.answers:
+            used = False
+            for k, item_key in enumerate(batch.item_keys()):
+                hit = prefetch.get(name, item_key)
+                if hit is not None:
+                    batch.answers[k], batch.from_stub[k] = hit
+                    todo.remove(k)
+                    used = True
+            if used:
+                batch.warnings.extend(prefetch.warnings.get(name, []))
         if name in CACHED_MODELS and cache is not None and todo and not settings.use_stub(name):  # type: ignore[arg-type]
             keys = [batch.cache_keys.get(k) for k in todo]
             hits = await cache.get_many([k or "" for k in keys])
@@ -467,11 +517,40 @@ class _JourneyRefs:
     safety: list[int] = field(default_factory=list)
 
 
+TRANSIT_MODELS: Final = ("crowd", "delay")
+
+
+async def score_transit(inp: ScoringInput, deps: ScoringDeps | None = None) -> TransitPrefetch:
+    """Fork branch (B): crowd and delay for every bus / metro / train leg of the planner's journeys, ONE batch
+    per model. The answers reach run() through ScoringDeps.prefetch."""
+    d = deps or ScoringDeps()
+    models, reference, cache = d.resolved()
+    settings = get_settings()
+    journeys = [j for j in inp.journeys if any(leg.mode in TRANSIT_MODES for leg in j.legs)]
+    if not journeys:
+        return TransitPrefetch()
+    ctx, _ = await gather_context(
+        journeys, reference, cache, d.weather or weather_for, d.traffic or road_etas, road=False
+    )
+    batches = {m: ModelBatch(m) for m in MODELS}
+    for ji, j in enumerate(journeys):
+        _build_items(ctx, ji, j, batches, inp.constraints.arrive_by, settings)
+    transit = {m: batches[m] for m in TRANSIT_MODELS}
+    await resolve_batches(transit, models, cache, settings, d.request_id)
+    out = TransitPrefetch()
+    for name, batch in transit.items():
+        out.answers[name] = {
+            key: (ans, stub)
+            for key, ans, stub in zip(batch.item_keys(), batch.answers, batch.from_stub, strict=True)
+            if ans is not None
+        }
+        out.warnings[name] = list(batch.warnings)
+    return out
+
+
 async def run(inp: ScoringInput, deps: ScoringDeps | None = None) -> ScoringOutput:
     d = deps or ScoringDeps()
-    models = d.models or get_model_client()
-    reference = d.reference or get_reference_data()
-    cache = (d.cache if d.cache is not None else get_cache()) if d.use_cache else None
+    models, reference, cache = d.resolved()
     settings = get_settings()
     journeys = list(inp.journeys)
     if not journeys:
@@ -484,7 +563,7 @@ async def run(inp: ScoringInput, deps: ScoringDeps | None = None) -> ScoringOutp
     batches = {m: ModelBatch(m) for m in MODELS}
     refs = [_build_items(ctx, ji, j, batches, arrive_by, settings) for ji, j in enumerate(journeys)]
 
-    await resolve_batches(batches, models, cache, settings, d.request_id)
+    await resolve_batches(batches, models, cache, settings, d.request_id, d.prefetch)
     for batch in batches.values():
         warnings.extend(batch.warnings)
     if any(r.rail for r in refs):

@@ -13,6 +13,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api import (
     routes_admin,
     routes_auth,
+    routes_chat,
     routes_feedback,
     routes_places,
     routes_user,
@@ -81,7 +82,15 @@ def create_app() -> FastAPI:
         return response
 
     install_error_handlers(app)
-    for module in (routes_admin, routes_auth, routes_user, routes_places, routes_voice, routes_feedback):
+    for module in (
+        routes_admin,
+        routes_auth,
+        routes_user,
+        routes_places,
+        routes_voice,
+        routes_feedback,
+        routes_chat,
+    ):
         app.include_router(module.router)
     return app
 

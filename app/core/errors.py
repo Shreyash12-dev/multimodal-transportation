@@ -40,6 +40,13 @@ class ValidationFailed(AppError):
     status_code = 422
 
 
+class ClockSkew(AppError):
+    """POST /v1/plan: the request's `now` is more than 5 minutes from the server clock (not in DEMO_MODE)."""
+
+    code = "clock_skew"
+    status_code = 400
+
+
 class Unauthorized(AppError):
     code = "unauthorized"
     status_code = 401

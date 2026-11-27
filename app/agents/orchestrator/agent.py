@@ -1,14 +1,158 @@
-"""Orchestrator agent (Agent 1). Doc 2 §5, Backend Guide §9.
+"""Orchestrator agent (Agent 1). Doc 2 §5 Agent 1, Backend Guide §8-9.
 
-Placeholder: built in Phase 8. Single entry point: run(input) -> output.
+Orchestrator(deps).run(OrchestratorInput, UserContext) -> PlanOutcome {response: FinalResponse, parsed,
+journeys, facts, timings}. The graph is in graph.py, the state in state.py, the form path and clarification
+merge in parse.py. Dependencies (route planner, model client, reference data, cache, weather, traffic) are
+injectable so the acceptance demo and the tests run on fixed data; by default they are the process-wide
+clients. Single entry point for other code: run(input) -> FinalResponse.
 """
 
 from __future__ import annotations
 
-from app.schemas.request import OrchestratorInput
+import time
+from collections.abc import Awaitable, Callable
+from dataclasses import dataclass, field
+from typing import Any
+
+from app.agents.last_mile.agent import LastMileDeps
+from app.agents.next_bus_whatif.agent import NextBusDeps
+from app.agents.orchestrator.graph import build_graph
+from app.agents.orchestrator.state import PlanState, UserContext
+from app.agents.route_planner import agent as route_planner
+from app.agents.scoring.agent import ScoringDeps
+from app.clients.model_client import ModelClient
+from app.clients.routing_client import RoutingClient, get_routing_client
+from app.core.timing import GLOBAL_DEADLINE_MS, Deadline
+from app.data.cache import Cache, get_cache
+from app.data.reference import ReferenceData, get_reference_data
+from app.schemas.agents import ExplanationFact, RoutePlannerInput, RoutePlannerOutput
+from app.schemas.journey import Journey
+from app.schemas.request import OrchestratorInput, ParsedRequest
 from app.schemas.response import FinalResponse
 
+PlannerFn = Callable[[RoutePlannerInput], Awaitable[RoutePlannerOutput]]
 
-def run(input: OrchestratorInput) -> FinalResponse:
-    """Run the orchestrator agent."""
-    raise NotImplementedError("Orchestrator agent is built in Phase 8")
+
+@dataclass
+class OrchestratorDeps:
+    route_planner: PlannerFn | None = None  # default: Agent 3 on OTP (routing client)
+    routing: RoutingClient | None = None
+    models: ModelClient | None = None
+    reference: ReferenceData | None = None
+    cache: Cache | None = None
+    use_cache: bool = True  # False: no Redis (partials, crowd/safety cache, live delays)
+    weather: Any = None
+    traffic: Any = None
+    next_bus_otp: bool = True  # Agent 6 may query OTP departures when fewer than 3 are known
+    budget_ms: int = GLOBAL_DEADLINE_MS
+
+
+@dataclass
+class PlanOutcome:
+    response: FinalResponse
+    parsed: ParsedRequest | None
+    journeys: list[Journey] = field(default_factory=list)
+    facts: list[ExplanationFact] = field(default_factory=list)
+    timings: dict[str, int] = field(default_factory=dict)
+
+
+class Orchestrator:
+    def __init__(self, deps: OrchestratorDeps | None = None) -> None:
+        self.deps = deps or OrchestratorDeps()
+        self.graph = build_graph(self)
+
+    # ------------------------------------------------------------ resolved dependencies
+    def cache(self) -> Cache | None:
+        if not self.deps.use_cache:
+            return None
+        return self.deps.cache if self.deps.cache is not None else get_cache()
+
+    def reference(self) -> ReferenceData:
+        return self.deps.reference or get_reference_data()
+
+    async def plan_routes(self, inp: RoutePlannerInput) -> RoutePlannerOutput:
+        if self.deps.route_planner is not None:
+            return await self.deps.route_planner(inp)
+        return await route_planner.run(inp, client=self.deps.routing)
+
+    def last_mile_deps(self, request_id: str) -> LastMileDeps:
+        d = self.deps
+        return LastMileDeps(
+            models=d.models,
+            reference=d.reference,
+            cache=d.cache,
+            weather=d.weather,
+            request_id=request_id,
+            use_cache=d.use_cache,
+        )
+
+    def scoring_deps(self, request_id: str) -> ScoringDeps:
+        d = self.deps
+        return ScoringDeps(
+            models=d.models,
+            reference=d.reference,
+            cache=d.cache,
+            weather=d.weather,
+            traffic=d.traffic,
+            request_id=request_id,
+            use_cache=d.use_cache,
+        )
+
+    def next_bus_deps(self, request_id: str, night_mode: bool | None) -> NextBusDeps:
+        d = self.deps
+        routing = None
+        if d.next_bus_otp:
+            routing = d.routing or (get_routing_client() if d.route_planner is None else None)
+        return NextBusDeps(
+            models=d.models,
+            reference=d.reference,
+            cache=d.cache,
+            use_cache=d.use_cache,
+            weather=d.weather,
+            traffic=d.traffic,
+            routing=routing,
+            request_id=request_id,
+            night_mode=night_mode,
+        )
+
+    # ------------------------------------------------------------ run
+    async def run(
+        self,
+        request: OrchestratorInput,
+        user: UserContext | None = None,
+        *,
+        clock: Callable[[], float] = time.monotonic,
+    ) -> PlanOutcome:
+        state: PlanState = {
+            "request": request,
+            "user": user or UserContext(user_id=request.user_id),
+            "deadline": Deadline(self.deps.budget_ms, clock=clock),
+            "warnings": [],
+            "timings": {},
+        }
+        final: PlanState = await self.graph.ainvoke(state)
+        response = final["response"]
+        assert response is not None
+        decision = final.get("decision")
+        return PlanOutcome(
+            response=response,
+            parsed=final.get("parsed"),
+            journeys=list(final.get("enriched") or final.get("candidates") or []),
+            facts=list(decision.facts) if decision else [],
+            timings=dict(final.get("timings") or {}),
+        )
+
+
+_default: Orchestrator | None = None
+
+
+def get_orchestrator() -> Orchestrator:
+    global _default
+    if _default is None:
+        _default = Orchestrator()
+    return _default
+
+
+async def run(input: OrchestratorInput) -> FinalResponse:
+    """Run the orchestrator agent with the default dependencies."""
+    return (await get_orchestrator().run(input)).response

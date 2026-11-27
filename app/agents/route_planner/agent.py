@@ -18,8 +18,8 @@ Round 2 (parallel, within the remaining budget):
 Then: dedupe (same ordered legs; duplicates become alternatives), sort by arrival, ids j_001.., cap.
 
 Budget: OTP_TIMEOUT_MS (400 ms) for the whole agent. A mode-set query that times out is dropped with a
-warning. OTP unreachable, or no journey at all, returns status="error" with a retry message (the only fatal
-case, §12).
+warning. OTP unreachable (or no query answered in time), or no journey at all, returns status="error": code
+routing_unavailable with a retry message, or no_routes (the only fatal case, §12).
 """
 
 from __future__ import annotations
@@ -99,6 +99,7 @@ class _Run:
         self.warnings: list[str] = []
         self.unreachable = False
         self.answered = 0
+        self.succeeded = 0  # queries that returned data (not a timeout or GraphQL error)
         self.feeds: dict[str, str] = {}  # prefixed route id -> OTP feed id (for follow-up departure queries)
 
     def remember_feeds(self, itinerary: dict[str, Any], city: str) -> None:
@@ -114,6 +115,7 @@ class _Run:
         try:
             result = await coro
             self.answered += 1
+            self.succeeded += 1
             return result
         except OTPUnavailable as exc:
             self.unreachable = True
@@ -391,7 +393,8 @@ async def run(
 
     version = await otp.server_version() if state.answered else "otp-unknown"
     if not unique:
-        if state.unreachable:
+        # unreachable, or every query timed out / failed (e.g. OTP still warming up): retry, not "no route"
+        if state.unreachable or state.succeeded == 0:
             return error_output("routing_unavailable", RETRY_MESSAGE, version, state.warnings)
         return error_output("no_routes", NO_ROUTE_MESSAGE, version, state.warnings)
     return RoutePlannerOutput(

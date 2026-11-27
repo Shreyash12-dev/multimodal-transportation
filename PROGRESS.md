@@ -1,6 +1,6 @@
 # PROGRESS
 
-Last updated: 2026-11-27 · Current phase: **7 done** (last-mile and scoring) · Next: **Phase 8** (per your phase prompts)
+Last updated: 2026-11-27 · Current phase: **8 done** (decision, next-bus, what-if, orchestrator, /v1/plan) · Next: **Phase 9** (per your phase prompts)
 
 **Ports are fixed** (CLAUDE.md "Ports"): api 8001, postgres 5433, redis 6380, otp 8081, ml-serving 9001,
 lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do not change them.
@@ -15,6 +15,9 @@ lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do no
 > Your Phase 6 prompt was the support API (auth, config, preferences, places, voice upload, feedback, admin,
 > export_feedback). It closes the pending auth line; the last-mile agent moves to the next phase, and the items
 > Phase 6 delivered were removed from the later lines.
+> Your Phase 8 prompt also covered the Next-bus and What-If agent (provisional Phase 10) and the deterministic
+> explanation templates in en/hi/mr with the number check (part of provisional Phase 11). Those items were
+> removed from the later lines.
 
 - [x] 0 — Structure, config, tooling
 - [x] 1 — Contracts (models + agents JSON Schemas) and Pydantic schemas, fixtures, contract tests
@@ -29,10 +32,12 @@ lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do no
   /v1/models/status, /internal/live-events intake, export_feedback.py, frontend fixtures
 - [x] 7 — Last-mile agent (walking, accessibility, auto variants) and Scoring agent (aggregate rules,
   weather / traffic clients, holidays wiring, sunset / night mode)
-- [ ] 8 — Decision agent (filter, Pareto, ranker, reasons, template explanation), LangGraph orchestrator, /v1/plan (form), e2e demo
-- [ ] 9 — Conversation agent (LLM parse, never-invent check, geocode, clarification + partial parse)
-- [ ] 10 — Next-bus rule and What-If (peak hours, latest_safe_departure)
-- [ ] 11 — Explanation in en/hi/mr via LLM with the number check; i18n templates
+- [x] 8 — Decision agent (filter, Pareto, ranker, reasons, template explanation in en/hi/mr + number check),
+  Next-bus and What-If agent (rule, peak hours, latest_safe_departure), LangGraph orchestrator, /v1/plan, e2e demo
+- [ ] 9 — Conversation agent (LLM parse, never-invent check, geocode, clarification + partial parse; the clarify
+  node, partial:{request_id} storage and the merge are done in 8)
+- [x] 10 — (delivered in Phase 8)
+- [ ] 11 — Explanation wording via the LLM (the facts list, number check and template fallback are done in 8)
 - [ ] 12 — Language service (ASR, translation, TTS), voice path (upload endpoint done in 6)
 - [ ] 13 — Booking demo, bookings list, alerts, Monitoring agent, worker jobs (nightly export schedule), live-events
   handler (your Phase 6 prompt says Phase 10), FCM sending
@@ -541,6 +546,59 @@ took 15 + 11 ms warm. Results:
   headways, stops, calendar, error handling).
 - Totals: **701 passed in the api container** (1 skipped: the Phase 8 demo; 170 new). The venv: 660 passed, 42 skipped (DB). ruff, ruff format and mypy (strict) are clean.
 
+## Phase 8 — decision, next-bus, what-if, orchestrator, /v1/plan (done 2026-11-27)
+
+Sources: Doc 2 §5 Agents 1, 6, 7 and §8; Backend Guide §6 (POST /v1/plan), §8, §9 Agents 1, 6, 7, §12.
+
+**Decision agent (`app/agents/decision/`, async `run(DecisionInput) -> DecisionOutput`).** Deterministic.
+
+| Module | What it does |
+|---|---|
+| `filter.py` | In order: `over_budget` (cost > max_cost_inr), `too_late` (p50 arrival = first leg's departure + time_min_p50, after arrive_by), `over_walk_limit` (only when max_walk_m is in the constraints, i.e. stated or on the form), `low_on_time_prob` (p_on_time < min_p_on_time, only when arrive_by exists). The first violated check is the reason; every violation keeps its relative size for the no-result path. |
+| `pareto.py` | Drops a journey another one beats on time p50, cost, crowd_score, safety, walk_m and p_on_time (at least as good everywhere, better somewhere). Removals are logged, not listed in `removed`. |
+| `ranker.py` | Min-max normalisation (all equal -> 0), the exact score formula, rank by score (stable), then one `rank` item through ModelClient reorders. The answer is used only when it names the same journeys; shown scores stay the formula scores. |
+| `reasons.py` (+) | cheapest / fastest / safest / least_crowded against all scored candidates (needs two or more), low_walk (<= 400 m), step_free (known true only), NNpct_on_time (>= 0.8). |
+| `explain.py` | Facts list in code (display strings, rounded once), template text from `utils/i18n.py` in en/hi/mr filled only from the facts, `check_numbers()` (ASCII or Devanagari digits, 8:35 / 1,200 / 35.0 forms) and `choose_text()` for the Phase 9 LLM wording. p_on_time appears in the text only when CALIBRATED_P_ON_TIME. Removed journeys: the one closest to passing for each reason (at most two sentences). |
+| `agent.py` | `select()` (filter, Pareto, formula; pure), `decide()` (no rank model: the node fallback), `run()`. No result: `ranked` = the 3 closest options (smallest total violation), every removed journey stays in `removed`, `no_result=true`, text "No route fits all your limits. Cheapest route is Rs 35, over your Rs 20 limit. Closest option: Bus 125." |
+
+**Next-bus and What-If agent (`app/agents/next_bus_whatif/`).**
+- `next_bus_rule.py`: the exact rule. High -> at least one level lower, extra wait <= MAX_EXTRA_WAIT_MIN, p_on_time_if_wait >= min_p_on_time, p50 arrival with the later bus <= arrive_by, cost <= budget, weights.crowd >= CROWD_WEIGHT_THRESHOLD (both from config). The first failing check gives a rule code (logged).
+- `agent.py`: the top journey's first transit leg, when it is a bus. Trips: the leg's own trip plus `Leg.alternatives` (filled from OTP departures by the planner); OTP departures are queried here only when fewer than 3 are known. The first 4 trips get ONE crowd batch and ONE delay batch (scoring's §10.2 item builders; each trip has its own slack to the deadline). Live delay from `live:{trip_id}` shifts a bus; without any live data reason_code is `estimate_from_schedule` and the warning `live_bus_missing`. O3 fields on every bus.
+- `whatif.py` + `peak_hours.py`: offsets 0, +20, peak (start of the current or next peak window of the city, the stub windows), after_peak (its end). The top journey is shifted and scored again together with the latest-safe-departure candidates in ONE Scoring-agent call. latest_safe_departure: candidates from (arrive_by - time_p50) back to now in 5-minute steps (wider for long windows, at most 24); the latest whose p_on_time meets min_p_on_time.
+- Next-bus and what-if run concurrently; a failure leaves that part out.
+
+**Orchestrator (`app/agents/orchestrator/`).** LangGraph StateGraph (langgraph 1.2):
+`start -> (conversation -> clarify -> response) | route_planner -> (last_mile || transit_scoring) -> finish_scoring -> next_bus_whatif -> decision -> enrich -> response`.
+- `state.py`: request, parsed, candidates, enriched, prefetch, scored, next_bus, what_if, decision, warnings and timings (reducers, so the parallel branches can both write), deadline, user context.
+- `parse.py` (+): form -> ParsedRequest in code. Weights: sliders, else the night profile when night mode is on, else saved, else app defaults. min_p_on_time from config only when arrive_by exists. Clarification answers merge the partial parse (origin, destination, constraints the new input leaves open; never weights).
+- Conversation node: placeholder until Phase 9. Text / voice -> `llm_parse_failed` + one clarification question in the user's language; the partial parse (user location as origin) goes to `partial:{request_id}` (10 min).
+- Fork: `scoring.score_transit()` sends the crowd and delay batches for the planner's transit legs beside the last-mile agent; `scoring.run()` reuses every identical item (`ScoringDeps.prefetch`), so finish_scoring sends only lastmile-dependent work (fare, eta, safety and changed items).
+- Node wrapper: per-node timeout (`core/timing.NODE_TIMEOUT_MS`, capped by the global 1.8 s deadline), any exception or timeout -> fallback + warning code (`routing_unavailable`, `lastmile_unavailable`, `scoring_fallback` = local stubs without DB/Redis/weather, `next_bus_unavailable`, `decision_fallback` = `decide()`), time in `timings`. What-if runs only with 500 ms of the deadline left. status=error only from the route planner (OTP down / no journeys).
+- `enrich`: O3 stop coordinates, route_short_name, bus stop fields, one journey polyline.
+
+**POST /v1/plan (`app/api/routes_chat.py`).** Rate limited (30/min). user_id from the token (body value ignored). `now` within 5 minutes of the server clock unless DEMO_MODE (400 `clock_skew`). Idempotent: a request_id that finished with status ok returns the stored response (`plans.load_plan`); another user's request_id is 409; a clarify or error row re-runs (the clarification answer / a retry). After the response: plan_requests + plan_results (24 h) upserted (`app/data/plans.py`, new) and `journeys:{request_id}` in Redis (2 h). model_call_log rows come from ModelClient with the request_id. `latency_ms` is the handler's time.
+
+**Route planner fix.** When every OTP query timed out (OTP still warming up after an API restart), the planner said `no_routes`; it now answers `routing_unavailable` with the retry message.
+
+**scripts/run_demo.py.** Demo login (DEMO_OTP), POST /v1/plan with the demo form (or `--text`, `--lang`, `--live`, `--json`), pretty print. Live run on the rebuilt api container (real OTP + PostGIS + D4 fares), warm:
+
+| | |
+|---|---|
+| rank 1 | walk 680 m -> **Bus 125** 07:50-08:28 -> walk 112 m, **Rs 40**, 51 min, 98% on time |
+| removed | Auto + Metro (about Rs 237), direct auto, direct cab: all `over_budget` |
+| next bus | take_now, estimate_from_schedule, 4 trips |
+| latency | 252 ms (first call after the restart: see Known issue 21) |
+| explanation | "Best: Bus 125, 790 m walk. Rs 40, about 51 min, arriving around 8:31 AM. That is before your 9:00 AM deadline. Auto + Metro was removed: about Rs 237 is over your Rs 100 limit." |
+
+**Tests (88 new).**
+- `tests/unit/test_decision.py`: each filter code and boundary, reason order and violation size, Pareto per criterion and ties, normalisation incl. all-equal, the exact formula, rank model reorder / mismatch / failure / stub, reason codes, number parsing and check, template numbers subset of facts in en/hi/mr with and without calibration, schedule wording, no-result (budget and deadline) in 3 languages.
+- `tests/unit/test_next_bus.py`: the rule (wait, two levels lower, all 8 take_now branches, inclusive boundaries, no deadline/budget), peak windows for 3 cities and the next day, offsets and labels, safe-departure candidates and pick, shifting, one crowd + one delay batch for 4 trips, per-trip slack, live delay, OTP departures fill, no bus leg, ONE scoring call for what-if + safe departure, failures leave parts out.
+- `tests/integration/test_orchestrator_chain.py`: the chain on the **recorded OTP fixtures** with stub models and real fares, OTP down, the fork's prefetch (finish_scoring sends no crowd/delay), text -> clarify -> form answer with the same request_id, partial constraints merged (no-result message), weights from sliders / saved / night profile, scoring exception -> stub fallback, slow last mile -> timeout, deadline nearly spent (what-if skipped) and passed (every fallback, still a ranked answer), planner exception, no_routes in Hindi.
+- `tests/e2e/test_demo_request.py` (un-skipped): the acceptance demo as input_type form on `tests/fixtures/demo_gtfs` (`tests/demo_planner.py`): status ok, **Metro + auto Rs 122 removed as over_budget**, **Bus PUN:125 + walk Rs 35 rank 1**, explanation numbers in the facts (en, hi, mr), next bus and what-if, latency < 2 s (about 30 ms), no-result message.
+- `tests/integration/test_api_plan.py` (needs_services): the demo through the API with rows in plan_requests / plan_results / model_call_log and Redis journeys, body user_id ignored, idempotent retry (one orchestrator run) and 409 for another user, clock check, clarification answer reusing the request_id, 401 / 422.
+- `tests/unit/test_route_planner.py`: every query timing out -> routing_unavailable.
+- Totals: **789 passed in the api container** (0 skipped); the venv: 743 passed, 46 skipped (DB/Redis). ruff, ruff format and mypy (strict) are clean.
+
 ## Decisions and deviations
 
 - `USE_STUB_FARE=true` in `.env.example` (docs say false) until ml-serving is up — per Phase 0 instruction.
@@ -682,6 +740,37 @@ took 15 + 11 ms warm. Results:
     WEATHER_*, TRAFFIC_PROVIDER / TRAFFIC_TIMEOUT_MS, AUTO_VARIANT_WALK_M, REFERENCE_WARMUP; modules
     `app/data/reference.py` and `app/clients/_tls.py` (helpers beside the Backend Guide §3 files, like media.py).
 
+- Phase 8 choices:
+  - Agent 6 runs before Agent 7 (Backend Guide §8 order), so the orchestrator picks its top journeys with the
+    decision's pure `select()` (filter, Pareto, formula). The rank model may still reorder afterwards; next-bus
+    advice is about the formula's rank 1.
+  - Next-bus advice only for a bus as the top journey's first transit leg. reason_code is
+    `estimate_from_schedule` whenever no trip has live data (Doc 2), even when the rule says wait; the rule's own
+    code is logged. The fare is the same for every trip of the route (the budget check uses it).
+  - p_on_time of a later bus = the delay model's p_on_time for that bus with the slack left after it; the
+    journey's other legs keep their scheduled times.
+  - What-if shifts the whole journey by the offset (headway-based timetables: the same pattern later in the
+    day). Labels are in the user's language (en: "Leave now", "Leave +20 min", "Peak", "After peak").
+  - No-result: `recommendations` hold the 3 closest options (Frontend S07 "no-route state") and every removed
+    journey stays in `removed`. Pareto is skipped there (the user should see the nearest misses).
+  - Reasons compare against all scored candidates (so "cheapest" means cheapest of every option, removed ones
+    included); low_walk is absolute (<= 400 m).
+  - Night profile beats saved weights after sunset (sliders still win): every account has saved weights (the
+    defaults at sign-up), so the profile would otherwise never apply.
+  - Form path: max_walk_m comes only from the form (the app pre-fills it from preferences); the saved value
+    goes to the Conversation agent as a user default (Phase 9).
+  - Idempotency replays only `ok`. A `clarify` row is the clarification answer's request_id; an `error` (OTP
+    down) is retried rather than replayed with "try again".
+  - Persistence is injectable (`routes_chat.saver_dep`, `orchestrator_dep`) so the API tests use the
+    rolled-back session and the fixed demo data.
+  - New warning codes (allowed, generic banner): `routing_partial`, `routing_unavailable`, `no_routes`,
+    `lastmile_unavailable`, `scoring_fallback`, `next_bus_unavailable`, `decision_fallback`.
+  - Additions (optional fields, internal agent objects, not exported contracts): DecisionInput.journeys / now,
+    DecisionOutput.facts / no_result, ExplanationFact, NextBusWhatIfInput.journeys / language,
+    NextBusWhatIfOutput.warnings. Modules `decision/reasons.py`, `orchestrator/parse.py`, `data/plans.py`;
+    error `clock_skew`; timing `NODE_TIMEOUT_MS`, `WHATIF_MIN_REMAINING_MS`.
+  - Commit trailers: none (CLAUDE.md "Git commits").
+
 ## Known issues
 
 0. **(Phase 4) The demo date 2026-11-10 is Diwali Balipratipada, a Maharashtra public holiday**
@@ -761,6 +850,17 @@ took 15 + 11 ms warm. Results:
 20. (Phase 7) After a restart, the first request for a city-day gets the default weather (dry 27 °C) until the
     background fetch or the worker fills Redis (about 3 s).
 
+21. (Phase 8) **First plan after an API restart** can time out every OTP query while the background warm-up
+    runs (seen once: 433 ms, all mode sets late). The response is status error with the retry message
+    (fixed in this phase; it used to say "no route"). The next request was fine (851 ms, then 250 ms).
+22. (Phase 8) The Conversation agent is a placeholder: every text or voice request returns a clarification with
+    `llm_parse_failed` (forms work). Phase 9 adds the LLM parse.
+23. (Phase 8) Live demo numbers differ from the acceptance numbers: real fares (bus Rs 40, Auto + Metro about
+    Rs 237) and the holiday (Known issue 0: crowd comes out Low at 07:50). The acceptance test uses the fixture
+    data (Rs 35 / Rs 122).
+24. (Phase 8) What-if "Peak" equals "Leave +20 min" for the demo (both 08:00), and latest_safe_departure comes
+    from shifting the journey in 5-minute steps, not from the next real trip times.
+
 ## Needs from user
 
 - [ ] (Phase 7) Traffic: a TomTom or HERE key (`TRAFFIC_PROVIDER`, `TRAFFIC_API_KEY`) for live road times.
@@ -830,6 +930,14 @@ took 15 + 11 ms warm. Results:
 - Backend Guide §18 (Phase 7): open items O3 (leg polylines for walk / road legs), O4 (`metrics.safety_factors`)
   and O6 (metro / train crowd rule) implemented. Doc 2 §5 Agents 4 and 5 rules: one batch call per model, stub on
   failure, never drop a journey, cost_is_estimate from any fare estimate, night mode after sunset.
+
+- Backend Guide §18 (Phase 8): [x] Orchestrator runs end to end on stubs. [x] Filter, Pareto and ranking covered
+  by unit tests. [x] Next-bus rule and What-If outputs working. [~] Explanation numbers verified against facts in
+  en, hi, mr (template text; the LLM wording comes in Phase 9 and goes through the same check). [x] Latency under
+  2 seconds on the demo request (fixed data about 30 ms; live warm 250-850 ms). [~] Auth and rate limit (now on
+  /v1/plan) done; demo booking is a later phase.
+- Doc 2 §12 (Phase 8): Agent 1 (time budget, fallbacks with warnings, clarify stops the graph), Agent 6 (rule in
+  code, schedule-based reason code), Agent 7 (steps 1-6, no-result path) implemented.
 
 ## Phase 4 verification (2026-11-27, before Phase 5)
 
