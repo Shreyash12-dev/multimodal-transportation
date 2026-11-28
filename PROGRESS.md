@@ -1,6 +1,7 @@
 # PROGRESS
 
-Last updated: 2026-11-27 · Current phase: **10 done** (booking, monitoring, worker, push) · Next: **Phase 11** (per your phase prompts)
+Last updated: 2026-11-28 · Current phase: **11 done** (ML training pipeline; all trained models are
+**simulated**, none in production) · Next: **Phase 12** (per your phase prompts; not started)
 
 **Ports are fixed** (CLAUDE.md "Ports"): api 8001, postgres 5433, redis 6380, otp 8081, ml-serving 9001,
 lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do not change them.
@@ -21,6 +22,7 @@ lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do no
 > Your Phase 9 prompt also covered the language service and voice path (provisional Phase 12) and the LLM
 > explanation wording (provisional Phase 11).
 > Your Phase 10 prompt was the booking demo, monitoring, alerts, push and the worker jobs (provisional Phase 13).
+> Your Phase 11 prompt was the ML person's weeks 3-7 as code (provisional Phase 14).
 
 - [x] 0 — Structure, config, tooling
 - [x] 1 — Contracts (models + agents JSON Schemas) and Pydantic schemas, fixtures, contract tests
@@ -44,7 +46,8 @@ lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do no
 - [x] 12 — (delivered in Phase 9)
 - [x] 13 — (delivered in Phase 10: booking demo, bookings list, alerts, Monitoring agent, live-events handler,
   FCM push, worker jobs incl. the nightly export schedule)
-- [ ] 14 — ML: simulated data, training pipeline, trained-model loaders in ml/serving (download scripts done in 4)
+- [x] 14 — (delivered as your Phase 11: cleaning, features, simulated data, training, trained-model loaders,
+  compare / approve, model swap)
 - [ ] 15 — Frontend I: Expo scaffold, generated types, mock server, i18n, S01–S08, S14
 - [ ] 16 — Frontend II: S09–S13, S15–S16, voice, Maestro e2e
 - [ ] 17 — Hardening: latency + caching, privacy review (Delete my data done in 6), deploy, Mumbai and Nashik
@@ -840,6 +843,75 @@ traffic client now also returns the route distance (`corridor_route`).
 - Totals: **952 passed in the api container** (0 skipped); the venv: 896 passed, 56 skipped (DB / Redis). ruff, ruff format and mypy (strict,
   now including `worker/`) are clean.
 
+## Phase 11 — ML training pipeline (done 2026-11-28)
+
+Sources: Doc 1 §3, §4, §7, §8; Backend Guide §10.4. `PROMPTS_FULL.md` is not in the repo, so the phase was
+checked against your Phase 11 prompt and those doc sections.
+
+> **All trained models are trained on SIMULATED data (`is_simulated=true`, versions `v0.2.0-sim`).** Their
+> metrics show that the pipeline works. They say nothing about real-world accuracy. `registry.json`
+> (production) still points at the rules versions.
+
+**Cleaning (`ml/TravelAI/04_notebooks/cleaning/`).** `clean_crowd_feedback.py` (Empty / Seats -> Low,
+Standing -> Medium, Packed -> High), `clean_traffic.py` (corridor polls + sample trips),
+`clean_live_feed.py` (actual - scheduled arrival within 80 m of a stop), `clean_lastmile_survey.py`,
+`build_safety_labels.py` (survey ratings, else the OSM proxy; assumptions A1-A7 in
+`00_docs/safety_label_assumptions.md`). No real rows exist yet except the proxy labels.
+
+**Features and data (`ml/training/`).**
+- `features/` turns one contract input item into one row; training and ml-serving use the same code.
+  `build.py` writes `02_features/<model>_features_<date>.parquet` and `<model>_feature_list.json`.
+- `simulate.py` (seeded) builds contract-shaped items from the real Pune GTFS, gazetteer, auto stands, OSM
+  grid, D6 weather and D7 holidays. Labels come from the stub rules plus effects the rules miss, plus noise.
+- `datasets.py` uses real rows only when there are at least MIN_REAL (crowd 500, delay 2,000, eta 1,000,
+  lastmile 300, safety 200, ranker 1,000); never a silent mix.
+
+**Training (`train_<model>.py` + `04_notebooks/training/*.ipynb`; `.\tasks.ps1 ml-train` runs everything).**
+Results on the same 1,000 held-out **simulated** cases (reports in `05_logs/compare/`):
+
+| Model | Algorithm | Primary metric: stub -> trained | Better |
+|---|---|---|---|
+| crowd | LightGBM classifier + load_pct regressor | macro F1 0.739 -> 0.816 | yes |
+| delay | LightGBM quantile p50 / p90, p_on_time from them | mean pinball 0.854 -> 0.844 | yes (barely) |
+| eta | LightGBM on actual / API ratio | MAE 5.18 -> 4.06 min | yes |
+| lastmile | LightGBM wait p50 / p90 + availability | wait MAE 4.79 -> 4.27 min | yes |
+| safety | LightGBM on OSM aggregates | Spearman 0.22 -> 0.97 (against our own proxy) | yes |
+| ranker | LightGBM LambdaRank | top-1 0.648 -> 0.622 | no |
+
+Latency for a batch of 30 is under 11 ms per trained model in-process (limit 200 ms).
+
+Version folders hold the model files, `metadata.json`, `metrics.json`, `feature_list.json`, input / output
+schemas, `encoders.json`, `test_cases.jsonl` and `comparison.json`. Model files, encoders, test cases and
+plots are **not in Git**; a fresh clone rebuilds them with `.\tasks.ps1 ml-train`.
+
+**Serving.** `ml/serving/models/trained.py` loads LightGBM versions from the registry. A missing or corrupt
+file, an exception, a timeout (150 ms) or a contract-breaking output falls back to the rules version. The
+ml-serving image now includes LightGBM and `ml/training/features`.
+
+**Approval (`approve_model.py`).** A trained version needs a `comparison.json` saying it is better. Simulated
+models are refused for production; `--stage staging` writes `registry_staging.json`
+(`ML_REGISTRY_FILE` selects it). Staging holds crowd, delay, eta, lastmile and safety `v0.2.0-sim`; the
+ranker is not staged and the rank stub stays live.
+
+**Backend changes.**
+- A `-sim` model version keeps the `*_is_estimate` warning (`ModelResult.is_estimate`).
+- The next-bus node budget went from 300 to 450 ms: with ml-serving down it equalled the model timeout, so
+  the node gave up before the stub fallback.
+- Swap procedure: `docs/MODEL_SWAP.md` and `deploy/compose.model-swap.yml`. Checked live with
+  `USE_STUB_CROWD=false`: trained crowd served (14-22 ms, 0 errors), stub fallback with ml-serving stopped,
+  and rollback.
+
+**Review fixes before commit.** A "Medium" crowd answer could return load_pct 80 (the High band) because of
+rounding; real safety survey rows produced a one-point route, which the contract rejects; a run-time cache was
+saved into `encoders.json`. All fixed, the first two with tests.
+
+**Tests.** `.\tasks.ps1 test-services` now runs in a `tests` container (`deploy/Dockerfile.test`: API + ML
+runtime) with ml-serving up, so the ML, model-swap and live serving tests run in Linux.
+- Totals: **1025 passed in the Docker test container (0 skipped)**, two full runs in a row; the venv: 969
+  passed, 56 skipped (DB / Redis). ruff, ruff format and mypy (strict, now including `ml/training`) are clean.
+- New: `tests/unit/test_ml_training.py`, `tests/contract/test_model_swap.py` (Backend Guide §10.4 steps 2-5),
+  `tests/integration/test_ml_serving_live.py`. CI installs `ml/requirements-train.txt`.
+
 ## Decisions and deviations
 
 - `USE_STUB_FARE=true` in `.env.example` (docs say false) until ml-serving is up — per Phase 0 instruction.
@@ -1172,8 +1244,32 @@ traffic client now also returns the route distance (`corridor_route`).
 36. (Phase 10) Mumbai and Nashik corridor end points are approximate landmark coordinates; check them before
     their data is used.
 
+37. (Phase 11) **Every trained model is simulated.** Labels come from our own rules and assumptions, so a model
+    mostly learns them back. None may go to production; retrain on real rows first.
+38. (Phase 11) The safety label is an OSM proxy (`00_docs/safety_label_assumptions.md`). Its Spearman 0.97 is
+    agreement with our assumptions, and unmapped areas look unsafe.
+39. (Phase 11) The ranker loses to the weighted formula on simulated choices, and D16 route_choices does not
+    log the other candidates, so a real learning-to-rank set cannot be built yet.
+40. (Phase 11) `p_on_time` is not calibrated on real data (`calibrated: false`): keep
+    `CALIBRATED_P_ON_TIME=false`.
+41. (Phase 11) Real crowd taps carry no load percentage (level midpoints are used), the delay contract has no
+    live recent-delay field (the route's historic median is used), and there is no Pune rail GTFS (simulated
+    train routes).
+42. (Phase 11) Windows Smart App Control sometimes blocks a numpy / pandas / matplotlib DLL on first load in
+    `.venv`; running the command again works. Docker is unaffected.
+43. (Phase 11) CI has no Pune data, so the tests that train models skip there.
+44. (Phase 11) `test_places_geocoder_fallback` (Phase 6) failed once in a full Docker run: the geocoder slot
+    was already taken (`geocoder_throttled`). It passed in the six later runs that included it; the cause was
+    not found.
+
 ## Needs from user
 
+- [ ] (Phase 11) Real training data: crowd feedback form live and collecting (D10), the auto / cab wait survey
+      (D11, 300+ rows), sample trips with actual durations (`raw/traffic/sample_trips_*.csv`, 1,000+), a safety
+      survey (`raw/safety/safety_survey_*.csv`, 200+) and 4-6 weeks of live-feed / traffic polls.
+- [ ] (Phase 11) Decide whether route_choices may also log the offered candidates' numbers (anonymised), which
+      the real ranker needs.
+- [ ] (Phase 11) Share the model files through Drive (`06_serving_bundle`): they are not in Git.
 - [ ] (Phase 10) **Traffic key now** (TomTom or HERE, `TRAFFIC_PROVIDER` + `TRAFFIC_API_KEY`): the D9 poller
       needs weeks of rows before the ETA model can train. Check the plan's terms on storing results.
 - [ ] (Phase 10) A Firebase project and a service-account JSON key for FCM HTTP v1: put the file outside the repo,
@@ -1283,6 +1379,12 @@ traffic client now also returns the route distance (`corridor_route`).
   rclone. Doc 2 §5 Agent 8 / 9 outputs as specified (booking, alerts, feedback_saved).
 - Doc 1 §6 D6 (daily job), D8 (live bus poller), D9 (15-minute corridor poller): built; D8 / D9 collect once a
   feed / key exists.
+
+- Doc 1 §9 (Phase 11): [~] "First trained model compared against its stub": the comparison runs for all six
+  models, on simulated data only. [~] "registry.json and 06_serving_bundle updated after each approval": works
+  for staging; nothing approved for production yet.
+- Backend Guide §10.4 (Phase 11): [x] steps 1-5 and 7 exercised in staging with crowd. [ ] step 6 (production)
+  waits for a model that is better on real data.
 
 ## Phase 4 verification (2026-11-27, before Phase 5)
 

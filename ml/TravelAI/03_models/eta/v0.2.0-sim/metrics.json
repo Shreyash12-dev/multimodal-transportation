@@ -1,0 +1,24 @@
+{
+  "split": "test",
+  "is_simulated": true,
+  "n": 4000,
+  "mae_p50_min": 4.1469,
+  "mape_p50": 0.1057,
+  "coverage_p90": 0.8892,
+  "pinball_p90": 1.0094,
+  "feature_importance_gain": {
+    "api_speed_kmph": 0.4177,
+    "hour": 0.1534,
+    "distance_km": 0.0989,
+    "vehicle": 0.08,
+    "api_eta_min": 0.0789,
+    "dow": 0.0425,
+    "origin_lon": 0.0362,
+    "dest_lon": 0.035,
+    "dest_lat": 0.0227,
+    "origin_lat": 0.0215,
+    "is_holiday": 0.009,
+    "rain_mm": 0.0043
+  },
+  "note": "Measured on SIMULATED data: shows the pipeline works, not real-world accuracy."
+}

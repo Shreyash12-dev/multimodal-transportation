@@ -53,3 +53,12 @@ the data may be stored and whether it may be used for training. Download scripts
 | API | Used for | Terms | Data sent |
 |-----|----------|-------|-----------|
 | Anthropic Messages API (`anthropic`) or an OpenAI-compatible endpoint | parsing the request text; wording the explanation from the facts list | the provider's commercial terms / usage policy | the user's request text, language, time and (for answers) the partial parse; the explanation facts. No user id, no phone, no coordinates |
+
+## Derived training data and models (Phase 11)
+
+| Item | Built from | Licence obligations | Notes |
+|------|------------|---------------------|-------|
+| Simulated training sets (`processed/sim/*_sim_<date>.parquet`, `is_simulated=true`) | D1/D2 Pune GTFS (built from published timetables), D5 gazetteer, D11 auto stands, D12 OSM safety grid, D6 Open-Meteo weather, D7 holidays, the stub rules | inherits the inputs: OSM-derived parts are ODbL 1.0 (attribution "(c) OpenStreetMap contributors", share-alike for a public derived database); weather CC BY 4.0 "Weather data by Open-Meteo.com" | not committed to Git; never presented as real observations |
+| Safety proxy labels (`processed/safety_labels_clean_<date>.parquet`, `label_source=osm_proxy`) | D12 OSM grid + documented weights (`00_docs/safety_label_assumptions.md`) | ODbL 1.0 (derived database) | simulated labels (`is_simulated=true`) |
+| Trained models (`03_models/<model>/v*-sim/`, `encoders.json`) | the sets above | `encoders.json` of the safety, delay and last-mile models embeds OSM / GTFS-derived lookups: keep the ODbL attribution with any shared bundle | model files and encoders are not committed (CLAUDE.md rule 12) |
+| Real labels when collected: D8 live feed, D9 traffic + sample trips, D10 crowd feedback, D11 wait survey, safety survey | operators' GTFS-Realtime terms, TomTom / HERE terms (check the storage clause before training on API ETAs), own app data (anonymised), volunteer surveys (consent) | per source, add a row to the table above when the first file arrives | |

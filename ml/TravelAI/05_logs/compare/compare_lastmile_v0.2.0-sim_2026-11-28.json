@@ -1,0 +1,144 @@
+{
+  "model": "lastmile",
+  "stub_version": "lastmile-v0.1.0-rules",
+  "trained_version": "lastmile-v0.2.0-sim",
+  "is_simulated": true,
+  "test_cases": 1000,
+  "date": "2026-11-28",
+  "primary_metric": {
+    "name": "mae_wait_p50_min",
+    "better_is": "lower",
+    "stub": 4.7901,
+    "trained": 4.2662
+  },
+  "stub": {
+    "n": 1000,
+    "mae_wait_p50_min": 4.7901,
+    "pinball_p50": 2.3951,
+    "coverage_p90": 0.957,
+    "availability_brier": 0.2134,
+    "availability_ece": 0.0265,
+    "calibration": [
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "n": 22,
+        "mean_pred": 0.325,
+        "observed": 0.2727
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "n": 7,
+        "mean_pred": 0.4329,
+        "observed": 0.4286
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "n": 399,
+        "mean_pred": 0.5478,
+        "observed": 0.5764
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "n": 214,
+        "mean_pred": 0.6563,
+        "observed": 0.6636
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "n": 358,
+        "mean_pred": 0.7448,
+        "observed": 0.7793
+      }
+    ]
+  },
+  "trained": {
+    "n": 1000,
+    "mae_wait_p50_min": 4.2662,
+    "pinball_p50": 2.1331,
+    "coverage_p90": 0.898,
+    "availability_brier": 0.2106,
+    "availability_ece": 0.0373,
+    "calibration": [
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "n": 1,
+        "mean_pred": 0.3,
+        "observed": 0.0
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "n": 6,
+        "mean_pred": 0.3433,
+        "observed": 0.6667
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "n": 24,
+        "mean_pred": 0.4483,
+        "observed": 0.2083
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "n": 251,
+        "mean_pred": 0.5657,
+        "observed": 0.5697
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "n": 255,
+        "mean_pred": 0.6557,
+        "observed": 0.5882
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "n": 279,
+        "mean_pred": 0.7437,
+        "observed": 0.7168
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "n": 165,
+        "mean_pred": 0.8646,
+        "observed": 0.8485
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "n": 19,
+        "mean_pred": 0.9,
+        "observed": 0.9474
+      }
+    ]
+  },
+  "latency_30_items": {
+    "stub": {
+      "batches": 33,
+      "p50_ms": 0.2,
+      "p95_ms": 0.21,
+      "max_ms": 0.22
+    },
+    "trained": {
+      "batches": 33,
+      "p50_ms": 1.07,
+      "p95_ms": 1.61,
+      "max_ms": 1.76
+    }
+  },
+  "latency_limit_ms": 200.0,
+  "better_metric": true,
+  "fast_enough": true,
+  "better": true,
+  "note": "SIMULATED test cases: the comparison shows the pipeline works. It says nothing about real-world accuracy; approve for staging only."
+}

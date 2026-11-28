@@ -1,0 +1,13 @@
+# Test image for `.\tasks.ps1 test-services`: the API requirements plus the ML runtime, so the whole suite
+# (DB, Redis, ML training, model swap, live ml-serving) runs in Linux. The repo is mounted at /srv.
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+WORKDIR /srv
+
+# libgomp1: OpenMP runtime LightGBM needs on slim images
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
+COPY requirements.txt requirements.txt
+COPY ml/requirements-train.txt ml/requirements-train.txt
+COPY ml/serving/requirements.txt ml/serving/requirements.txt
+RUN pip install -r requirements.txt -r ml/requirements-train.txt

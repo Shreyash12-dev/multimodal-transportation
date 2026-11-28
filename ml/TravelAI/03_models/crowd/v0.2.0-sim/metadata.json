@@ -1,0 +1,28 @@
+{
+  "model_name": "crowd",
+  "version": "v0.2.0-sim",
+  "model_version": "crowd-v0.2.0-sim",
+  "kind": "lightgbm",
+  "algorithm": "LightGBM multiclass classifier (Low/Medium/High) + LightGBM regressor (load_pct)",
+  "trained_on": "crowd_features_2026-11-28.parquet",
+  "data_source": "crowd_sim_2026-11-28.parquet",
+  "train_date": "2026-11-28",
+  "is_simulated": true,
+  "rows": {
+    "train": 21000,
+    "valid": 3000,
+    "test": 6000
+  },
+  "model_files": {
+    "classifier": "model.txt",
+    "load_pct": "model_load_pct.txt"
+  },
+  "lightgbm_version": "4.7.0",
+  "notes": "crowd_level from the classifier; load_pct from the regressor kept inside the level's band; seat_chance from load_pct with the stub's curve.",
+  "classes": [
+    "Low",
+    "Medium",
+    "High"
+  ],
+  "warning": "Trained on SIMULATED data (is_simulated=true): proves the pipeline only. Never present it as accurate; approve_model.py allows it for staging, never production."
+}

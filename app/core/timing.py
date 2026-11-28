@@ -36,7 +36,9 @@ NODE_TIMEOUT_MS: Final[dict[str, int]] = {
     "last_mile": 450,
     "transit_scoring": 450,
     "finish_scoring": 450,
-    "next_bus_whatif": 300,
+    # > MODEL_TIMEOUT_MS (300): with a real crowd model, an ml-serving timeout must still fall back to the
+    # stub inside this node (Backend Guide §10.4 step 4; found in the Phase 11 swap test, ml-serving stopped)
+    "next_bus_whatif": 450,
     "decision": 300,
     "explain": 1000,  # LLM wording, capped by what is left of the deadline (template otherwise)
     "enrich": 150,

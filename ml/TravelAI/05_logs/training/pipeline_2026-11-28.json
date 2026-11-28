@@ -1,0 +1,62 @@
+{
+  "crowd": {
+    "folder": "03_models\\crowd\\v0.2.0-sim",
+    "is_simulated": true,
+    "macro_f1": {
+      "stub": 0.7391,
+      "trained": 0.8158
+    },
+    "better": true,
+    "seconds": 7.1
+  },
+  "delay": {
+    "folder": "03_models\\delay\\v0.2.0-sim",
+    "is_simulated": true,
+    "mean_pinball": {
+      "stub": 0.8538,
+      "trained": 0.8435
+    },
+    "better": true,
+    "seconds": 2.5
+  },
+  "eta": {
+    "folder": "03_models\\eta\\v0.2.0-sim",
+    "is_simulated": true,
+    "mae_p50_min": {
+      "stub": 5.1765,
+      "trained": 4.062
+    },
+    "better": true,
+    "seconds": 1.6
+  },
+  "lastmile": {
+    "folder": "03_models\\lastmile\\v0.2.0-sim",
+    "is_simulated": true,
+    "mae_wait_p50_min": {
+      "stub": 4.7901,
+      "trained": 4.2662
+    },
+    "better": true,
+    "seconds": 1.6
+  },
+  "ranker": {
+    "folder": "03_models\\ranker\\v0.2.0-sim",
+    "is_simulated": true,
+    "top1": {
+      "stub": 0.648,
+      "trained": 0.622
+    },
+    "better": false,
+    "seconds": 1.8
+  },
+  "safety": {
+    "folder": "03_models\\safety\\v0.2.0-sim",
+    "is_simulated": true,
+    "spearman": {
+      "stub": 0.224,
+      "trained": 0.9678
+    },
+    "better": true,
+    "seconds": 3.0
+  }
+}

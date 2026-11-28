@@ -33,7 +33,8 @@ jobs:
           python-version: "3.11"
           cache: pip
       - name: Install
-        run: pip install -r requirements.txt
+        # + the ML serving runtime and the training libraries, so mypy checks ml/ and the ML tests can run
+        run: pip install -r requirements.txt -r ml/requirements-train.txt
       - name: Env
         run: cp .env.example .env
       - name: Ruff
@@ -41,7 +42,7 @@ jobs:
           ruff check .
           ruff format --check .
       - name: Mypy
-        run: mypy app scripts worker ml/serving ml/scripts
+        run: mypy app scripts worker ml/serving ml/scripts ml/training
       - name: Migrate
         run: alembic upgrade head
       - name: Pytest (unit, contract, integration with Postgres/Redis, e2e on stubs, ML serving)

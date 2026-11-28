@@ -5,9 +5,12 @@
 !app/utils
 !ml/__init__.py
 !ml/serving
+!ml/training/__init__.py
+!ml/training/features
 !contracts/models
 !ml/TravelAI/03_models
 !ml/TravelAI/06_serving_bundle
 !ml/TravelAI/01_data/processed/fare_rules.csv
 ml/serving/tests
+ml/training/features/build.py
 **/__pycache__

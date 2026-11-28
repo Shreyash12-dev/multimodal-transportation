@@ -6,6 +6,8 @@ FROM python:3.11-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
 WORKDIR /srv
 
+# libgomp1: OpenMP runtime LightGBM needs on slim images
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
 COPY ml/serving/requirements.txt ml/serving/requirements.txt
 RUN pip install -r ml/serving/requirements.txt
 
@@ -16,6 +18,9 @@ COPY app/utils app/utils
 # Serving code, contracts, registry, approved bundle and the fare seed table
 COPY ml/__init__.py ml/__init__.py
 COPY ml/serving ml/serving
+# Feature builders shared with training: features are built inside the endpoint from the contract input
+COPY ml/training/__init__.py ml/training/__init__.py
+COPY ml/training/features ml/training/features
 COPY contracts/models contracts/models
 COPY ml/TravelAI/03_models ml/TravelAI/03_models
 COPY ml/TravelAI/06_serving_bundle ml/TravelAI/06_serving_bundle

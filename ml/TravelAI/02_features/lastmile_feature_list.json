@@ -1,0 +1,11 @@
+[
+  "hour",
+  "dow",
+  "is_holiday",
+  "mode",
+  "nearest_auto_stand_m",
+  "rain_mm",
+  "area_type",
+  "lat",
+  "lon"
+]

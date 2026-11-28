@@ -7,7 +7,7 @@
 param(
     [Parameter(Position = 0)]
     [ValidateSet('setup', 'run', 'test', 'lint', 'schemas', 'seed', 'demo', 'up', 'down', 'migrate',
-                 'test-services', 'load', 'sync-drive', 'otp', 'help')]
+                 'test-services', 'load', 'sync-drive', 'ml-train', 'otp', 'help')]
     [string]$Task = 'help'
 )
 
@@ -50,7 +50,7 @@ switch ($Task) {
     'lint'    {
         Invoke-Step $py @('-m', 'ruff', 'check', '.')
         Invoke-Step $py @('-m', 'ruff', 'format', '--check', '.')
-        Invoke-Step $py @('-m', 'mypy', 'app', 'scripts', 'worker', 'ml/serving', 'ml/scripts')
+        Invoke-Step $py @('-m', 'mypy', 'app', 'scripts', 'worker', 'ml/serving', 'ml/scripts', 'ml/training')
     }
     'schemas' { Invoke-Step $py @('scripts/export_schemas.py') }
     'seed'    {
@@ -67,14 +67,17 @@ switch ($Task) {
         Invoke-Step 'docker' @('compose', 'run', '--rm', '--build', '--no-deps', 'api', 'alembic', 'upgrade', 'head')
     }
     'test-services' {
-        Invoke-Step 'docker' @('compose', 'up', '-d', '--wait', 'postgres', 'redis')
-        Invoke-Step 'docker' @('compose', 'run', '--rm', '--build', '--no-deps', '-v', "${PSScriptRoot}:/srv",
-                               'api', 'python', '-m', 'pytest', '-q', '-p', 'no:cacheprovider')
+        Invoke-Step 'docker' @('compose', '--profile', 'ml', 'up', '-d', '--build', '--wait', 'postgres', 'redis', 'ml-serving')
+        Invoke-Step 'docker' @('compose', '--profile', 'test', 'run', '--rm', '--build', '--no-deps',
+                               '-v', "${PSScriptRoot}:/srv", '-e', 'ML_SERVING_URL=http://ml-serving:9000',
+                               'tests', 'python', '-m', 'pytest', '-q', '-p', 'no:cacheprovider')
     }
     # Reference data for Pune (Backend Guide §11 order); add -Download via scripts\load_all.ps1 directly.
     'load'    { & (Join-Path $PSScriptRoot 'scripts\load_all.ps1') -City pune; if (-not $?) { exit 1 } }
     'sync-drive' { & (Join-Path $PSScriptRoot 'ml\scripts\sync_drive.ps1') }
+    # ML pipeline (Phase 11): clean -> simulate -> features -> train -> compare; approval stays manual
+    'ml-train' { Invoke-Step $py @('-m', 'ml.training.pipeline') }
     # OpenTripPlanner: copy GTFS + OSM into routing/pune, build graph.obj, serve on OTP_PORT (8081)
     'otp'     { & (Join-Path $PSScriptRoot 'scripts\build_otp_graph.ps1') -City pune; if (-not $?) { exit 1 } }
-    'help'    { Write-Output 'Targets: setup, run, test, lint, schemas, seed, demo, up, down, migrate, test-services, load, sync-drive, otp' }
+    'help'    { Write-Output 'Targets: setup, run, test, lint, schemas, seed, demo, up, down, migrate, test-services, load, sync-drive, ml-train, otp' }
 }

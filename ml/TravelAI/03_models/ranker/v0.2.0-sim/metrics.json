@@ -1,0 +1,23 @@
+{
+  "split": "test",
+  "is_simulated": true,
+  "n": 1600,
+  "top1": 0.6169,
+  "mrr": 0.7814,
+  "ndcg_at_3": 0.8211,
+  "feature_importance_gain": {
+    "time_vs_best_min": 0.2837,
+    "walk_vs_best_m": 0.1883,
+    "cost_vs_best_inr": 0.1352,
+    "crowd_score": 0.1285,
+    "safety_score": 0.066,
+    "walk_m": 0.058,
+    "p_on_time": 0.0537,
+    "time_min": 0.0344,
+    "cost_inr": 0.0335,
+    "hour": 0.013,
+    "day": 0.0029,
+    "n_candidates": 0.0027
+  },
+  "note": "Measured on SIMULATED data: shows the pipeline works, not real-world accuracy."
+}

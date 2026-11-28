@@ -1,0 +1,13 @@
+# Staging model swap (Backend Guide §10.4 step 5, docs/MODEL_SWAP.md). Layer it on the main file:
+#
+#   $env:ML_REGISTRY_FILE='registry_staging.json'
+#   docker compose -f docker-compose.yml -f deploy/compose.model-swap.yml --profile ml up -d --build ml-serving api
+#
+# The api asks ml-serving for crowd (USE_STUB_CROWD=false); ml-serving reads registry_staging.json. Add more
+# USE_STUB_<MODEL> lines one model at a time. Roll back: drop this file (or set the flag to "true") and recreate api.
+services:
+  api:
+    environment:
+      USE_STUB_CROWD: "false"
+    depends_on:
+      ml-serving: { condition: service_healthy }

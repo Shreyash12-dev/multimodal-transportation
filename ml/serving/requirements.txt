@@ -1,4 +1,7 @@
-# ML serving runtime (port 9000). Rules versions need only these; trained-model loaders add lightgbm etc.
+# ML serving runtime (port 9000). Rules versions need fastapi + jsonschema; trained LightGBM versions add
+# lightgbm + numpy (loaded lazily: without them the rules versions keep answering).
 fastapi>=0.115,<1
 uvicorn[standard]>=0.32,<1
 jsonschema>=4.23,<5
+numpy>=1.26,<3
+lightgbm>=4.5,<5

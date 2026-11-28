@@ -1,0 +1,11 @@
+[
+  "hour",
+  "dow",
+  "is_holiday",
+  "route",
+  "mode",
+  "stop_distance_km",
+  "scheduled_travel_min",
+  "rain_mm",
+  "route_delay_p50_min"
+]

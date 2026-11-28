@@ -9,10 +9,11 @@ or a real model answered.
 
 Warnings (CLAUDE.md rule 7/8):
 - crowd, delay, safety: crowd_is_estimate / delay_is_estimate / safety_is_estimate when a rules version
-  answered (local stub, fallback, or the serving app's own rules version).
+  answered (local stub, fallback, or the serving app's own rules version) or a model trained on simulated
+  data (model_version ending in -sim, staging only).
 - fare: fare_is_estimate only when an item says is_estimate (auto/cab), never just because it was a stub.
-- eta: traffic_unavailable when the rules passthrough answered.
-- lastmile: no warning code; the Last-mile agent sets last_mile.is_estimate from ModelResult.is_rules.
+- eta: traffic_unavailable when the rules passthrough (or a -sim model) answered.
+- lastmile: no warning code; the Last-mile agent sets last_mile.is_estimate from ModelResult.is_estimate.
 - rank: none (the passthrough keeps the weighted-formula order).
 """
 
@@ -61,6 +62,12 @@ class ModelResult:
         """True when a rules version produced the items (local stub or the serving app's rules version)."""
         return self.used_stub or self.model_version == RULES_VERSIONS.get(self.model)
 
+    @property
+    def is_estimate(self) -> bool:
+        """Rules version, or a model trained on simulated data (version ending in -sim, staging only).
+        Neither is presented as accurate (CLAUDE.md rule 11): both keep the *_is_estimate warnings."""
+        return self.is_rules or is_simulated_version(self.model_version)
+
 
 @dataclass(frozen=True)
 class CallRecord:
@@ -92,11 +99,16 @@ async def db_call_logger(record: CallRecord) -> None:
         )
 
 
-def warnings_for(model: str, items: Sequence[Mapping[str, Any]], is_rules: bool) -> list[str]:
+def is_simulated_version(model_version: str | None) -> bool:
+    """Versions trained on simulated data end in -sim (ml/training, approve_model.py --stage staging)."""
+    return bool(model_version) and str(model_version).endswith("-sim")
+
+
+def warnings_for(model: str, items: Sequence[Mapping[str, Any]], is_estimate: bool) -> list[str]:
     if model == "fare":
         return ["fare_is_estimate"] if any(i.get("is_estimate") for i in items) else []
     code = RULES_WARNING.get(model)
-    return [code] if code and is_rules and items else []
+    return [code] if code and is_estimate and items else []
 
 
 @dataclass
@@ -158,7 +170,7 @@ class ModelClient:
             latency_ms=latency_ms,
             error=error,
         )
-        result = ModelResult(**{**result.__dict__, "warnings": warnings_for(model, out, result.is_rules)})
+        result = ModelResult(**{**result.__dict__, "warnings": warnings_for(model, out, result.is_estimate)})
         self._log(CallRecord(request_id, model, version, used_stub, latency_ms, error))
         return result
 

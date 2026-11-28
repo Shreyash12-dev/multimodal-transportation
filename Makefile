@@ -2,7 +2,7 @@
 PY ?= .venv/bin/python
 API_PORT ?= 8001  # fixed host ports: see Ports in CLAUDE.md
 
-.PHONY: run test lint schemas seed demo up down migrate test-services load otp
+.PHONY: run test lint schemas seed demo up down migrate test-services load otp ml-train
 
 run:
 	$(PY) -m uvicorn app.main:app --reload --port $(API_PORT)
@@ -13,7 +13,7 @@ test:
 lint:
 	$(PY) -m ruff check .
 	$(PY) -m ruff format --check .
-	$(PY) -m mypy app scripts worker ml/serving ml/scripts
+	$(PY) -m mypy app scripts worker ml/serving ml/scripts ml/training
 
 schemas:
 	$(PY) scripts/export_schemas.py
@@ -33,10 +33,10 @@ down:
 migrate:
 	$(PY) -m alembic upgrade head
 
-# Full suite inside the api container against the compose postgres/redis
+# Full suite inside the test container (API + ML runtime) against compose postgres, redis and ml-serving
 test-services:
-	docker compose up -d --wait postgres redis
-	docker compose run --rm --build --no-deps -v "$(CURDIR):/srv" api python -m pytest -q -p no:cacheprovider
+	docker compose --profile ml up -d --build --wait postgres redis ml-serving
+	docker compose --profile test run --rm --build --no-deps -v "$(CURDIR):/srv" -e ML_SERVING_URL=http://ml-serving:9000 tests python -m pytest -q -p no:cacheprovider
 
 # Reference data for one city in Backend Guide §11 order (CITY=pune by default)
 CITY ?= pune
@@ -56,3 +56,7 @@ OTP_IMAGE ?= opentripplanner/opentripplanner:2.6.0
 otp:
 	docker run --rm -v "$(CURDIR)/routing/pune:/var/opentripplanner" -e JAVA_TOOL_OPTIONS=-Xmx3g $(OTP_IMAGE) --build --save
 	docker compose --profile routing up -d --wait otp
+
+# ML pipeline (Phase 11): clean -> simulate -> features -> train -> compare; approval stays manual
+ml-train:
+	$(PY) -m ml.training.pipeline

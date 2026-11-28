@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.travel-agent.dev/models/v1/safety.output.json",
+  "title": "safety output v1",
+  "description": "POST /predict/safety output batch. Time-conditioned safety score (1 = safest) for a stop or a route polyline. Always an estimate. Same order as the request items (M1). Extra optional fields are allowed (additive changes only).",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    }
+  },
+  "required": [
+    "items"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "item": {
+      "type": "object",
+      "properties": {
+        "safety_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "factors": {
+          "type": "object",
+          "properties": {
+            "lighting": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "activity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "police_distance": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "user_reports": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "model_version": {
+          "type": "string",
+          "pattern": "^safety-v[0-9]",
+          "description": "e.g. crowd-v0.1.0-rules"
+        }
+      },
+      "required": [
+        "safety_score",
+        "factors",
+        "model_version"
+      ]
+    }
+  }
+}

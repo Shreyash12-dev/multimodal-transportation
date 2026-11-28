@@ -1,0 +1,14 @@
+[
+  "time_min",
+  "cost_inr",
+  "crowd_score",
+  "safety_score",
+  "walk_m",
+  "p_on_time",
+  "time_vs_best_min",
+  "cost_vs_best_inr",
+  "walk_vs_best_m",
+  "n_candidates",
+  "hour",
+  "day"
+]

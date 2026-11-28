@@ -1,0 +1,14 @@
+[
+  "hour",
+  "dow",
+  "is_holiday",
+  "vehicle",
+  "distance_km",
+  "api_eta_min",
+  "api_speed_kmph",
+  "rain_mm",
+  "origin_lat",
+  "origin_lon",
+  "dest_lat",
+  "dest_lon"
+]

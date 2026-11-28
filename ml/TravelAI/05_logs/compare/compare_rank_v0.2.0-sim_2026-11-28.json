@@ -1,0 +1,45 @@
+{
+  "model": "rank",
+  "stub_version": "rank-v0-passthrough",
+  "trained_version": "rank-v0.2.0-sim",
+  "is_simulated": true,
+  "test_cases": 1000,
+  "date": "2026-11-28",
+  "primary_metric": {
+    "name": "top1",
+    "better_is": "higher",
+    "stub": 0.648,
+    "trained": 0.622
+  },
+  "stub": {
+    "n": 1000,
+    "top1": 0.648,
+    "mrr": 0.7958,
+    "ndcg_at_3": 0.8294
+  },
+  "trained": {
+    "n": 1000,
+    "top1": 0.622,
+    "mrr": 0.7839,
+    "ndcg_at_3": 0.8227
+  },
+  "latency_30_items": {
+    "stub": {
+      "batches": 33,
+      "p50_ms": 0.36,
+      "p95_ms": 0.39,
+      "max_ms": 0.52
+    },
+    "trained": {
+      "batches": 33,
+      "p50_ms": 1.4,
+      "p95_ms": 1.8,
+      "max_ms": 2.13
+    }
+  },
+  "latency_limit_ms": 200.0,
+  "better_metric": false,
+  "fast_enough": true,
+  "better": false,
+  "note": "SIMULATED test cases: the comparison shows the pipeline works. It says nothing about real-world accuracy; approve for staging only."
+}

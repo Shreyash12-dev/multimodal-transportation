@@ -1,0 +1,5 @@
+# Used by BuildKit for deploy/Dockerfile.test (context = repo root): only the requirement files are needed.
+*
+!requirements.txt
+!ml/requirements-train.txt
+!ml/serving/requirements.txt

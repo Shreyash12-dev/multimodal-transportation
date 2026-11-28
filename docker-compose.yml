@@ -59,6 +59,15 @@ services:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
 
+  # Test runner for `.	asks.ps1 test-services` (API + ML runtime; the repo is mounted at /srv)
+  tests:
+    build: { context: ., dockerfile: deploy/Dockerfile.test }
+    profiles: [test]
+    <<: *app-env
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
   worker:
     build: { context: ., dockerfile: deploy/Dockerfile }
     <<: *app-env
@@ -103,6 +112,8 @@ services:
       - ./ml/TravelAI/01_data/processed:/srv/ml/TravelAI/01_data/processed:ro
     environment:
       PREDICT_TIMEOUT_MS: "150"
+      # registry.json (production) or registry_staging.json (approve_model.py --stage staging), docs/MODEL_SWAP.md
+      REGISTRY_PATH: /srv/ml/TravelAI/03_models/${ML_REGISTRY_FILE:-registry.json}
 
   lang-service:
     build: { context: lang_service, args: { WITH_PARLER: "${LANG_WITH_PARLER:-1}" } }

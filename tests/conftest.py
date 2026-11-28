@@ -35,6 +35,21 @@ def demo_fares() -> Iterator[None]:
     fare_stub.reset_fare_rules()
 
 
+@pytest.fixture(scope="session")
+def trained_travelai(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """A temp TravelAI tree with small LightGBM versions of all six models (simulated, compared to the stubs).
+    Skips where the ML runtime or the Pune data are missing (CI has no data)."""
+    for module in ("lightgbm", "pandas", "pyarrow", "scipy"):
+        pytest.importorskip(module)
+    from ml.training import lookups
+    from tests.ml_support import build_trained_travelai
+
+    if lookups.timetable().empty or lookups.safety_grid().empty:
+        pytest.skip("Pune GTFS / OSM grid not on disk (run the Phase 4 data scripts)")
+
+    return build_trained_travelai(tmp_path_factory.mktemp("ml"))
+
+
 @pytest.fixture
 def client() -> Iterator[TestClient]:
     from app.main import create_app

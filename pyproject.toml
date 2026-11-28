@@ -28,8 +28,14 @@ warn_unused_ignores = true
 exclude = ["^\\.venv/", "^frontend/", "^ml/TravelAI/"]
 
 [[tool.mypy.overrides]]
-module = ["arq.*", "geoalchemy2.*", "langgraph.*"]
+module = ["arq.*", "geoalchemy2.*", "langgraph.*", "lightgbm.*", "numpy.*", "pandas.*", "pyarrow.*", "scipy.*",
+          "matplotlib.*", "nbformat.*", "sklearn.*"]
 ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["ml.training.make_notebooks"]  # nbformat ships no type hints
+disallow_untyped_calls = false
+warn_return_any = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "ml/serving/tests"]

@@ -1,0 +1,49 @@
+{
+  "split": "test",
+  "is_simulated": true,
+  "n": 6000,
+  "accuracy": 0.8048,
+  "macro_f1": 0.8075,
+  "confusion_matrix": {
+    "labels": [
+      "Low",
+      "Medium",
+      "High"
+    ],
+    "rows_true_cols_pred": [
+      [
+        1174,
+        362,
+        8
+      ],
+      [
+        221,
+        2015,
+        285
+      ],
+      [
+        3,
+        292,
+        1640
+      ]
+    ]
+  },
+  "mae_load_pct": 5.6661,
+  "feature_importance_gain": {
+    "hour": 0.4075,
+    "dow": 0.1872,
+    "stop_position": 0.135,
+    "is_holiday": 0.0711,
+    "stop_type": 0.0543,
+    "prev_bus_gap_min": 0.0484,
+    "next_bus_gap_min": 0.034,
+    "live_delay_min": 0.0299,
+    "event_flag": 0.0254,
+    "rain_mm": 0.0072
+  },
+  "best_iteration": {
+    "classifier": 308,
+    "load_pct": 553
+  },
+  "note": "Measured on SIMULATED data: shows the pipeline works, not real-world accuracy."
+}

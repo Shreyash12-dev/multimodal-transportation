@@ -339,7 +339,7 @@ async def _price_miles(
     lm_items: list[dict[str, Any]] | None = (
         lm.items if lm is not None and len(lm.items) == len(miles) else None
     )
-    rules = lm is None or lm.is_rules
+    rules = lm is None or lm.is_estimate
     if lm is not None:
         warnings.extend(lm.warnings)
 

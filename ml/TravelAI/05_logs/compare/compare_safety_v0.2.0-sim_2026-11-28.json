@@ -1,0 +1,47 @@
+{
+  "model": "safety",
+  "stub_version": "safety-v0.1.0-osm-weights",
+  "trained_version": "safety-v0.2.0-sim",
+  "is_simulated": true,
+  "test_cases": 1000,
+  "date": "2026-11-28",
+  "primary_metric": {
+    "name": "spearman",
+    "better_is": "higher",
+    "stub": 0.224,
+    "trained": 0.9678
+  },
+  "stub": {
+    "n": 1000,
+    "mae": 0.245,
+    "pearson": 0.2274,
+    "spearman": 0.224,
+    "kendall_tau": 0.1831
+  },
+  "trained": {
+    "n": 1000,
+    "mae": 0.056,
+    "pearson": 0.9693,
+    "spearman": 0.9678,
+    "kendall_tau": 0.844
+  },
+  "latency_30_items": {
+    "stub": {
+      "batches": 33,
+      "p50_ms": 0.51,
+      "p95_ms": 0.69,
+      "max_ms": 0.81
+    },
+    "trained": {
+      "batches": 33,
+      "p50_ms": 2.59,
+      "p95_ms": 2.92,
+      "max_ms": 3.2
+    }
+  },
+  "latency_limit_ms": 200.0,
+  "better_metric": true,
+  "fast_enough": true,
+  "better": true,
+  "note": "SIMULATED test cases: the comparison shows the pipeline works. It says nothing about real-world accuracy; approve for staging only."
+}

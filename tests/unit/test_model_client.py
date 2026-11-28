@@ -11,7 +11,7 @@ import httpx
 import pytest
 import respx
 
-from app.clients.model_client import CallRecord, ModelClient, warnings_for
+from app.clients.model_client import CallRecord, ModelClient, is_simulated_version, warnings_for
 from app.core.config import Settings
 from app.stubs import STUBS
 from tests.contract.test_stubs import random_items
@@ -137,13 +137,16 @@ async def test_slow_model_times_out_within_budget() -> None:
 # ---------------------------------------------------------------- warning mapping
 def test_warning_mapping() -> None:
     bus = STUBS["fare"](random_items("fare", 30))
-    assert warnings_for("fare", [f for f in bus if not f["is_estimate"]], is_rules=True) == []
-    assert warnings_for("fare", bus, is_rules=False) == ["fare_is_estimate"]  # from is_estimate, not stubness
-    assert warnings_for("eta", [{"x": 1}], is_rules=True) == ["traffic_unavailable"]
-    assert warnings_for("lastmile", [{"x": 1}], is_rules=True) == []
-    assert warnings_for("rank", [{"x": 1}], is_rules=True) == []
-    assert warnings_for("delay", [{"x": 1}], is_rules=False) == []
-    assert warnings_for("crowd", [], is_rules=True) == []
+    assert warnings_for("fare", [f for f in bus if not f["is_estimate"]], is_estimate=True) == []
+    assert warnings_for("fare", bus, is_estimate=False) == ["fare_is_estimate"]  # the fare's own flag
+    assert warnings_for("eta", [{"x": 1}], is_estimate=True) == ["traffic_unavailable"]
+    assert warnings_for("lastmile", [{"x": 1}], is_estimate=True) == []
+    assert warnings_for("rank", [{"x": 1}], is_estimate=True) == []
+    assert warnings_for("delay", [{"x": 1}], is_estimate=False) == []
+    assert warnings_for("crowd", [], is_estimate=True) == []
+    # a model trained on simulated data (-sim) is never presented as accurate (CLAUDE.md rule 11)
+    assert is_simulated_version("crowd-v0.2.0-sim") and not is_simulated_version("crowd-v0.2.0")
+    assert not is_simulated_version(None)
 
 
 async def test_fare_stub_warning_only_for_estimates() -> None:

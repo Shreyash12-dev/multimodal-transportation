@@ -1,0 +1,47 @@
+{
+  "model": "eta",
+  "stub_version": "eta-v0.1.0-passthrough",
+  "trained_version": "eta-v0.2.0-sim",
+  "is_simulated": true,
+  "test_cases": 1000,
+  "date": "2026-11-28",
+  "primary_metric": {
+    "name": "mae_p50_min",
+    "better_is": "lower",
+    "stub": 5.1765,
+    "trained": 4.062
+  },
+  "stub": {
+    "n": 1000,
+    "mae_p50_min": 5.1765,
+    "mape_p50": 0.1284,
+    "coverage_p90": 0.883,
+    "pinball_p90": 1.0853
+  },
+  "trained": {
+    "n": 1000,
+    "mae_p50_min": 4.062,
+    "mape_p50": 0.1041,
+    "coverage_p90": 0.885,
+    "pinball_p90": 1.0242
+  },
+  "latency_30_items": {
+    "stub": {
+      "batches": 33,
+      "p50_ms": 0.19,
+      "p95_ms": 0.44,
+      "max_ms": 0.61
+    },
+    "trained": {
+      "batches": 33,
+      "p50_ms": 0.87,
+      "p95_ms": 1.15,
+      "max_ms": 1.29
+    }
+  },
+  "latency_limit_ms": 200.0,
+  "better_metric": true,
+  "fast_enough": true,
+  "better": true,
+  "note": "SIMULATED test cases: the comparison shows the pipeline works. It says nothing about real-world accuracy; approve for staging only."
+}

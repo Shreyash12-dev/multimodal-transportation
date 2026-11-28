@@ -29,6 +29,24 @@ routing/**/report/
 # Models (download from 06_serving_bundle)
 models_cache/*
 !models_cache/.gitkeep
+# Trained model binaries and serving artefacts stay in Drive / 06_serving_bundle (CLAUDE.md rule 12).
+# Committed: metadata, metrics, feature lists, schemas, registry files and the small compare reports.
+# Never committed: model binaries, encoders, test cases, plots and logs.
+*.joblib
+*.pkl
+*.bin
+ml/TravelAI/03_models/**/*.png
+ml/TravelAI/06_serving_bundle/**/*.png
+ml/TravelAI/05_logs/**/*.png
+ml/TravelAI/05_logs/**/*.log
+ml/**/model*.txt
+ml/TravelAI/03_models/**/model*.txt
+ml/TravelAI/06_serving_bundle/**/model*.txt
+ml/TravelAI/03_models/**/encoders.json
+ml/TravelAI/06_serving_bundle/**/encoders.json
+ml/TravelAI/03_models/**/test_cases.jsonl
+ml/TravelAI/06_serving_bundle/**/test_cases.jsonl
+ml/TravelAI/02_features/*_encoders_*.json
 
 # ML data (raw/interim/processed stay in Drive; keep folder skeleton)
 ml/TravelAI/01_data/raw/**

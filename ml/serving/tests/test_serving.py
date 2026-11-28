@@ -161,6 +161,12 @@ def add_trained_version(travelai: Path, model: str, version: str, with_model_fil
     (folder / "metadata.json").write_text(json.dumps(meta))
     if with_model_file:
         (folder / "model.txt").write_text("tree\n")
+    # compare.py's verdict, which approve_model.py requires for a trained kind
+    (folder / "comparison.json").write_text(
+        json.dumps(
+            {"trained_version": f"{model}-{version}", "stub_version": RULES_VERSIONS[model], "better": True}
+        )
+    )
     return folder
 
 
@@ -171,7 +177,8 @@ def test_unloadable_registry_version_serves_rules(tmp_path: Path) -> None:
     c = TestClient(create_app(settings_for(travelai)))
     status = c.get("/registry").json()["models"]["crowd"]
     assert status["current"] == "v0.2.0-lgbm" and status["previous"] == "v0.1.0-rules"
-    assert status["serving"] == "crowd-v0.1.0-rules" and "no loader" in status["load_error"]
+    # "tree\n" is not a LightGBM model (or lightgbm is missing): the rules version keeps serving
+    assert status["serving"] == "crowd-v0.1.0-rules" and status["load_error"].startswith("crowd/v0.2.0-lgbm")
     out = c.post("/predict/crowd", json={"items": random_items("crowd", 3)}).json()["items"]
     assert {o["model_version"] for o in out} == {"crowd-v0.1.0-rules"}
 

@@ -1,0 +1,12 @@
+[
+  "prev_bus_gap_min",
+  "next_bus_gap_min",
+  "live_delay_min",
+  "hour",
+  "dow",
+  "is_holiday",
+  "stop_type",
+  "stop_position",
+  "rain_mm",
+  "event_flag"
+]

@@ -1,0 +1,22 @@
+{
+  "model_name": "rank",
+  "version": "v0.2.0-sim",
+  "model_version": "rank-v0.2.0-sim",
+  "kind": "lightgbm",
+  "algorithm": "LightGBM LambdaRank (relevance 1 = the chosen journey)",
+  "trained_on": "ranker_features_2026-11-28.parquet",
+  "data_source": "ranker_sim_2026-11-28.parquet",
+  "train_date": "2026-11-28",
+  "is_simulated": true,
+  "rows": {
+    "train": 25251,
+    "valid": 3545,
+    "test": 7143
+  },
+  "model_files": {
+    "main": "model.txt"
+  },
+  "lightgbm_version": "4.7.0",
+  "notes": "Simulated until real route_choices with candidate lists exist; the rank stub stays live.",
+  "warning": "Trained on SIMULATED data (is_simulated=true): proves the pipeline only. Never present it as accurate; approve_model.py allows it for staging, never production."
+}

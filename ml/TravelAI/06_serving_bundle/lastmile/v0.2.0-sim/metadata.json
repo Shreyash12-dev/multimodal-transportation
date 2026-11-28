@@ -1,0 +1,24 @@
+{
+  "model_name": "lastmile",
+  "version": "v0.2.0-sim",
+  "model_version": "lastmile-v0.2.0-sim",
+  "kind": "lightgbm",
+  "algorithm": "LightGBM quantile regression (wait p50, p90) + LightGBM binary classifier (availability)",
+  "trained_on": "lastmile_features_2026-11-28.parquet",
+  "data_source": "lastmile_sim_2026-11-28.parquet",
+  "train_date": "2026-11-28",
+  "is_simulated": true,
+  "rows": {
+    "train": 14000,
+    "valid": 2000,
+    "test": 4000
+  },
+  "model_files": {
+    "p50": "model.txt",
+    "p90": "model_p90.txt",
+    "availability": "model_availability.txt"
+  },
+  "lightgbm_version": "4.7.0",
+  "notes": "wait_p90 >= 1.2 x wait_p50; availability_prob clipped to 0.02-0.98.",
+  "warning": "Trained on SIMULATED data (is_simulated=true): proves the pipeline only. Never present it as accurate; approve_model.py allows it for staging, never production."
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.travel-agent.dev/models/v1/lastmile.output.json",
+  "title": "lastmile output v1",
+  "description": "POST /predict/lastmile output batch. Wait time and availability of an auto or cab at a point. Same order as the request items (M1). Extra optional fields are allowed (additive changes only).",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    }
+  },
+  "required": [
+    "items"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "item": {
+      "type": "object",
+      "properties": {
+        "wait_p50_min": {
+          "type": "number",
+          "minimum": 0
+        },
+        "wait_p90_min": {
+          "type": "number",
+          "minimum": 0
+        },
+        "availability_prob": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "model_version": {
+          "type": "string",
+          "pattern": "^lastmile-v[0-9]",
+          "description": "e.g. crowd-v0.1.0-rules"
+        }
+      },
+      "required": [
+        "wait_p50_min",
+        "wait_p90_min",
+        "availability_prob",
+        "model_version"
+      ]
+    }
+  }
+}

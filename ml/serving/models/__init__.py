@@ -2,8 +2,9 @@
 
 The rules version of every model is the backend stub code itself (app/stubs), packaged here as
 RulesPredictor, so stub and rules model can never drift apart. Trained versions are loaded from a registry
-folder (<model>/<version>/metadata.json "kind"); until a loader exists for a kind, loading fails and the
-rules version serves (Doc 1 §4 rule 4).
+folder (<model>/<version>/metadata.json "kind"): kind "lightgbm" -> trained.LightGBMPredictor (boosters +
+encoders, features built from the contract input). Anything that cannot load serves the rules version
+(Doc 1 §4 rule 4).
 """
 
 from __future__ import annotations
@@ -68,5 +69,13 @@ def load_predictor(model: str, version: str, folder: Path) -> Predictor:
         if f"{model}-{version}" != rules.model_version:
             raise ModelLoadError(f"{model}/{version}: rules folder does not match stub {rules.model_version}")
         return rules
-    # Trained kinds (lightgbm, sklearn) get loaders when the first trained model is approved (Phase 14).
-    raise ModelLoadError(f"{model}/{version}: no loader for kind {kind!r} yet")
+    if kind == "lightgbm":
+        from ml.serving.models.trained import LightGBMPredictor, TrainedLoadError
+
+        if meta.get("model_version") != f"{model}-{version}":
+            raise ModelLoadError(f"{model}/{version}: metadata model_version {meta.get('model_version')!r}")
+        try:
+            return LightGBMPredictor(model, folder, meta)
+        except TrainedLoadError as exc:
+            raise ModelLoadError(f"{model}/{version}: {exc}") from exc
+    raise ModelLoadError(f"{model}/{version}: no loader for kind {kind!r}")

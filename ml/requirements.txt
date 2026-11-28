@@ -1,11 +1,7 @@
 # ML person's environment (training, data download). Serving runtime: ml/serving/requirements.txt.
--r serving/requirements.txt
-pandas>=2.2,<3
-pyarrow>=17,<23
-lightgbm>=4.5,<5
-scikit-learn>=1.5,<2
+-r requirements-train.txt
+scikit-learn>=1.5,<2  # optional (joblib models); Phase 11 metrics use numpy/scipy
 joblib>=1.4,<2
 requests>=2.32,<3
 osmium>=4.0,<5
 gtfs-kit>=10.0,<12
-matplotlib>=3.9,<4
