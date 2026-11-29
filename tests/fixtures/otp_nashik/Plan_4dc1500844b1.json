@@ -1,0 +1,3134 @@
+{
+ "request": {
+  "operationName": "Plan",
+  "query": "\nquery Plan($from: InputCoordinates!, $to: InputCoordinates!, $date: String!, $time: String!,\n           $arriveBy: Boolean, $modes: [TransportMode], $n: Int, $searchWindow: Long) {\n  plan(from: $from, to: $to, date: $date, time: $time, arriveBy: $arriveBy, transportModes: $modes,\n       numItineraries: $n, searchWindow: $searchWindow) {\n    routingErrors { code description }\n    itineraries {\n      startTime endTime duration walkDistance\n      legs {\n        mode startTime endTime distance duration transitLeg serviceDate\n        from { name lat lon stop { gtfsId name code } }\n        to { name lat lon stop { gtfsId name code } }\n        route { gtfsId shortName longName }\n        trip { gtfsId directionId stoptimes { stop { gtfsId } stopPosition } }\n        intermediatePlaces { name lat lon stop { gtfsId name } }\n        legGeometry { points }\n      }\n    }\n  }\n}\n",
+  "variables": {
+   "from": {
+    "lat": 19.99999,
+    "lon": 73.78077
+   },
+   "to": {
+    "lat": 19.94806,
+    "lon": 73.84208
+   },
+   "date": "2026-11-25",
+   "time": "08:00",
+   "arriveBy": false,
+   "modes": [
+    {
+     "mode": "BUS"
+    },
+    {
+     "mode": "WALK"
+    }
+   ],
+   "n": 5,
+   "searchWindow": 7200
+  }
+ },
+ "response": {
+  "data": {
+   "plan": {
+    "routingErrors": [],
+    "itineraries": [
+     {
+      "startTime": 1795574040000,
+      "endTime": 1795577232000,
+      "duration": 3192,
+      "walkDistance": 160.09,
+      "legs": [
+       {
+        "mode": "BUS",
+        "startTime": 1795574040000,
+        "endTime": 1795577100000,
+        "distance": 13699.31,
+        "duration": 3060.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "CBS (Mela Stand)",
+         "lat": 19.99999,
+         "lon": 73.78077,
+         "stop": {
+          "gtfsId": "NASHIK:N_CBS",
+          "name": "CBS (Mela Stand)",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Nashik Road Railway Station",
+         "lat": 19.94822,
+         "lon": 73.8412,
+         "stop": {
+          "gtfsId": "NASHIK:N_NASHIK_ROAD",
+          "name": "Nashik Road Railway Station",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "NASHIK:201I",
+         "shortName": "201I",
+         "longName": "Nashik Road - Bardan Phata via CBS and Satpur"
+        },
+        "trip": {
+         "gtfsId": "NASHIK:201I_0730_02",
+         "directionId": "1",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BARDAN_PHATA"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MOTIWALA"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DHRUV_NAGAR"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHAWAR_TOWER"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHIVAJI_NAGAR_BARDAN"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CARBON_NAKA"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHRAMIK_NAGAR"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_MAHINDRA_GATE"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOK_NAGAR"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOK_NAGAR_POLICE"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAJYA_KARMACHARI"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAVARKAR_NAGAR"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANAND_CHHAYA"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMTA_NAGAR"
+           },
+           "stopPosition": 14
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_COLONY"
+           },
+           "stopPosition": 15
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHIVAJI_VIDYALAYA"
+           },
+           "stopPosition": 16
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MANPA_DAWAKHANA"
+           },
+           "stopPosition": 17
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_BUS_STAND"
+           },
+           "stopPosition": 18
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ESI_HOSPITAL"
+           },
+           "stopPosition": 19
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_MNC"
+           },
+           "stopPosition": 20
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_POLICE"
+           },
+           "stopPosition": 21
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UJJWAL_AGENCY"
+           },
+           "stopPosition": 22
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ITI_SATPUR"
+           },
+           "stopPosition": 23
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ABB_CIRCLE"
+           },
+           "stopPosition": 24
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_POLICE_ACADEMY"
+           },
+           "stopPosition": 25
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DUDH_DAIRY"
+           },
+           "stopPosition": 26
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAYAT_SAMITI"
+           },
+           "stopPosition": 27
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VED_MANDIR"
+           },
+           "stopPosition": 28
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_CBS"
+           },
+           "stopPosition": 29
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "stopPosition": 30
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHALIMAR"
+           },
+           "stopPosition": 31
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANJMAL"
+           },
+           "stopPosition": 32
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SARDA_CIRCLE"
+           },
+           "stopPosition": 33
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DDR_OFFICE"
+           },
+           "stopPosition": 34
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "stopPosition": 35
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "stopPosition": 36
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "stopPosition": 37
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_INDIRA_NAGAR"
+           },
+           "stopPosition": 38
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JOGGING_TRACK"
+           },
+           "stopPosition": 39
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAINATH_NAGAR"
+           },
+           "stopPosition": 40
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VINAY_NAGAR"
+           },
+           "stopPosition": 41
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHARAT_NAGAR"
+           },
+           "stopPosition": 42
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LAXMI_MATA"
+           },
+           "stopPosition": 43
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOKA_SCHOOL"
+           },
+           "stopPosition": 44
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALPATARU"
+           },
+           "stopPosition": 45
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMRAPALI"
+           },
+           "stopPosition": 46
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VIJAY_MAMATA"
+           },
+           "stopPosition": 47
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBEDKAR_NAGAR"
+           },
+           "stopPosition": 48
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANDHI_NAGAR"
+           },
+           "stopPosition": 49
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR"
+           },
+           "stopPosition": 50
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR_POLICE"
+           },
+           "stopPosition": 51
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEHRU_NAGAR"
+           },
+           "stopPosition": 52
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANDHSHALA"
+           },
+           "stopPosition": 53
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHIRWAD"
+           },
+           "stopPosition": 54
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR"
+           },
+           "stopPosition": 55
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BYTCO"
+           },
+           "stopPosition": 56
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DIVISIONAL_COMMISSIONER"
+           },
+           "stopPosition": 57
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_ROAD"
+           },
+           "stopPosition": 58
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Shalimar",
+          "lat": 20.00053,
+          "lon": 73.78682,
+          "stop": {
+           "gtfsId": "NASHIK:N_SHALIMAR",
+           "name": "Shalimar"
+          }
+         },
+         {
+          "name": "Ganjmal",
+          "lat": 19.99744,
+          "lon": 73.788525,
+          "stop": {
+           "gtfsId": "NASHIK:N_GANJMAL",
+           "name": "Ganjmal"
+          }
+         },
+         {
+          "name": "Urdu School (Sarda Circle)",
+          "lat": 19.99435,
+          "lon": 73.79023,
+          "stop": {
+           "gtfsId": "NASHIK:N_SARDA_CIRCLE",
+           "name": "Urdu School (Sarda Circle)"
+          }
+         },
+         {
+          "name": "DDR Office (Sarda Circle)",
+          "lat": 19.9912,
+          "lon": 73.78658,
+          "stop": {
+           "gtfsId": "NASHIK:N_DDR_OFFICE",
+           "name": "DDR Office (Sarda Circle)"
+          }
+         },
+         {
+          "name": "Mahamarg Bus Stand (Mumbai Naka)",
+          "lat": 19.98805,
+          "lon": 73.78293,
+          "stop": {
+           "gtfsId": "NASHIK:N_MAHAMARG",
+           "name": "Mahamarg Bus Stand (Mumbai Naka)"
+          }
+         },
+         {
+          "name": "Prakash Petrol Pump",
+          "lat": 19.98352,
+          "lon": 73.781315,
+          "stop": {
+           "gtfsId": "NASHIK:N_PRAKASH_PUMP",
+           "name": "Prakash Petrol Pump"
+          }
+         },
+         {
+          "name": "Govind Nagar",
+          "lat": 19.97899,
+          "lon": 73.7797,
+          "stop": {
+           "gtfsId": "NASHIK:N_GOVIND_NAGAR",
+           "name": "Govind Nagar"
+          }
+         },
+         {
+          "name": "Indira Nagar",
+          "lat": 19.97347,
+          "lon": 73.78122,
+          "stop": {
+           "gtfsId": "NASHIK:N_INDIRA_NAGAR",
+           "name": "Indira Nagar"
+          }
+         },
+         {
+          "name": "Jogging Track (Indira Nagar)",
+          "lat": 19.98151,
+          "lon": 73.77679,
+          "stop": {
+           "gtfsId": "NASHIK:N_JOGGING_TRACK",
+           "name": "Jogging Track (Indira Nagar)"
+          }
+         },
+         {
+          "name": "Sainath Nagar",
+          "lat": 19.98079,
+          "lon": 73.78393,
+          "stop": {
+           "gtfsId": "NASHIK:N_SAINATH_NAGAR",
+           "name": "Sainath Nagar"
+          }
+         },
+         {
+          "name": "Vinay Nagar",
+          "lat": 19.98007,
+          "lon": 73.79107,
+          "stop": {
+           "gtfsId": "NASHIK:N_VINAY_NAGAR",
+           "name": "Vinay Nagar"
+          }
+         },
+         {
+          "name": "Bharat Nagar",
+          "lat": 19.980413,
+          "lon": 73.793473,
+          "stop": {
+           "gtfsId": "NASHIK:N_BHARAT_NAGAR",
+           "name": "Bharat Nagar"
+          }
+         },
+         {
+          "name": "Laxmi Mata Chowk",
+          "lat": 19.980757,
+          "lon": 73.795877,
+          "stop": {
+           "gtfsId": "NASHIK:N_LAXMI_MATA",
+           "name": "Laxmi Mata Chowk"
+          }
+         },
+         {
+          "name": "Ashoka School",
+          "lat": 19.9811,
+          "lon": 73.79828,
+          "stop": {
+           "gtfsId": "NASHIK:N_ASHOKA_SCHOOL",
+           "name": "Ashoka School"
+          }
+         },
+         {
+          "name": "Kalpataru Nagar",
+          "lat": 19.980273,
+          "lon": 73.801353,
+          "stop": {
+           "gtfsId": "NASHIK:N_KALPATARU",
+           "name": "Kalpataru Nagar"
+          }
+         },
+         {
+          "name": "Amrapali Tower",
+          "lat": 19.979445,
+          "lon": 73.804425,
+          "stop": {
+           "gtfsId": "NASHIK:N_AMRAPALI",
+           "name": "Amrapali Tower"
+          }
+         },
+         {
+          "name": "Vijay Mamata",
+          "lat": 19.978617,
+          "lon": 73.807497,
+          "stop": {
+           "gtfsId": "NASHIK:N_VIJAY_MAMATA",
+           "name": "Vijay Mamata"
+          }
+         },
+         {
+          "name": "Ambedkar Nagar",
+          "lat": 19.97779,
+          "lon": 73.81057,
+          "stop": {
+           "gtfsId": "NASHIK:N_AMBEDKAR_NAGAR",
+           "name": "Ambedkar Nagar"
+          }
+         },
+         {
+          "name": "Gandhi Nagar",
+          "lat": 19.97606,
+          "lon": 73.81379,
+          "stop": {
+           "gtfsId": "NASHIK:N_GANDHI_NAGAR",
+           "name": "Gandhi Nagar"
+          }
+         },
+         {
+          "name": "Upnagar",
+          "lat": 19.97258,
+          "lon": 73.82186,
+          "stop": {
+           "gtfsId": "NASHIK:N_UPNAGAR",
+           "name": "Upnagar"
+          }
+         },
+         {
+          "name": "Upnagar Police Station",
+          "lat": 19.96741,
+          "lon": 73.82285,
+          "stop": {
+           "gtfsId": "NASHIK:N_UPNAGAR_POLICE",
+           "name": "Upnagar Police Station"
+          }
+         },
+         {
+          "name": "Nehru Nagar",
+          "lat": 19.96462,
+          "lon": 73.82359,
+          "stop": {
+           "gtfsId": "NASHIK:N_NEHRU_NAGAR",
+           "name": "Nehru Nagar"
+          }
+         },
+         {
+          "name": "Andhshala",
+          "lat": 19.961047,
+          "lon": 73.827227,
+          "stop": {
+           "gtfsId": "NASHIK:N_ANDHSHALA",
+           "name": "Andhshala"
+          }
+         },
+         {
+          "name": "Ashirwad",
+          "lat": 19.957473,
+          "lon": 73.830863,
+          "stop": {
+           "gtfsId": "NASHIK:N_ASHIRWAD",
+           "name": "Ashirwad"
+          }
+         },
+         {
+          "name": "Datta Mandir (Nashik Road)",
+          "lat": 19.9539,
+          "lon": 73.8345,
+          "stop": {
+           "gtfsId": "NASHIK:N_DATTA_MANDIR",
+           "name": "Datta Mandir (Nashik Road)"
+          }
+         },
+         {
+          "name": "Bytco Point",
+          "lat": 19.95409,
+          "lon": 73.8377,
+          "stop": {
+           "gtfsId": "NASHIK:N_BYTCO",
+           "name": "Bytco Point"
+          }
+         },
+         {
+          "name": "Vibhagiya Ayukt Karyalay",
+          "lat": 19.951155,
+          "lon": 73.83945,
+          "stop": {
+           "gtfsId": "NASHIK:N_DIVISIONAL_COMMISSIONER",
+           "name": "Vibhagiya Ayukt Karyalay"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "}fayByhiaMkByd@??hRsI??hRsI??tRvU??tRzU??j[`I??f[`I??na@oH??gq@tZ??nCsk@??nCsk@??cA_N??cA_N??eAaN??dDeR??dDeR??dDeR??dDgR??vIcS??vTmq@??h_@eE??lPsC??jUuU??hUwU??hUwU??e@_S??jQ}I??hQ}I"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1795577100000,
+        "endTime": 1795577232000,
+        "distance": 160.09,
+        "duration": 132.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Nashik Road Railway Station",
+         "lat": 19.94822,
+         "lon": 73.8412,
+         "stop": {
+          "gtfsId": "NASHIK:N_NASHIK_ROAD",
+          "name": "Nashik Road Railway Station",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 19.94806,
+         "lon": 73.84208,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "kcwxBobuaMECVg@h@NHc@DODUBKg@KYCBWBU"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1795574340000,
+      "endTime": 1795577472000,
+      "duration": 3132,
+      "walkDistance": 160.09,
+      "legs": [
+       {
+        "mode": "BUS",
+        "startTime": 1795574340000,
+        "endTime": 1795577340000,
+        "distance": 13699.31,
+        "duration": 3000.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "CBS (Mela Stand)",
+         "lat": 19.99999,
+         "lon": 73.78077,
+         "stop": {
+          "gtfsId": "NASHIK:N_CBS",
+          "name": "CBS (Mela Stand)",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Nashik Road Railway Station",
+         "lat": 19.94822,
+         "lon": 73.8412,
+         "stop": {
+          "gtfsId": "NASHIK:N_NASHIK_ROAD",
+          "name": "Nashik Road Railway Station",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "NASHIK:203I",
+         "shortName": "203I",
+         "longName": "Nashik Road - Symbiosis College via CBS and Pawan Nagar"
+        },
+        "trip": {
+         "gtfsId": "NASHIK:203I_0745_02",
+         "directionId": "1",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SYMBIOSIS"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPENDRA_NAGAR"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GAURI_SHANKAR"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UTTAM_NAGAR"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAJRATNA_NAGAR"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PAWAN_NAGAR"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAIGAD_CHOWK"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAVATA_NAGAR"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TRIMURTI_CHOWK"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR_PAWAN"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UNTWADI"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMBHAJI_CHOWK"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DAKSHIN_HANUMAN"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VED_MANDIR"
+           },
+           "stopPosition": 14
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_CBS"
+           },
+           "stopPosition": 15
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "stopPosition": 16
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHALIMAR"
+           },
+           "stopPosition": 17
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANJMAL"
+           },
+           "stopPosition": 18
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SARDA_CIRCLE"
+           },
+           "stopPosition": 19
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DDR_OFFICE"
+           },
+           "stopPosition": 20
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "stopPosition": 21
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "stopPosition": 22
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "stopPosition": 23
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_INDIRA_NAGAR"
+           },
+           "stopPosition": 24
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JOGGING_TRACK"
+           },
+           "stopPosition": 25
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAINATH_NAGAR"
+           },
+           "stopPosition": 26
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VINAY_NAGAR"
+           },
+           "stopPosition": 27
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHARAT_NAGAR"
+           },
+           "stopPosition": 28
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LAXMI_MATA"
+           },
+           "stopPosition": 29
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOKA_SCHOOL"
+           },
+           "stopPosition": 30
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALPATARU"
+           },
+           "stopPosition": 31
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMRAPALI"
+           },
+           "stopPosition": 32
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VIJAY_MAMATA"
+           },
+           "stopPosition": 33
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBEDKAR_NAGAR"
+           },
+           "stopPosition": 34
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANDHI_NAGAR"
+           },
+           "stopPosition": 35
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR"
+           },
+           "stopPosition": 36
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR_POLICE"
+           },
+           "stopPosition": 37
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEHRU_NAGAR"
+           },
+           "stopPosition": 38
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANDHSHALA"
+           },
+           "stopPosition": 39
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHIRWAD"
+           },
+           "stopPosition": 40
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR"
+           },
+           "stopPosition": 41
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BYTCO"
+           },
+           "stopPosition": 42
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DIVISIONAL_COMMISSIONER"
+           },
+           "stopPosition": 43
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_ROAD"
+           },
+           "stopPosition": 44
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Shalimar",
+          "lat": 20.00053,
+          "lon": 73.78682,
+          "stop": {
+           "gtfsId": "NASHIK:N_SHALIMAR",
+           "name": "Shalimar"
+          }
+         },
+         {
+          "name": "Ganjmal",
+          "lat": 19.99744,
+          "lon": 73.788525,
+          "stop": {
+           "gtfsId": "NASHIK:N_GANJMAL",
+           "name": "Ganjmal"
+          }
+         },
+         {
+          "name": "Urdu School (Sarda Circle)",
+          "lat": 19.99435,
+          "lon": 73.79023,
+          "stop": {
+           "gtfsId": "NASHIK:N_SARDA_CIRCLE",
+           "name": "Urdu School (Sarda Circle)"
+          }
+         },
+         {
+          "name": "DDR Office (Sarda Circle)",
+          "lat": 19.9912,
+          "lon": 73.78658,
+          "stop": {
+           "gtfsId": "NASHIK:N_DDR_OFFICE",
+           "name": "DDR Office (Sarda Circle)"
+          }
+         },
+         {
+          "name": "Mahamarg Bus Stand (Mumbai Naka)",
+          "lat": 19.98805,
+          "lon": 73.78293,
+          "stop": {
+           "gtfsId": "NASHIK:N_MAHAMARG",
+           "name": "Mahamarg Bus Stand (Mumbai Naka)"
+          }
+         },
+         {
+          "name": "Prakash Petrol Pump",
+          "lat": 19.98352,
+          "lon": 73.781315,
+          "stop": {
+           "gtfsId": "NASHIK:N_PRAKASH_PUMP",
+           "name": "Prakash Petrol Pump"
+          }
+         },
+         {
+          "name": "Govind Nagar",
+          "lat": 19.97899,
+          "lon": 73.7797,
+          "stop": {
+           "gtfsId": "NASHIK:N_GOVIND_NAGAR",
+           "name": "Govind Nagar"
+          }
+         },
+         {
+          "name": "Indira Nagar",
+          "lat": 19.97347,
+          "lon": 73.78122,
+          "stop": {
+           "gtfsId": "NASHIK:N_INDIRA_NAGAR",
+           "name": "Indira Nagar"
+          }
+         },
+         {
+          "name": "Jogging Track (Indira Nagar)",
+          "lat": 19.98151,
+          "lon": 73.77679,
+          "stop": {
+           "gtfsId": "NASHIK:N_JOGGING_TRACK",
+           "name": "Jogging Track (Indira Nagar)"
+          }
+         },
+         {
+          "name": "Sainath Nagar",
+          "lat": 19.98079,
+          "lon": 73.78393,
+          "stop": {
+           "gtfsId": "NASHIK:N_SAINATH_NAGAR",
+           "name": "Sainath Nagar"
+          }
+         },
+         {
+          "name": "Vinay Nagar",
+          "lat": 19.98007,
+          "lon": 73.79107,
+          "stop": {
+           "gtfsId": "NASHIK:N_VINAY_NAGAR",
+           "name": "Vinay Nagar"
+          }
+         },
+         {
+          "name": "Bharat Nagar",
+          "lat": 19.980413,
+          "lon": 73.793473,
+          "stop": {
+           "gtfsId": "NASHIK:N_BHARAT_NAGAR",
+           "name": "Bharat Nagar"
+          }
+         },
+         {
+          "name": "Laxmi Mata Chowk",
+          "lat": 19.980757,
+          "lon": 73.795877,
+          "stop": {
+           "gtfsId": "NASHIK:N_LAXMI_MATA",
+           "name": "Laxmi Mata Chowk"
+          }
+         },
+         {
+          "name": "Ashoka School",
+          "lat": 19.9811,
+          "lon": 73.79828,
+          "stop": {
+           "gtfsId": "NASHIK:N_ASHOKA_SCHOOL",
+           "name": "Ashoka School"
+          }
+         },
+         {
+          "name": "Kalpataru Nagar",
+          "lat": 19.980273,
+          "lon": 73.801353,
+          "stop": {
+           "gtfsId": "NASHIK:N_KALPATARU",
+           "name": "Kalpataru Nagar"
+          }
+         },
+         {
+          "name": "Amrapali Tower",
+          "lat": 19.979445,
+          "lon": 73.804425,
+          "stop": {
+           "gtfsId": "NASHIK:N_AMRAPALI",
+           "name": "Amrapali Tower"
+          }
+         },
+         {
+          "name": "Vijay Mamata",
+          "lat": 19.978617,
+          "lon": 73.807497,
+          "stop": {
+           "gtfsId": "NASHIK:N_VIJAY_MAMATA",
+           "name": "Vijay Mamata"
+          }
+         },
+         {
+          "name": "Ambedkar Nagar",
+          "lat": 19.97779,
+          "lon": 73.81057,
+          "stop": {
+           "gtfsId": "NASHIK:N_AMBEDKAR_NAGAR",
+           "name": "Ambedkar Nagar"
+          }
+         },
+         {
+          "name": "Gandhi Nagar",
+          "lat": 19.97606,
+          "lon": 73.81379,
+          "stop": {
+           "gtfsId": "NASHIK:N_GANDHI_NAGAR",
+           "name": "Gandhi Nagar"
+          }
+         },
+         {
+          "name": "Upnagar",
+          "lat": 19.97258,
+          "lon": 73.82186,
+          "stop": {
+           "gtfsId": "NASHIK:N_UPNAGAR",
+           "name": "Upnagar"
+          }
+         },
+         {
+          "name": "Upnagar Police Station",
+          "lat": 19.96741,
+          "lon": 73.82285,
+          "stop": {
+           "gtfsId": "NASHIK:N_UPNAGAR_POLICE",
+           "name": "Upnagar Police Station"
+          }
+         },
+         {
+          "name": "Nehru Nagar",
+          "lat": 19.96462,
+          "lon": 73.82359,
+          "stop": {
+           "gtfsId": "NASHIK:N_NEHRU_NAGAR",
+           "name": "Nehru Nagar"
+          }
+         },
+         {
+          "name": "Andhshala",
+          "lat": 19.961047,
+          "lon": 73.827227,
+          "stop": {
+           "gtfsId": "NASHIK:N_ANDHSHALA",
+           "name": "Andhshala"
+          }
+         },
+         {
+          "name": "Ashirwad",
+          "lat": 19.957473,
+          "lon": 73.830863,
+          "stop": {
+           "gtfsId": "NASHIK:N_ASHIRWAD",
+           "name": "Ashirwad"
+          }
+         },
+         {
+          "name": "Datta Mandir (Nashik Road)",
+          "lat": 19.9539,
+          "lon": 73.8345,
+          "stop": {
+           "gtfsId": "NASHIK:N_DATTA_MANDIR",
+           "name": "Datta Mandir (Nashik Road)"
+          }
+         },
+         {
+          "name": "Bytco Point",
+          "lat": 19.95409,
+          "lon": 73.8377,
+          "stop": {
+           "gtfsId": "NASHIK:N_BYTCO",
+           "name": "Bytco Point"
+          }
+         },
+         {
+          "name": "Vibhagiya Ayukt Karyalay",
+          "lat": 19.951155,
+          "lon": 73.83945,
+          "stop": {
+           "gtfsId": "NASHIK:N_DIVISIONAL_COMMISSIONER",
+           "name": "Vibhagiya Ayukt Karyalay"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "}fayByhiaMkByd@??hRsI??hRsI??tRvU??tRzU??j[`I??f[`I??na@oH??gq@tZ??nCsk@??nCsk@??cA_N??cA_N??eAaN??dDeR??dDeR??dDeR??dDgR??vIcS??vTmq@??h_@eE??lPsC??jUuU??hUwU??hUwU??e@_S??jQ}I??hQ}I"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1795577340000,
+        "endTime": 1795577472000,
+        "distance": 160.09,
+        "duration": 132.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Nashik Road Railway Station",
+         "lat": 19.94822,
+         "lon": 73.8412,
+         "stop": {
+          "gtfsId": "NASHIK:N_NASHIK_ROAD",
+          "name": "Nashik Road Railway Station",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 19.94806,
+         "lon": 73.84208,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "kcwxBobuaMECVg@h@NHc@DODUBKg@KYCBWBU"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1795575240000,
+      "endTime": 1795578372000,
+      "duration": 3132,
+      "walkDistance": 160.09,
+      "legs": [
+       {
+        "mode": "BUS",
+        "startTime": 1795575240000,
+        "endTime": 1795578240000,
+        "distance": 13699.31,
+        "duration": 3000.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "CBS (Mela Stand)",
+         "lat": 19.99999,
+         "lon": 73.78077,
+         "stop": {
+          "gtfsId": "NASHIK:N_CBS",
+          "name": "CBS (Mela Stand)",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Nashik Road Railway Station",
+         "lat": 19.94822,
+         "lon": 73.8412,
+         "stop": {
+          "gtfsId": "NASHIK:N_NASHIK_ROAD",
+          "name": "Nashik Road Railway Station",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "NASHIK:203I",
+         "shortName": "203I",
+         "longName": "Nashik Road - Symbiosis College via CBS and Pawan Nagar"
+        },
+        "trip": {
+         "gtfsId": "NASHIK:203I_0800_02",
+         "directionId": "1",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SYMBIOSIS"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPENDRA_NAGAR"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GAURI_SHANKAR"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UTTAM_NAGAR"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAJRATNA_NAGAR"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PAWAN_NAGAR"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAIGAD_CHOWK"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAVATA_NAGAR"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TRIMURTI_CHOWK"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR_PAWAN"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UNTWADI"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMBHAJI_CHOWK"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DAKSHIN_HANUMAN"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VED_MANDIR"
+           },
+           "stopPosition": 14
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_CBS"
+           },
+           "stopPosition": 15
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "stopPosition": 16
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHALIMAR"
+           },
+           "stopPosition": 17
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANJMAL"
+           },
+           "stopPosition": 18
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SARDA_CIRCLE"
+           },
+           "stopPosition": 19
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DDR_OFFICE"
+           },
+           "stopPosition": 20
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "stopPosition": 21
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "stopPosition": 22
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "stopPosition": 23
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_INDIRA_NAGAR"
+           },
+           "stopPosition": 24
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JOGGING_TRACK"
+           },
+           "stopPosition": 25
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAINATH_NAGAR"
+           },
+           "stopPosition": 26
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VINAY_NAGAR"
+           },
+           "stopPosition": 27
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHARAT_NAGAR"
+           },
+           "stopPosition": 28
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LAXMI_MATA"
+           },
+           "stopPosition": 29
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOKA_SCHOOL"
+           },
+           "stopPosition": 30
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALPATARU"
+           },
+           "stopPosition": 31
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMRAPALI"
+           },
+           "stopPosition": 32
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VIJAY_MAMATA"
+           },
+           "stopPosition": 33
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBEDKAR_NAGAR"
+           },
+           "stopPosition": 34
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANDHI_NAGAR"
+           },
+           "stopPosition": 35
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR"
+           },
+           "stopPosition": 36
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR_POLICE"
+           },
+           "stopPosition": 37
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEHRU_NAGAR"
+           },
+           "stopPosition": 38
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANDHSHALA"
+           },
+           "stopPosition": 39
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHIRWAD"
+           },
+           "stopPosition": 40
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR"
+           },
+           "stopPosition": 41
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BYTCO"
+           },
+           "stopPosition": 42
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DIVISIONAL_COMMISSIONER"
+           },
+           "stopPosition": 43
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_ROAD"
+           },
+           "stopPosition": 44
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Shalimar",
+          "lat": 20.00053,
+          "lon": 73.78682,
+          "stop": {
+           "gtfsId": "NASHIK:N_SHALIMAR",
+           "name": "Shalimar"
+          }
+         },
+         {
+          "name": "Ganjmal",
+          "lat": 19.99744,
+          "lon": 73.788525,
+          "stop": {
+           "gtfsId": "NASHIK:N_GANJMAL",
+           "name": "Ganjmal"
+          }
+         },
+         {
+          "name": "Urdu School (Sarda Circle)",
+          "lat": 19.99435,
+          "lon": 73.79023,
+          "stop": {
+           "gtfsId": "NASHIK:N_SARDA_CIRCLE",
+           "name": "Urdu School (Sarda Circle)"
+          }
+         },
+         {
+          "name": "DDR Office (Sarda Circle)",
+          "lat": 19.9912,
+          "lon": 73.78658,
+          "stop": {
+           "gtfsId": "NASHIK:N_DDR_OFFICE",
+           "name": "DDR Office (Sarda Circle)"
+          }
+         },
+         {
+          "name": "Mahamarg Bus Stand (Mumbai Naka)",
+          "lat": 19.98805,
+          "lon": 73.78293,
+          "stop": {
+           "gtfsId": "NASHIK:N_MAHAMARG",
+           "name": "Mahamarg Bus Stand (Mumbai Naka)"
+          }
+         },
+         {
+          "name": "Prakash Petrol Pump",
+          "lat": 19.98352,
+          "lon": 73.781315,
+          "stop": {
+           "gtfsId": "NASHIK:N_PRAKASH_PUMP",
+           "name": "Prakash Petrol Pump"
+          }
+         },
+         {
+          "name": "Govind Nagar",
+          "lat": 19.97899,
+          "lon": 73.7797,
+          "stop": {
+           "gtfsId": "NASHIK:N_GOVIND_NAGAR",
+           "name": "Govind Nagar"
+          }
+         },
+         {
+          "name": "Indira Nagar",
+          "lat": 19.97347,
+          "lon": 73.78122,
+          "stop": {
+           "gtfsId": "NASHIK:N_INDIRA_NAGAR",
+           "name": "Indira Nagar"
+          }
+         },
+         {
+          "name": "Jogging Track (Indira Nagar)",
+          "lat": 19.98151,
+          "lon": 73.77679,
+          "stop": {
+           "gtfsId": "NASHIK:N_JOGGING_TRACK",
+           "name": "Jogging Track (Indira Nagar)"
+          }
+         },
+         {
+          "name": "Sainath Nagar",
+          "lat": 19.98079,
+          "lon": 73.78393,
+          "stop": {
+           "gtfsId": "NASHIK:N_SAINATH_NAGAR",
+           "name": "Sainath Nagar"
+          }
+         },
+         {
+          "name": "Vinay Nagar",
+          "lat": 19.98007,
+          "lon": 73.79107,
+          "stop": {
+           "gtfsId": "NASHIK:N_VINAY_NAGAR",
+           "name": "Vinay Nagar"
+          }
+         },
+         {
+          "name": "Bharat Nagar",
+          "lat": 19.980413,
+          "lon": 73.793473,
+          "stop": {
+           "gtfsId": "NASHIK:N_BHARAT_NAGAR",
+           "name": "Bharat Nagar"
+          }
+         },
+         {
+          "name": "Laxmi Mata Chowk",
+          "lat": 19.980757,
+          "lon": 73.795877,
+          "stop": {
+           "gtfsId": "NASHIK:N_LAXMI_MATA",
+           "name": "Laxmi Mata Chowk"
+          }
+         },
+         {
+          "name": "Ashoka School",
+          "lat": 19.9811,
+          "lon": 73.79828,
+          "stop": {
+           "gtfsId": "NASHIK:N_ASHOKA_SCHOOL",
+           "name": "Ashoka School"
+          }
+         },
+         {
+          "name": "Kalpataru Nagar",
+          "lat": 19.980273,
+          "lon": 73.801353,
+          "stop": {
+           "gtfsId": "NASHIK:N_KALPATARU",
+           "name": "Kalpataru Nagar"
+          }
+         },
+         {
+          "name": "Amrapali Tower",
+          "lat": 19.979445,
+          "lon": 73.804425,
+          "stop": {
+           "gtfsId": "NASHIK:N_AMRAPALI",
+           "name": "Amrapali Tower"
+          }
+         },
+         {
+          "name": "Vijay Mamata",
+          "lat": 19.978617,
+          "lon": 73.807497,
+          "stop": {
+           "gtfsId": "NASHIK:N_VIJAY_MAMATA",
+           "name": "Vijay Mamata"
+          }
+         },
+         {
+          "name": "Ambedkar Nagar",
+          "lat": 19.97779,
+          "lon": 73.81057,
+          "stop": {
+           "gtfsId": "NASHIK:N_AMBEDKAR_NAGAR",
+           "name": "Ambedkar Nagar"
+          }
+         },
+         {
+          "name": "Gandhi Nagar",
+          "lat": 19.97606,
+          "lon": 73.81379,
+          "stop": {
+           "gtfsId": "NASHIK:N_GANDHI_NAGAR",
+           "name": "Gandhi Nagar"
+          }
+         },
+         {
+          "name": "Upnagar",
+          "lat": 19.97258,
+          "lon": 73.82186,
+          "stop": {
+           "gtfsId": "NASHIK:N_UPNAGAR",
+           "name": "Upnagar"
+          }
+         },
+         {
+          "name": "Upnagar Police Station",
+          "lat": 19.96741,
+          "lon": 73.82285,
+          "stop": {
+           "gtfsId": "NASHIK:N_UPNAGAR_POLICE",
+           "name": "Upnagar Police Station"
+          }
+         },
+         {
+          "name": "Nehru Nagar",
+          "lat": 19.96462,
+          "lon": 73.82359,
+          "stop": {
+           "gtfsId": "NASHIK:N_NEHRU_NAGAR",
+           "name": "Nehru Nagar"
+          }
+         },
+         {
+          "name": "Andhshala",
+          "lat": 19.961047,
+          "lon": 73.827227,
+          "stop": {
+           "gtfsId": "NASHIK:N_ANDHSHALA",
+           "name": "Andhshala"
+          }
+         },
+         {
+          "name": "Ashirwad",
+          "lat": 19.957473,
+          "lon": 73.830863,
+          "stop": {
+           "gtfsId": "NASHIK:N_ASHIRWAD",
+           "name": "Ashirwad"
+          }
+         },
+         {
+          "name": "Datta Mandir (Nashik Road)",
+          "lat": 19.9539,
+          "lon": 73.8345,
+          "stop": {
+           "gtfsId": "NASHIK:N_DATTA_MANDIR",
+           "name": "Datta Mandir (Nashik Road)"
+          }
+         },
+         {
+          "name": "Bytco Point",
+          "lat": 19.95409,
+          "lon": 73.8377,
+          "stop": {
+           "gtfsId": "NASHIK:N_BYTCO",
+           "name": "Bytco Point"
+          }
+         },
+         {
+          "name": "Vibhagiya Ayukt Karyalay",
+          "lat": 19.951155,
+          "lon": 73.83945,
+          "stop": {
+           "gtfsId": "NASHIK:N_DIVISIONAL_COMMISSIONER",
+           "name": "Vibhagiya Ayukt Karyalay"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "}fayByhiaMkByd@??hRsI??hRsI??tRvU??tRzU??j[`I??f[`I??na@oH??gq@tZ??nCsk@??nCsk@??cA_N??cA_N??eAaN??dDeR??dDeR??dDeR??dDgR??vIcS??vTmq@??h_@eE??lPsC??jUuU??hUwU??hUwU??e@_S??jQ}I??hQ}I"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1795578240000,
+        "endTime": 1795578372000,
+        "distance": 160.09,
+        "duration": 132.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Nashik Road Railway Station",
+         "lat": 19.94822,
+         "lon": 73.8412,
+         "stop": {
+          "gtfsId": "NASHIK:N_NASHIK_ROAD",
+          "name": "Nashik Road Railway Station",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 19.94806,
+         "lon": 73.84208,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "kcwxBobuaMECVg@h@NHc@DODUBKg@KYCBWBU"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1795576140000,
+      "endTime": 1795579272000,
+      "duration": 3132,
+      "walkDistance": 160.09,
+      "legs": [
+       {
+        "mode": "BUS",
+        "startTime": 1795576140000,
+        "endTime": 1795579140000,
+        "distance": 13699.31,
+        "duration": 3000.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "CBS (Mela Stand)",
+         "lat": 19.99999,
+         "lon": 73.78077,
+         "stop": {
+          "gtfsId": "NASHIK:N_CBS",
+          "name": "CBS (Mela Stand)",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Nashik Road Railway Station",
+         "lat": 19.94822,
+         "lon": 73.8412,
+         "stop": {
+          "gtfsId": "NASHIK:N_NASHIK_ROAD",
+          "name": "Nashik Road Railway Station",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "NASHIK:203I",
+         "shortName": "203I",
+         "longName": "Nashik Road - Symbiosis College via CBS and Pawan Nagar"
+        },
+        "trip": {
+         "gtfsId": "NASHIK:203I_0815_02",
+         "directionId": "1",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SYMBIOSIS"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPENDRA_NAGAR"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GAURI_SHANKAR"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UTTAM_NAGAR"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAJRATNA_NAGAR"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PAWAN_NAGAR"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAIGAD_CHOWK"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAVATA_NAGAR"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TRIMURTI_CHOWK"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR_PAWAN"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UNTWADI"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMBHAJI_CHOWK"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DAKSHIN_HANUMAN"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VED_MANDIR"
+           },
+           "stopPosition": 14
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_CBS"
+           },
+           "stopPosition": 15
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "stopPosition": 16
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHALIMAR"
+           },
+           "stopPosition": 17
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANJMAL"
+           },
+           "stopPosition": 18
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SARDA_CIRCLE"
+           },
+           "stopPosition": 19
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DDR_OFFICE"
+           },
+           "stopPosition": 20
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "stopPosition": 21
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "stopPosition": 22
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "stopPosition": 23
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_INDIRA_NAGAR"
+           },
+           "stopPosition": 24
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JOGGING_TRACK"
+           },
+           "stopPosition": 25
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAINATH_NAGAR"
+           },
+           "stopPosition": 26
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VINAY_NAGAR"
+           },
+           "stopPosition": 27
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHARAT_NAGAR"
+           },
+           "stopPosition": 28
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LAXMI_MATA"
+           },
+           "stopPosition": 29
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOKA_SCHOOL"
+           },
+           "stopPosition": 30
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALPATARU"
+           },
+           "stopPosition": 31
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMRAPALI"
+           },
+           "stopPosition": 32
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VIJAY_MAMATA"
+           },
+           "stopPosition": 33
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBEDKAR_NAGAR"
+           },
+           "stopPosition": 34
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANDHI_NAGAR"
+           },
+           "stopPosition": 35
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR"
+           },
+           "stopPosition": 36
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR_POLICE"
+           },
+           "stopPosition": 37
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEHRU_NAGAR"
+           },
+           "stopPosition": 38
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANDHSHALA"
+           },
+           "stopPosition": 39
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHIRWAD"
+           },
+           "stopPosition": 40
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR"
+           },
+           "stopPosition": 41
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BYTCO"
+           },
+           "stopPosition": 42
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DIVISIONAL_COMMISSIONER"
+           },
+           "stopPosition": 43
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_ROAD"
+           },
+           "stopPosition": 44
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Shalimar",
+          "lat": 20.00053,
+          "lon": 73.78682,
+          "stop": {
+           "gtfsId": "NASHIK:N_SHALIMAR",
+           "name": "Shalimar"
+          }
+         },
+         {
+          "name": "Ganjmal",
+          "lat": 19.99744,
+          "lon": 73.788525,
+          "stop": {
+           "gtfsId": "NASHIK:N_GANJMAL",
+           "name": "Ganjmal"
+          }
+         },
+         {
+          "name": "Urdu School (Sarda Circle)",
+          "lat": 19.99435,
+          "lon": 73.79023,
+          "stop": {
+           "gtfsId": "NASHIK:N_SARDA_CIRCLE",
+           "name": "Urdu School (Sarda Circle)"
+          }
+         },
+         {
+          "name": "DDR Office (Sarda Circle)",
+          "lat": 19.9912,
+          "lon": 73.78658,
+          "stop": {
+           "gtfsId": "NASHIK:N_DDR_OFFICE",
+           "name": "DDR Office (Sarda Circle)"
+          }
+         },
+         {
+          "name": "Mahamarg Bus Stand (Mumbai Naka)",
+          "lat": 19.98805,
+          "lon": 73.78293,
+          "stop": {
+           "gtfsId": "NASHIK:N_MAHAMARG",
+           "name": "Mahamarg Bus Stand (Mumbai Naka)"
+          }
+         },
+         {
+          "name": "Prakash Petrol Pump",
+          "lat": 19.98352,
+          "lon": 73.781315,
+          "stop": {
+           "gtfsId": "NASHIK:N_PRAKASH_PUMP",
+           "name": "Prakash Petrol Pump"
+          }
+         },
+         {
+          "name": "Govind Nagar",
+          "lat": 19.97899,
+          "lon": 73.7797,
+          "stop": {
+           "gtfsId": "NASHIK:N_GOVIND_NAGAR",
+           "name": "Govind Nagar"
+          }
+         },
+         {
+          "name": "Indira Nagar",
+          "lat": 19.97347,
+          "lon": 73.78122,
+          "stop": {
+           "gtfsId": "NASHIK:N_INDIRA_NAGAR",
+           "name": "Indira Nagar"
+          }
+         },
+         {
+          "name": "Jogging Track (Indira Nagar)",
+          "lat": 19.98151,
+          "lon": 73.77679,
+          "stop": {
+           "gtfsId": "NASHIK:N_JOGGING_TRACK",
+           "name": "Jogging Track (Indira Nagar)"
+          }
+         },
+         {
+          "name": "Sainath Nagar",
+          "lat": 19.98079,
+          "lon": 73.78393,
+          "stop": {
+           "gtfsId": "NASHIK:N_SAINATH_NAGAR",
+           "name": "Sainath Nagar"
+          }
+         },
+         {
+          "name": "Vinay Nagar",
+          "lat": 19.98007,
+          "lon": 73.79107,
+          "stop": {
+           "gtfsId": "NASHIK:N_VINAY_NAGAR",
+           "name": "Vinay Nagar"
+          }
+         },
+         {
+          "name": "Bharat Nagar",
+          "lat": 19.980413,
+          "lon": 73.793473,
+          "stop": {
+           "gtfsId": "NASHIK:N_BHARAT_NAGAR",
+           "name": "Bharat Nagar"
+          }
+         },
+         {
+          "name": "Laxmi Mata Chowk",
+          "lat": 19.980757,
+          "lon": 73.795877,
+          "stop": {
+           "gtfsId": "NASHIK:N_LAXMI_MATA",
+           "name": "Laxmi Mata Chowk"
+          }
+         },
+         {
+          "name": "Ashoka School",
+          "lat": 19.9811,
+          "lon": 73.79828,
+          "stop": {
+           "gtfsId": "NASHIK:N_ASHOKA_SCHOOL",
+           "name": "Ashoka School"
+          }
+         },
+         {
+          "name": "Kalpataru Nagar",
+          "lat": 19.980273,
+          "lon": 73.801353,
+          "stop": {
+           "gtfsId": "NASHIK:N_KALPATARU",
+           "name": "Kalpataru Nagar"
+          }
+         },
+         {
+          "name": "Amrapali Tower",
+          "lat": 19.979445,
+          "lon": 73.804425,
+          "stop": {
+           "gtfsId": "NASHIK:N_AMRAPALI",
+           "name": "Amrapali Tower"
+          }
+         },
+         {
+          "name": "Vijay Mamata",
+          "lat": 19.978617,
+          "lon": 73.807497,
+          "stop": {
+           "gtfsId": "NASHIK:N_VIJAY_MAMATA",
+           "name": "Vijay Mamata"
+          }
+         },
+         {
+          "name": "Ambedkar Nagar",
+          "lat": 19.97779,
+          "lon": 73.81057,
+          "stop": {
+           "gtfsId": "NASHIK:N_AMBEDKAR_NAGAR",
+           "name": "Ambedkar Nagar"
+          }
+         },
+         {
+          "name": "Gandhi Nagar",
+          "lat": 19.97606,
+          "lon": 73.81379,
+          "stop": {
+           "gtfsId": "NASHIK:N_GANDHI_NAGAR",
+           "name": "Gandhi Nagar"
+          }
+         },
+         {
+          "name": "Upnagar",
+          "lat": 19.97258,
+          "lon": 73.82186,
+          "stop": {
+           "gtfsId": "NASHIK:N_UPNAGAR",
+           "name": "Upnagar"
+          }
+         },
+         {
+          "name": "Upnagar Police Station",
+          "lat": 19.96741,
+          "lon": 73.82285,
+          "stop": {
+           "gtfsId": "NASHIK:N_UPNAGAR_POLICE",
+           "name": "Upnagar Police Station"
+          }
+         },
+         {
+          "name": "Nehru Nagar",
+          "lat": 19.96462,
+          "lon": 73.82359,
+          "stop": {
+           "gtfsId": "NASHIK:N_NEHRU_NAGAR",
+           "name": "Nehru Nagar"
+          }
+         },
+         {
+          "name": "Andhshala",
+          "lat": 19.961047,
+          "lon": 73.827227,
+          "stop": {
+           "gtfsId": "NASHIK:N_ANDHSHALA",
+           "name": "Andhshala"
+          }
+         },
+         {
+          "name": "Ashirwad",
+          "lat": 19.957473,
+          "lon": 73.830863,
+          "stop": {
+           "gtfsId": "NASHIK:N_ASHIRWAD",
+           "name": "Ashirwad"
+          }
+         },
+         {
+          "name": "Datta Mandir (Nashik Road)",
+          "lat": 19.9539,
+          "lon": 73.8345,
+          "stop": {
+           "gtfsId": "NASHIK:N_DATTA_MANDIR",
+           "name": "Datta Mandir (Nashik Road)"
+          }
+         },
+         {
+          "name": "Bytco Point",
+          "lat": 19.95409,
+          "lon": 73.8377,
+          "stop": {
+           "gtfsId": "NASHIK:N_BYTCO",
+           "name": "Bytco Point"
+          }
+         },
+         {
+          "name": "Vibhagiya Ayukt Karyalay",
+          "lat": 19.951155,
+          "lon": 73.83945,
+          "stop": {
+           "gtfsId": "NASHIK:N_DIVISIONAL_COMMISSIONER",
+           "name": "Vibhagiya Ayukt Karyalay"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "}fayByhiaMkByd@??hRsI??hRsI??tRvU??tRzU??j[`I??f[`I??na@oH??gq@tZ??nCsk@??nCsk@??cA_N??cA_N??eAaN??dDeR??dDeR??dDeR??dDgR??vIcS??vTmq@??h_@eE??lPsC??jUuU??hUwU??hUwU??e@_S??jQ}I??hQ}I"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1795579140000,
+        "endTime": 1795579272000,
+        "distance": 160.09,
+        "duration": 132.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Nashik Road Railway Station",
+         "lat": 19.94822,
+         "lon": 73.8412,
+         "stop": {
+          "gtfsId": "NASHIK:N_NASHIK_ROAD",
+          "name": "Nashik Road Railway Station",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 19.94806,
+         "lon": 73.84208,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "kcwxBobuaMECVg@h@NHc@DODUBKg@KYCBWBU"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1795576440000,
+      "endTime": 1795579452000,
+      "duration": 3012,
+      "walkDistance": 160.09,
+      "legs": [
+       {
+        "mode": "BUS",
+        "startTime": 1795576440000,
+        "endTime": 1795577280000,
+        "distance": 3886.46,
+        "duration": 840.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "CBS (Mela Stand)",
+         "lat": 19.99999,
+         "lon": 73.78077,
+         "stop": {
+          "gtfsId": "NASHIK:N_CBS",
+          "name": "CBS (Mela Stand)",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Tapovan Depot",
+         "lat": 20.00827,
+         "lon": 73.81439,
+         "stop": {
+          "gtfsId": "NASHIK:N_TAPOVAN",
+          "name": "Tapovan Depot",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "NASHIK:107",
+         "shortName": "107",
+         "longName": "Tapovan - Ambad Gaon via CBS and CIDCO"
+        },
+        "trip": {
+         "gtfsId": "NASHIK:107_0800_02",
+         "directionId": "1",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBAD_GAON"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBAD_JALKUMBH"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_XLO_POINT"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_CLUSTER"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SIEMENS"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_POWER_HOUSE"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GLAXO"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GARWARE"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PHALKE_SMARAK"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LOKMAT"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_EXPRESS_INN"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PATHARDI_PHATA"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHWIN_NAGAR"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHENDRA_HOUSE"
+           },
+           "stopPosition": 14
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RANE_NAGAR"
+           },
+           "stopPosition": 15
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_STATE_BANK_CIDCO"
+           },
+           "stopPosition": 16
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CIDCO_OFFICE"
+           },
+           "stopPosition": 17
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LEKHA_NAGAR"
+           },
+           "stopPosition": 18
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DECCAN_PUMP"
+           },
+           "stopPosition": 19
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHUJBAL_FARM"
+           },
+           "stopPosition": 20
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "stopPosition": 21
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "stopPosition": 22
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "stopPosition": 23
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALIKA_MANDIR"
+           },
+           "stopPosition": 24
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ADIVASI_BHAVAN"
+           },
+           "stopPosition": 25
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "stopPosition": 26
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAVIWAR_KARANJA"
+           },
+           "stopPosition": 27
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_KARANJA"
+           },
+           "stopPosition": 28
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_OLD_ADGAON_NAKA"
+           },
+           "stopPosition": 29
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_DEPOT"
+           },
+           "stopPosition": 30
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMBHAJI_NAKA"
+           },
+           "stopPosition": 31
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TAPOVAN"
+           },
+           "stopPosition": 32
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Raviwar Karanja",
+          "lat": 20.00567,
+          "lon": 73.78809,
+          "stop": {
+           "gtfsId": "NASHIK:N_RAVIWAR_KARANJA",
+           "name": "Raviwar Karanja"
+          }
+         },
+         {
+          "name": "Panchavati Karanja",
+          "lat": 20.0098,
+          "lon": 73.79465,
+          "stop": {
+           "gtfsId": "NASHIK:N_PANCHAVATI_KARANJA",
+           "name": "Panchavati Karanja"
+          }
+         },
+         {
+          "name": "Old Adgaon Naka",
+          "lat": 20.009417,
+          "lon": 73.799585,
+          "stop": {
+           "gtfsId": "NASHIK:N_OLD_ADGAON_NAKA",
+           "name": "Old Adgaon Naka"
+          }
+         },
+         {
+          "name": "Panchavati Depot Corner",
+          "lat": 20.009035,
+          "lon": 73.80452,
+          "stop": {
+           "gtfsId": "NASHIK:N_PANCHAVATI_DEPOT",
+           "name": "Panchavati Depot Corner"
+          }
+         },
+         {
+          "name": "Ch. Sambhaji Maharaj Naka",
+          "lat": 20.008653,
+          "lon": 73.809455,
+          "stop": {
+           "gtfsId": "NASHIK:N_SAMBHAJI_NAKA",
+           "name": "Ch. Sambhaji Maharaj Naka"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "}fayByhiaMmb@wl@??yX_h@??jAy]??jA{]??jAy]??jA{]"
+        }
+       },
+       {
+        "mode": "BUS",
+        "startTime": 1795577400000,
+        "endTime": 1795579320000,
+        "distance": 8734.03,
+        "duration": 1920.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Tapovan Depot",
+         "lat": 20.00827,
+         "lon": 73.81439,
+         "stop": {
+          "gtfsId": "NASHIK:N_TAPOVAN",
+          "name": "Tapovan Depot",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Nashik Road Railway Station",
+         "lat": 19.94822,
+         "lon": 73.8412,
+         "stop": {
+          "gtfsId": "NASHIK:N_NASHIK_ROAD",
+          "name": "Nashik Road Railway Station",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "NASHIK:151T",
+         "shortName": "151T",
+         "longName": "Tapovan - Nashik Road via Nandur Naka and Jail Road"
+        },
+        "trip": {
+         "gtfsId": "NASHIK:151T_0900_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TAPOVAN"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KAPALESWAR_NAGAR"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SEVA_SOCIETY"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KAILAS_NAGAR"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NILGIRI_BAUG"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NIMSE_BUNGALOW"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NANDUR_NAKA"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NANDUR_GAON"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LAXMI_NAGAR"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DASAK"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAILANI_BABA"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHIVAJI_NAGAR_JAIL"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JAIL_TAKI"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHIM_NAGAR"
+           },
+           "stopPosition": 14
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRESS_GATE"
+           },
+           "stopPosition": 15
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAINT_PHILOMENA"
+           },
+           "stopPosition": 16
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GYMKHANA_ROAD"
+           },
+           "stopPosition": 17
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BYTCO"
+           },
+           "stopPosition": 18
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DIVISIONAL_COMMISSIONER"
+           },
+           "stopPosition": 19
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_ROAD"
+           },
+           "stopPosition": 20
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Kapaleswar Nagar",
+          "lat": 20.006558,
+          "lon": 73.816992,
+          "stop": {
+           "gtfsId": "NASHIK:N_KAPALESWAR_NAGAR",
+           "name": "Kapaleswar Nagar"
+          }
+         },
+         {
+          "name": "Seva Society",
+          "lat": 20.004847,
+          "lon": 73.819593,
+          "stop": {
+           "gtfsId": "NASHIK:N_SEVA_SOCIETY",
+           "name": "Seva Society"
+          }
+         },
+         {
+          "name": "Kailas Nagar",
+          "lat": 20.003135,
+          "lon": 73.822195,
+          "stop": {
+           "gtfsId": "NASHIK:N_KAILAS_NAGAR",
+           "name": "Kailas Nagar"
+          }
+         },
+         {
+          "name": "Nilgiri Baug",
+          "lat": 20.001423,
+          "lon": 73.824797,
+          "stop": {
+           "gtfsId": "NASHIK:N_NILGIRI_BAUG",
+           "name": "Nilgiri Baug"
+          }
+         },
+         {
+          "name": "Nimse Bungalow",
+          "lat": 19.999712,
+          "lon": 73.827398,
+          "stop": {
+           "gtfsId": "NASHIK:N_NIMSE_BUNGALOW",
+           "name": "Nimse Bungalow"
+          }
+         },
+         {
+          "name": "Nandur Naka",
+          "lat": 19.998,
+          "lon": 73.83,
+          "stop": {
+           "gtfsId": "NASHIK:N_NANDUR_NAKA",
+           "name": "Nandur Naka"
+          }
+         },
+         {
+          "name": "Nandur Gaon",
+          "lat": 19.9905,
+          "lon": 73.842,
+          "stop": {
+           "gtfsId": "NASHIK:N_NANDUR_GAON",
+           "name": "Nandur Gaon"
+          }
+         },
+         {
+          "name": "Laxmi Nagar",
+          "lat": 19.9835,
+          "lon": 73.8445,
+          "stop": {
+           "gtfsId": "NASHIK:N_LAXMI_NAGAR",
+           "name": "Laxmi Nagar"
+          }
+         },
+         {
+          "name": "Dasak",
+          "lat": 19.9765,
+          "lon": 73.847,
+          "stop": {
+           "gtfsId": "NASHIK:N_DASAK",
+           "name": "Dasak"
+          }
+         },
+         {
+          "name": "Sailani Baba",
+          "lat": 19.974375,
+          "lon": 73.844875,
+          "stop": {
+           "gtfsId": "NASHIK:N_SAILANI_BABA",
+           "name": "Sailani Baba"
+          }
+         },
+         {
+          "name": "Chhatrapati Shivaji Maharaj Nagar (Jail Road)",
+          "lat": 19.97225,
+          "lon": 73.84275,
+          "stop": {
+           "gtfsId": "NASHIK:N_SHIVAJI_NAGAR_JAIL",
+           "name": "Chhatrapati Shivaji Maharaj Nagar (Jail Road)"
+          }
+         },
+         {
+          "name": "Jail Taki",
+          "lat": 19.970125,
+          "lon": 73.840625,
+          "stop": {
+           "gtfsId": "NASHIK:N_JAIL_TAKI",
+           "name": "Jail Taki"
+          }
+         },
+         {
+          "name": "Bhim Nagar (Central Jail)",
+          "lat": 19.968,
+          "lon": 73.8385,
+          "stop": {
+           "gtfsId": "NASHIK:N_BHIM_NAGAR",
+           "name": "Bhim Nagar (Central Jail)"
+          }
+         },
+         {
+          "name": "Press Gate",
+          "lat": 19.964635,
+          "lon": 73.8382,
+          "stop": {
+           "gtfsId": "NASHIK:N_PRESS_GATE",
+           "name": "Press Gate"
+          }
+         },
+         {
+          "name": "Saint Philomena",
+          "lat": 19.96127,
+          "lon": 73.8379,
+          "stop": {
+           "gtfsId": "NASHIK:N_SAINT_PHILOMENA",
+           "name": "Saint Philomena"
+          }
+         },
+         {
+          "name": "GymKhana Road",
+          "lat": 19.95768,
+          "lon": 73.8378,
+          "stop": {
+           "gtfsId": "NASHIK:N_GYMKHANA_ROAD",
+           "name": "GymKhana Road"
+          }
+         },
+         {
+          "name": "Bytco Point",
+          "lat": 19.95409,
+          "lon": 73.8377,
+          "stop": {
+           "gtfsId": "NASHIK:N_BYTCO",
+           "name": "Bytco Point"
+          }
+         },
+         {
+          "name": "Vibhagiya Ayukt Karyalay",
+          "lat": 19.951155,
+          "lon": 73.83945,
+          "stop": {
+           "gtfsId": "NASHIK:N_DIVISIONAL_COMMISSIONER",
+           "name": "Vibhagiya Ayukt Karyalay"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "uzbyB}zoaMvIgO??tIgO??tIgO??tIgO??tIgO??tIiO??zm@_jA??vj@sN??vj@qN??hLfL??fLhL??hLfL??fLfL??`Tz@??~Sz@??lUR??lUR??jQ}I??hQ}I"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1795579320000,
+        "endTime": 1795579452000,
+        "distance": 160.09,
+        "duration": 132.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Nashik Road Railway Station",
+         "lat": 19.94822,
+         "lon": 73.8412,
+         "stop": {
+          "gtfsId": "NASHIK:N_NASHIK_ROAD",
+          "name": "Nashik Road Railway Station",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 19.94806,
+         "lon": 73.84208,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "kcwxBobuaMECVg@h@NHc@DODUBKg@KYCBWBU"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

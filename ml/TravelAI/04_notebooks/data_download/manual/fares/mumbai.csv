@@ -1,10 +1,15 @@
 city,mode,kind,max_km,base_fare,base_km,per_km,night_pct,min_fare,effective_date,source_url,verification,notes
-# D4 Mumbai fares (same columns as pune.csv). Mumbai is not loaded until the Mumbai phase; kept here so the fare stub has a table.,,,,,,,,,,,,
-mumbai,bus,slab,5,10,,,0,10,2025-05-01,https://www.bestundertaking.com,provisional,BEST fares (approx)
-mumbai,bus,slab,10,15,,,0,10,2025-05-01,https://www.bestundertaking.com,provisional,
-mumbai,bus,slab,15,20,,,0,10,2025-05-01,https://www.bestundertaking.com,provisional,
-mumbai,bus,slab,20,30,,,0,10,2025-05-01,https://www.bestundertaking.com,provisional,
-mumbai,bus,slab,999,40,,,0,10,2025-05-01,https://www.bestundertaking.com,provisional,
+# D4 Mumbai fares (same columns as pune.csv). BEST non-AC, 9 May 2025 revision: up to 10 km agreed by two outlets (news); longer slabs from one outlet only (provisional). Metro: one slab table for all lines (lines publish their own charts) - provisional. Suburban rail: second class single - provisional. Auto and black-and-yellow taxi: MMRTA from 1 Sep 2026.,,,,,,,,,,,,
+mumbai,bus,slab,5,10,,,0,10,2025-05-09,https://www.lokmattimes.com/mumbai/mumbai-best-bus-fares-revised-from-today-check-ac-and-non-ac-buses-new-ticket-rates-a517,news,BEST non-AC from 9 May 2025
+mumbai,bus,slab,10,15,,,0,10,2025-05-09,https://www.lokmattimes.com/mumbai/mumbai-best-bus-fares-revised-from-today-check-ac-and-non-ac-buses-new-ticket-rates-a517,news,
+mumbai,bus,slab,15,20,,,0,10,2025-05-09,https://www.lokmattimes.com/mumbai/mumbai-best-bus-fares-revised-from-today-check-ac-and-non-ac-buses-new-ticket-rates-a517,provisional,one outlet only (read as a search summary; its page refused the fetch)
+mumbai,bus,slab,20,30,,,0,10,2025-05-09,https://www.lokmattimes.com/mumbai/mumbai-best-bus-fares-revised-from-today-check-ac-and-non-ac-buses-new-ticket-rates-a517,provisional,one outlet only (read as a search summary; its page refused the fetch)
+mumbai,bus,slab,25,35,,,0,10,2025-05-09,https://www.lokmattimes.com/mumbai/mumbai-best-bus-fares-revised-from-today-check-ac-and-non-ac-buses-new-ticket-rates-a517,provisional,one outlet only (read as a search summary; its page refused the fetch)
+mumbai,bus,slab,30,40,,,0,10,2025-05-09,https://www.lokmattimes.com/mumbai/mumbai-best-bus-fares-revised-from-today-check-ac-and-non-ac-buses-new-ticket-rates-a517,provisional,one outlet only (read as a search summary; its page refused the fetch)
+mumbai,bus,slab,35,45,,,0,10,2025-05-09,https://www.lokmattimes.com/mumbai/mumbai-best-bus-fares-revised-from-today-check-ac-and-non-ac-buses-new-ticket-rates-a517,provisional,one outlet only (read as a search summary; its page refused the fetch)
+mumbai,bus,slab,40,50,,,0,10,2025-05-09,https://www.lokmattimes.com/mumbai/mumbai-best-bus-fares-revised-from-today-check-ac-and-non-ac-buses-new-ticket-rates-a517,provisional,one outlet only (read as a search summary; its page refused the fetch)
+mumbai,bus,slab,45,55,,,0,10,2025-05-09,https://www.lokmattimes.com/mumbai/mumbai-best-bus-fares-revised-from-today-check-ac-and-non-ac-buses-new-ticket-rates-a517,provisional,one outlet only (read as a search summary; its page refused the fetch)
+mumbai,bus,slab,999,60,,,0,10,2025-05-09,https://www.lokmattimes.com/mumbai/mumbai-best-bus-fares-revised-from-today-check-ac-and-non-ac-buses-new-ticket-rates-a517,provisional,one outlet only (read as a search summary; its page refused the fetch)
 mumbai,metro,slab,3,10,,,0,10,2023-01-01,https://mmrda.maharashtra.gov.in,provisional,MMRDA metro fare chart (approx)
 mumbai,metro,slab,12,20,,,0,10,2023-01-01,https://mmrda.maharashtra.gov.in,provisional,
 mumbai,metro,slab,18,30,,,0,10,2023-01-01,https://mmrda.maharashtra.gov.in,provisional,

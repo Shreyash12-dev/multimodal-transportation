@@ -3,12 +3,19 @@
   Windows task runner with the same targets as the Makefile.
 .EXAMPLE
   .\tasks.ps1 test
+.EXAMPLE
+  .\tasks.ps1 otp                # one routing graph with all three cities, served on OTP_PORT
+  .\tasks.ps1 load mumbai        # reference data of one city (default: all)
 #>
 param(
     [Parameter(Position = 0)]
     [ValidateSet('setup', 'run', 'test', 'lint', 'schemas', 'seed', 'demo', 'up', 'down', 'migrate',
                  'test-services', 'load', 'sync-drive', 'ml-train', 'otp', 'help')]
-    [string]$Task = 'help'
+    [string]$Task = 'help',
+    # load, otp
+    [Parameter(Position = 1)]
+    [ValidateSet('all', 'pune', 'mumbai', 'nashik')]
+    [string]$City = 'all'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -72,12 +79,12 @@ switch ($Task) {
                                '-v', "${PSScriptRoot}:/srv", '-e', 'ML_SERVING_URL=http://ml-serving:9000',
                                'tests', 'python', '-m', 'pytest', '-q', '-p', 'no:cacheprovider')
     }
-    # Reference data for Pune (Backend Guide §11 order); add -Download via scripts\load_all.ps1 directly.
-    'load'    { & (Join-Path $PSScriptRoot 'scripts\load_all.ps1') -City pune; if (-not $?) { exit 1 } }
+    # Reference data (Backend Guide §11 order); add -Download via scripts\load_all.ps1 directly.
+    'load'    { & (Join-Path $PSScriptRoot 'scripts\load_all.ps1') -City $City; if (-not $?) { exit 1 } }
     'sync-drive' { & (Join-Path $PSScriptRoot 'ml\scripts\sync_drive.ps1') }
     # ML pipeline (Phase 11): clean -> simulate -> features -> train -> compare; approval stays manual
     'ml-train' { Invoke-Step $py @('-m', 'ml.training.pipeline') }
-    # OpenTripPlanner: copy GTFS + OSM into routing/pune, build graph.obj, serve on OTP_PORT (8081)
-    'otp'     { & (Join-Path $PSScriptRoot 'scripts\build_otp_graph.ps1') -City pune; if (-not $?) { exit 1 } }
+    # OpenTripPlanner: copy GTFS + OSM into routing/<city|all>, build graph.obj, serve it on OTP_PORT (8081)
+    'otp'     { & (Join-Path $PSScriptRoot 'scripts\build_otp_graph.ps1') -City $City; if (-not $?) { exit 1 } }
     'help'    { Write-Output 'Targets: setup, run, test, lint, schemas, seed, demo, up, down, migrate, test-services, load, sync-drive, ml-train, otp' }
 }

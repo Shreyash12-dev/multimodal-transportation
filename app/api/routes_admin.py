@@ -2,7 +2,8 @@
 
 /health probes db, redis, otp, ml and lang in parallel (HEALTH_TIMEOUT_MS each) and always answers 200 with
 status ok (db, redis and otp up) or degraded. ml and lang are optional: the stubs and template text cover them
-(CLAUDE.md rule 4), so they show in checks but do not degrade the status.
+(CLAUDE.md rule 4), so they show in checks but do not degrade the status. otp is checked per city (checks.otp.
+cities): the router that serves the city must have its bus feed loaded; otp is ok only when every city is.
 
 /v1/models/status: the registry (from ml-serving /registry, else the local registry.json), the USE_STUB flags,
 the rules versions, and the recent stub rate per model from model_call_log.
@@ -16,6 +17,7 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import json
+from functools import partial
 from pathlib import Path
 from typing import Annotated, Any, Final, get_args
 
@@ -28,6 +30,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.agents.monitoring import agent as monitoring
 from app.api.deps import CacheDep, SessionDep, require_service_token
 from app.api.routes_alerts import PushDep
+from app.clients.routing_client import RoutingClient
 from app.clients.service_health import http_ok, lang_service_up, timed
 from app.core.config import get_settings
 from app.core.logging import get_logger
@@ -35,6 +38,7 @@ from app.data import db
 from app.schemas.agents import MonitoringInput
 from app.schemas.common import ModelName
 from app.stubs import RULES_VERSIONS
+from app.utils.cities import CITIES
 from app.utils.time import now_ist
 
 router = APIRouter(tags=["admin"])
@@ -52,6 +56,34 @@ async def _db_ok() -> bool:
         return (await conn.execute(text("SELECT 1"))).scalar_one() == 1
 
 
+async def _city_loaded(otp: RoutingClient, city: str, timeout_ms: int) -> bool:
+    feed = CITIES[city].bus_feed
+    if feed not in await otp.feeds(city, timeout_s=timeout_ms / 1000):
+        raise LookupError(f"feed {feed} not loaded")
+    return True
+
+
+async def _otp_check(timeout_ms: int) -> dict[str, Any]:
+    """One check per city against the router that serves it."""
+    otp = RoutingClient(timeout_ms=timeout_ms)
+    try:
+        results = await asyncio.gather(
+            *(timed(partial(_city_loaded, otp, city, timeout_ms), timeout_ms) for city in CITIES)
+        )
+    finally:
+        await otp.aclose()
+    by_city = dict(zip(CITIES, results, strict=True))
+    failed = [f"{city}: {r.get('error')}" for city, r in by_city.items() if not r["ok"]]
+    out: dict[str, Any] = {
+        "ok": not failed,
+        "latency_ms": max(r["latency_ms"] for r in results),
+        "cities": by_city,
+    }
+    if failed:
+        out["error"] = "; ".join(failed)[:200]
+    return out
+
+
 @router.get("/health")
 async def health(cache: CacheDep) -> dict[str, Any]:
     s = get_settings()
@@ -60,7 +92,7 @@ async def health(cache: CacheDep) -> dict[str, Any]:
     results = await asyncio.gather(
         timed(_db_ok, t),
         timed(cache.ping, t),
-        timed(lambda: http_ok(s.OTP_URL.rstrip("/") + "/otp/", t), t),
+        _otp_check(t),
         timed(lambda: http_ok(s.MODEL_BASE_URL.rstrip("/") + "/health", t), t),
         timed(lambda: lang_service_up(use_cache=False), t),
     )

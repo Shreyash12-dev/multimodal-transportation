@@ -8,8 +8,13 @@ app/agents/route_planner/otp_client.py.
   (for stop_sequence / stops_total), route and trip ids and the encoded legGeometry polyline.
 - departures(): next N trips of one route at one stop (stoptimesForPatterns), ascending, same direction.
 - nearest_stations(): nearest SUBWAY/RAIL stops (for auto + metro combinations).
+- feeds(): the feed ids a router has loaded (per-city health check).
 - server_version() and warm_up(): the API calls warm_up() at startup so the first user query is not cold
   (OTP's first query takes ~1.5 s, warm ones ~100-200 ms on the Pune graph).
+
+Routers: one OTP server per graph. Every query picks its router by the city box of its origin
+(departures by the stop's feed). By default every city uses OTP_URL (one graph with all three cities,
+routing/all); set OTP_URL_PUNE / OTP_URL_MUMBAI / OTP_URL_NASHIK to serve a city from its own graph.
 
 One keep-alive httpx.AsyncClient per process; every call has a hard timeout (OTP_TIMEOUT_MS, the
 route-planner budget of Backend Guide §12). Connection failures raise OTPUnavailable (fatal for /v1/plan);
@@ -29,6 +34,8 @@ import httpx
 from app.core.config import get_settings
 from app.core.errors import RoutingUnavailable
 from app.core.logging import get_logger
+from app.utils.cities import CITIES, DEFAULT_CITY, FEED_CITY
+from app.utils.geo import city_for_point
 from app.utils.time import IST
 
 log = get_logger(__name__)
@@ -88,6 +95,11 @@ query Nearest($lat: Float!, $lon: Float!, $max: Int!, $n: Int!, $modes: [Mode]) 
   }
 }
 """
+FEEDS_QUERY: Final = """
+query Feeds {
+  feeds { feedId }
+}
+"""
 SERVER_INFO_PATH: Final = "/otp/"  # REST server info: {"version": {"version": "2.6.0", ...}, ...}
 
 
@@ -119,9 +131,13 @@ class RoutingClient:
         *,
         timeout_ms: int | None = None,
         http: httpx.AsyncClient | None = None,
+        city_urls: dict[str, str] | None = None,
     ) -> None:
         settings = get_settings()
         self.base_url = (base_url or settings.OTP_URL).rstrip("/")
+        if city_urls is None:  # an explicit base_url means that one server for every city
+            city_urls = {} if base_url else settings.otp_city_urls
+        self.city_urls = {city: url.rstrip("/") for city, url in city_urls.items() if url}
         self.timeout_s = (timeout_ms if timeout_ms is not None else settings.OTP_TIMEOUT_MS) / 1000
         self._own_http = http is None
         self.http = http or httpx.AsyncClient(
@@ -130,7 +146,14 @@ class RoutingClient:
             limits=httpx.Limits(max_connections=20, max_keepalive_connections=10, keepalive_expiry=60),
             headers={"Content-Type": "application/json"},
         )
-        self._version: str | None = None
+        self._versions: dict[str, str] = {}  # router URL -> "otp-2.6.0"
+
+    def url_for(self, city: str) -> str:
+        """The router that holds this city's graph."""
+        return self.city_urls.get(city, self.base_url)
+
+    def url_at(self, lat: float, lon: float) -> str:
+        return self.url_for(city_for_point(lat, lon))
 
     async def aclose(self) -> None:
         if self._own_http:
@@ -138,12 +161,18 @@ class RoutingClient:
 
     # ---------------------------------------------------------------- transport
     async def query(
-        self, operation: str, query: str, variables: dict[str, Any], timeout_s: float | None = None
+        self,
+        operation: str,
+        query: str,
+        variables: dict[str, Any],
+        timeout_s: float | None = None,
+        *,
+        url: str | None = None,
     ) -> dict[str, Any]:
         payload = {"operationName": operation, "query": query, "variables": variables}
         try:
             resp = await asyncio.wait_for(
-                self.http.post(f"{self.base_url}{GRAPHQL_PATH}", json=payload),
+                self.http.post(f"{url or self.base_url}{GRAPHQL_PATH}", json=payload),
                 timeout=timeout_s if timeout_s is not None else self.timeout_s,
             )
         except (TimeoutError, httpx.TimeoutException) as exc:
@@ -190,7 +219,7 @@ class RoutingClient:
             "n": num_itineraries or get_settings().OTP_NUM_ITINERARIES,
             "searchWindow": search_window_s,
         }
-        data = await self.query("Plan", PLAN_QUERY, variables, timeout_s)
+        data = await self.query("Plan", PLAN_QUERY, variables, timeout_s, url=self.url_at(*origin))
         plan: dict[str, Any] = data.get("plan") or {"routingErrors": [], "itineraries": []}
         return plan
 
@@ -212,7 +241,8 @@ class RoutingClient:
         user's
         leg; a route usually serves a stop in both directions)."""
         variables = {"stop": stop_id, "start": int(after.timestamp()), "range": range_s, "n": n}
-        data = await self.query("Departures", DEPARTURES_QUERY, variables, timeout_s)
+        city = FEED_CITY.get(stop_id.partition(":")[0].upper(), DEFAULT_CITY)
+        data = await self.query("Departures", DEPARTURES_QUERY, variables, timeout_s, url=self.url_for(city))
         stop = data.get("stop") or {}
         out: list[Departure] = []
         for pat in stop.get("stoptimesForPatterns") or []:
@@ -258,7 +288,7 @@ class RoutingClient:
     ) -> list[dict[str, Any]]:
         """[{gtfsId, name, lat, lon, vehicleMode, distance}] nearest first."""
         variables = {"lat": lat, "lon": lon, "max": max_distance_m, "n": n, "modes": list(modes)}
-        data = await self.query("Nearest", NEAREST_QUERY, variables, timeout_s)
+        data = await self.query("Nearest", NEAREST_QUERY, variables, timeout_s, url=self.url_at(lat, lon))
         edges = ((data.get("nearest") or {}).get("edges")) or []
         out = []
         for e in edges:
@@ -268,12 +298,18 @@ class RoutingClient:
                 out.append({**place, "distance": node.get("distance")})
         return out
 
-    async def server_version(self) -> str:
-        """'otp-2.6.0' from GET /otp/ (cached; 'otp-unknown' if it cannot be read)."""
-        if self._version is None:
+    async def feeds(self, city: str = DEFAULT_CITY, timeout_s: float | None = None) -> list[str]:
+        """Feed ids loaded in the router that serves `city`."""
+        data = await self.query("Feeds", FEEDS_QUERY, {}, timeout_s, url=self.url_for(city))
+        return [str(f["feedId"]) for f in data.get("feeds") or []]
+
+    async def server_version(self, city: str = DEFAULT_CITY) -> str:
+        """'otp-2.6.0' from GET /otp/ of the city's router (cached; 'otp-unknown' if it cannot be read)."""
+        url = self.url_for(city)
+        if url not in self._versions:
             try:
                 resp = await asyncio.wait_for(
-                    self.http.get(f"{self.base_url}{SERVER_INFO_PATH}"), timeout=max(self.timeout_s, 2.0)
+                    self.http.get(f"{url}{SERVER_INFO_PATH}"), timeout=max(self.timeout_s, 2.0)
                 )
                 version = (
                     ((resp.json() or {}).get("version") or {}).get("version")
@@ -284,29 +320,32 @@ class RoutingClient:
                 version = None
             if not version:
                 return "otp-unknown"
-            self._version = f"otp-{version}"
-        return self._version
+            self._versions[url] = f"otp-{version}"
+        return self._versions[url]
 
-    async def warm_up(self, city_center: tuple[float, float] = (18.5204, 73.8567)) -> bool:
-        """One short plan + nearest + version query so the JIT and caches are hot. Never raises."""
-        lat, lon = city_center
+    async def warm_up(self, city_names: Sequence[str] = tuple(CITIES)) -> bool:
+        """One short plan + nearest + version query per city so the JIT and caches are hot. Never raises;
+        True when every city answered."""
         when = datetime.now(IST).replace(hour=9, minute=0, second=0, microsecond=0) + timedelta(days=1)
-        try:
-            await self.server_version()
-            await self.plan(
-                (lat, lon),
-                (lat + 0.02, lon + 0.02),
-                when,
-                modes=OTP_MODE_SETS["transit"],
-                num_itineraries=2,
-                timeout_s=10.0,
-            )
-            await self.nearest_stations(lat, lon, timeout_s=10.0)
-            log.info("otp_warm", extra={"otp_url": self.base_url})
-            return True
-        except Exception as exc:  # warm-up must never break startup
-            log.warning("otp_warm_failed", extra={"error": str(exc)})
-            return False
+        ok = True
+        for city in city_names:
+            lat, lon = CITIES[city].center
+            try:
+                await self.server_version(city)
+                await self.plan(
+                    (lat, lon),
+                    (lat + 0.02, lon + 0.02),
+                    when,
+                    modes=OTP_MODE_SETS["transit"],
+                    num_itineraries=2,
+                    timeout_s=10.0,
+                )
+                await self.nearest_stations(lat, lon, timeout_s=10.0)
+                log.info("otp_warm", extra={"city": city, "otp_url": self.url_for(city)})
+            except Exception as exc:  # warm-up must never break startup
+                log.warning("otp_warm_failed", extra={"city": city, "error": str(exc)})
+                ok = False
+        return ok
 
 
 _client: RoutingClient | None = None

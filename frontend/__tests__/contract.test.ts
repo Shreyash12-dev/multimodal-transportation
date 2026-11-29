@@ -22,6 +22,7 @@ const entries = Object.entries(fixtureContracts);
 
 // Fixtures that are not API objects: agent-to-agent messages and test data.
 const NOT_API = [
+  'city_samples.json',
   'conversation_input.json',
   'decision_output.json',
   'language_eval.json',

@@ -19,6 +19,33 @@ ranks them by the user's priorities and explains the choice.
 
 Linux / CI: the same targets via `make`.
 
+## The three cities
+
+```powershell
+.\scripts\load_all.ps1 -Download   # build / extract the data in Docker and load it (all three cities)
+.\tasks.ps1 load                   # load data already downloaded     (.\tasks.ps1 load nashik for one city)
+.\tasks.ps1 otp                    # build the routing graph and serve it on OTP_PORT (8081)
+docker compose --profile routing up -d --wait postgres redis otp api
+```
+
+**Routing is one OpenTripPlanner graph holding all three cities** (`routing/all`). It was chosen because Docker
+here has little memory: one Java server, one port. Measured on this PC (Docker 7.6 GiB):
+
+| | Build peak (container) | Serving (peak under load) |
+|---|---|---|
+| All three cities | 1.7 GiB (1.45 GiB with the default 2 GB heap) | 1.1-1.3 GiB with `-Xmx1536m`; limit 2 GiB |
+| Pune alone | 1.1 GiB | not re-measured |
+| Mumbai alone | 1.2 GiB | |
+| Nashik alone | 0.5 GiB | |
+
+Docker Desktop needs about **4 GiB free** for this stack (OTP up to 2 GiB, the rest well under 1 GiB; the language
+service needs 3 GiB more when it runs). To serve a city from its own router instead, build it with
+`.\scripts\build_otp_graph.ps1 -City mumbai` and give its address in `OTP_URL_MUMBAI`; see
+[routing/README.md](routing/README.md). Trips are planned inside one city.
+
+Data for Mumbai and Nashik is **built from published lists and OpenStreetMap, with headway-based timetables**; it
+is not an operator feed. See "Data quality per city" in [PROGRESS.md](PROGRESS.md).
+
 ## Ports
 
 Fixed host ports, chosen so this stack runs next to another local project (compose name `travel-agent`, which holds

@@ -1,0 +1,32 @@
+{
+  "configVersion": "mumbai-v1",
+  "transitModelTimeZone": "Asia/Kolkata",
+  "transitServiceStart": "-P1Y",
+  "transitServiceEnd": "P2Y",
+  "areaVisibility": true,
+  "embedRouterConfig": false,
+  "transitFeeds": [
+    {
+      "type": "gtfs",
+      "feedId": "BEST",
+      "source": "best.gtfs.zip"
+    },
+    {
+      "type": "gtfs",
+      "feedId": "MUMBAIMETRO",
+      "source": "mumbai_metro.gtfs.zip"
+    },
+    {
+      "type": "gtfs",
+      "feedId": "MUMBAIRAIL",
+      "source": "mumbai_rail.gtfs.zip"
+    }
+  ],
+  "osm": [
+    {
+      "source": "mumbai.osm.pbf",
+      "osmTagMapping": "default",
+      "timeZone": "Asia/Kolkata"
+    }
+  ]
+}

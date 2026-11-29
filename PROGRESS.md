@@ -1,8 +1,9 @@
 # PROGRESS
 
-Last updated: 2026-11-29 · Current phase: **14 done on web** (frontend complete, S01–S16; **not run on a phone,
-Maestro not run, no push received** — see Phase 14; all trained models are still **simulated**, none in
-production) · Next: your phone check, then hardening (list item 17)
+Last updated: 2026-11-29 · Current phase: **15 done** (Mumbai and Nashik; their transit data is **built from
+published lists and OpenStreetMap with headway-based timetables**, not operator feeds; app changes checked by
+tests only, **not in a browser or on a phone**) · Earlier: phone check of Phases 12–14 still open; all trained
+models are still **simulated**, none in production · Next: your checks, then hardening (list item 17)
 
 **Ports are fixed** (CLAUDE.md "Ports"): api 8001, postgres 5433, redis 6380, otp 8081, ml-serving 9001,
 lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do not change them.
@@ -26,6 +27,7 @@ lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do no
 > Your Phase 11 prompt was the ML person's weeks 3-7 as code (provisional Phase 14).
 > Your Phase 12 prompt was the frontend foundation and S01-S06 (first part of provisional Phase 15). Your plan
 > puts the full Results screen in Phase 13 and Trips / Profile in Phase 14.
+> Your Phase 15 prompt was Mumbai and Nashik (part of provisional item 17); the rest of item 17 stays open.
 
 - [x] 0 — Structure, config, tooling
 - [x] 1 — Contracts (models + agents JSON Schemas) and Pydantic schemas, fixtures, contract tests
@@ -55,7 +57,8 @@ lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do no
   Phase 13), S14 (your Phase 14)
 - [~] 16 — Frontend II: S09–S10 (your Phase 13), S11–S13, S15–S16, push, offline, voice, i18n (your Phase 14);
   Maestro flows written, **not run with Maestro**
-- [ ] 17 — Hardening: latency + caching, privacy review (Delete my data done in 6), deploy, Mumbai and Nashik
+- [ ] 17 — Hardening: latency + caching, privacy review (Delete my data done in 6), deploy (Mumbai and Nashik:
+  delivered as your Phase 15)
 
 ## Phase 0 — GAP table (audit 2026-11-27)
 
@@ -1134,6 +1137,107 @@ hotspot. With **Demo time off**, between about 06:00 and 22:00:
 7. Delete my data with a **test number** (not 9999999999, the seeded demo user).
 8. Largest font size, TalkBack on the ticket, trip and feedback screens.
 
+## Phase 15 — Mumbai and Nashik (done 2026-11-29)
+
+Sources: your Phase 15 prompt (plan agreed with its three recommendations); Backend Guide §11; Doc 1 §5–§7.
+No contract, field name or port changed.
+
+### Routing: one graph for all three cities
+
+| Graph | graph.obj | Build peak (container) | Serving |
+|---|---|---|---|
+| **all (used)** | 62 MB | 1.74 GiB with a 3 GB heap, 1.45 GiB with 2 GB | 1.09 GiB after a short load, **1.27 GiB after two hours**, `-Xmx1536m`, limit 2 GiB |
+| pune | 25 MB | 1.10 GiB | 0.78 GiB seen in Phase 5 |
+| mumbai | 32 MB | 1.20 GiB | not measured |
+| nashik | 5 MB | 0.54 GiB | not measured |
+
+- Docker here has 7.6 GiB, about 2 GiB of it in use when planning started. The combined graph fits well inside
+  that, uses one JVM and stays on port 8081, so it was chosen over three servers.
+- `routing/{all,pune,mumbai,nashik}/`; `.\tasks.ps1 otp [city]`; the build script prints the container's peak.
+- The routing client picks the router by the origin's city box; `OTP_URL_PUNE / _MUMBAI / _NASHIK` move a city
+  to its own server (empty = `OTP_URL`).
+- Healthchecks: compose passes only when every expected feed is loaded; `/health` reports
+  `checks.otp.cities.<city>`.
+
+### Built
+
+| Part | Contents |
+|---|---|
+| City settings | `app/utils/cities.py`: boxes, centres, peaks, feeds, metro / train crowd tables, places autos may not run, planner budget. Fares, corridors, gazetteer, stands and holidays stay data. Sunset is computed per city |
+| Data scripts | `d2b_osm_lines.py` (stop order from OSM relations), `build_gtfs_city.py` (feeds `best`, `mumbai_metro`, `mumbai_rail`, `nashik`); `build_gtfs_pune.py` takes per-route service hours and places unlocated stops (Pune feeds are identical apart from the version date); typed sheets for both cities; `load_all.ps1` (all cities, downloads in Docker) |
+| Route planner | trips must start and end in one city (`cross_city`, `outside_service_area`, message in en / hi / mr); Mumbai searches trains and metro separately with an 800 ms budget (node timeout 600 → 1000 ms) |
+| Autos | none offered inside Mumbai's island city (planner and last-mile variants) |
+| Fares | a slab still `provisional` in D4 now sets `is_estimate` (so `fare_is_estimate` and `~`) |
+| Places | a match in the user's city sorts first; the destination is looked up near the chosen origin; the offline gazetteer holds all three cities |
+| Worker | weather and traffic already covered all three; now tested. Nashik CBS, Satpur and Dwarka corridor ends were up to 900 m off and were moved (no rows had been collected) |
+| App | city from the chosen start, else the phone, else the destination; map centre, search bias, fallback start and en / hi / mr examples per city; "We cover Pune, Mumbai and Nashik" outside; a form trip between cities is stopped with a message |
+
+### Loaded into the compose Postgres
+
+| Table | Pune | Mumbai | Nashik |
+|---|---|---|---|
+| stops | 89 | 336 | 132 |
+| routes | 19 | 35 (23 bus, 6 metro, 6 train) | 8 (bus) |
+| headways | 12,436 | 31,799 | 17,116 |
+| fare_rules | 23 | 23 | 9 |
+| gazetteer | 1,525 | 2,505 | 370 |
+| auto_stands | 36 | 105 | 11 |
+| osm_features | 9,158 | 16,667 | 721 |
+
+holidays_events: 120 rows (state-wide plus Pune exams, Mumbai and Nashik events).
+
+### Data quality per city
+
+**Pune** — unchanged from Phase 4. The demo pair gives the same candidates on the combined graph.
+
+**Mumbai** (box widened to 72.77–73.15, 18.89–19.32)
+- Metro: lines 1, 2A, 2B (open section), 3, 7, 9 (open section), 77 stops. Order and positions from OSM.
+- Suburban: Western slow and fast (Churchgate–Bhayandar), Central slow and fast (CSMT–Kalyan), Harbour
+  (CSMT–Panvel and CSMT–Goregaon), 74 stops. **Not included:** beyond Bhayandar (Virar) and Kalyan, Trans-Harbour,
+  Nerul–Uran, Vasai–Diva, AC and first-class fares.
+- Bus: **only 23 routes** of BEST's hundreds: 8 numbered routes mapped in OSM and 15 corridors (M01–M15) that I
+  compiled from general knowledge; 11 typed stop positions are approximate. No NMMT, TMT or MBMT buses.
+- **Every timetable is an assumption:** headways, speeds and service hours were not read from any timetable.
+- Fares: auto and taxi from reports of the 1 Sep 2026 tariff; BEST up to 10 km from two outlets, longer slabs
+  from one (`provisional`); metro one provisional table for all lines; suburban provisional.
+- Marathi stop names on 215 of 336 stops, Hindi on 209. Gazetteer: 43 typed places, the rest OSM.
+
+**Nashik** — the thinnest data
+- 8 Citilinc routes (201I, 203I, 151T, 251, 207A, 107, 104, and 145 cut at the city box) of the 84 listed by
+  **a third-party timetable app (BusKosh)**; its terms were not checked. Frequencies and first / last buses are
+  from those pages; running times are assumed.
+- Stops: 51 from OSM, 13 typed approximately, **68 of 132 interpolated** between their neighbours (they can be
+  several hundred metres off, so walks to them are unreliable).
+- No metro and no local rail. Trimbakeshwar is outside the box.
+- OSM is thin: 721 features, no street lamps, 2 lit ways.
+- Fares: auto from a report of the 6 Jul 2026 tariff (night surcharge assumed); bus and cab provisional.
+- More estimate warnings than elsewhere, as expected.
+
+**All cities:** the safety stub still shows its default 0.60 everywhere (known issue 9); road times use typical
+speeds (no traffic key); crowd on metro and trains is a rule of thumb, not a measurement.
+
+### Verification (2026-11-29)
+
+- `.\tasks.ps1 test-services`: **1110 passed** (0 skipped; the live OTP tests ran against the combined graph).
+  ruff, ruff format and mypy (strict) in the test container: clean.
+- Frontend: `npm test` **350 passed** (8 new), `tsc --noEmit` and lint clean, `expo-doctor` 20/20.
+- New tests: `test_cities.py`, `test_city_routing.py`, `e2e/test_city_samples.py` (recorded OTP answers of the
+  combined graph, full metrics for every candidate), live city samples in `test_otp_routing.py`, worker coverage,
+  `frontend/__tests__/cities.test.tsx`. The Pune acceptance demo passes unchanged.
+- Live API on the combined graph, form requests, 25 Nov 2026 08:00:
+
+| Trip | Options | Time |
+|---|---|---|
+| Andheri → Bandra Kurla Complex | auto; bus M01; train + bus M02; metro 1 + 3 (+ auto); cab | 0.5–1.0 s |
+| Nashik CBS → Nashik Road station | auto; cab; bus 203I (the planner also finds 201I and 107 + 151T) | 0.3–1.0 s |
+| CSMT → Gateway of India | bus M07; cab; walk (**no auto**) | 0.2 s |
+| Andheri → COEP | error with the one-city message | 0.05 s |
+
+  24 Nov 2026 is Guru Nanak Jayanti, so trips on that day are scored as a holiday.
+- Weather job: cached today and tomorrow for all three cities. Traffic job: skipped (no key).
+- `load_all.ps1 -City nashik -Download` run end to end.
+- **Not checked:** the app in a browser or on a phone.
+
 ## Decisions and deviations
 
 - `USE_STUB_FARE=true` in `.env.example` (docs say false) until ml-serving is up — per Phase 0 instruction.
@@ -1415,6 +1519,23 @@ hotspot. With **Demo time off**, between about 06:00 and 22:00:
   - Push registers only in Android development / store builds. iPhone is not registered: the backend sends through
     FCM, and the Firebase iOS SDK is not set up.
 
+- Phase 15 choices (the first three agreed with the plan):
+  - The Mumbai box was widened (73.13 → 73.15 E, 19.30 → 19.32 N) to hold Kalyan and Bhayandar.
+  - Autos are removed from Mumbai's island city using a hand-drawn polygon (south of Mahim creek and Sion).
+  - Provisional fare slabs are estimates (CLAUDE.md rule 8 updated to say so).
+  - One OTP graph; `routing_client` router selection stays configurable per city.
+  - Mumbai only: separate train and metro searches and an 800 ms planner budget (Backend Guide §12 says 400 ms;
+    warm planner calls there took 200–770 ms). The 1.8 s deadline is unchanged.
+  - A trip between cities or outside them ends in `status=error` with the new codes `cross_city` /
+    `outside_service_area` (generic banner in the app; the text is the explanation).
+  - The user's city only reorders place matches; match scores and thresholds are unchanged.
+  - Mumbai metro got its own heavier crowd table; the rule version is now `crowd-v0.2.0-mode-rules`.
+  - OSM relations are used for stop order wherever they exist; the clip uses `osmium-tool` from the official
+    Debian image, not a third-party osmium image.
+  - Trans-Harbour, Nerul–Uran, Navi Mumbai Metro and other cities' bus operators were left out (outside the
+    requested lines).
+  - Mumbai metro badges use rail green: new line colours were not added without asking.
+
 ## Known issues
 
 0. **(Phase 4) The demo date 2026-11-10 is Diwali Balipratipada, a Maharashtra public holiday**
@@ -1620,8 +1741,42 @@ Also resolved in Phase 14: the first part of 51 (Delete my data and the rating s
     real tap for that stop**, for example after the phone check's feedback step. Fix: also filter on the test's own
     `time`. Not changed in this frontend phase.
 
+78. (Phase 15, **found in Phase 6 code**) **A new user's first request can answer 401.** `/v1/auth/otp/verify`
+    returns the tokens before the new user row is committed (the session commits after the response). In a check
+    on 2026-11-29, 9 of 40 immediate requests got 401 and succeeded 200 ms later. The app may then try a refresh
+    or return to login right after sign-up. Likely fix: `await session.commit()` before returning in
+    `app/api/routes_auth.py`. Not changed in this phase.
+79. (Phase 15) Mumbai and Nashik timetables are headway-based assumptions: arrival times, next-bus advice and
+    "on time" there say nothing about the real service.
+80. (Phase 15) 68 of 132 Nashik stops have interpolated positions.
+81. (Phase 15) Mumbai bus coverage is small (23 routes), and suburban lines end at the city box, so some trips
+    show fewer or worse options than really exist.
+82. (Phase 15) Mumbai planner calls are close to the limit on this PC (up to about 770 ms of 800): on a loaded
+    machine some mode sets may be dropped (`routing_partial`).
+83. (Phase 15) A place name with no match in the user's city returns another city's (from Nashik, "Shivaji
+    Nagar" suggests Pune's), which then ends in the one-city message. Saved places such as "college" belong to
+    one city.
+84. (Phase 15) The language eval is still Pune only; the Mumbai and Nashik example sentences were only checked for
+    place lookup, and without an LLM key every typed request ends in a question (known issue 46).
+85. (Phase 15) The compose file defines one `otp` service: serving cities separately needs further services or
+    hosts.
+
 ## Needs from user
 
+- [ ] (Phase 15) Decide whether to fix the sign-up race (known issue 78); I recommend doing it next.
+- [ ] (Phase 15) **Nashik bus data:** check the BusKosh terms or get timetables / GTFS from Citilinc before any
+      public use.
+- [ ] (Phase 15) `TRANSITLAND_API_KEY` or operator GTFS for BEST and Citilinc, and real suburban and metro
+      timetables.
+- [ ] (Phase 15) Check fares against official charts and set `verification` in `manual/fares/`: BEST above 10 km,
+      Mumbai metro (per line), suburban second class, Citilinc stages, Nashik taxi and night surcharge.
+- [ ] (Phase 15) Someone who knows the cities to check the BEST corridors M01–M15, Nashik stop positions, the
+      island-city auto boundary and the new landmarks.
+- [ ] (Phase 15) A native Marathi / Hindi speaker to review `errors.crossCity`, `error.cross_city`, the Mumbai and
+      Nashik example sentences and the new place names.
+- [ ] (Phase 15) App check on web or phone: Plan with the location in Mumbai or Nashik (examples, start point),
+      Pick on map (centre), an outside location, a form trip between two cities.
+- [ ] (Phase 15) Optional: Trans-Harbour and Navi Mumbai lines, and Mumbai metro line colours.
 - [ ] (Phase 14) Do the phone check in the Phase 14 section.
 - [ ] (Phase 14) For push: a Firebase Android app (`google-services.json` for `dev.travelagent.app`, set
       `GOOGLE_SERVICES_FILE`), an EAS or Android Studio development build, and the backend service account (Phase 10
@@ -1791,6 +1946,10 @@ Also resolved in Phase 14: the first part of 51 (Delete my data and the rating s
 - Frontend Guide §12 (Phase 14): [x] unit, component and contract tests. [~] End-to-end flows written and replayed
   on web; [ ] run with Maestro. [ ] Manual: low-end phone, slow network, large font, screen reader, airplane mode.
   [ ] Performance on a device.
+
+- Phase 15: Doc 1 §9 D1 / D3 / D4 [~] now for Mumbai and Nashik too (built fallback feeds; OSM extracts; fares
+  partly provisional). Backend Guide §11 "repeat the steps with other city prefixes" done. Frontend Guide §8
+  "We cover Pune, Mumbai and Nashik" in place.
 
 ## Phase 4 verification (2026-11-27, before Phase 5)
 

@@ -402,17 +402,24 @@ async def parse(
     search = d.places or geocode.DbPlaceSearch()
     user_xy = (input.user_location.lat, input.user_location.lon) if input.user_location else None
     resolutions: dict[str, geocode.Resolved] = {}
-    for slot in ("destination", "origin"):
+    # The origin first: its city decides which of two equally named destinations is meant.
+    near = user_xy
+    if partial is not None and partial.origin is not None:
+        near = (partial.origin.lat, partial.origin.lon)
+    for slot in ("origin", "destination"):
         raw = getattr(ext, slot)
         if raw:
-            resolutions[slot] = await geocode.resolve(
+            found = await geocode.resolve(
                 raw,
                 lang=lang,
                 search=search,
                 saved_places=ctx.saved_places,
-                user_location=user_xy,
+                user_location=near,
                 geocode=d.geocode,
             )
+            resolutions[slot] = found
+            if slot == "origin" and found.place is not None:
+                near = (found.place.lat, found.place.lon)
     destination = resolutions["destination"].place if "destination" in resolutions else None
     if "destination" not in resolutions and partial is not None:
         destination = partial.destination

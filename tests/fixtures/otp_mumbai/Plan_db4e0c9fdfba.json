@@ -1,0 +1,1093 @@
+{
+ "request": {
+  "operationName": "Plan",
+  "query": "\nquery Plan($from: InputCoordinates!, $to: InputCoordinates!, $date: String!, $time: String!,\n           $arriveBy: Boolean, $modes: [TransportMode], $n: Int, $searchWindow: Long) {\n  plan(from: $from, to: $to, date: $date, time: $time, arriveBy: $arriveBy, transportModes: $modes,\n       numItineraries: $n, searchWindow: $searchWindow) {\n    routingErrors { code description }\n    itineraries {\n      startTime endTime duration walkDistance\n      legs {\n        mode startTime endTime distance duration transitLeg serviceDate\n        from { name lat lon stop { gtfsId name code } }\n        to { name lat lon stop { gtfsId name code } }\n        route { gtfsId shortName longName }\n        trip { gtfsId directionId stoptimes { stop { gtfsId } stopPosition } }\n        intermediatePlaces { name lat lon stop { gtfsId name } }\n        legGeometry { points }\n      }\n    }\n  }\n}\n",
+  "variables": {
+   "from": {
+    "lat": 18.9405,
+    "lon": 72.8355
+   },
+   "to": {
+    "lat": 18.924809,
+    "lon": 72.82555
+   },
+   "date": "2026-11-25",
+   "time": "08:00",
+   "arriveBy": false,
+   "modes": [
+    {
+     "mode": "SUBWAY"
+    },
+    {
+     "mode": "WALK"
+    }
+   ],
+   "n": 5,
+   "searchWindow": null
+  }
+ },
+ "response": {
+  "data": {
+   "plan": {
+    "routingErrors": [],
+    "itineraries": [
+     {
+      "startTime": 1795573800000,
+      "endTime": 1795575674000,
+      "duration": 1874,
+      "walkDistance": 2355.88,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1795573800000,
+        "endTime": 1795575674000,
+        "distance": 2355.88,
+        "duration": 1874.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 18.9405,
+         "lon": 72.8355,
+         "stop": null
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 18.924809,
+         "lon": 72.82555,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "iirrBytp{L?FRA@V@R@R@P?J@HLApAE?P@TFHPPFFRd@R^|@dBtDlHLNhFlB~CdAJBdBl@|@ZTXf@XrBx@z@DnGl@F?D?TBXFj@Dr@Hv@BH?~DXvBNpB?Ch@CdF?FADT?lEL`EF?JtBDh@@b@?EfA?JAr@C`@ADENX`@FHp@fAf@r@d@h@vAfAF@FBDDDD@Bx@d@"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1795573848000,
+      "endTime": 1795574820000,
+      "duration": 972,
+      "walkDistance": 828.45,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1795573848000,
+        "endTime": 1795574640000,
+        "distance": 828.45,
+        "duration": 792.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 18.9405,
+         "lon": 72.8355,
+         "stop": null
+        },
+        "to": {
+         "name": "Hutatma Chowk",
+         "lat": 18.93417,
+         "lon": 72.83252,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_HUTATMA_CHOWK",
+          "name": "Hutatma Chowk",
+          "code": null
+         }
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "iirrBytp{L?FRA@V@R@R@P?J@HLApAED?H?j@At@?~@F`@LR?J?JFLHHHlAf@NVzA^z@Rv@RtBd@ZFNB`Bj@p@^hAt@~AdAJFfAt@?C"
+        }
+       },
+       {
+        "mode": "SUBWAY",
+        "startTime": 1795574640000,
+        "endTime": 1795574820000,
+        "distance": 1413.29,
+        "duration": 180.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Hutatma Chowk",
+         "lat": 18.93417,
+         "lon": 72.83252,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_HUTATMA_CHOWK",
+          "name": "Hutatma Chowk",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Vidhan Bhavan",
+         "lat": 18.924809,
+         "lon": 72.82555,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_VIDHAN_BHAVAN",
+          "name": "Vidhan Bhavan",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIMETRO:L3",
+         "shortName": "Line 3",
+         "longName": "Metro Line 3: Aarey JVLR - Cuffe Parade"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIMETRO:L3_0719_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_AAREY_JVLR"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SEEPZ"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_MIDC_ANDHERI"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_MAROL_NAKA"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CSMIA_INTERNATIONAL_T2"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SAHAR_ROAD"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CSMIA_DOMESTIC"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SANTACRUZ"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_BANDRA_COLONY"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_BANDRA_KURLA_COMPLEX_BKC"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_DHARAVI"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SHITALA_DEVI_MANDIR"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_DADAR"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SIDDHIVINAYAK_TEMPLE"
+           },
+           "stopPosition": 14
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_WORLI"
+           },
+           "stopPosition": 15
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_ACHARYA_ATRE_CHOWK"
+           },
+           "stopPosition": 16
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SCIENCE_MUSEUM"
+           },
+           "stopPosition": 17
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_MAHALAXMI"
+           },
+           "stopPosition": 18
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_JAGANNATH_SHANKAR_SHETH_METRO"
+           },
+           "stopPosition": 19
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_GRANT_ROAD"
+           },
+           "stopPosition": 20
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_GIRGAON"
+           },
+           "stopPosition": 21
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_KALBADEVI"
+           },
+           "stopPosition": 22
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CHHATRAPATI_SHIVAJI_MAHARAJ_TERM"
+           },
+           "stopPosition": 23
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_HUTATMA_CHOWK"
+           },
+           "stopPosition": 24
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CHURCHGATE"
+           },
+           "stopPosition": 25
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_VIDHAN_BHAVAN"
+           },
+           "stopPosition": 26
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CUFFE_PARADE"
+           },
+           "stopPosition": 27
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Churchgate",
+          "lat": 18.931482,
+          "lon": 72.826962,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_CHURCHGATE",
+           "name": "Churchgate"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "qaqrBgbp{LxOva@??vh@xG"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1795574208000,
+      "endTime": 1795575180000,
+      "duration": 972,
+      "walkDistance": 828.45,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1795574208000,
+        "endTime": 1795575000000,
+        "distance": 828.45,
+        "duration": 792.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 18.9405,
+         "lon": 72.8355,
+         "stop": null
+        },
+        "to": {
+         "name": "Hutatma Chowk",
+         "lat": 18.93417,
+         "lon": 72.83252,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_HUTATMA_CHOWK",
+          "name": "Hutatma Chowk",
+          "code": null
+         }
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "iirrBytp{L?FRA@V@R@R@P?J@HLApAED?H?j@At@?~@F`@LR?J?JFLHHHlAf@NVzA^z@Rv@RtBd@ZFNB`Bj@p@^hAt@~AdAJFfAt@?C"
+        }
+       },
+       {
+        "mode": "SUBWAY",
+        "startTime": 1795575000000,
+        "endTime": 1795575180000,
+        "distance": 1413.29,
+        "duration": 180.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Hutatma Chowk",
+         "lat": 18.93417,
+         "lon": 72.83252,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_HUTATMA_CHOWK",
+          "name": "Hutatma Chowk",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Vidhan Bhavan",
+         "lat": 18.924809,
+         "lon": 72.82555,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_VIDHAN_BHAVAN",
+          "name": "Vidhan Bhavan",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIMETRO:L3",
+         "shortName": "Line 3",
+         "longName": "Metro Line 3: Aarey JVLR - Cuffe Parade"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIMETRO:L3_0725_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_AAREY_JVLR"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SEEPZ"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_MIDC_ANDHERI"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_MAROL_NAKA"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CSMIA_INTERNATIONAL_T2"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SAHAR_ROAD"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CSMIA_DOMESTIC"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SANTACRUZ"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_BANDRA_COLONY"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_BANDRA_KURLA_COMPLEX_BKC"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_DHARAVI"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SHITALA_DEVI_MANDIR"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_DADAR"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SIDDHIVINAYAK_TEMPLE"
+           },
+           "stopPosition": 14
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_WORLI"
+           },
+           "stopPosition": 15
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_ACHARYA_ATRE_CHOWK"
+           },
+           "stopPosition": 16
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SCIENCE_MUSEUM"
+           },
+           "stopPosition": 17
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_MAHALAXMI"
+           },
+           "stopPosition": 18
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_JAGANNATH_SHANKAR_SHETH_METRO"
+           },
+           "stopPosition": 19
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_GRANT_ROAD"
+           },
+           "stopPosition": 20
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_GIRGAON"
+           },
+           "stopPosition": 21
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_KALBADEVI"
+           },
+           "stopPosition": 22
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CHHATRAPATI_SHIVAJI_MAHARAJ_TERM"
+           },
+           "stopPosition": 23
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_HUTATMA_CHOWK"
+           },
+           "stopPosition": 24
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CHURCHGATE"
+           },
+           "stopPosition": 25
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_VIDHAN_BHAVAN"
+           },
+           "stopPosition": 26
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CUFFE_PARADE"
+           },
+           "stopPosition": 27
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Churchgate",
+          "lat": 18.931482,
+          "lon": 72.826962,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_CHURCHGATE",
+           "name": "Churchgate"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "qaqrBgbp{LxOva@??vh@xG"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1795574568000,
+      "endTime": 1795575540000,
+      "duration": 972,
+      "walkDistance": 828.45,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1795574568000,
+        "endTime": 1795575360000,
+        "distance": 828.45,
+        "duration": 792.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 18.9405,
+         "lon": 72.8355,
+         "stop": null
+        },
+        "to": {
+         "name": "Hutatma Chowk",
+         "lat": 18.93417,
+         "lon": 72.83252,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_HUTATMA_CHOWK",
+          "name": "Hutatma Chowk",
+          "code": null
+         }
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "iirrBytp{L?FRA@V@R@R@P?J@HLApAED?H?j@At@?~@F`@LR?J?JFLHHHlAf@NVzA^z@Rv@RtBd@ZFNB`Bj@p@^hAt@~AdAJFfAt@?C"
+        }
+       },
+       {
+        "mode": "SUBWAY",
+        "startTime": 1795575360000,
+        "endTime": 1795575540000,
+        "distance": 1413.29,
+        "duration": 180.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Hutatma Chowk",
+         "lat": 18.93417,
+         "lon": 72.83252,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_HUTATMA_CHOWK",
+          "name": "Hutatma Chowk",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Vidhan Bhavan",
+         "lat": 18.924809,
+         "lon": 72.82555,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_VIDHAN_BHAVAN",
+          "name": "Vidhan Bhavan",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIMETRO:L3",
+         "shortName": "Line 3",
+         "longName": "Metro Line 3: Aarey JVLR - Cuffe Parade"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIMETRO:L3_0731_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_AAREY_JVLR"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SEEPZ"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_MIDC_ANDHERI"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_MAROL_NAKA"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CSMIA_INTERNATIONAL_T2"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SAHAR_ROAD"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CSMIA_DOMESTIC"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SANTACRUZ"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_BANDRA_COLONY"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_BANDRA_KURLA_COMPLEX_BKC"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_DHARAVI"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SHITALA_DEVI_MANDIR"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_DADAR"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SIDDHIVINAYAK_TEMPLE"
+           },
+           "stopPosition": 14
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_WORLI"
+           },
+           "stopPosition": 15
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_ACHARYA_ATRE_CHOWK"
+           },
+           "stopPosition": 16
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SCIENCE_MUSEUM"
+           },
+           "stopPosition": 17
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_MAHALAXMI"
+           },
+           "stopPosition": 18
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_JAGANNATH_SHANKAR_SHETH_METRO"
+           },
+           "stopPosition": 19
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_GRANT_ROAD"
+           },
+           "stopPosition": 20
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_GIRGAON"
+           },
+           "stopPosition": 21
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_KALBADEVI"
+           },
+           "stopPosition": 22
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CHHATRAPATI_SHIVAJI_MAHARAJ_TERM"
+           },
+           "stopPosition": 23
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_HUTATMA_CHOWK"
+           },
+           "stopPosition": 24
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CHURCHGATE"
+           },
+           "stopPosition": 25
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_VIDHAN_BHAVAN"
+           },
+           "stopPosition": 26
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CUFFE_PARADE"
+           },
+           "stopPosition": 27
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Churchgate",
+          "lat": 18.931482,
+          "lon": 72.826962,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_CHURCHGATE",
+           "name": "Churchgate"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "qaqrBgbp{LxOva@??vh@xG"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1795574928000,
+      "endTime": 1795575900000,
+      "duration": 972,
+      "walkDistance": 828.45,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1795574928000,
+        "endTime": 1795575720000,
+        "distance": 828.45,
+        "duration": 792.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 18.9405,
+         "lon": 72.8355,
+         "stop": null
+        },
+        "to": {
+         "name": "Hutatma Chowk",
+         "lat": 18.93417,
+         "lon": 72.83252,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_HUTATMA_CHOWK",
+          "name": "Hutatma Chowk",
+          "code": null
+         }
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "iirrBytp{L?FRA@V@R@R@P?J@HLApAED?H?j@At@?~@F`@LR?J?JFLHHHlAf@NVzA^z@Rv@RtBd@ZFNB`Bj@p@^hAt@~AdAJFfAt@?C"
+        }
+       },
+       {
+        "mode": "SUBWAY",
+        "startTime": 1795575720000,
+        "endTime": 1795575900000,
+        "distance": 1413.29,
+        "duration": 180.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Hutatma Chowk",
+         "lat": 18.93417,
+         "lon": 72.83252,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_HUTATMA_CHOWK",
+          "name": "Hutatma Chowk",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Vidhan Bhavan",
+         "lat": 18.924809,
+         "lon": 72.82555,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_VIDHAN_BHAVAN",
+          "name": "Vidhan Bhavan",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIMETRO:L3",
+         "shortName": "Line 3",
+         "longName": "Metro Line 3: Aarey JVLR - Cuffe Parade"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIMETRO:L3_0737_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_AAREY_JVLR"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SEEPZ"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_MIDC_ANDHERI"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_MAROL_NAKA"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CSMIA_INTERNATIONAL_T2"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SAHAR_ROAD"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CSMIA_DOMESTIC"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SANTACRUZ"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_BANDRA_COLONY"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_BANDRA_KURLA_COMPLEX_BKC"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_DHARAVI"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SHITALA_DEVI_MANDIR"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_DADAR"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SIDDHIVINAYAK_TEMPLE"
+           },
+           "stopPosition": 14
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_WORLI"
+           },
+           "stopPosition": 15
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_ACHARYA_ATRE_CHOWK"
+           },
+           "stopPosition": 16
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SCIENCE_MUSEUM"
+           },
+           "stopPosition": 17
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_MAHALAXMI"
+           },
+           "stopPosition": 18
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_JAGANNATH_SHANKAR_SHETH_METRO"
+           },
+           "stopPosition": 19
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_GRANT_ROAD"
+           },
+           "stopPosition": 20
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_GIRGAON"
+           },
+           "stopPosition": 21
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_KALBADEVI"
+           },
+           "stopPosition": 22
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CHHATRAPATI_SHIVAJI_MAHARAJ_TERM"
+           },
+           "stopPosition": 23
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_HUTATMA_CHOWK"
+           },
+           "stopPosition": 24
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CHURCHGATE"
+           },
+           "stopPosition": 25
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_VIDHAN_BHAVAN"
+           },
+           "stopPosition": 26
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CUFFE_PARADE"
+           },
+           "stopPosition": 27
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Churchgate",
+          "lat": 18.931482,
+          "lon": 72.826962,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_CHURCHGATE",
+           "name": "Churchgate"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "qaqrBgbp{LxOva@??vh@xG"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

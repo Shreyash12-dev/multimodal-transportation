@@ -1,0 +1,1228 @@
+{
+ "request": {
+  "operationName": "Plan",
+  "query": "\nquery Plan($from: InputCoordinates!, $to: InputCoordinates!, $date: String!, $time: String!,\n           $arriveBy: Boolean, $modes: [TransportMode], $n: Int, $searchWindow: Long) {\n  plan(from: $from, to: $to, date: $date, time: $time, arriveBy: $arriveBy, transportModes: $modes,\n       numItineraries: $n, searchWindow: $searchWindow) {\n    routingErrors { code description }\n    itineraries {\n      startTime endTime duration walkDistance\n      legs {\n        mode startTime endTime distance duration transitLeg serviceDate\n        from { name lat lon stop { gtfsId name code } }\n        to { name lat lon stop { gtfsId name code } }\n        route { gtfsId shortName longName }\n        trip { gtfsId directionId stoptimes { stop { gtfsId } stopPosition } }\n        intermediatePlaces { name lat lon stop { gtfsId name } }\n        legGeometry { points }\n      }\n    }\n  }\n}\n",
+  "variables": {
+   "from": {
+    "lat": 19.1197,
+    "lon": 72.8464
+   },
+   "to": {
+    "lat": 19.0671,
+    "lon": 72.8657
+   },
+   "date": "2026-11-25",
+   "time": "08:00",
+   "arriveBy": false,
+   "modes": [
+    {
+     "mode": "BUS"
+    },
+    {
+     "mode": "WALK"
+    }
+   ],
+   "n": 5,
+   "searchWindow": 7200
+  }
+ },
+ "response": {
+  "data": {
+   "plan": {
+    "routingErrors": [],
+    "itineraries": [
+     {
+      "startTime": 1795573970000,
+      "endTime": 1795577347000,
+      "duration": 3377,
+      "walkDistance": 655.92,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1795573970000,
+        "endTime": 1795574400000,
+        "distance": 504.45,
+        "duration": 430.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 19.1197,
+         "lon": 72.8464,
+         "stop": null
+        },
+        "to": {
+         "name": "Andheri Station (E) - Agarkar Chowk",
+         "lat": 19.11923,
+         "lon": 72.84849,
+         "stop": {
+          "gtfsId": "BEST:B_ANDHERI_STN_E",
+          "name": "Andheri Station (E) - Agarkar Chowk",
+          "code": null
+         }
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "ciusB_yr{LsBECR~@FFs@@QBa@De@HoABQ@QMA@y@fA?ZCdBGLa@HKJQUIo@Qa@CG??M"
+        }
+       },
+       {
+        "mode": "BUS",
+        "startTime": 1795574400000,
+        "endTime": 1795577220000,
+        "distance": 10712.94,
+        "duration": 2820.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Andheri Station (E) - Agarkar Chowk",
+         "lat": 19.11923,
+         "lon": 72.84849,
+         "stop": {
+          "gtfsId": "BEST:B_ANDHERI_STN_E",
+          "name": "Andheri Station (E) - Agarkar Chowk",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Diamond Market",
+         "lat": 19.06668,
+         "lon": 72.86486,
+         "stop": {
+          "gtfsId": "BEST:B_DIAMOND_MARKET",
+          "name": "Diamond Market",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "BEST:M01",
+         "shortName": "M01",
+         "longName": "Andheri Station (E) - Bandra Kurla Complex via Western Express Highway"
+        },
+        "trip": {
+         "gtfsId": "BEST:M01_0810_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "BEST:B_ANDHERI_STN_E"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_GUNDAVALI"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_HANUMAN_ROAD"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_VAKOLA"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_KALANAGAR"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_FAMILY_COURT"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_INCOME_TAX"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_BKC_POLICE"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_DIAMOND_MARKET"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_MMRDA_GROUNDS"
+           },
+           "stopPosition": 10
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Gundavali (Western Express Highway)",
+          "lat": 19.12053,
+          "lon": 72.8556,
+          "stop": {
+           "gtfsId": "BEST:B_GUNDAVALI",
+           "name": "Gundavali (Western Express Highway)"
+          }
+         },
+         {
+          "name": "Hanuman Road",
+          "lat": 19.10375,
+          "lon": 72.85287,
+          "stop": {
+           "gtfsId": "BEST:B_HANUMAN_ROAD",
+           "name": "Hanuman Road"
+          }
+         },
+         {
+          "name": "Vakola Police Station",
+          "lat": 19.08088,
+          "lon": 72.84654,
+          "stop": {
+           "gtfsId": "BEST:B_VAKOLA",
+           "name": "Vakola Police Station"
+          }
+         },
+         {
+          "name": "Kalanagar",
+          "lat": 19.05349,
+          "lon": 72.8471,
+          "stop": {
+           "gtfsId": "BEST:B_KALANAGAR",
+           "name": "Kalanagar"
+          }
+         },
+         {
+          "name": "MMRDA / Family Court",
+          "lat": 19.05603,
+          "lon": 72.85147,
+          "stop": {
+           "gtfsId": "BEST:B_FAMILY_COURT",
+           "name": "MMRDA / Family Court"
+          }
+         },
+         {
+          "name": "Income Tax Office (BKC)",
+          "lat": 19.05899,
+          "lon": 72.85472,
+          "stop": {
+           "gtfsId": "BEST:B_INCOME_TAX",
+           "name": "Income Tax Office (BKC)"
+          }
+         },
+         {
+          "name": "Bandra Kurla Complex Police Station",
+          "lat": 19.06497,
+          "lon": 72.86148,
+          "stop": {
+           "gtfsId": "BEST:B_BKC_POLICE",
+           "name": "Bandra Kurla Complex Police Station"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "efusBafs{LaGmk@??xgB`P??|mCpf@??djDoB??{NiZ??oQiS??kd@gi@??uIaT"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1795577220000,
+        "endTime": 1795577347000,
+        "distance": 151.47,
+        "duration": 127.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Diamond Market",
+         "lat": 19.06668,
+         "lon": 72.86486,
+         "stop": {
+          "gtfsId": "BEST:B_DIAMOND_MARKET",
+          "name": "Diamond Market",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 19.0671,
+         "lon": 72.8657,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "w}jsBilv{L?COHE@aAgBGKa@w@PFV?FA"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1795574570000,
+      "endTime": 1795577947000,
+      "duration": 3377,
+      "walkDistance": 655.92,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1795574570000,
+        "endTime": 1795575000000,
+        "distance": 504.45,
+        "duration": 430.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 19.1197,
+         "lon": 72.8464,
+         "stop": null
+        },
+        "to": {
+         "name": "Andheri Station (E) - Agarkar Chowk",
+         "lat": 19.11923,
+         "lon": 72.84849,
+         "stop": {
+          "gtfsId": "BEST:B_ANDHERI_STN_E",
+          "name": "Andheri Station (E) - Agarkar Chowk",
+          "code": null
+         }
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "ciusB_yr{LsBECR~@FFs@@QBa@De@HoABQ@QMA@y@fA?ZCdBGLa@HKJQUIo@Qa@CG??M"
+        }
+       },
+       {
+        "mode": "BUS",
+        "startTime": 1795575000000,
+        "endTime": 1795577820000,
+        "distance": 10712.94,
+        "duration": 2820.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Andheri Station (E) - Agarkar Chowk",
+         "lat": 19.11923,
+         "lon": 72.84849,
+         "stop": {
+          "gtfsId": "BEST:B_ANDHERI_STN_E",
+          "name": "Andheri Station (E) - Agarkar Chowk",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Diamond Market",
+         "lat": 19.06668,
+         "lon": 72.86486,
+         "stop": {
+          "gtfsId": "BEST:B_DIAMOND_MARKET",
+          "name": "Diamond Market",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "BEST:M01",
+         "shortName": "M01",
+         "longName": "Andheri Station (E) - Bandra Kurla Complex via Western Express Highway"
+        },
+        "trip": {
+         "gtfsId": "BEST:M01_0820_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "BEST:B_ANDHERI_STN_E"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_GUNDAVALI"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_HANUMAN_ROAD"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_VAKOLA"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_KALANAGAR"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_FAMILY_COURT"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_INCOME_TAX"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_BKC_POLICE"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_DIAMOND_MARKET"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_MMRDA_GROUNDS"
+           },
+           "stopPosition": 10
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Gundavali (Western Express Highway)",
+          "lat": 19.12053,
+          "lon": 72.8556,
+          "stop": {
+           "gtfsId": "BEST:B_GUNDAVALI",
+           "name": "Gundavali (Western Express Highway)"
+          }
+         },
+         {
+          "name": "Hanuman Road",
+          "lat": 19.10375,
+          "lon": 72.85287,
+          "stop": {
+           "gtfsId": "BEST:B_HANUMAN_ROAD",
+           "name": "Hanuman Road"
+          }
+         },
+         {
+          "name": "Vakola Police Station",
+          "lat": 19.08088,
+          "lon": 72.84654,
+          "stop": {
+           "gtfsId": "BEST:B_VAKOLA",
+           "name": "Vakola Police Station"
+          }
+         },
+         {
+          "name": "Kalanagar",
+          "lat": 19.05349,
+          "lon": 72.8471,
+          "stop": {
+           "gtfsId": "BEST:B_KALANAGAR",
+           "name": "Kalanagar"
+          }
+         },
+         {
+          "name": "MMRDA / Family Court",
+          "lat": 19.05603,
+          "lon": 72.85147,
+          "stop": {
+           "gtfsId": "BEST:B_FAMILY_COURT",
+           "name": "MMRDA / Family Court"
+          }
+         },
+         {
+          "name": "Income Tax Office (BKC)",
+          "lat": 19.05899,
+          "lon": 72.85472,
+          "stop": {
+           "gtfsId": "BEST:B_INCOME_TAX",
+           "name": "Income Tax Office (BKC)"
+          }
+         },
+         {
+          "name": "Bandra Kurla Complex Police Station",
+          "lat": 19.06497,
+          "lon": 72.86148,
+          "stop": {
+           "gtfsId": "BEST:B_BKC_POLICE",
+           "name": "Bandra Kurla Complex Police Station"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "efusBafs{LaGmk@??xgB`P??|mCpf@??djDoB??{NiZ??oQiS??kd@gi@??uIaT"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1795577820000,
+        "endTime": 1795577947000,
+        "distance": 151.47,
+        "duration": 127.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Diamond Market",
+         "lat": 19.06668,
+         "lon": 72.86486,
+         "stop": {
+          "gtfsId": "BEST:B_DIAMOND_MARKET",
+          "name": "Diamond Market",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 19.0671,
+         "lon": 72.8657,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "w}jsBilv{L?COHE@aAgBGKa@w@PFV?FA"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1795575170000,
+      "endTime": 1795578547000,
+      "duration": 3377,
+      "walkDistance": 655.92,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1795575170000,
+        "endTime": 1795575600000,
+        "distance": 504.45,
+        "duration": 430.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 19.1197,
+         "lon": 72.8464,
+         "stop": null
+        },
+        "to": {
+         "name": "Andheri Station (E) - Agarkar Chowk",
+         "lat": 19.11923,
+         "lon": 72.84849,
+         "stop": {
+          "gtfsId": "BEST:B_ANDHERI_STN_E",
+          "name": "Andheri Station (E) - Agarkar Chowk",
+          "code": null
+         }
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "ciusB_yr{LsBECR~@FFs@@QBa@De@HoABQ@QMA@y@fA?ZCdBGLa@HKJQUIo@Qa@CG??M"
+        }
+       },
+       {
+        "mode": "BUS",
+        "startTime": 1795575600000,
+        "endTime": 1795578420000,
+        "distance": 10712.94,
+        "duration": 2820.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Andheri Station (E) - Agarkar Chowk",
+         "lat": 19.11923,
+         "lon": 72.84849,
+         "stop": {
+          "gtfsId": "BEST:B_ANDHERI_STN_E",
+          "name": "Andheri Station (E) - Agarkar Chowk",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Diamond Market",
+         "lat": 19.06668,
+         "lon": 72.86486,
+         "stop": {
+          "gtfsId": "BEST:B_DIAMOND_MARKET",
+          "name": "Diamond Market",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "BEST:M01",
+         "shortName": "M01",
+         "longName": "Andheri Station (E) - Bandra Kurla Complex via Western Express Highway"
+        },
+        "trip": {
+         "gtfsId": "BEST:M01_0830_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "BEST:B_ANDHERI_STN_E"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_GUNDAVALI"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_HANUMAN_ROAD"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_VAKOLA"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_KALANAGAR"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_FAMILY_COURT"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_INCOME_TAX"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_BKC_POLICE"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_DIAMOND_MARKET"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_MMRDA_GROUNDS"
+           },
+           "stopPosition": 10
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Gundavali (Western Express Highway)",
+          "lat": 19.12053,
+          "lon": 72.8556,
+          "stop": {
+           "gtfsId": "BEST:B_GUNDAVALI",
+           "name": "Gundavali (Western Express Highway)"
+          }
+         },
+         {
+          "name": "Hanuman Road",
+          "lat": 19.10375,
+          "lon": 72.85287,
+          "stop": {
+           "gtfsId": "BEST:B_HANUMAN_ROAD",
+           "name": "Hanuman Road"
+          }
+         },
+         {
+          "name": "Vakola Police Station",
+          "lat": 19.08088,
+          "lon": 72.84654,
+          "stop": {
+           "gtfsId": "BEST:B_VAKOLA",
+           "name": "Vakola Police Station"
+          }
+         },
+         {
+          "name": "Kalanagar",
+          "lat": 19.05349,
+          "lon": 72.8471,
+          "stop": {
+           "gtfsId": "BEST:B_KALANAGAR",
+           "name": "Kalanagar"
+          }
+         },
+         {
+          "name": "MMRDA / Family Court",
+          "lat": 19.05603,
+          "lon": 72.85147,
+          "stop": {
+           "gtfsId": "BEST:B_FAMILY_COURT",
+           "name": "MMRDA / Family Court"
+          }
+         },
+         {
+          "name": "Income Tax Office (BKC)",
+          "lat": 19.05899,
+          "lon": 72.85472,
+          "stop": {
+           "gtfsId": "BEST:B_INCOME_TAX",
+           "name": "Income Tax Office (BKC)"
+          }
+         },
+         {
+          "name": "Bandra Kurla Complex Police Station",
+          "lat": 19.06497,
+          "lon": 72.86148,
+          "stop": {
+           "gtfsId": "BEST:B_BKC_POLICE",
+           "name": "Bandra Kurla Complex Police Station"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "efusBafs{LaGmk@??xgB`P??|mCpf@??djDoB??{NiZ??oQiS??kd@gi@??uIaT"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1795578420000,
+        "endTime": 1795578547000,
+        "distance": 151.47,
+        "duration": 127.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Diamond Market",
+         "lat": 19.06668,
+         "lon": 72.86486,
+         "stop": {
+          "gtfsId": "BEST:B_DIAMOND_MARKET",
+          "name": "Diamond Market",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 19.0671,
+         "lon": 72.8657,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "w}jsBilv{L?COHE@aAgBGKa@w@PFV?FA"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1795575770000,
+      "endTime": 1795579147000,
+      "duration": 3377,
+      "walkDistance": 655.92,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1795575770000,
+        "endTime": 1795576200000,
+        "distance": 504.45,
+        "duration": 430.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 19.1197,
+         "lon": 72.8464,
+         "stop": null
+        },
+        "to": {
+         "name": "Andheri Station (E) - Agarkar Chowk",
+         "lat": 19.11923,
+         "lon": 72.84849,
+         "stop": {
+          "gtfsId": "BEST:B_ANDHERI_STN_E",
+          "name": "Andheri Station (E) - Agarkar Chowk",
+          "code": null
+         }
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "ciusB_yr{LsBECR~@FFs@@QBa@De@HoABQ@QMA@y@fA?ZCdBGLa@HKJQUIo@Qa@CG??M"
+        }
+       },
+       {
+        "mode": "BUS",
+        "startTime": 1795576200000,
+        "endTime": 1795579020000,
+        "distance": 10712.94,
+        "duration": 2820.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Andheri Station (E) - Agarkar Chowk",
+         "lat": 19.11923,
+         "lon": 72.84849,
+         "stop": {
+          "gtfsId": "BEST:B_ANDHERI_STN_E",
+          "name": "Andheri Station (E) - Agarkar Chowk",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Diamond Market",
+         "lat": 19.06668,
+         "lon": 72.86486,
+         "stop": {
+          "gtfsId": "BEST:B_DIAMOND_MARKET",
+          "name": "Diamond Market",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "BEST:M01",
+         "shortName": "M01",
+         "longName": "Andheri Station (E) - Bandra Kurla Complex via Western Express Highway"
+        },
+        "trip": {
+         "gtfsId": "BEST:M01_0840_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "BEST:B_ANDHERI_STN_E"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_GUNDAVALI"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_HANUMAN_ROAD"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_VAKOLA"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_KALANAGAR"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_FAMILY_COURT"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_INCOME_TAX"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_BKC_POLICE"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_DIAMOND_MARKET"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_MMRDA_GROUNDS"
+           },
+           "stopPosition": 10
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Gundavali (Western Express Highway)",
+          "lat": 19.12053,
+          "lon": 72.8556,
+          "stop": {
+           "gtfsId": "BEST:B_GUNDAVALI",
+           "name": "Gundavali (Western Express Highway)"
+          }
+         },
+         {
+          "name": "Hanuman Road",
+          "lat": 19.10375,
+          "lon": 72.85287,
+          "stop": {
+           "gtfsId": "BEST:B_HANUMAN_ROAD",
+           "name": "Hanuman Road"
+          }
+         },
+         {
+          "name": "Vakola Police Station",
+          "lat": 19.08088,
+          "lon": 72.84654,
+          "stop": {
+           "gtfsId": "BEST:B_VAKOLA",
+           "name": "Vakola Police Station"
+          }
+         },
+         {
+          "name": "Kalanagar",
+          "lat": 19.05349,
+          "lon": 72.8471,
+          "stop": {
+           "gtfsId": "BEST:B_KALANAGAR",
+           "name": "Kalanagar"
+          }
+         },
+         {
+          "name": "MMRDA / Family Court",
+          "lat": 19.05603,
+          "lon": 72.85147,
+          "stop": {
+           "gtfsId": "BEST:B_FAMILY_COURT",
+           "name": "MMRDA / Family Court"
+          }
+         },
+         {
+          "name": "Income Tax Office (BKC)",
+          "lat": 19.05899,
+          "lon": 72.85472,
+          "stop": {
+           "gtfsId": "BEST:B_INCOME_TAX",
+           "name": "Income Tax Office (BKC)"
+          }
+         },
+         {
+          "name": "Bandra Kurla Complex Police Station",
+          "lat": 19.06497,
+          "lon": 72.86148,
+          "stop": {
+           "gtfsId": "BEST:B_BKC_POLICE",
+           "name": "Bandra Kurla Complex Police Station"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "efusBafs{LaGmk@??xgB`P??|mCpf@??djDoB??{NiZ??oQiS??kd@gi@??uIaT"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1795579020000,
+        "endTime": 1795579147000,
+        "distance": 151.47,
+        "duration": 127.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Diamond Market",
+         "lat": 19.06668,
+         "lon": 72.86486,
+         "stop": {
+          "gtfsId": "BEST:B_DIAMOND_MARKET",
+          "name": "Diamond Market",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 19.0671,
+         "lon": 72.8657,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "w}jsBilv{L?COHE@aAgBGKa@w@PFV?FA"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1795576370000,
+      "endTime": 1795579747000,
+      "duration": 3377,
+      "walkDistance": 655.92,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1795576370000,
+        "endTime": 1795576800000,
+        "distance": 504.45,
+        "duration": 430.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 19.1197,
+         "lon": 72.8464,
+         "stop": null
+        },
+        "to": {
+         "name": "Andheri Station (E) - Agarkar Chowk",
+         "lat": 19.11923,
+         "lon": 72.84849,
+         "stop": {
+          "gtfsId": "BEST:B_ANDHERI_STN_E",
+          "name": "Andheri Station (E) - Agarkar Chowk",
+          "code": null
+         }
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "ciusB_yr{LsBECR~@FFs@@QBa@De@HoABQ@QMA@y@fA?ZCdBGLa@HKJQUIo@Qa@CG??M"
+        }
+       },
+       {
+        "mode": "BUS",
+        "startTime": 1795576800000,
+        "endTime": 1795579620000,
+        "distance": 10712.94,
+        "duration": 2820.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Andheri Station (E) - Agarkar Chowk",
+         "lat": 19.11923,
+         "lon": 72.84849,
+         "stop": {
+          "gtfsId": "BEST:B_ANDHERI_STN_E",
+          "name": "Andheri Station (E) - Agarkar Chowk",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Diamond Market",
+         "lat": 19.06668,
+         "lon": 72.86486,
+         "stop": {
+          "gtfsId": "BEST:B_DIAMOND_MARKET",
+          "name": "Diamond Market",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "BEST:M01",
+         "shortName": "M01",
+         "longName": "Andheri Station (E) - Bandra Kurla Complex via Western Express Highway"
+        },
+        "trip": {
+         "gtfsId": "BEST:M01_0850_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "BEST:B_ANDHERI_STN_E"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_GUNDAVALI"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_HANUMAN_ROAD"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_VAKOLA"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_KALANAGAR"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_FAMILY_COURT"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_INCOME_TAX"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_BKC_POLICE"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_DIAMOND_MARKET"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_MMRDA_GROUNDS"
+           },
+           "stopPosition": 10
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Gundavali (Western Express Highway)",
+          "lat": 19.12053,
+          "lon": 72.8556,
+          "stop": {
+           "gtfsId": "BEST:B_GUNDAVALI",
+           "name": "Gundavali (Western Express Highway)"
+          }
+         },
+         {
+          "name": "Hanuman Road",
+          "lat": 19.10375,
+          "lon": 72.85287,
+          "stop": {
+           "gtfsId": "BEST:B_HANUMAN_ROAD",
+           "name": "Hanuman Road"
+          }
+         },
+         {
+          "name": "Vakola Police Station",
+          "lat": 19.08088,
+          "lon": 72.84654,
+          "stop": {
+           "gtfsId": "BEST:B_VAKOLA",
+           "name": "Vakola Police Station"
+          }
+         },
+         {
+          "name": "Kalanagar",
+          "lat": 19.05349,
+          "lon": 72.8471,
+          "stop": {
+           "gtfsId": "BEST:B_KALANAGAR",
+           "name": "Kalanagar"
+          }
+         },
+         {
+          "name": "MMRDA / Family Court",
+          "lat": 19.05603,
+          "lon": 72.85147,
+          "stop": {
+           "gtfsId": "BEST:B_FAMILY_COURT",
+           "name": "MMRDA / Family Court"
+          }
+         },
+         {
+          "name": "Income Tax Office (BKC)",
+          "lat": 19.05899,
+          "lon": 72.85472,
+          "stop": {
+           "gtfsId": "BEST:B_INCOME_TAX",
+           "name": "Income Tax Office (BKC)"
+          }
+         },
+         {
+          "name": "Bandra Kurla Complex Police Station",
+          "lat": 19.06497,
+          "lon": 72.86148,
+          "stop": {
+           "gtfsId": "BEST:B_BKC_POLICE",
+           "name": "Bandra Kurla Complex Police Station"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "efusBafs{LaGmk@??xgB`P??|mCpf@??djDoB??{NiZ??oQiS??kd@gi@??uIaT"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1795579620000,
+        "endTime": 1795579747000,
+        "distance": 151.47,
+        "duration": 127.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Diamond Market",
+         "lat": 19.06668,
+         "lon": 72.86486,
+         "stop": {
+          "gtfsId": "BEST:B_DIAMOND_MARKET",
+          "name": "Diamond Market",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 19.0671,
+         "lon": 72.8657,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "w}jsBilv{L?COHE@aAgBGKa@w@PFV?FA"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

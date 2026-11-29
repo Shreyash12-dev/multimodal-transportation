@@ -2,6 +2,12 @@
 
 run(input) -> RoutePlannerOutput {"candidates": [Journey], "engine": "otp", "engine_version", status ...}
 
+Both ends must lie in the same city box (utils/cities), else status="error": outside_service_area or
+cross_city. The city picks the OTP router (routing client) and these per-city rules:
+  Mumbai    local trains and metro are searched separately ("train" and "metro" instead of "rail", each
+            with its own nearest stations), so a metro station next door cannot hide the local-train
+            options; no journey with an auto leg in the island city, where autos may not run.
+
 Round 1 (parallel, one OTP query each):
   walk      WALK                        always (OTP returns nothing beyond its 2 h direct-walk cap)
   bus       BUS + WALK                  if bus allowed
@@ -17,9 +23,10 @@ Round 2 (parallel, within the remaining budget):
                 same route at the boarding stop (Agent 6).
 Then: dedupe (same ordered legs; duplicates become alternatives), sort by arrival, ids j_001.., cap.
 
-Budget: OTP_TIMEOUT_MS (400 ms) for the whole agent. A mode-set query that times out is dropped with a
-warning. OTP unreachable (or no query answered in time), or no journey at all, returns status="error": code
-routing_unavailable with a retry message, or no_routes (the only fatal case, §12).
+Budget: OTP_TIMEOUT_MS (400 ms) for the whole agent, or the city's planner_budget_ms when larger
+(Mumbai). A mode-set query that times out is dropped with a warning. OTP unreachable (or no query
+answered in time), or no journey at all, returns status="error": code routing_unavailable with a retry
+message, or no_routes (the only fatal case, §12).
 """
 
 from __future__ import annotations
@@ -27,6 +34,7 @@ from __future__ import annotations
 import asyncio
 import time
 from collections.abc import Awaitable
+from dataclasses import dataclass
 from datetime import timedelta
 from typing import Any, Final
 
@@ -44,7 +52,8 @@ from app.core.config import get_settings
 from app.core.logging import get_logger
 from app.schemas.agents import RoutePlannerInput, RoutePlannerOutput
 from app.schemas.journey import Journey, LegDeparture
-from app.utils.geo import haversine_m
+from app.utils import cities
+from app.utils.geo import city_containing, haversine_m
 
 log = get_logger(__name__)
 
@@ -59,18 +68,31 @@ NEXT_DEPARTURES: Final = 3
 BEST_TRANSIT_FOR_DEPARTURES: Final = 3
 RETRY_MESSAGE: Final = "Route planning is temporarily unavailable. Please try again in a minute."
 NO_ROUTE_MESSAGE: Final = "No route was found for this trip and time. Try a different time or nearby place."
+OUTSIDE_MESSAGE: Final = "We cover Pune, Mumbai and Nashik."
+CROSS_CITY_MESSAGE: Final = (
+    "Trips are planned within one city. Choose a start and destination in the same city."
+)
 
 OTP_TRANSIT: Final = {"bus": ("BUS",), "metro": ("SUBWAY",), "train": ("RAIL",)}
 
 
-def mode_sets(modes_allowed: list[str]) -> dict[str, tuple[str, ...]]:
+def rail_groups(modes_allowed: list[str], separate: bool = False) -> dict[str, tuple[str, ...]]:
+    """The station-based searches: one "rail" group, or "metro" and "train" apart (separate_rail_search)."""
+    kinds = [k for k in ("metro", "train") if k in modes_allowed]
+    if not kinds:
+        return {}
+    if separate and len(kinds) > 1:
+        return {k: OTP_TRANSIT[k] for k in kinds}
+    return {"rail": tuple(m for k in kinds for m in OTP_TRANSIT[k])}
+
+
+def mode_sets(modes_allowed: list[str], separate_rail: bool = False) -> dict[str, tuple[str, ...]]:
     allowed = set(modes_allowed)
     sets: dict[str, tuple[str, ...]] = {"walk": OTP_MODE_SETS["walk"]}
     if "bus" in allowed:
         sets["bus"] = OTP_MODE_SETS["bus"]
-    rail = tuple(m for k in ("metro", "train") if k in allowed for m in OTP_TRANSIT[k])
-    if rail:
-        sets["rail"] = (*rail, "WALK")
+    for label, modes in rail_groups(modes_allowed, separate_rail).items():
+        sets[label] = (*modes, "WALK")
     transit = tuple(m for k in ("bus", "metro", "train") if k in allowed for m in OTP_TRANSIT[k])
     if len(transit) > 1:
         sets["transit"] = (*transit, "WALK")
@@ -86,11 +108,23 @@ def _search_window_s(inp: RoutePlannerInput) -> int | None:
     return int(min(max(span, 30 * 60), 3 * 3600))
 
 
+@dataclass(frozen=True)
+class _Stations:
+    """The nearest station of one rail group to each end (round 1), for the auto + rail combinations."""
+
+    modes: tuple[str, ...]
+    origin: list[dict[str, Any]]
+    destination: list[dict[str, Any]]
+
+
 class _Run:
     """State of one planner call."""
 
-    def __init__(self, inp: RoutePlannerInput, client: RoutingClient, budget_ms: int) -> None:
+    def __init__(
+        self, inp: RoutePlannerInput, client: RoutingClient, budget_ms: int, city: str = cities.DEFAULT_CITY
+    ) -> None:
         self.inp = inp
+        self.separate_rail = cities.config(city).separate_rail_search
         self.client = client
         self.t0 = time.monotonic()
         self.budget_s = budget_ms / 1000
@@ -127,10 +161,8 @@ class _Run:
         return None
 
     # ------------------------------------------------------------ round 1
-    async def round1(
-        self,
-    ) -> tuple[dict[str, dict[str, Any] | None], list[dict[str, Any]], list[dict[str, Any]]]:
-        sets = mode_sets(list(self.inp.modes_allowed))
+    async def round1(self) -> tuple[dict[str, dict[str, Any] | None], list[_Stations]]:
+        sets = mode_sets(list(self.inp.modes_allowed), self.separate_rail)
         timeout = self.remaining_s()
         window = _search_window_s(self.inp)
         tasks: dict[str, Awaitable[Any]] = {
@@ -147,30 +179,27 @@ class _Run:
             )
             for name, modes in sets.items()
         }
-        want_combo = "rail" in sets and "car" in sets
-        rail_modes = tuple(m for m in sets.get("rail", ()) if m != "WALK")
-        if want_combo:
-            tasks["near_o"] = self.guarded(
-                "nearest",
-                self.client.nearest_stations(
-                    *self.origin, modes=rail_modes, max_distance_m=MAX_STATION_M, timeout_s=timeout
-                ),
-            )
-            tasks["near_d"] = self.guarded(
-                "nearest",
-                self.client.nearest_stations(
-                    *self.dest, modes=rail_modes, max_distance_m=MAX_STATION_M, timeout_s=timeout
-                ),
-            )
+        groups = rail_groups(list(self.inp.modes_allowed), self.separate_rail) if "car" in sets else {}
+        for label, modes in groups.items():
+            for end, point in (("o", self.origin), ("d", self.dest)):
+                tasks[f"near_{end}_{label}"] = self.guarded(
+                    "nearest",
+                    self.client.nearest_stations(
+                        *point, modes=modes, max_distance_m=MAX_STATION_M, timeout_s=timeout
+                    ),
+                )
         results = dict(zip(tasks, await asyncio.gather(*tasks.values()), strict=True))
         plans = {k: v for k, v in results.items() if k in sets}
-        return plans, results.get("near_o") or [], results.get("near_d") or []
+        stations = [
+            _Stations(modes, results.get(f"near_o_{label}") or [], results.get(f"near_d_{label}") or [])
+            for label, modes in groups.items()
+        ]
+        return plans, [s for s in stations if s.origin or s.destination]
 
-    # ------------------------------------------------------------ round 2: auto + metro
-    async def auto_rail(self, near_o: list[dict[str, Any]], near_d: list[dict[str, Any]]) -> list[Journey]:
-        rail_modes = mode_sets(list(self.inp.modes_allowed)).get("rail")
-        if not rail_modes:
-            return []
+    # ------------------------------------------------------------ round 2: auto + metro / train
+    async def auto_rail(self, stations: _Stations) -> list[Journey]:
+        rail_modes = (*stations.modes, "WALK")
+        near_o, near_d = stations.origin, stations.destination
         s_o = near_o[0] if near_o and (near_o[0].get("distance") or 0) > ACCESS_WALK_M else None
         s_d = near_d[0] if near_d and (near_d[0].get("distance") or 0) > ACCESS_WALK_M else None
         if s_o is None and s_d is None:
@@ -327,6 +356,18 @@ class _Run:
         return out
 
 
+def autos_permitted(journey: Journey) -> bool:
+    """False when an auto leg starts or ends where autos may not run (utils/cities.no_auto_zones)."""
+    return all(
+        cities.auto_allowed(
+            journey.city,
+            *((e.lat, e.lon) for e in (leg.from_, leg.to) if e.lat is not None and e.lon is not None),
+        )
+        for leg in journey.legs
+        if leg.mode == "auto"
+    )
+
+
 def _known_departures(journey: Journey) -> int:
     found = first_transit(journey)
     return len(found[1].alternatives or []) if found else 0
@@ -351,9 +392,20 @@ async def run(
     budget_ms: int | None = None,
 ) -> RoutePlannerOutput:
     """Run the route planner agent."""
+    start = city_containing(input.origin.lat, input.origin.lon)
+    end = city_containing(input.destination.lat, input.destination.lon)
+    if start is None or end is None:
+        return error_output("outside_service_area", OUTSIDE_MESSAGE, "otp-unknown", [])
+    if start != end:
+        return error_output("cross_city", CROSS_CITY_MESSAGE, "otp-unknown", [])
     otp = client or get_routing_client()
-    state = _Run(input, otp, budget_ms if budget_ms is not None else get_settings().OTP_TIMEOUT_MS)
-    plans, near_o, near_d = await state.round1()
+    budget = (
+        budget_ms
+        if budget_ms is not None
+        else max(get_settings().OTP_TIMEOUT_MS, cities.config(start).planner_budget_ms)
+    )
+    state = _Run(input, otp, budget, start)
+    plans, stations = await state.round1()
     if state.unreachable and state.answered == 0:
         return error_output("routing_unavailable", RETRY_MESSAGE, "otp-unknown", state.warnings)
 
@@ -375,15 +427,13 @@ async def run(
             except (conv.UnsupportedItinerary, ValueError) as exc:
                 log.info("itinerary_skipped", extra={"mode_set": name, "error": str(exc)})
 
-    round2: list[Awaitable[Any]] = []
-    if state.remaining_s() * 1000 >= MIN_ROUND2_MS and (near_o or near_d):
-        round2.append(state.auto_rail(near_o, near_d))
     combos: list[Journey] = []
-    if round2:
-        combos = (await asyncio.gather(*round2))[0]
-    elif near_o or near_d:
+    if stations and state.remaining_s() * 1000 >= MIN_ROUND2_MS:
+        for found in await asyncio.gather(*(state.auto_rail(s) for s in stations)):
+            combos.extend(found)
+    elif stations:
         state.warnings.append("routing_partial:auto_rail")
-    unique = dedupe(journeys + combos)
+    unique = dedupe([j for j in journeys + combos if autos_permitted(j)])
     unique.sort(key=rank_key)
     unique = [j.model_copy(update={"journey_id": f"j_{i + 1:03d}"}) for i, j in enumerate(unique)]
     if state.remaining_s() * 1000 >= MIN_ROUND2_MS:
@@ -391,7 +441,7 @@ async def run(
     elif any(first_transit(j) for j in unique):
         state.warnings.append("routing_partial:departures")
 
-    version = await otp.server_version() if state.answered else "otp-unknown"
+    version = await otp.server_version(start) if state.answered else "otp-unknown"
     if not unique:
         # unreachable, or every query timed out / failed (e.g. OTP still warming up): retry, not "no route"
         if state.unreachable or state.succeeded == 0:

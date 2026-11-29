@@ -52,6 +52,16 @@ AGENCIES = {
 FEEDS = {"pmpml": ("bus",), "punemetro": ("metro",)}
 
 
+@dataclass(frozen=True)
+class Timetable:
+    """How a city's headway sheet becomes trips (build_gtfs_city.py passes its own for Mumbai and Nashik)."""
+
+    peak_hours: tuple[tuple[int, int], ...] = PEAK_HOURS
+    min_headway: int = MIN_HEADWAY
+    max_headway: int = MAX_HEADWAY
+    sunday_extra: int = 5
+
+
 @dataclass
 class Stop:
     stop_id: str
@@ -60,6 +70,7 @@ class Stop:
     name_hi: str
     lat: float
     lon: float
+    interpolated: bool = False  # no known position: placed between its neighbours on a route
 
 
 @dataclass
@@ -76,6 +87,8 @@ class RouteDef:
     speed_kmh: float
     anchor_stop: str
     first_anchor: int  # minutes after midnight
+    service_start: int = SERVICE_START
+    service_end: int = SERVICE_END
 
 
 def _hm(value: str, default: int) -> int:
@@ -90,38 +103,78 @@ def fmt_time(minutes: float) -> str:
     return f"{m // 60:02d}:{m % 60:02d}:00"
 
 
-def load_inputs(manual_dir: Path) -> tuple[dict[str, Stop], list[RouteDef]]:
-    stops = {
-        r["stop_id"]: Stop(r["stop_id"], r["name"], r.get("name_mr", ""), r.get("name_hi", ""),
-                           float(r["lat"]), float(r["lon"]))
-        for r in _dl.read_csv(manual_dir / "stops.csv")
-    }
-    routes = []
-    for r in _dl.read_csv(manual_dir / "routes.csv"):
-        seq = [s for s in r["stops"].split("|") if s]
-        missing = [s for s in seq if s not in stops]
-        if missing:
-            raise ValueError(f"route {r['route_id']}: unknown stops {missing}")
-        routes.append(RouteDef(
-            route_id=r["route_id"], short_name=r["short_name"], long_name=r["long_name"], agency=r["agency"],
-            mode=r["mode"], bus_type=r.get("bus_type", ""), stops=seq,
-            headway_peak=int(r["headway_peak_min"]), headway_offpeak=int(r["headway_offpeak_min"]),
-            speed_kmh=float(r["speed_kmh"]), anchor_stop=r.get("anchor_stop") or seq[0],
-            first_anchor=_hm(r.get("first_anchor", ""), SERVICE_START),
-        ))
+def place_unlocated(stops: Mapping[str, Stop], routes: Sequence[RouteDef]) -> None:
+    """Give every stop without a position one, evenly between the located stops around it on a route.
+    The first route that spans it decides. Raises when a stop has no located stop on both sides anywhere."""
+    todo = {s.stop_id for s in stops.values() if s.interpolated}
+    progress = True
+    while todo and progress:
+        progress = False
+        for route in routes:
+            known = [i for i, sid in enumerate(route.stops) if sid not in todo]
+            for a, b in zip(known, known[1:], strict=False):
+                start, end = stops[route.stops[a]], stops[route.stops[b]]
+                for i in range(a + 1, b):
+                    stop = stops[route.stops[i]]
+                    if stop.stop_id not in todo:
+                        continue
+                    f = (i - a) / (b - a)
+                    stop.lat = round(start.lat + (end.lat - start.lat) * f, 6)
+                    stop.lon = round(start.lon + (end.lon - start.lon) * f, 6)
+                    todo.discard(stop.stop_id)
+                    progress = True
+    used = {sid for r in routes for sid in r.stops}
+    if todo & used:
+        raise ValueError(f"stops without a position and no located neighbours: {sorted(todo & used)}")
+
+
+def load_inputs(
+    manual_dir: Path, sheets: Sequence[tuple[str, str]] = (("stops.csv", "routes.csv"),),
+) -> tuple[dict[str, Stop], list[RouteDef]]:
+    """Stops and routes from the (stops, routes) sheet pairs that exist in manual_dir. A stop may leave lat and
+    lon empty; it is then placed between its neighbours (place_unlocated)."""
+    stops: dict[str, Stop] = {}
+    routes: list[RouteDef] = []
+    pairs = [(s, r) for s, r in sheets if (manual_dir / s).exists() and (manual_dir / r).exists()]
+    if not pairs:
+        raise FileNotFoundError(f"no stop / route sheets in {manual_dir}")
+    for stop_sheet, _ in pairs:
+        for r in _dl.read_csv(manual_dir / stop_sheet):
+            if r["stop_id"] in stops:
+                raise ValueError(f"stop {r['stop_id']} is defined twice")
+            located = bool(r.get("lat")) and bool(r.get("lon"))
+            stops[r["stop_id"]] = Stop(
+                r["stop_id"], r["name"], r.get("name_mr", ""), r.get("name_hi", ""),
+                float(r["lat"]) if located else 0.0, float(r["lon"]) if located else 0.0, not located)
+    for _, route_sheet in pairs:
+        for r in _dl.read_csv(manual_dir / route_sheet):
+            seq = [s for s in r["stops"].split("|") if s]
+            missing = [s for s in seq if s not in stops]
+            if missing:
+                raise ValueError(f"route {r['route_id']}: unknown stops {missing}")
+            start = _hm(r.get("service_start", ""), SERVICE_START)
+            routes.append(RouteDef(
+                route_id=r["route_id"], short_name=r["short_name"], long_name=r["long_name"], agency=r["agency"],
+                mode=r["mode"], bus_type=r.get("bus_type", ""), stops=seq,
+                headway_peak=int(r["headway_peak_min"]), headway_offpeak=int(r["headway_offpeak_min"]),
+                speed_kmh=float(r["speed_kmh"]), anchor_stop=r.get("anchor_stop") or seq[0],
+                first_anchor=_hm(r.get("first_anchor", ""), start),
+                service_start=start, service_end=_hm(r.get("service_end", ""), SERVICE_END),
+            ))
+    place_unlocated(stops, routes)
     return stops, routes
 
 
-def headway(route: RouteDef, service: str, minute: float) -> int:
+def headway(route: RouteDef, service: str, minute: float, timetable: Timetable = Timetable()) -> int:
     hour = int(minute // 60)
-    peak = any(a <= hour < b for a, b in PEAK_HOURS)
+    peak = any(a <= hour < b for a, b in timetable.peak_hours)
     if service == "WK":
         h = route.headway_peak if peak else route.headway_offpeak
     elif service == "SA":
         h = route.headway_offpeak
     else:
-        h = route.headway_offpeak + 5
-    return max(MIN_HEADWAY, min(MAX_HEADWAY, h))
+        h = route.headway_offpeak + timetable.sunday_extra
+    return max(timetable.min_headway, min(timetable.max_headway, h))
 
 
 def cumulative(route: RouteDef, seq: Sequence[str], stops: Mapping[str, Stop]) -> tuple[list[float], list[float]]:
@@ -136,18 +189,20 @@ def cumulative(route: RouteDef, seq: Sequence[str], stops: Mapping[str, Stop]) -
     return km, mins
 
 
-def build_trips(route: RouteDef, stops: Mapping[str, Stop]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+def build_trips(
+    route: RouteDef, stops: Mapping[str, Stop], timetable: Timetable = Timetable(),
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     trips: list[dict[str, Any]] = []
     stop_times: list[dict[str, Any]] = []
     for direction, seq in ((0, route.stops), (1, list(reversed(route.stops)))):
         anchor = route.anchor_stop if direction == 0 else seq[0]
         km, mins = cumulative(route, seq, stops)
         anchor_off = mins[seq.index(anchor)]
-        first = route.first_anchor if direction == 0 else SERVICE_START
+        first = route.first_anchor if direction == 0 else route.service_start
         headsign = stops[seq[-1]].name
         for service in SERVICES:
             t = float(first)
-            while t <= SERVICE_END:
+            while t <= route.service_end:
                 start = t - anchor_off
                 suffix = "" if service == "WK" else f"_{service}"
                 trip_id = f"{route.route_id}_{int(t) // 60:02d}{int(t) % 60:02d}_{direction + 1:02d}{suffix}"
@@ -158,7 +213,7 @@ def build_trips(route: RouteDef, stops: Mapping[str, Stop]) -> tuple[list[dict[s
                     stop_times.append({"trip_id": trip_id, "arrival_time": clock, "departure_time": clock,
                                        "stop_id": sid, "stop_sequence": i + 1,
                                        "shape_dist_traveled": f"{km[i]:.3f}"})
-                t += headway(route, service, t)
+                t += headway(route, service, t, timetable)
     return trips, stop_times
 
 
@@ -178,7 +233,11 @@ def zip_folder(folder: Path) -> bytes:
     return buf.getvalue()
 
 
-def write_feed(folder: Path, stops: Mapping[str, Stop], routes: Sequence[RouteDef], version: str) -> dict[str, int]:
+def write_feed(
+    folder: Path, stops: Mapping[str, Stop], routes: Sequence[RouteDef], version: str, *,
+    agency_names: Mapping[str, tuple[str, str]] = AGENCIES, timetable: Timetable = Timetable(),
+    source: str = "manual/pune/*.csv (build_gtfs_pune.py)",
+) -> dict[str, int]:
     if folder.exists():
         shutil.rmtree(folder)
     folder.mkdir(parents=True)
@@ -187,11 +246,11 @@ def write_feed(folder: Path, stops: Mapping[str, Stop], routes: Sequence[RouteDe
     trips: list[dict[str, Any]] = []
     stop_times: list[dict[str, Any]] = []
     for r in routes:
-        t, st = build_trips(r, stops)
+        t, st = build_trips(r, stops, timetable)
         trips += t
         stop_times += st
     write_table(folder, "agency.txt", ("agency_id", "agency_name", "agency_url", "agency_timezone", "agency_lang"),
-                [{"agency_id": a, "agency_name": AGENCIES[a][0], "agency_url": AGENCIES[a][1],
+                [{"agency_id": a, "agency_name": agency_names[a][0], "agency_url": agency_names[a][1],
                   "agency_timezone": "Asia/Kolkata", "agency_lang": "en"} for a in agencies])
     write_table(folder, "stops.txt", ("stop_id", "stop_name", "stop_lat", "stop_lon", "location_type"),
                 [{"stop_id": s, "stop_name": stops[s].name, "stop_lat": f"{stops[s].lat:.6f}",
@@ -221,7 +280,7 @@ def write_feed(folder: Path, stops: Mapping[str, Stop], routes: Sequence[RouteDe
     write_table(folder, "translations.txt",
                 ("table_name", "field_name", "language", "translation", "record_id"), translations)
     (folder / "BUILT_FROM_PUBLISHED_DATA").write_text(
-        "is_built_from_published_data=true\nsource=manual/pune/*.csv (build_gtfs_pune.py)\n", encoding="utf-8")
+        f"is_built_from_published_data=true\nsource={source}\n", encoding="utf-8")
     return {"routes": len(routes), "trips": len(trips), "stop_times": len(stop_times), "stops": len(used)}
 
 

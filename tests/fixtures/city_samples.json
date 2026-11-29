@@ -1,0 +1,25 @@
+{
+  "description": "Sample trips for Mumbai and Nashik (Phase 15): recorded by scripts/record_otp_fixtures.py --city <city> into tests/fixtures/otp_<city>/ and replayed by tests/e2e/test_city_samples.py. Wednesday 25 November 2026, not a holiday (the 24th is Guru Nanak Jayanti).",
+  "mumbai": {
+    "sample": {
+      "origin": {"name": "Andheri Station", "lat": 19.1197, "lon": 72.8464},
+      "destination": {"name": "Bandra Kurla Complex", "lat": 19.0671, "lon": 72.8657},
+      "depart_after": "2026-11-25T08:00:00+05:30",
+      "arrive_by": "2026-11-25T10:00:00+05:30"
+    },
+    "island_city": {
+      "origin": {"name": "Chhatrapati Shivaji Maharaj Terminus", "lat": 18.9405, "lon": 72.8355},
+      "destination": {"name": "Gateway of India", "lat": 18.92196, "lon": 72.83455},
+      "depart_after": "2026-11-25T08:00:00+05:30",
+      "arrive_by": null
+    }
+  },
+  "nashik": {
+    "sample": {
+      "origin": {"name": "Nashik CBS", "lat": 19.99999, "lon": 73.78077},
+      "destination": {"name": "Nashik Road Railway Station", "lat": 19.94806, "lon": 73.84208},
+      "depart_after": "2026-11-25T08:00:00+05:30",
+      "arrive_by": "2026-11-25T10:00:00+05:30"
+    }
+  }
+}

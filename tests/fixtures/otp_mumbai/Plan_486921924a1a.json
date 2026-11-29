@@ -1,0 +1,1937 @@
+{
+ "request": {
+  "operationName": "Plan",
+  "query": "\nquery Plan($from: InputCoordinates!, $to: InputCoordinates!, $date: String!, $time: String!,\n           $arriveBy: Boolean, $modes: [TransportMode], $n: Int, $searchWindow: Long) {\n  plan(from: $from, to: $to, date: $date, time: $time, arriveBy: $arriveBy, transportModes: $modes,\n       numItineraries: $n, searchWindow: $searchWindow) {\n    routingErrors { code description }\n    itineraries {\n      startTime endTime duration walkDistance\n      legs {\n        mode startTime endTime distance duration transitLeg serviceDate\n        from { name lat lon stop { gtfsId name code } }\n        to { name lat lon stop { gtfsId name code } }\n        route { gtfsId shortName longName }\n        trip { gtfsId directionId stoptimes { stop { gtfsId } stopPosition } }\n        intermediatePlaces { name lat lon stop { gtfsId name } }\n        legGeometry { points }\n      }\n    }\n  }\n}\n",
+  "variables": {
+   "from": {
+    "lat": 19.1197,
+    "lon": 72.8464
+   },
+   "to": {
+    "lat": 19.0671,
+    "lon": 72.8657
+   },
+   "date": "2026-11-25",
+   "time": "08:00",
+   "arriveBy": false,
+   "modes": [
+    {
+     "mode": "SUBWAY"
+    },
+    {
+     "mode": "WALK"
+    }
+   ],
+   "n": 5,
+   "searchWindow": 7200
+  }
+ },
+ "response": {
+  "data": {
+   "plan": {
+    "routingErrors": [],
+    "itineraries": [
+     {
+      "startTime": 1795573800000,
+      "endTime": 1795580759000,
+      "duration": 6959,
+      "walkDistance": 8910.59,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1795573800000,
+        "endTime": 1795580759000,
+        "distance": 8910.59,
+        "duration": 6959.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 19.1197,
+         "lon": 72.8464,
+         "stop": null
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 19.0671,
+         "lon": 72.8657,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "ciusB_yr{LsBECR~@FL@f@FLDt@?V?J?b@@vA@dABj@BRBhAHtBLfBJRFTNHT@f@Er@~Af@ND|@R`Ep@\\FXFNIfAe@b@GFAbBNvCX`CRJ@dBPpARPLJBLDh@PLEz@G|AGRAnBGf@Ul@QHAHClBG^`@h@H~@?rAXj@HLsA@OJaB@OBa@@M|D^jEF`BLfAb@JBn@RJDZHH@\\BzCTpAJ^BP@^Dh@DR@j@B|ANfF^B?H@tBHpAJVFTHl@Tp@LlAHfFPfAH`A?j@Ib@KZOr@o@pIp@t@H`AHh@FdCRTDF@p@LRDdAVd@Fl@HfABlACTAr@Ml@MjBk@p@]^WdCyB|Fe@JA^CXCj@KRCHCTCZGTALAr@@b@?rAFdABrCDd@@dA@`BBJ@dADX?V@tAF@C@C@ABAB?B@Jg@FUVkANo@Nq@BK@Eb@sAB_@tA@D@JHHBn@???`@H^B^OPGDAR@\\A\\B`@P|DBL?xFBjA@pB@l@?xA@pB?zKHlHDtKFZ?ByB]?wAAVy@FQFc@@]?KEe@Iu@Mi@QU??m@m@u@s@o@q@uAiDvJ{EASKa@Ia@GYEOQq@EQe@uB?ACKQw@I_@AY@YBYHYHW\\i@zB_DLUFQFUDWBYHgBBOBa@@ILy@RqBJgA?EHoA@Md@eHJgB@E@QDs@B[FeADu@@M@G?E@KBS@GFUHMBE\\c@^g@GKyJaRIOTWa@w@PFV?FA"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1795573928000,
+      "endTime": 1795577617000,
+      "duration": 3689,
+      "walkDistance": 2139.18,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1795573928000,
+        "endTime": 1795574580000,
+        "distance": 549.81,
+        "duration": 652.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 19.1197,
+         "lon": 72.8464,
+         "stop": null
+        },
+        "to": {
+         "name": "Andheri",
+         "lat": 19.120041,
+         "lon": 72.849482,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_ANDHERI",
+          "name": "Andheri",
+          "code": null
+         }
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "ciusB_yr{LsBECR~@FFs@@QBa@De@HoABQ@QMA@y@Bk@Pu@Xo@KI@AJHA@KIAEIJS[qAk@UQHQb@w@FKHD"
+        }
+       },
+       {
+        "mode": "SUBWAY",
+        "startTime": 1795574580000,
+        "endTime": 1795575060000,
+        "distance": 3505.99,
+        "duration": 480.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Andheri",
+         "lat": 19.120041,
+         "lon": 72.849482,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_ANDHERI",
+          "name": "Andheri",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Marol Naka",
+         "lat": 19.107946,
+         "lon": 72.880109,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_MAROL_NAKA",
+          "name": "Marol Naka",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIMETRO:L1",
+         "shortName": "Line 1",
+         "longName": "Metro Line 1: Versova - Ghatkopar"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIMETRO:L1_0806_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_VERSOVA"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_D_N_NAGAR"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_AZAD_NAGAR"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_ANDHERI"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_WESTERN_EXPRESS_HIGHWAY"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CHAKALA_J_B_NAGAR"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_AIRPORT_ROAD"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_MAROL_NAKA"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SAKI_NAKA"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_ASALPHA"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_JAGRUTI_NAGAR"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_GHATKOPAR"
+           },
+           "stopPosition": 12
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Western Express Highway",
+          "lat": 19.115564,
+          "lon": 72.856983,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_WESTERN_EXPRESS_HIGHWAY",
+           "name": "Western Express Highway"
+          }
+         },
+         {
+          "name": "Chakala - J.B. Nagar",
+          "lat": 19.111907,
+          "lon": 72.868242,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_CHAKALA_J_B_NAGAR",
+           "name": "Chakala - J.B. Nagar"
+          }
+         },
+         {
+          "name": "Airport Road",
+          "lat": 19.109915,
+          "lon": 72.874797,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_AIRPORT_ROAD",
+           "name": "Airport Road"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "gkusBgls{L~Z{m@??zUkeA??lK}g@??hKe`@"
+        }
+       },
+       {
+        "mode": "SUBWAY",
+        "startTime": 1795575360000,
+        "endTime": 1795576260000,
+        "distance": 7414.28,
+        "duration": 900.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Marol Naka",
+         "lat": 19.107946,
+         "lon": 72.880109,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_MAROL_NAKA",
+          "name": "Marol Naka",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Bandra Kurla Complex (BKC)",
+         "lat": 19.060234,
+         "lon": 72.854963,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_BANDRA_KURLA_COMPLEX_BKC",
+          "name": "Bandra Kurla Complex (BKC)",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIMETRO:L3",
+         "shortName": "Line 3",
+         "longName": "Metro Line 3: Aarey JVLR - Cuffe Parade"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIMETRO:L3_0819_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_AAREY_JVLR"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SEEPZ"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_MIDC_ANDHERI"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_MAROL_NAKA"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CSMIA_INTERNATIONAL_T2"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SAHAR_ROAD"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CSMIA_DOMESTIC"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SANTACRUZ"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_BANDRA_COLONY"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_BANDRA_KURLA_COMPLEX_BKC"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_DHARAVI"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SHITALA_DEVI_MANDIR"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_DADAR"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SIDDHIVINAYAK_TEMPLE"
+           },
+           "stopPosition": 14
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_WORLI"
+           },
+           "stopPosition": 15
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_ACHARYA_ATRE_CHOWK"
+           },
+           "stopPosition": 16
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SCIENCE_MUSEUM"
+           },
+           "stopPosition": 17
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_MAHALAXMI"
+           },
+           "stopPosition": 18
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_JAGANNATH_SHANKAR_SHETH_METRO"
+           },
+           "stopPosition": 19
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_GRANT_ROAD"
+           },
+           "stopPosition": 20
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_GIRGAON"
+           },
+           "stopPosition": 21
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_KALBADEVI"
+           },
+           "stopPosition": 22
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CHHATRAPATI_SHIVAJI_MAHARAJ_TERM"
+           },
+           "stopPosition": 23
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_HUTATMA_CHOWK"
+           },
+           "stopPosition": 24
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CHURCHGATE"
+           },
+           "stopPosition": 25
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_VIDHAN_BHAVAN"
+           },
+           "stopPosition": 26
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CUFFE_PARADE"
+           },
+           "stopPosition": 27
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "CSMIA International T2",
+          "lat": 19.102157,
+          "lon": 72.873666,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_CSMIA_INTERNATIONAL_T2",
+           "name": "CSMIA International T2"
+          }
+         },
+         {
+          "name": "Sahar Road",
+          "lat": 19.102056,
+          "lon": 72.864711,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_SAHAR_ROAD",
+           "name": "Sahar Road"
+          }
+         },
+         {
+          "name": "CSMIA Domestic",
+          "lat": 19.09362,
+          "lon": 72.853081,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_CSMIA_DOMESTIC",
+           "name": "CSMIA Domestic"
+          }
+         },
+         {
+          "name": "Santacruz",
+          "lat": 19.078737,
+          "lon": 72.847139,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_SANTACRUZ",
+           "name": "Santacruz"
+          }
+         },
+         {
+          "name": "Bandra Colony",
+          "lat": 19.069313,
+          "lon": 72.84984,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_BANDRA_COLONY",
+           "name": "Bandra Colony"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "s_ssBsky{Ldc@fg@??R|v@??ts@tgA??`|Add@??zy@}O??vw@__@"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1795576260000,
+        "endTime": 1795577617000,
+        "distance": 1589.37,
+        "duration": 1357.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Bandra Kurla Complex (BKC)",
+         "lat": 19.060234,
+         "lon": 72.854963,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_BANDRA_KURLA_COMPLEX_BKC",
+          "name": "Bandra Kurla Complex (BKC)",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 19.0671,
+         "lon": 72.8657,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "muisBont{LHN~A}@FCWq@ISQqC?[Aa@AIG[uAcDOi@EKK[CWAY?YAUCICM?CM[MOMMOIUKaHgAJ_@MCo@Ka@Ig@Q_@Oa@Uk@_@_@[s@q@U[KOQYe@_A_ByC[k@GK_@u@a@w@yFqKaAgBGKa@w@PFV?FA"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1795574408000,
+      "endTime": 1795577977000,
+      "duration": 3569,
+      "walkDistance": 2139.18,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1795574408000,
+        "endTime": 1795575060000,
+        "distance": 549.81,
+        "duration": 652.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 19.1197,
+         "lon": 72.8464,
+         "stop": null
+        },
+        "to": {
+         "name": "Andheri",
+         "lat": 19.120041,
+         "lon": 72.849482,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_ANDHERI",
+          "name": "Andheri",
+          "code": null
+         }
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "ciusB_yr{LsBECR~@FFs@@QBa@De@HoABQ@QMA@y@Bk@Pu@Xo@KI@AJHA@KIAEIJS[qAk@UQHQb@w@FKHD"
+        }
+       },
+       {
+        "mode": "SUBWAY",
+        "startTime": 1795575060000,
+        "endTime": 1795575540000,
+        "distance": 3505.99,
+        "duration": 480.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Andheri",
+         "lat": 19.120041,
+         "lon": 72.849482,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_ANDHERI",
+          "name": "Andheri",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Marol Naka",
+         "lat": 19.107946,
+         "lon": 72.880109,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_MAROL_NAKA",
+          "name": "Marol Naka",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIMETRO:L1",
+         "shortName": "Line 1",
+         "longName": "Metro Line 1: Versova - Ghatkopar"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIMETRO:L1_0814_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_VERSOVA"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_D_N_NAGAR"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_AZAD_NAGAR"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_ANDHERI"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_WESTERN_EXPRESS_HIGHWAY"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CHAKALA_J_B_NAGAR"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_AIRPORT_ROAD"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_MAROL_NAKA"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SAKI_NAKA"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_ASALPHA"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_JAGRUTI_NAGAR"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_GHATKOPAR"
+           },
+           "stopPosition": 12
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Western Express Highway",
+          "lat": 19.115564,
+          "lon": 72.856983,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_WESTERN_EXPRESS_HIGHWAY",
+           "name": "Western Express Highway"
+          }
+         },
+         {
+          "name": "Chakala - J.B. Nagar",
+          "lat": 19.111907,
+          "lon": 72.868242,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_CHAKALA_J_B_NAGAR",
+           "name": "Chakala - J.B. Nagar"
+          }
+         },
+         {
+          "name": "Airport Road",
+          "lat": 19.109915,
+          "lon": 72.874797,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_AIRPORT_ROAD",
+           "name": "Airport Road"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "gkusBgls{L~Z{m@??zUkeA??lK}g@??hKe`@"
+        }
+       },
+       {
+        "mode": "SUBWAY",
+        "startTime": 1795575720000,
+        "endTime": 1795576620000,
+        "distance": 7414.28,
+        "duration": 900.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Marol Naka",
+         "lat": 19.107946,
+         "lon": 72.880109,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_MAROL_NAKA",
+          "name": "Marol Naka",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Bandra Kurla Complex (BKC)",
+         "lat": 19.060234,
+         "lon": 72.854963,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_BANDRA_KURLA_COMPLEX_BKC",
+          "name": "Bandra Kurla Complex (BKC)",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIMETRO:L3",
+         "shortName": "Line 3",
+         "longName": "Metro Line 3: Aarey JVLR - Cuffe Parade"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIMETRO:L3_0825_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_AAREY_JVLR"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SEEPZ"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_MIDC_ANDHERI"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_MAROL_NAKA"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CSMIA_INTERNATIONAL_T2"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SAHAR_ROAD"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CSMIA_DOMESTIC"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SANTACRUZ"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_BANDRA_COLONY"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_BANDRA_KURLA_COMPLEX_BKC"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_DHARAVI"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SHITALA_DEVI_MANDIR"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_DADAR"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SIDDHIVINAYAK_TEMPLE"
+           },
+           "stopPosition": 14
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_WORLI"
+           },
+           "stopPosition": 15
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_ACHARYA_ATRE_CHOWK"
+           },
+           "stopPosition": 16
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SCIENCE_MUSEUM"
+           },
+           "stopPosition": 17
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_MAHALAXMI"
+           },
+           "stopPosition": 18
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_JAGANNATH_SHANKAR_SHETH_METRO"
+           },
+           "stopPosition": 19
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_GRANT_ROAD"
+           },
+           "stopPosition": 20
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_GIRGAON"
+           },
+           "stopPosition": 21
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_KALBADEVI"
+           },
+           "stopPosition": 22
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CHHATRAPATI_SHIVAJI_MAHARAJ_TERM"
+           },
+           "stopPosition": 23
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_HUTATMA_CHOWK"
+           },
+           "stopPosition": 24
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CHURCHGATE"
+           },
+           "stopPosition": 25
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_VIDHAN_BHAVAN"
+           },
+           "stopPosition": 26
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CUFFE_PARADE"
+           },
+           "stopPosition": 27
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "CSMIA International T2",
+          "lat": 19.102157,
+          "lon": 72.873666,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_CSMIA_INTERNATIONAL_T2",
+           "name": "CSMIA International T2"
+          }
+         },
+         {
+          "name": "Sahar Road",
+          "lat": 19.102056,
+          "lon": 72.864711,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_SAHAR_ROAD",
+           "name": "Sahar Road"
+          }
+         },
+         {
+          "name": "CSMIA Domestic",
+          "lat": 19.09362,
+          "lon": 72.853081,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_CSMIA_DOMESTIC",
+           "name": "CSMIA Domestic"
+          }
+         },
+         {
+          "name": "Santacruz",
+          "lat": 19.078737,
+          "lon": 72.847139,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_SANTACRUZ",
+           "name": "Santacruz"
+          }
+         },
+         {
+          "name": "Bandra Colony",
+          "lat": 19.069313,
+          "lon": 72.84984,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_BANDRA_COLONY",
+           "name": "Bandra Colony"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "s_ssBsky{Ldc@fg@??R|v@??ts@tgA??`|Add@??zy@}O??vw@__@"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1795576620000,
+        "endTime": 1795577977000,
+        "distance": 1589.37,
+        "duration": 1357.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Bandra Kurla Complex (BKC)",
+         "lat": 19.060234,
+         "lon": 72.854963,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_BANDRA_KURLA_COMPLEX_BKC",
+          "name": "Bandra Kurla Complex (BKC)",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 19.0671,
+         "lon": 72.8657,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "muisBont{LHN~A}@FCWq@ISQqC?[Aa@AIG[uAcDOi@EKK[CWAY?YAUCICM?CM[MOMMOIUKaHgAJ_@MCo@Ka@Ig@Q_@Oa@Uk@_@_@[s@q@U[KOQYe@_A_ByC[k@GK_@u@a@w@yFqKaAgBGKa@w@PFV?FA"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1795574648000,
+      "endTime": 1795578337000,
+      "duration": 3689,
+      "walkDistance": 2139.18,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1795574648000,
+        "endTime": 1795575300000,
+        "distance": 549.81,
+        "duration": 652.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 19.1197,
+         "lon": 72.8464,
+         "stop": null
+        },
+        "to": {
+         "name": "Andheri",
+         "lat": 19.120041,
+         "lon": 72.849482,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_ANDHERI",
+          "name": "Andheri",
+          "code": null
+         }
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "ciusB_yr{LsBECR~@FFs@@QBa@De@HoABQ@QMA@y@Bk@Pu@Xo@KI@AJHA@KIAEIJS[qAk@UQHQb@w@FKHD"
+        }
+       },
+       {
+        "mode": "SUBWAY",
+        "startTime": 1795575300000,
+        "endTime": 1795575780000,
+        "distance": 3505.99,
+        "duration": 480.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Andheri",
+         "lat": 19.120041,
+         "lon": 72.849482,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_ANDHERI",
+          "name": "Andheri",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Marol Naka",
+         "lat": 19.107946,
+         "lon": 72.880109,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_MAROL_NAKA",
+          "name": "Marol Naka",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIMETRO:L1",
+         "shortName": "Line 1",
+         "longName": "Metro Line 1: Versova - Ghatkopar"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIMETRO:L1_0818_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_VERSOVA"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_D_N_NAGAR"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_AZAD_NAGAR"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_ANDHERI"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_WESTERN_EXPRESS_HIGHWAY"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CHAKALA_J_B_NAGAR"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_AIRPORT_ROAD"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_MAROL_NAKA"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SAKI_NAKA"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_ASALPHA"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_JAGRUTI_NAGAR"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_GHATKOPAR"
+           },
+           "stopPosition": 12
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Western Express Highway",
+          "lat": 19.115564,
+          "lon": 72.856983,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_WESTERN_EXPRESS_HIGHWAY",
+           "name": "Western Express Highway"
+          }
+         },
+         {
+          "name": "Chakala - J.B. Nagar",
+          "lat": 19.111907,
+          "lon": 72.868242,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_CHAKALA_J_B_NAGAR",
+           "name": "Chakala - J.B. Nagar"
+          }
+         },
+         {
+          "name": "Airport Road",
+          "lat": 19.109915,
+          "lon": 72.874797,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_AIRPORT_ROAD",
+           "name": "Airport Road"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "gkusBgls{L~Z{m@??zUkeA??lK}g@??hKe`@"
+        }
+       },
+       {
+        "mode": "SUBWAY",
+        "startTime": 1795576080000,
+        "endTime": 1795576980000,
+        "distance": 7414.28,
+        "duration": 900.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Marol Naka",
+         "lat": 19.107946,
+         "lon": 72.880109,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_MAROL_NAKA",
+          "name": "Marol Naka",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Bandra Kurla Complex (BKC)",
+         "lat": 19.060234,
+         "lon": 72.854963,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_BANDRA_KURLA_COMPLEX_BKC",
+          "name": "Bandra Kurla Complex (BKC)",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIMETRO:L3",
+         "shortName": "Line 3",
+         "longName": "Metro Line 3: Aarey JVLR - Cuffe Parade"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIMETRO:L3_0831_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_AAREY_JVLR"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SEEPZ"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_MIDC_ANDHERI"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_MAROL_NAKA"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CSMIA_INTERNATIONAL_T2"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SAHAR_ROAD"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CSMIA_DOMESTIC"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SANTACRUZ"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_BANDRA_COLONY"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_BANDRA_KURLA_COMPLEX_BKC"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_DHARAVI"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SHITALA_DEVI_MANDIR"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_DADAR"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SIDDHIVINAYAK_TEMPLE"
+           },
+           "stopPosition": 14
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_WORLI"
+           },
+           "stopPosition": 15
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_ACHARYA_ATRE_CHOWK"
+           },
+           "stopPosition": 16
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SCIENCE_MUSEUM"
+           },
+           "stopPosition": 17
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_MAHALAXMI"
+           },
+           "stopPosition": 18
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_JAGANNATH_SHANKAR_SHETH_METRO"
+           },
+           "stopPosition": 19
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_GRANT_ROAD"
+           },
+           "stopPosition": 20
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_GIRGAON"
+           },
+           "stopPosition": 21
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_KALBADEVI"
+           },
+           "stopPosition": 22
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CHHATRAPATI_SHIVAJI_MAHARAJ_TERM"
+           },
+           "stopPosition": 23
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_HUTATMA_CHOWK"
+           },
+           "stopPosition": 24
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CHURCHGATE"
+           },
+           "stopPosition": 25
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_VIDHAN_BHAVAN"
+           },
+           "stopPosition": 26
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CUFFE_PARADE"
+           },
+           "stopPosition": 27
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "CSMIA International T2",
+          "lat": 19.102157,
+          "lon": 72.873666,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_CSMIA_INTERNATIONAL_T2",
+           "name": "CSMIA International T2"
+          }
+         },
+         {
+          "name": "Sahar Road",
+          "lat": 19.102056,
+          "lon": 72.864711,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_SAHAR_ROAD",
+           "name": "Sahar Road"
+          }
+         },
+         {
+          "name": "CSMIA Domestic",
+          "lat": 19.09362,
+          "lon": 72.853081,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_CSMIA_DOMESTIC",
+           "name": "CSMIA Domestic"
+          }
+         },
+         {
+          "name": "Santacruz",
+          "lat": 19.078737,
+          "lon": 72.847139,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_SANTACRUZ",
+           "name": "Santacruz"
+          }
+         },
+         {
+          "name": "Bandra Colony",
+          "lat": 19.069313,
+          "lon": 72.84984,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_BANDRA_COLONY",
+           "name": "Bandra Colony"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "s_ssBsky{Ldc@fg@??R|v@??ts@tgA??`|Add@??zy@}O??vw@__@"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1795576980000,
+        "endTime": 1795578337000,
+        "distance": 1589.37,
+        "duration": 1357.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Bandra Kurla Complex (BKC)",
+         "lat": 19.060234,
+         "lon": 72.854963,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_BANDRA_KURLA_COMPLEX_BKC",
+          "name": "Bandra Kurla Complex (BKC)",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 19.0671,
+         "lon": 72.8657,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "muisBont{LHN~A}@FCWq@ISQqC?[Aa@AIG[uAcDOi@EKK[CWAY?YAUCICM?CM[MOMMOIUKaHgAJ_@MCo@Ka@Ig@Q_@Oa@Uk@_@_@[s@q@U[KOQYe@_A_ByC[k@GK_@u@a@w@yFqKaAgBGKa@w@PFV?FA"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1795575128000,
+      "endTime": 1795578697000,
+      "duration": 3569,
+      "walkDistance": 2139.18,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1795575128000,
+        "endTime": 1795575780000,
+        "distance": 549.81,
+        "duration": 652.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 19.1197,
+         "lon": 72.8464,
+         "stop": null
+        },
+        "to": {
+         "name": "Andheri",
+         "lat": 19.120041,
+         "lon": 72.849482,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_ANDHERI",
+          "name": "Andheri",
+          "code": null
+         }
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "ciusB_yr{LsBECR~@FFs@@QBa@De@HoABQ@QMA@y@Bk@Pu@Xo@KI@AJHA@KIAEIJS[qAk@UQHQb@w@FKHD"
+        }
+       },
+       {
+        "mode": "SUBWAY",
+        "startTime": 1795575780000,
+        "endTime": 1795576260000,
+        "distance": 3505.99,
+        "duration": 480.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Andheri",
+         "lat": 19.120041,
+         "lon": 72.849482,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_ANDHERI",
+          "name": "Andheri",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Marol Naka",
+         "lat": 19.107946,
+         "lon": 72.880109,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_MAROL_NAKA",
+          "name": "Marol Naka",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIMETRO:L1",
+         "shortName": "Line 1",
+         "longName": "Metro Line 1: Versova - Ghatkopar"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIMETRO:L1_0826_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_VERSOVA"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_D_N_NAGAR"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_AZAD_NAGAR"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_ANDHERI"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_WESTERN_EXPRESS_HIGHWAY"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CHAKALA_J_B_NAGAR"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_AIRPORT_ROAD"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_MAROL_NAKA"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SAKI_NAKA"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_ASALPHA"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_JAGRUTI_NAGAR"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_GHATKOPAR"
+           },
+           "stopPosition": 12
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Western Express Highway",
+          "lat": 19.115564,
+          "lon": 72.856983,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_WESTERN_EXPRESS_HIGHWAY",
+           "name": "Western Express Highway"
+          }
+         },
+         {
+          "name": "Chakala - J.B. Nagar",
+          "lat": 19.111907,
+          "lon": 72.868242,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_CHAKALA_J_B_NAGAR",
+           "name": "Chakala - J.B. Nagar"
+          }
+         },
+         {
+          "name": "Airport Road",
+          "lat": 19.109915,
+          "lon": 72.874797,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_AIRPORT_ROAD",
+           "name": "Airport Road"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "gkusBgls{L~Z{m@??zUkeA??lK}g@??hKe`@"
+        }
+       },
+       {
+        "mode": "SUBWAY",
+        "startTime": 1795576440000,
+        "endTime": 1795577340000,
+        "distance": 7414.28,
+        "duration": 900.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Marol Naka",
+         "lat": 19.107946,
+         "lon": 72.880109,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_MAROL_NAKA",
+          "name": "Marol Naka",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Bandra Kurla Complex (BKC)",
+         "lat": 19.060234,
+         "lon": 72.854963,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_BANDRA_KURLA_COMPLEX_BKC",
+          "name": "Bandra Kurla Complex (BKC)",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIMETRO:L3",
+         "shortName": "Line 3",
+         "longName": "Metro Line 3: Aarey JVLR - Cuffe Parade"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIMETRO:L3_0837_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_AAREY_JVLR"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SEEPZ"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_MIDC_ANDHERI"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_MAROL_NAKA"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CSMIA_INTERNATIONAL_T2"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SAHAR_ROAD"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CSMIA_DOMESTIC"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SANTACRUZ"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_BANDRA_COLONY"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_BANDRA_KURLA_COMPLEX_BKC"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_DHARAVI"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SHITALA_DEVI_MANDIR"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_DADAR"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SIDDHIVINAYAK_TEMPLE"
+           },
+           "stopPosition": 14
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_WORLI"
+           },
+           "stopPosition": 15
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_ACHARYA_ATRE_CHOWK"
+           },
+           "stopPosition": 16
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_SCIENCE_MUSEUM"
+           },
+           "stopPosition": 17
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_MAHALAXMI"
+           },
+           "stopPosition": 18
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_JAGANNATH_SHANKAR_SHETH_METRO"
+           },
+           "stopPosition": 19
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_GRANT_ROAD"
+           },
+           "stopPosition": 20
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_GIRGAON"
+           },
+           "stopPosition": 21
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_KALBADEVI"
+           },
+           "stopPosition": 22
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CHHATRAPATI_SHIVAJI_MAHARAJ_TERM"
+           },
+           "stopPosition": 23
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_HUTATMA_CHOWK"
+           },
+           "stopPosition": 24
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CHURCHGATE"
+           },
+           "stopPosition": 25
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_VIDHAN_BHAVAN"
+           },
+           "stopPosition": 26
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIMETRO:M_CUFFE_PARADE"
+           },
+           "stopPosition": 27
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "CSMIA International T2",
+          "lat": 19.102157,
+          "lon": 72.873666,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_CSMIA_INTERNATIONAL_T2",
+           "name": "CSMIA International T2"
+          }
+         },
+         {
+          "name": "Sahar Road",
+          "lat": 19.102056,
+          "lon": 72.864711,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_SAHAR_ROAD",
+           "name": "Sahar Road"
+          }
+         },
+         {
+          "name": "CSMIA Domestic",
+          "lat": 19.09362,
+          "lon": 72.853081,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_CSMIA_DOMESTIC",
+           "name": "CSMIA Domestic"
+          }
+         },
+         {
+          "name": "Santacruz",
+          "lat": 19.078737,
+          "lon": 72.847139,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_SANTACRUZ",
+           "name": "Santacruz"
+          }
+         },
+         {
+          "name": "Bandra Colony",
+          "lat": 19.069313,
+          "lon": 72.84984,
+          "stop": {
+           "gtfsId": "MUMBAIMETRO:M_BANDRA_COLONY",
+           "name": "Bandra Colony"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "s_ssBsky{Ldc@fg@??R|v@??ts@tgA??`|Add@??zy@}O??vw@__@"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1795577340000,
+        "endTime": 1795578697000,
+        "distance": 1589.37,
+        "duration": 1357.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Bandra Kurla Complex (BKC)",
+         "lat": 19.060234,
+         "lon": 72.854963,
+         "stop": {
+          "gtfsId": "MUMBAIMETRO:M_BANDRA_KURLA_COMPLEX_BKC",
+          "name": "Bandra Kurla Complex (BKC)",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 19.0671,
+         "lon": 72.8657,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "muisBont{LHN~A}@FCWq@ISQqC?[Aa@AIG[uAcDOi@EKK[CWAY?YAUCICM?CM[MOMMOIUKaHgAJ_@MCo@Ka@Ig@Q_@Oa@Uk@_@_@[s@q@U[KOQYe@_A_ByC[k@GK_@u@a@w@yFqKaAgBGKa@w@PFV?FA"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

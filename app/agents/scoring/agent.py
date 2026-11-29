@@ -9,7 +9,7 @@ gap), routes.bus_type, weather per city and hour (weather_client), live delay pe
 Model inputs (§10.2), each built through the contract's Pydantic input model:
   crowd   bus leg boarding stop: city, route, trip, stop, stop_sequence, stops_total, departure_time,
           prev/next bus gap, live_delay_min, bus_type, weather, is_holiday, event_flag.
-          Metro / train legs: rule table by mode and hour band (O6), version crowd-v0.1.0-mode-rules, always
+          Metro / train legs: rule table by mode and hour band (O6), version crowd-v0.2.0-mode-rules, always
           crowd_is_estimate.
   delay   every transit leg: mode, route, trip, from/to stop, scheduled departure and minutes, the journey's
           slack_min (aggregate.slack_min), weather, is_holiday.
@@ -64,6 +64,7 @@ from app.schemas.journey import Journey, Leg, MileSegment
 from app.schemas.models import CrowdInput, DelayInput, EtaInput, FareInput, SafetyInput
 from app.schemas.scoring import ScoredJourney
 from app.stubs._common import hour_band
+from app.utils import cities
 from app.utils.sunset import night_mode_active
 from app.utils.time import add_minutes, local_hour, minutes_between
 
@@ -74,23 +75,9 @@ CACHED_MODELS: Final = frozenset({"crowd", "safety"})
 ROAD_MODES: Final = frozenset({"auto", "cab"})
 DEFAULT_GAP_MIN: Final = 15.0  # prev/next bus gap when the headways table has nothing for the route
 DEFAULT_BUS_TYPE: Final = "standard"
-RAIL_CROWD_VERSION: Final = "crowd-v0.1.0-mode-rules"
+RAIL_CROWD_VERSION: Final = "crowd-v0.2.0-mode-rules"
 LOW_MAX: Final = 0.45  # crowd_score thresholds, the same as the crowd stub (load 45 % / 80 %)
 MEDIUM_MAX: Final = 0.80
-
-# O6: metro / train crowd by mode x hour band -> (crowd_score, seat_chance). Mumbai suburban trains override.
-RAIL_CROWD: Final[dict[str, dict[str, tuple[float, float]]]] = {
-    "metro": {"peak": (0.65, 0.25), "shoulder": (0.50, 0.45), "offpeak": (0.30, 0.75), "night": (0.15, 0.90)},
-    "train": {"peak": (0.85, 0.08), "shoulder": (0.65, 0.25), "offpeak": (0.45, 0.50), "night": (0.25, 0.80)},
-}
-RAIL_CROWD_CITY: Final[dict[tuple[str, str], dict[str, tuple[float, float]]]] = {
-    ("mumbai", "train"): {
-        "peak": (0.97, 0.02),
-        "shoulder": (0.85, 0.08),
-        "offpeak": (0.60, 0.30),
-        "night": (0.30, 0.70),
-    },
-}
 
 # Last net when a batch cannot be used at all (ModelClient already falls back to the stub).
 DEFAULT_WARNING: Final = {
@@ -115,8 +102,9 @@ def crowd_level(score: float) -> str:
 
 
 def rail_crowd(city: str, mode: str, when: datetime, is_holiday: bool) -> tuple[str, float, float]:
-    """O6 rule for metro / train legs: (crowd_level, crowd_score, seat_chance)."""
-    table = RAIL_CROWD_CITY.get((city, mode), RAIL_CROWD.get(mode, RAIL_CROWD["metro"]))
+    """O6 rule for metro / train legs: (crowd_level, crowd_score, seat_chance), per city (utils/cities)."""
+    tables = cities.config(city).rail_crowd
+    table = tables.get(mode, tables["metro"])
     score, seat = table[hour_band(city, when, is_holiday)]
     return crowd_level(score), score, seat
 

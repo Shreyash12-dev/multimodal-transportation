@@ -1,0 +1,78 @@
+{
+ "request": {
+  "operationName": "Plan",
+  "query": "\nquery Plan($from: InputCoordinates!, $to: InputCoordinates!, $date: String!, $time: String!,\n           $arriveBy: Boolean, $modes: [TransportMode], $n: Int, $searchWindow: Long) {\n  plan(from: $from, to: $to, date: $date, time: $time, arriveBy: $arriveBy, transportModes: $modes,\n       numItineraries: $n, searchWindow: $searchWindow) {\n    routingErrors { code description }\n    itineraries {\n      startTime endTime duration walkDistance\n      legs {\n        mode startTime endTime distance duration transitLeg serviceDate\n        from { name lat lon stop { gtfsId name code } }\n        to { name lat lon stop { gtfsId name code } }\n        route { gtfsId shortName longName }\n        trip { gtfsId directionId stoptimes { stop { gtfsId } stopPosition } }\n        intermediatePlaces { name lat lon stop { gtfsId name } }\n        legGeometry { points }\n      }\n    }\n  }\n}\n",
+  "variables": {
+   "from": {
+    "lat": 18.9405,
+    "lon": 72.8355
+   },
+   "to": {
+    "lat": 18.92196,
+    "lon": 72.83455
+   },
+   "date": "2026-11-25",
+   "time": "08:00",
+   "arriveBy": false,
+   "modes": [
+    {
+     "mode": "SUBWAY"
+    },
+    {
+     "mode": "WALK"
+    }
+   ],
+   "n": 5,
+   "searchWindow": null
+  }
+ },
+ "response": {
+  "data": {
+   "plan": {
+    "routingErrors": [
+     {
+      "code": "WALKING_BETTER_THAN_TRANSIT",
+      "description": "Origin is within a trivial distance of the destination."
+     }
+    ],
+    "itineraries": [
+     {
+      "startTime": 1795573800000,
+      "endTime": 1795575725000,
+      "duration": 1925,
+      "walkDistance": 2339.2,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1795573800000,
+        "endTime": 1795575725000,
+        "distance": 2339.2,
+        "duration": 1925.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 18.9405,
+         "lon": 72.8355,
+         "stop": null
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 18.92196,
+         "lon": 72.83455,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "iirrBytp{L?FRAASAQ?GAKdAEvBMR@D?\\D@Ej@@FAb@El@KJMHv@~@EhCKvDDnA@fDBnBAf@Ef@Az@CjAElBGj@DlAL\\FNBdCTXBtCRh@N\\T\\Tb@h@x@h@p@^nAd@fBh@^Ll@N`@Fx@DpCNJFRHNDr@NLDJBp@Z^b@DHJVN^RGP\\Vf@HOb@HBLBCl@O|BiALKlA_ANMl@e@FGLED@B@HGFH`BkADDTp@bCkB"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

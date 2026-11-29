@@ -1,0 +1,35 @@
+{
+ "request": {
+  "operationName": "Nearest",
+  "query": "\nquery Nearest($lat: Float!, $lon: Float!, $max: Int!, $n: Int!, $modes: [Mode]) {\n  nearest(lat: $lat, lon: $lon, maxDistance: $max, maxResults: $n, filterByPlaceTypes: [STOP],\n          filterByModes: $modes) {\n    edges { node { distance place { ... on Stop { gtfsId name lat lon vehicleMode } } } }\n  }\n}\n",
+  "variables": {
+   "lat": 19.0671,
+   "lon": 72.8657,
+   "max": 15000,
+   "n": 1,
+   "modes": [
+    "SUBWAY"
+   ]
+  }
+ },
+ "response": {
+  "data": {
+   "nearest": {
+    "edges": [
+     {
+      "node": {
+       "distance": 1587,
+       "place": {
+        "gtfsId": "MUMBAIMETRO:M_BANDRA_KURLA_COMPLEX_BKC",
+        "name": "Bandra Kurla Complex (BKC)",
+        "lat": 19.060234,
+        "lon": 72.854963,
+        "vehicleMode": "SUBWAY"
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

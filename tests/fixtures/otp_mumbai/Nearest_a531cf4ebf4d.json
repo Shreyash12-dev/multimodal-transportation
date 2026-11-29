@@ -1,0 +1,35 @@
+{
+ "request": {
+  "operationName": "Nearest",
+  "query": "\nquery Nearest($lat: Float!, $lon: Float!, $max: Int!, $n: Int!, $modes: [Mode]) {\n  nearest(lat: $lat, lon: $lon, maxDistance: $max, maxResults: $n, filterByPlaceTypes: [STOP],\n          filterByModes: $modes) {\n    edges { node { distance place { ... on Stop { gtfsId name lat lon vehicleMode } } } }\n  }\n}\n",
+  "variables": {
+   "lat": 19.0671,
+   "lon": 72.8657,
+   "max": 15000,
+   "n": 1,
+   "modes": [
+    "RAIL"
+   ]
+  }
+ },
+ "response": {
+  "data": {
+   "nearest": {
+    "edges": [
+     {
+      "node": {
+       "distance": 3347,
+       "place": {
+        "gtfsId": "MUMBAIRAIL:R_TILAK_NAGAR",
+        "name": "Tilak Nagar",
+        "lat": 19.065715,
+        "lon": 72.890487,
+        "vehicleMode": "RAIL"
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

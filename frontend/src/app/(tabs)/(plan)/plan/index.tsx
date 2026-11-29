@@ -36,13 +36,13 @@ import { useConfig } from '@/hooks/useConfig';
 import { useMyLocation } from '@/hooks/useMyLocation';
 import { useOnline } from '@/hooks/useOnline';
 import { usePermission } from '@/hooks/usePermission';
-import { EXAMPLE_PROMPTS } from '@/i18n/content';
+import { CITY_EXAMPLES } from '@/i18n/content';
 import { openClarification, usePlan, type PickTarget } from '@/store/plan';
 import { usePrefs } from '@/store/prefs';
 import { useTrips } from '@/store/trips';
 import { size, spacing, useTheme } from '@/theme';
 import type { FinalResponse, InputType, OrchestratorInput, PlaceValue } from '@/types';
-import { cityOf, FALLBACK_CITIES, FALLBACK_ORIGIN } from '@/utils/geo';
+import { CITY_STARTS, cityOf, detectCity, FALLBACK_CITIES } from '@/utils/geo';
 import { effectiveWeights, nightActive } from '@/utils/night';
 import type { PermissionKind } from '@/utils/permissions';
 import { discardRecording, type Recording } from '@/utils/recording';
@@ -78,10 +78,13 @@ export default function PlanScreen() {
 
   const clarification = openClarification(plan);
   const cities = config.data?.cities ?? FALLBACK_CITIES;
-  const userPoint = plan.origin ?? location.point ?? FALLBACK_ORIGIN;
-  const outside =
-    cityOf(userPoint, cities) === null ||
-    (plan.destination !== null && cityOf(plan.destination, cities) === null);
+  // The chosen start decides the city, else the phone's position, else the destination.
+  const city = detectCity([plan.origin, location.point, plan.destination], cities);
+  const cityStart = CITY_STARTS[city];
+  const userPoint = plan.origin ?? location.point ?? cityStart;
+  const startCity = cityOf(userPoint, cities);
+  const endCity = plan.destination ? cityOf(plan.destination, cities) : null;
+  const outside = startCity === null || (plan.destination !== null && endCity === null);
   const maxWalkM = plan.chips.maxWalkM === undefined ? prefs.maxWalkM : plan.chips.maxWalkM;
   const chips = { ...plan.chips, maxWalkM };
 
@@ -91,10 +94,13 @@ export default function PlanScreen() {
   // and says so.
   const mode: InputType = plan.inputType === 'voice' && micBlocked ? 'text' : plan.inputType;
 
-  /** "My location" as a place: the phone's position, else the fallback point. */
+  // Trips stay within one city. Only the form sends the chosen destination, so only it is stopped here.
+  const crossCity = mode === 'form' && !outside && endCity !== null && endCity !== startCity;
+
+  /** "My location" as a place: the phone's position, else the city's fallback point. */
   const myPlace: PlaceValue = location.point
     ? { name: t('plan.myLocation'), ...location.point }
-    : FALLBACK_ORIGIN;
+    : cityStart;
 
   /** The request for the current inputs. An open question keeps its request_id. */
   const build = (inputType: InputType, extra: { text?: string; audioUrl?: string } = {}) => {
@@ -211,7 +217,7 @@ export default function PlanScreen() {
       : source === 'night'
         ? t('weights.buttonSet', { name: t('night.weights') })
         : t('weights.button');
-  const sendDisabled = !online || outside || submit.isPending;
+  const sendDisabled = !online || outside || crossCity || submit.isPending;
 
   return (
     <Screen
@@ -253,7 +259,7 @@ export default function PlanScreen() {
               <AppText variant="small" muted testID="location-fallback" style={{ flexShrink: 1 }}>
                 {location.checking
                   ? t('plan.locationChecking')
-                  : t('plan.locationFallback', { place: FALLBACK_ORIGIN.name })}
+                  : t('plan.locationFallback', { place: cityStart.name })}
               </AppText>
               {locationPermission.state === 'undetermined' ? (
                 <Chip label={t('common.allow')} icon="map-marker-outline" onPress={() => setAsking('location')} />
@@ -308,6 +314,9 @@ export default function PlanScreen() {
 
       {outside ? (
         <EmptyOrErrorState testID="outside" icon="map-marker-outline" title={t('errors.outsideArea')} />
+      ) : null}
+      {crossCity ? (
+        <EmptyOrErrorState testID="cross-city" icon="map-marker-outline" title={t('errors.crossCity')} />
       ) : null}
 
       <SegmentedTabs<InputType>
@@ -392,7 +401,7 @@ export default function PlanScreen() {
                 <AppText variant="small" weight="semibold">
                   {t('plan.examples')}
                 </AppText>
-                {EXAMPLE_PROMPTS.map((example) => (
+                {CITY_EXAMPLES[city].map((example) => (
                   <Chip
                     key={example.language}
                     testID={`example-${example.language}`}

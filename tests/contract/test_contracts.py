@@ -138,7 +138,10 @@ def batch_model(model: str, direction: str) -> type[BaseModel]:
 
 # ---------------------------------------------------------------- 1 + 2: agent fixtures
 # test data that is not a contract object (validated by its own test)
-DATA_FIXTURES = {"language_eval.json"}  # tests/unit/test_conversation_eval.py
+DATA_FIXTURES = {
+    "language_eval.json",  # tests/unit/test_conversation_eval.py
+    "city_samples.json",  # tests/e2e/test_city_samples.py
+}
 
 
 def test_every_fixture_is_covered() -> None:

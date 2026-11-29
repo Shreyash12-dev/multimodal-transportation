@@ -5,8 +5,8 @@ Steps per operator:
  2. Download the latest feed version untouched to raw/gtfs/<operator>_<YYYY-MM-DD>.zip (never overwritten).
  3. Unzip into interim/gtfs/<operator>/ and validate (non-empty stops/routes/stop_times, coordinates present).
  4. Record the result in raw/gtfs/README.md.
-FALLBACK when there is no key or no feed: for Pune, build_gtfs_pune.py builds a GTFS from curated published data
-(clearly marked is_built_from_published_data). For Mumbai/Nashik the script reports what is missing.
+FALLBACK when there is no key or no feed: build_gtfs_pune.py (Pune) or build_gtfs_city.py (Mumbai, Nashik)
+builds GTFS from curated published data, clearly marked is_built_from_published_data.
 
     python d1_gtfs.py [--operator pmpml|best|nashik|all] [--no-fallback]
 """
@@ -123,17 +123,20 @@ def main(argv: list[str] | None = None) -> int:
         if args.no_fallback:
             rc = 1
             continue
-        if OPERATORS[op]["city"] == "pune":
+        city = OPERATORS[op]["city"]
+        print(f"  FALLBACK: building {city} GTFS from curated published data")
+        if city == "pune":
             import build_gtfs_pune
 
-            print("  FALLBACK: building Pune GTFS from curated published data (build_gtfs_pune.py)")
             built = build_gtfs_pune.build()
-            for feed, info in built.items():
-                print(f"  {feed}: {info['routes']} routes, {info['trips']} trips "
-                      f"({'OK' if not info['problems'] else info['problems']})")
         else:
-            print(f"  no feed for {op}: set TRANSITLAND_API_KEY, check the operator site / data.gov.in, or build "
-                  f"manual/{OPERATORS[op]['city']}/ sheets like manual/pune/ (see PROGRESS.md Needs from user)")
+            import build_gtfs_city
+
+            built = build_gtfs_city.build(city)
+        for feed, info in built.items():
+            print(f"  {feed}: {info['routes']} routes, {info['trips']} trips "
+                  f"({'OK' if not info['problems'] else info['problems']})")
+            rc = rc or int(bool(info["problems"]))
     return rc
 
 

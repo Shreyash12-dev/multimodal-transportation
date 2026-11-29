@@ -36,10 +36,11 @@ LOGS = TRAVELAI / "05_logs"
 USER_AGENT = "TravelAI-data-download/0.1 (research prototype)"
 
 CITY_PREFIX = {"pune": "PUN", "mumbai": "MUM", "nashik": "NSK"}
-# min_lon, min_lat, max_lon, max_lat (osmium -b order). Pune is the Doc 1 box.
+# min_lon, min_lat, max_lon, max_lat (osmium -b order). Pune is the Doc 1 box. Same values as app/utils/cities.py
+# (this folder also runs without the app, e.g. in Colab); tests/unit/test_cities.py keeps the two equal.
 CITY_BBOX: dict[str, tuple[float, float, float, float]] = {
     "pune": (73.70, 18.40, 74.05, 18.70),
-    "mumbai": (72.77, 18.89, 73.13, 19.30),
+    "mumbai": (72.77, 18.89, 73.15, 19.32),
     "nashik": (73.68, 19.92, 73.90, 20.08),
 }
 CITY_CENTER: dict[str, tuple[float, float]] = {

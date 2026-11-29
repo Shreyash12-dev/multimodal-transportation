@@ -43,6 +43,7 @@ from app.schemas.agents import LastMileInput, LastMileOutput
 from app.schemas.common import TRANSIT_MODES
 from app.schemas.journey import Journey, Leg, MileSegment
 from app.schemas.models import FareInput, LastmileInput
+from app.utils import cities
 from app.utils.time import add_minutes, iso_ist, minutes_between
 
 log = get_logger(__name__)
@@ -119,6 +120,12 @@ def ends_to_replace(journey: Journey, limit_m: float, distances: dict[int, float
         if distances.get(walks[end], 0.0) >= MIN_AUTO_WALK_M:
             return [end]
     return []
+
+
+def auto_may_run(city: str, walk: Leg, stop_points: dict[str, tuple[float, float]]) -> bool:
+    """Autos are not offered where they may not run (e.g. Mumbai's island city)."""
+    points = (walking.endpoint_point(e, stop_points) for e in (walk.from_, walk.to))
+    return cities.auto_allowed(city, *(p for p in points if p is not None))
 
 
 def auto_leg(walk: Leg, end: str, distance_m: float, city: str, is_holiday: bool, prev: Leg | None) -> Leg:
@@ -231,6 +238,8 @@ async def run(inp: LastMileInput, deps: LastMileDeps | None = None) -> LastMileO
             if leg.mode == "walk"
         }
         ends = ends_to_replace(journey, limit_m, distances) if auto_allowed else []
+        walks = end_walks(journey)
+        ends = [e for e in ends if auto_may_run(journey.city, journey.legs[walks[e]], stop_points)]
         if not ends:
             journeys.append(journey)
             continue

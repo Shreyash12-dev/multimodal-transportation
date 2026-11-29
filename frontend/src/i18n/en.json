@@ -222,6 +222,7 @@
     "rateLimited": "Please wait a moment, then try again.",
     "rateLimitedFor": "Please wait a moment ({{seconds}} s), then try again.",
     "outsideArea": "We cover Pune, Mumbai and Nashik.",
+    "crossCity": "Choose a start and destination in the same city.",
     "clockSkew": "Check your phone's date and time, then try again.",
     "generic": "The request could not be completed.",
     "useSliders": "Use sliders instead"

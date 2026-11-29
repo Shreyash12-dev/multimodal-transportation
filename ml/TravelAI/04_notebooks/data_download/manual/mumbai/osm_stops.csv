@@ -1,0 +1,270 @@
+stop_id,name,name_mr,name_hi,lat,lon,coord_quality,notes
+"# Built by d2b_osm_lines.py from OpenStreetMap relations (ODbL 1.0, (c) OpenStreetMap contributors); selection: osm_lines.csv; extract: mumbai_2026-11-29.osm.pbf. Headways and speeds are assumptions.",,,,,,,
+R_BHAYANDAR,Bhayandar,भाईंदर,भायंदर,19.311090,72.852682,osm,relation 11511059
+R_MIRA_ROAD,Mira Road,मिरा रोड,मीरा रोड,19.281280,72.855876,osm,relation 11511059
+R_DAHISAR,Dahisar,दहिसर,दहीसर,19.249323,72.859348,osm,relation 11511059
+R_BORIVALI,Borivali,बोरिवली,बोरिवली,19.228265,72.856554,osm,relation 11511059
+R_KANDIVALI,Kandivali,कांदिवली,कांदिवली,19.204233,72.851886,osm,relation 11511059
+R_MALAD,Malad,मालाड,मालाड,19.186812,72.848812,osm,relation 11511059
+R_GOREGAON,Goregaon,गोरेगाव,गोरेगाँव,19.164858,72.849452,osm,relation 11511059
+R_RAM_MANDIR,Ram Mandir,राम मंदिर,राम मंदिर,19.151392,72.850225,osm,relation 11511059
+R_JOGESHWARI,Jogeshwari,जोगेश्‍वरी,जोगेश्‍वरी,19.136116,72.848916,osm,relation 11511059
+R_ANDHERI,Andheri,अंधेरी,अन्धेरी,19.119296,72.846797,osm,relation 11511059
+R_VILE_PARLE,Vile Parle,विले पार्ले,विले पार्ले,19.099980,72.844087,osm,relation 11511059
+R_SANTA_CRUZ,Santa Cruz,सांताक्रूझ,सांताक्रुज़,19.081629,72.841684,osm,relation 11511059
+R_KHAR_ROAD,Khar Road,खार रोड,खार रोड,19.069052,72.840191,osm,relation 11511059
+R_BANDRA,Bandra,वांद्रे,बांद्रा,19.054716,72.840607,osm,relation 11511059
+R_MAHIM_JUNCTION,Mahim Junction,माहिम रेल्वे स्थानक,माहिम जंक्शन,19.040719,72.846737,osm,relation 11511059
+R_MATUNGA_ROAD,Matunga Road,माटुंगा रोड,माटुंगा रोड,19.028104,72.846888,osm,relation 11511059
+R_DADAR,Dadar,दादर,दादर,19.018978,72.842819,osm,relation 11511059
+R_PRABHADEVI,Prabhadevi,प्रभादेवी,प्रभादेवी,19.007300,72.835852,osm,relation 11511059
+R_LOWER_PAREL,Lower Parel,लोअर परळ,लोअर परेल,18.995516,72.830101,osm,relation 11511059
+R_MAHALAXMI,Mahalaxmi,महालक्ष्मी,महालक्ष्मी,18.982139,72.824048,osm,relation 11511059
+R_MUMBAI_CENTRAL,Mumbai Central,मुंबई सेंट्रल,मुम्बई सेन्ट्रल,18.970710,72.818835,osm,relation 11511059
+R_GRANT_ROAD,Grant Road,ग्रँट रोड,ग्रांट रोड,18.963266,72.815984,osm,relation 11511059
+R_CHARNI_ROAD,Charni Road,चर्नी रोड,चर्नी रोड,18.952036,72.817925,osm,relation 11511059
+R_MARINE_LINES,Marine Lines,मरीन लाइन्स,मरीन लाइन्स,18.946585,72.823086,osm,relation 11511059
+R_CHURCHGATE,Churchgate,चर्चगेट,चर्चगेट,18.934395,72.827206,osm,relation 11511059
+R_MUMBAI_CSMT,Mumbai CSMT,मुंबई सीएसएमटी (उपनगरी),मुंबई सीएसएमटी,18.940622,72.835269,osm,relation 11491271
+R_MASJID,Masjid,मस्जिद,मस्जिद,18.951829,72.838209,osm,relation 11491271
+R_SANDHURST_ROAD,Sandhurst Road,सँडहर्स्ट रोड,सैंडहर्स्ट रोड,18.961838,72.839360,osm,relation 11491271
+R_BYCULLA,Byculla,भायखळा,भायखला,18.976551,72.832678,osm,relation 11491271
+R_CHINCHPOKLI,Chinchpokli,चिंचपोकळी,चिंचपोकली,18.987407,72.832748,osm,relation 11491271
+R_CURREY_ROAD,Currey Road,करी रोड,करी रोड,18.993637,72.832796,osm,relation 11491271
+R_PAREL,Parel,परळ,परेल,19.009567,72.837509,osm,relation 11491271
+R_MATUNGA,Matunga,माटुंगा,माटुंगा,19.027484,72.850098,osm,relation 11491271
+R_SION,Sion,शीव,शीव,19.047510,72.863830,osm,relation 11491271
+R_KURLA,Kurla,कुर्ला,कुर्ला,19.065332,72.878898,osm,relation 11491271
+R_VIDYAVIHAR,Vidyavihar,विद्याविहार,विद्याविहार,19.079523,72.897216,osm,relation 11491271
+R_GHATKOPAR,Ghatkopar,घाटकोपर,घाटकोपर,19.085718,72.907972,osm,relation 11491271
+R_VIKHROLI,Vikhroli,विक्रोळी,विक्रोली,19.111783,72.928119,osm,relation 11491271
+R_KANJUR_MARG,Kanjur Marg,कांजुर मार्ग,कांजुर मार्ग,19.128639,72.928095,osm,relation 11491271
+R_BHANDUP,Bhandup,भांडुप,भांडुप,19.142979,72.937892,osm,relation 11491271
+R_NAHUR,Nahur,नाहूर,नाहूर,19.154701,72.946571,osm,relation 11491271
+R_MULUND,Mulund,मुलुंड,मुलुंड,19.172517,72.956929,osm,relation 11491271
+R_THANE,Thane,ठाणे,ठाणे,19.186356,72.975900,osm,relation 11491271
+R_KALVA,Kalva,कळवा,कलवा,19.195364,72.996766,osm,relation 11491271
+R_MUMBRA,Mumbra,मुंब्रा,मुंब्रा,19.189928,73.023473,osm,relation 11491271
+R_DIVA_JUNCTION,Diva Junction,दिवा जंक्शन,दिवा जंक्शन,19.188890,73.042056,osm,relation 11491271
+R_KOPAR,Kopar,कोपर,कोपर,19.210962,73.077129,osm,relation 11491271
+R_DOMBIVLI,Dombivli,डोंबिवली,डोम्बिवली,19.218001,73.086439,osm,relation 11491271
+R_THAKURLI,Thakurli,ठाकुर्ली,ठाकुर्ली,19.226304,73.098172,osm,relation 11491271
+R_KALYAN_JUNCTION,Kalyan Junction,कल्याण जंक्शन,कल्याण जंक्शन,19.235468,73.130216,osm,relation 11491271
+R_DOCKYARD_ROAD,Dockyard Road,,डॉकयार्ड रोड,18.966449,72.844252,osm,relation 8130328
+R_REAY_ROAD,Reay Road,,रे रोड,18.977426,72.844220,osm,relation 8130328
+R_COTTON_GREEN,Cotton Green,,कॉटन ग्रीन,18.986504,72.843223,osm,relation 8130328
+R_SEWRI,Sewri,,शिवड़ी,18.998746,72.854525,osm,relation 8130328
+R_VADALA_ROAD,Vadala Road,,वडाला रोड,19.016136,72.858852,osm,relation 8130328
+R_GURU_TEGH_BAHADUR_NAGAR,Guru Tegh Bahadur Nagar,,गुरु तेज बहादुर नगर,19.038051,72.864284,osm,relation 8130328
+R_CHUNA_BHATTI,Chuna Bhatti,चुना भट्टी,चुना भट्टी,19.051831,72.868988,osm,relation 8130328
+R_CHEMBUR,Chembur,,चेंबुर,19.062608,72.901380,osm,relation 8130328
+R_TILAK_NAGAR,Tilak Nagar,टिळक नगर,तिलक नगर,19.065715,72.890487,osm,relation 8130328
+R_GOVANDI,Govandi,,गोवंडी,19.054973,72.915795,osm,relation 8130328
+R_MANKHURD,Mankhurd,मानखुर्द,मानखुर्द,19.048151,72.931906,osm,relation 8130328
+R_VASHI,Vashi,,वाशी,19.063208,72.998964,osm,relation 8130328
+R_SANPADA,Sanpada,,सानपाडा,19.065900,73.009573,osm,relation 8130328
+R_JUINAGAR,Juinagar,,जुईनगर,19.055897,73.018304,osm,relation 8130328
+R_NERUL,Nerul,,नेरुल,19.033552,73.018216,osm,relation 8130328
+R_SEAWOODS,Seawoods,,सीवुड्ज़,19.021956,73.019314,osm,relation 8130328
+R_CBD_BELAPUR,CBD Belapur,सी बी डी बेलापूर,,19.019140,73.038999,osm,relation 8130328
+R_KHARGHAR,Kharghar,खारघर,खारघर,19.025985,73.059201,osm,relation 8130328
+R_MANSAROVAR,Mansarovar,मानसरोवर,मानसरोवर,19.016509,73.080668,osm,relation 8130328
+R_KHANDESHWAR,Khandeshwar,,खांदेश्वर,19.007420,73.095254,osm,relation 8130328
+R_PANVEL,Panvel,पनवेल,पनवेल,18.990281,73.121319,osm,relation 8130328
+R_KING_S_CIRCLE,King's Circle,किंग्ज सर्कल,किंग्ज सर्कल,19.032037,72.857439,osm,relation 9623798
+R_SANTA_CRUZ_2,Santa Cruz,सांताक्रूझ,सांताक्रुज़,19.083903,72.841744,osm,relation 9623798
+R_JOGESHWARI_2,Jogeshwari,जोगेश्‍वरी,,19.141155,72.849402,osm,relation 9623798
+M_VERSOVA,Versova,वर्सोवा,वर्सोवा,19.130278,72.821387,osm,relation 3808111
+M_D_N_NAGAR,D. N. Nagar,डी. एन. नगर,,19.128178,72.830812,osm,relation 3808111
+M_AZAD_NAGAR,Azad Nagar,आझाद नगर,आज़द नगर,19.126805,72.838267,osm,relation 3808111
+M_ANDHERI,Andheri,अंधेरी,अन्धेरी,19.120041,72.849482,osm,relation 3808111
+M_WESTERN_EXPRESS_HIGHWAY,Western Express Highway,पश्चिम द्रुतगती महामार्ग,,19.115564,72.856983,osm,relation 3808111
+M_CHAKALA_J_B_NAGAR,Chakala - J.B. Nagar,चकाला - जे. बी. नगर,चकाला - जे. बी. नगर,19.111907,72.868242,osm,relation 3808111
+M_AIRPORT_ROAD,Airport Road,विमानतळ रस्ता,,19.109915,72.874797,osm,relation 3808111
+M_MAROL_NAKA,Marol Naka,मरोळ नाका (लाइन १),मरोल नाका (लाइन १),19.107946,72.880109,osm,relation 3808111
+M_SAKI_NAKA,Saki Naka,साकी नाका,साकी नाका,19.103217,72.888509,osm,relation 3808111
+M_ASALPHA,Asalpha,असल्फा,,19.096097,72.895413,osm,relation 3808111
+M_JAGRUTI_NAGAR,Jagruti Nagar,जागृती नगर,,19.092171,72.902600,osm,relation 3808111
+M_GHATKOPAR,Ghatkopar,घाटकोपर,घाटकोपर,19.086286,72.908123,osm,relation 3808111
+M_ANDHERI_WEST,Andheri (West),अंधेरी (पश्चिम),अंधेरी (पश्चिम),19.129180,72.831425,osm,relation 13989912
+M_LOWER_OSHIWARA,Lower Oshiwara,लोअर ओशिवरा,लोअर ओशिवरा,19.140721,72.831687,osm,relation 13989912
+M_OSHIWARA,Oshiwara,ओशिवारा,ओशिवारा,19.146055,72.833951,osm,relation 13989912
+M_GOREGAON_WEST,Goregaon (West),गोरेगाँव (पश्चिम),गोरेगाँव (पश्चिम),19.153023,72.835694,osm,relation 13989912
+M_BANGUR_NAGAR,Bangur Nagar,बांगुर नगर,बांगुर नगर,19.162872,72.834836,osm,relation 13989912
+M_LOWER_MALAD,Lower Malad,लोअर मालाड,,19.173107,72.836453,osm,relation 13989912
+M_MALAD_WEST,Malad West,मालाड पश्चिम,,19.185286,72.835833,osm,relation 13989912
+M_VALNAI_MEETH_CHOWKY,Valnai-Meeth Chowky,वळनई-मीठ चौकी,,19.196825,72.833790,osm,relation 13989912
+M_DAHANUKARWADI,Dahanukarwadi,डहाणूकरवाडी,,19.206211,72.834777,osm,relation 13989912
+M_KANDIVALI_WEST,Kandivali (West),कांदिवली (पश्चिम),,19.214014,72.837292,osm,relation 13989912
+M_SHIMPOLI,Shimpoli,शिंपोली,शिम्पोली,19.222832,72.840919,osm,relation 13989912
+M_BORIVALI_WEST,Borivali (West),बोरिवली (पश्चिम),,19.231390,72.840840,osm,relation 13989912
+M_EKSAR,Eksar,एकसर,,19.240440,72.843482,osm,relation 13989912
+M_MANDAPESHWAR_I_C_COLONY,Mandapeshwar - I.C. Colony,मंडपेश्वर - आय.सी. कॉलनी,,19.249583,72.845714,osm,relation 13989912
+M_RUSHI_SANKUL,Rushi Sankul,ॠषि संकुल,,19.256638,72.850624,osm,relation 13989912
+M_ANAND_NAGAR,Anand Nagar,आनंद नगर,,19.257289,72.866002,osm,relation 13989912
+M_DAHISAR_EAST,Dahisar (East),दहिसर (पूर्व),,19.251561,72.867364,osm,relation 13989912
+M_CHEMBUR,Chembur,चेंबूर,चेंबूर,19.054151,72.893483,osm,relation 20403809
+M_DIAMOND_GARDEN,Diamond Garden,डायमंड गार्डन,डायमंड गार्डन,19.051774,72.901822,osm,relation 20403809
+M_SHIVAJI_CHOWK_CHEMBUR,Shivaji Chowk (Chembur),शिवाजी चौक (चेंबूर),,19.047490,72.907493,osm,relation 20403809
+M_DEONAR,Deonar,देवनार,,19.044850,72.917532,osm,relation 20403809
+M_MANKHURD,Mankhurd,मानखुर्द,मानखुर्द,19.049212,72.931145,osm,relation 20403809
+M_MANDALE,Mandale,मंडाले,मंडाले,19.049596,72.938694,osm,relation 20403809
+M_AAREY_JVLR,Aarey JVLR,आरे कॉलनी,,19.131046,72.884197,osm,relation 7898597
+M_SEEPZ,SEEPZ,सीप्झ,,19.125290,72.873270,osm,relation 7898597
+M_MIDC_ANDHERI,MIDC - Andheri,एम.आय.डी.सी. - अंधेरी,,19.117287,72.874205,osm,relation 7898597
+M_CSMIA_INTERNATIONAL_T2,CSMIA International T2,छ.शि.म.आं.वि. ट-२,,19.102157,72.873666,osm,relation 7898597
+M_SAHAR_ROAD,Sahar Road,सहार रोड,सहार रोड,19.102056,72.864711,osm,relation 7898597
+M_CSMIA_DOMESTIC,CSMIA Domestic,छ.शि.म.आं.वि. ट-१,,19.093620,72.853081,osm,relation 7898597
+M_SANTACRUZ,Santacruz,सांताक्रूझ,सांताक्रूज़,19.078737,72.847139,osm,relation 7898597
+M_BANDRA_COLONY,Bandra Colony,,बांद्रा कॉलोनी,19.069313,72.849840,osm,relation 7898597
+M_BANDRA_KURLA_COMPLEX_BKC,Bandra Kurla Complex (BKC),वांद्रे कुर्ला कॉम्प्लेक्स (बीकेसी),,19.060234,72.854963,osm,relation 7898597
+M_DHARAVI,Dharavi,धारावी,धारावी,19.046152,72.849423,osm,relation 7898597
+M_SHITALA_DEVI_MANDIR,Shitala Devi Mandir,शितला देवी मंदिर,शीतला देवी मंदिर,19.038320,72.842042,osm,relation 7898597
+M_DADAR,Dadar,दादर,दादर,19.023353,72.839047,osm,relation 7898597
+M_SIDDHIVINAYAK_TEMPLE,Siddhivinayak Temple,सिद्धिविनायक मंदिर,सिद्धिविनायक मंदिर,19.015959,72.830562,osm,relation 7898597
+M_WORLI,Worli,वरळी,वर्ली,19.008596,72.819294,osm,relation 7898597
+M_ACHARYA_ATRE_CHOWK,Acharya Atre Chowk,आचार्य अत्रे चौक,आचार्य अत्रे चौक,18.997826,72.817740,osm,relation 7898597
+M_SCIENCE_MUSEUM,Science Museum,विज्ञान संग्रहालय,,18.990901,72.821376,osm,relation 7898597
+M_MAHALAXMI,Mahalaxmi,महालक्ष्मी,महालक्ष्मी,18.979447,72.825422,osm,relation 7898597
+M_JAGANNATH_SHANKAR_SHETH_METRO,Jagannath Shankar Sheth Metro,जगन्नाथ शंकर शेठ मेट्रो,जगन्नाथ शंकर शेठ मेट्रो,18.969980,72.821203,osm,relation 7898597
+M_GRANT_ROAD,Grant Road,ग्रँट रोड,ग्रांट रोड,18.963210,72.818068,osm,relation 7898597
+M_GIRGAON,Girgaon,गिरगाव,गिरगांव,18.952126,72.822235,osm,relation 7898597
+M_KALBADEVI,Kalbadevi,काळबादेवी,कालबादेवी,18.946345,72.827204,osm,relation 7898597
+M_CHHATRAPATI_SHIVAJI_MAHARAJ_TERM,Chhatrapati Shivaji Maharaj Terminus,छत्रपती शिवाजी महाराज टर्मिनस,छत्रपती शिवाजी महाराज टर्मिनस,18.940873,72.831900,osm,relation 7898597
+M_HUTATMA_CHOWK,Hutatma Chowk,हुतात्मा चौक,हुतात्मा चौक,18.934170,72.832520,osm,relation 7898597
+M_CHURCHGATE,Churchgate,चर्चगेट,चर्चगेट,18.931482,72.826962,osm,relation 7898597
+M_VIDHAN_BHAVAN,Vidhan Bhavan,विधान भवन,विधान भवन,18.924809,72.825550,osm,relation 7898597
+M_CUFFE_PARADE,Cuffe Parade,कफ परेड,कफ़ परेड,18.913543,72.820749,osm,relation 7898597
+M_GUNDAVALI,Gundavali,गुंदवली,गुंदावली,19.114509,72.855177,osm,relation 13989914
+M_MOGRA,Mogra,मोगरा,,19.128448,72.855465,osm,relation 13989914
+M_JOGESHWARI_EAST,Jogeshwari (East),जोगेश्वरी (पूर्व),,19.142934,72.855207,osm,relation 13989914
+M_GOREGAON_EAST,Goregaon (East),गोरेगाव (पूर्व),गोरेगाँव (पूर्व),19.152412,72.856622,osm,relation 13989914
+M_AAREY,Aarey,आरे रोड जंक्शन,आरे रोड जंक्शन,19.169533,72.858836,osm,relation 13989914
+M_DINDOSHI,Dindoshi,दिंडोशी,दिंडोशी,19.179757,72.858321,osm,relation 13989914
+M_KURAR,Kurar,कुरार,कुरार,19.187101,72.858540,osm,relation 13989914
+M_AKURLI,Akurli,आकुर्ली,,19.198314,72.860647,osm,relation 13989914
+M_MAHINDRA_MAHINDRA,Mahindra & Mahindra,महिंद्रा आणि महिंद्रा (पोईसर),,19.203758,72.863339,osm,relation 13989914
+M_MAGATHANE,Magathane,मगाठाणे,,19.217126,72.866797,osm,relation 13989914
+M_DEVIPADA,Devipada,देवीपाडा,,19.224342,72.864227,osm,relation 13989914
+M_RASHTRIYA_UDYAN,Rashtriya Udyan,राष्ट्रीय उद्यान,राष्ट्रीय उद्यान,19.234616,72.863159,osm,relation 13989914
+M_OVARIPADA,Ovaripada,ओवरीपाडा,ओवरीपाड़ा,19.242940,72.864196,osm,relation 13989914
+M_PENKARPADA_GAON,Penkarpada Gaon,पेणकरपाडा गाव,,19.260096,72.872618,osm,relation 20403865
+M_MIRAGAON,Miragaon,मिरागाव,,19.271016,72.880668,osm,relation 20403865
+M_KASHIGAON,Kashigaon,काशिगाव,,19.277635,72.880243,osm,relation 20403865
+BO_FATHER_AGNEL_ASHRAM,Father Agnel Ashram,,,19.044627,72.818858,osm,relation 8134397
+BO_BANDSTAND,Bandstand,,,19.046330,72.819567,osm,relation 8134397
+BO_SISTER_BUNGALOW,Sister Bungalow,,,19.049401,72.820833,osm,relation 8134397
+BO_PRARTHNALAYA,Prarthnalaya,,,19.051700,72.821692,osm,relation 8134397
+BO_GALAXY_APARTMENTS,Galaxy Apartments,,,19.054235,72.823100,osm,relation 8134397
+BO_ST_ANDREW_S_CHURCH,St. Andrew's Church,,,19.054768,72.825801,osm,relation 8134397
+BO_HOLY_FAMILY_HOSPITAL,Holy Family Hospital,,,19.054837,72.827894,osm,relation 8134397
+BO_ST_PETER_S_CHURCH,St. Peter's Church,,,19.055310,72.830619,osm,relation 8134397
+BO_ELCO_MARKET,Elco Market,,,19.055629,72.832301,osm,relation 8134397
+BO_BANDRA_POLICE,Bandra Police,,,19.056221,72.834968,osm,relation 8134397
+BO_BANDRA_RECLAMATION_BUS,Bandra Reclamation Bus,,,19.048149,72.826910,osm,relation 17252500
+BO_UNIT_TRUST_OF_INDIA,Unit Trust of India,,,19.050109,72.828520,osm,relation 17252500
+BO_PARIJAT,Parijat,,,19.051119,72.830252,osm,relation 17252500
+BO_AKSHAY,Akshay,,,19.052256,72.832432,osm,relation 17252500
+BO_ALI_YAVAR_JUNG_INSTITUTE,Ali Yavar Jung Institute,,,19.052312,72.834312,osm,relation 17252500
+BO_BANDRA_TELEPHONE_EXCHANGE,Bandra Telephone Exchange,,,19.051329,72.836313,osm,relation 17252500
+BO_MAHIM_KOLIWADA,Mahim Koliwada,माहीम कोळीवाडा,माहीम कोलीवाडा,19.046382,72.838578,osm,relation 17252500
+BO_MAHIM_CHURCH,Mahim Church,,,19.041253,72.840995,osm,relation 17252500
+BO_SITALADEVI_TEMPLE,Sitaladevi Temple,,,19.033613,72.842325,osm,relation 17252500
+BO_RAM_GANESH_GADKARI_CHOWK,Ram Ganesh Gadkari Chowk,,,19.025760,72.840938,osm,relation 17252500
+BO_RAM_GANESH_GADKARI_CHOWK_2,Ram Ganesh Gadkari Chowk,,,19.023918,72.841242,osm,relation 17252500
+BO_SHIVAJI_MANDIR,Shivaji Mandir,,,19.023112,72.842323,osm,relation 17252500
+BO_KHODADAD_CIRCLE,Khodadad Circle,खोदादाद सर्कल,खोदादाद सर्कल,19.016931,72.847348,osm,relation 17252500
+BO_SHARADA_CINEMA,Sharada Cinema,,,19.014175,72.846256,osm,relation 17252500
+BO_DADASAHEB_SARFARE_CHOWK,Dadasaheb Sarfare Chowk,,,19.012769,72.848850,osm,relation 17252500
+BO_SPRING_MILL,Spring Mill,स्प्रिंग मिल,स्प्रिंग मिल,19.009924,72.848187,osm,relation 17252500
+BO_NAIGAON_POLICE_COLONY,Naigaon Police Colony,नायगांव पोलीस वसाहत,,19.007497,72.847246,osm,relation 17252500
+BO_MANE_MASTER_CHOWK,Mane Master Chowk,,,19.005929,72.846412,osm,relation 17252500
+BO_TATA_HOSPITAL,Tata Hospital,,,19.004024,72.842692,osm,relation 17252500
+BO_WADIA_MATERNITY_HOSPITAL,Wadia Maternity Hospital,,,19.002986,72.842750,osm,relation 17252500
+BO_HAFFKINE_INSTITUTE,Haffkine Institute,,,19.001529,72.844433,osm,relation 17252500
+BO_PAREL_GAON,Parel Gaon,,,19.000770,72.845971,osm,relation 17252500
+BO_SEWRI_NAKA,Sewri Naka,शिवडी नाका,शिवड़ी नाका,18.998728,72.850048,osm,relation 17252500
+BO_PRABODHANKAR_THAKARE_UDYAN_SEWRI,Prabodhankar Thakare Udyan Sewri,प्रभोधनकार ठाकरे उद्यान शिवडी,,18.998286,72.852193,osm,relation 17252500
+BO_BANDRA_BUS_STATION_W,Bandra Bus Station (W),,,19.054172,72.839186,osm,relation 17252504
+BO_BANK_OF_INDIA,Bank of India,,,19.055227,72.831192,osm,relation 17252504
+BO_ST_PETER_CHURCH,St. Peter Church,,,19.054943,72.829535,osm,relation 17252504
+BO_HOLY_FAMILY_BUS_STOP,Holy Family Bus Stop,,,19.054708,72.827431,osm,relation 17252504
+BO_HILL_ROAD_GARDEN,Hill Road Garden,,,19.052648,72.824178,osm,relation 17252504
+BO_CARMEL_CHURCH,Carmel Church,,,19.050898,72.827496,osm,relation 17252504
+BO_TOBACCO_COMPANY,Tobacco Company,,,19.049712,72.826441,osm,relation 17252504
+BO_JOHN_BAPTIST_ROAD,John Baptist Road,,,19.047705,72.825572,osm,relation 17252504
+BO_MOUNT_MARY_STEPS,Mount Mary Steps,,,19.048188,72.824994,osm,relation 17252504
+BO_LILAVATI_HOSPITAL,Lilavati Hospital,,,19.051543,72.828892,osm,relation 17256906
+BO_JHULELAL_CHOWK,Jhulelal Chowk,,झूलेलाल चॉक,19.142883,72.824796,osm,relation 17327868
+BO_BANK_OF_MAHARASHTRA,Bank of Maharashtra,,,19.140858,72.825907,osm,relation 17327868
+BO_SUNDARVAN,Sundarvan,,,19.137845,72.825823,osm,relation 17327868
+BO_MHADA,Mhada,,म्हाड़ा,19.133788,72.825778,osm,relation 17327868
+BO_REGIONAL_TRANSPORT_OFFICE,Regional Transport Office,,प्रादेशिक परिवाहन कार्यालय,19.131952,72.825771,osm,relation 17327868
+BO_FOUR_BUNGALOWS,Four Bungalows,,चार बंगला,19.130154,72.825777,osm,relation 17327868
+BO_INDIAN_OIL_NAGAR,Indian Oil Nagar,,,19.128652,72.828930,osm,relation 17327868
+BO_DHAKE_COLONY,Dhake Colony,,,19.128147,72.831392,osm,relation 17327868
+BO_SUJATA_MEDICARE_SUJATA_GYANAECOL,Sujata Medicare (Sujata Gyanaecology Clinic);Dhake Colony,,धाके कौलनी,19.127861,72.833380,osm,relation 17327868
+BO_ANDHERI_SPORTS_COMPLEX,Andheri Sports Complex,,,19.127010,72.837599,osm,relation 17327868
+BO_IIT_MAIN_GATE,IIT Main Gate,,,19.124620,72.915968,osm,relation 17735525
+BO_,गेटवे प्लाझा,,,19.123545,72.912086,osm,relation 17735525
+BO_DOCTOR_AMBEDKAR_PARK,Doctor Ambedkar Park,,,19.125692,72.893514,osm,relation 17735525
+BO_LIC_GATE_NO_6,LIC Gate No.6,,,19.124091,72.892805,osm,relation 17735525
+BO_LOCAL_KARYALAY,Local Karyalay,,,19.117342,72.889640,osm,relation 17735525
+BO_JOHN_BAKER,John Baker,,जौन बेकर,19.115903,72.889234,osm,relation 17735525
+BO_MARWA_ROAD_JUNCTION,Marwa Road Junction,,मारवा रोड जंक्शन,19.109675,72.887884,osm,relation 17735525
+BO_MITTAL_ESTATE,Mittal Estate,,,19.107508,72.880804,osm,relation 17735525
+BO_MAROL_LION_S_CLUB,Marol Lion's Club,,,19.108702,72.877422,osm,relation 17735525
+BO_MAROL_PIPELINE,Marol Pipeline,,,19.110630,72.872005,osm,relation 17735525
+BO_J_B_NAGAR,J.B. Nagar,,,19.111655,72.868438,osm,relation 17735525
+BO_RESERVE_BANK_COLONY,Reserve Bank Colony,,,19.110822,72.862070,osm,relation 17735525
+BO_CHAKALA,Chakala,,,19.111484,72.859938,osm,relation 17735525
+BO_SHOPPERS_STOP,Shoppers Stop,,,19.116161,72.842570,osm,relation 17735525
+BO_JUHU_SHOPPING_CENTER,Juhu Shopping Center,,,19.115408,72.834938,osm,relation 17735525
+BO_JUHU_VILLE_PARLE_BUS,Juhu Ville Parle Bus,,,19.115941,72.831286,osm,relation 17735525
+BO_NEW_DN_NAGAR,New DN Nagar,,,19.118370,72.829751,osm,relation 17735525
+BO_ASIC_NAGAR,Asic Nagar,,एसिक नगर,19.121259,72.829758,osm,relation 17735525
+BO_D_N_NAGAR,D.N. Nagar,,,19.124199,72.830458,osm,relation 17735525
+BO_GYAN_KENDRA_SCHOOL,Gyan Kendra School,,ज्ञान केंद्र स्कूल,19.132364,72.825591,osm,relation 17735525
+BO_SUNDERVAN,Sundervan,,सुंदरवन,19.136991,72.825569,osm,relation 17735525
+BO_SWAMI_SAMARTH_NAGAR,Swami Samarth Nagar,,स्वामी समर्थ नगर,19.139312,72.825514,osm,relation 17735525
+BO_VIKHROLI_DEPOT,Vikhroli Depot,,,19.102887,72.919411,osm,relation 6903687
+BO_ASHA_USHA_ESTATES,Asha & Usha Estates,,,19.108275,72.924078,osm,relation 6903687
+BO_VIKHROLI_STATION_W,Vikhroli Station (W),,,19.111566,72.925807,osm,relation 6903687
+BO_CIPLA,Cipla,,,19.114306,72.926124,osm,relation 6903687
+BO_PAPER_MILL,Paper Mill,,,19.117752,72.925995,osm,relation 6903687
+BO_HINDUSTAN_COMPANY,Hindustan Company,,,19.121851,72.925423,osm,relation 6903687
+BO_GANDHI_NAGAR_VIKHROLI,Gandhi Nagar Vikhroli,,,19.124447,72.925217,osm,relation 6903687
+BO_HUMA_TALKIES,Huma Talkies,,,19.128806,72.925502,osm,relation 6903687
+BO_DOCKYARD_KANJURMARG_ST,Dockyard kanjurmarg St,,,19.132117,72.927333,osm,relation 6903687
+BO_BIRLA_COMPANY,Birla Company,,,19.135176,72.928839,osm,relation 6903687
+BO_MANGATRAM_PETROL_PUMP,Mangatram Petrol Pump,,,19.138968,72.930763,osm,relation 6903687
+BO_JANATA_MARKET_BHANDUP,Janata Market Bhandup,,,19.142422,72.932777,osm,relation 6903687
+BO_BHANDUP_STATION_W,Bhandup Station (W),,,19.145307,72.935179,osm,relation 6903687
+BO_KASTURI_VIDYALAY,Kasturi Vidyalay,,,19.152325,72.940467,osm,relation 6903687
+BO_USHA_NAGAR,Usha Nagar,,,19.152175,72.941498,osm,relation 6903687
+BO_BHANDUP_VILLAGE_W,Bhandup Village (W),,,19.151637,72.943524,osm,relation 6903687
+BO_NAHUR_RAILWAY,Nahur Railway,,,19.153268,72.943636,osm,relation 6903687
+BO_CEAT_COMPANY,Ceat Company,,,19.155101,72.943388,osm,relation 6903687
+BO_HANUMAN_NAGAR_NAHUR,Hanuman Nagar Nahur,,,19.157689,72.943591,osm,relation 6903687
+BO_SUBHASH_NAGAR_NAHUR,Subhash Nagar Nahur,,,19.159203,72.943818,osm,relation 6903687
+BO_MULUND_GOREGAON_LINK_ROAD,Mulund-Goregaon Link Road,,,19.160068,72.946938,osm,relation 6903687
+BO_NAHUR_RAILWAY_2,Nahur Railway,,,19.157045,72.947186,osm,relation 6903687
+BO_BHANDUP_VILLAGE_JUNCTION,Bhandup Village Junction,,,19.156423,72.949647,osm,relation 6903687
+BO_BHANDUP_PUMPING_CENTRE,Bhandup Pumping Centre,,,19.154474,72.958114,osm,relation 6903687
+BO_SECTOR_10_AIROLI,Sector 10-Airoli,,,19.149133,72.990600,osm,relation 6903687
+BO_SECTOR_9_AIROLI,Sector 9-Airoli,,,19.148891,72.992360,osm,relation 6903687
+BO_DIVA_VILLAGE,Diva Village,,,19.148401,72.993019,osm,relation 6903687
+BO_SECTOR_5_AIROLI,Sector 5-Airoli,,,19.148102,72.999337,osm,relation 6903687
+BO_SAHAKAR_BAZAAR_AIROLI,Sahakar Bazaar-Airoli,,,19.150242,72.999592,osm,relation 6903687
+BO_SECTOR_4_AIROLI_CORPORATION_BANK,Sector 4-Airoli Corporation Bank,,,19.154240,72.999380,osm,relation 6903687
+BO_GYAN_SAGAR_SCHOOL,Gyan Sagar School,,ज्ञानसागर विद्यालय,19.145840,72.833100,osm,relation 17260464
+BO_ADVOCATE_PALJEE_BHAI_BORICHA_CHO,Advocate Paljee Bhai Boricha Chowk,,ऐडवोकेट पालजी भाई बोरीचा चौक,19.146791,72.828390,osm,relation 17260464
+BO_SHRI_SWAMI_SAMARTH_NAGAR_EXTENSI,Shri Swami Samarth Nagar Extension,,श्री स्वामी समर्थ नगर विस्तारित,19.146074,72.825671,osm,relation 17260464
+BO_SKYLARK,Skylark,,,19.146381,72.823612,osm,relation 17260464
+BO_SWAMI_SAMARTH_NAGAR_MARKET,Swami Samarth Nagar Market,,,19.144727,72.823757,osm,relation 17260464
+BO_SEVEN_BUNGALOWS,Seven Bungalows,,सात बंगला,19.130451,72.820325,osm,relation 17260464
+BO_PICNIC_COTTAGE,Picnic Cottage,,,19.130449,72.814169,osm,relation 17260464
+BO_PRATAP_SOCIETY,Pratap Society,,प्रताप सोसायटी,19.129835,72.822925,osm,relation 17260464
+BO_SEVEN_BUNGALOWS_GARDEN,Seven Bungalows Garden,,सात बंगला उद्यान,19.128538,72.816470,osm,relation 17260464
+BO_MACHALIMAR,Machalimar,,,19.132734,72.812212,osm,relation 17260464
+BO_VERSOVA,Versova,,,19.138824,72.806424,osm,relation 17260464

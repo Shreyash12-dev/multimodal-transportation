@@ -134,6 +134,16 @@ MESSAGES: Final[dict[str, dict[str, str]]] = {
         "hi": "इस यात्रा और समय के लिए कोई रास्ता नहीं मिला। दूसरा समय या पास की जगह आज़माएँ।",
         "mr": "या प्रवासासाठी आणि वेळेसाठी मार्ग सापडला नाही. दुसरी वेळ किंवा जवळचे ठिकाण वापरून पहा.",
     },
+    "error.outside_service_area": {
+        "en": "We cover Pune, Mumbai and Nashik.",
+        "hi": "हम पुणे, मुंबई और नासिक में सेवा देते हैं।",
+        "mr": "आम्ही पुणे, मुंबई आणि नाशिकमध्ये सेवा देतो.",
+    },
+    "error.cross_city": {
+        "en": "Trips are planned within one city. Choose a start and destination in the same city.",
+        "hi": "यात्रा एक ही शहर के अंदर बनाई जाती है। शुरुआत और मंज़िल एक ही शहर में चुनें।",
+        "mr": "प्रवास एकाच शहरात आखला जातो. सुरुवात आणि ठिकाण एकाच शहरातले निवडा.",
+    },
     # ------------------------------------------------------------ explanation templates (Agent 7)
     "explain.best": {
         "en": "Best: {label}, {walk} m walk. {cost}, about {minutes} min, arriving around {arrive}.",

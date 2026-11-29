@@ -34,7 +34,11 @@ class Settings(BaseSettings):
     USE_STUB_RANK: bool = True
 
     # Services
-    OTP_URL: str = "http://localhost:8081"
+    OTP_URL: str = "http://localhost:8081"  # one graph with all three cities (routing/all)
+    # Optional router per city, when a city is served from its own graph; empty = OTP_URL
+    OTP_URL_PUNE: str = ""
+    OTP_URL_MUMBAI: str = ""
+    OTP_URL_NASHIK: str = ""
     OTP_TIMEOUT_MS: int = 400  # route planner budget (Backend Guide §12); mode-set queries run in parallel
     OTP_NUM_ITINERARIES: int = 5
     OTP_WARMUP: bool = True  # one background warm-up query set at API startup
@@ -152,6 +156,12 @@ class Settings(BaseSettings):
             if weak:
                 raise ValueError(f"set strong values (32+ chars) for {', '.join(weak)} in production")
         return self
+
+    @property
+    def otp_city_urls(self) -> dict[str, str]:
+        """City -> its own OTP router, for the cities that have one."""
+        urls = {"pune": self.OTP_URL_PUNE, "mumbai": self.OTP_URL_MUMBAI, "nashik": self.OTP_URL_NASHIK}
+        return {city: url for city, url in urls.items() if url}
 
     @property
     def lang_service_health_url(self) -> str:

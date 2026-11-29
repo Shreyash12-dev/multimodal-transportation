@@ -26,15 +26,15 @@ from typing import Any, Final, Literal, Protocol
 from app.core.logging import get_logger
 from app.data.gazetteer import GazetteerEntry, GazetteerIndex, PlaceHit, SavedPlace, load_csv, parse_near
 from app.schemas.common import Place
+from app.utils.cities import CITIES
 from app.utils.geo import city_containing, haversine_m
 
 log = get_logger(__name__)
 
 ROOT: Final = Path(__file__).resolve().parents[3]
-PROCESSED_GAZETTEER: Final = ROOT / "ml" / "TravelAI" / "01_data" / "processed" / "gazetteer_pune.csv"
-MANUAL_GAZETTEER: Final = (
-    ROOT / "ml" / "TravelAI" / "04_notebooks" / "data_download" / "manual" / "gazetteer" / "pune.csv"
-)
+PROCESSED_DIR: Final = ROOT / "ml" / "TravelAI" / "01_data" / "processed"
+MANUAL_DIR: Final = ROOT / "ml" / "TravelAI" / "04_notebooks" / "data_download" / "manual" / "gazetteer"
+MANUAL_GAZETTEER: Final = MANUAL_DIR / "pune.csv"  # the committed Pune sheet (tests, language eval)
 DB_TIMEOUT_S: Final = 0.3
 ACCEPT_TRIGRAM: Final = 0.6  # a trigram match this good is taken
 WEAK_TRIGRAM: Final = 0.45  # below this the gazetteer has nothing: geocoder
@@ -101,12 +101,16 @@ class PlaceSearch(Protocol):
 
 @lru_cache(maxsize=1)
 def memory_entries() -> tuple[GazetteerEntry, ...]:
-    path = PROCESSED_GAZETTEER if PROCESSED_GAZETTEER.exists() else MANUAL_GAZETTEER
-    try:
-        return tuple(load_csv(path))
-    except OSError as exc:
-        log.warning("gazetteer_csv_missing", extra={"path": str(path), "error": repr(exc)})
-        return ()
+    """All three cities: processed/gazetteer_<city>.csv, else the committed manual sheet of that city."""
+    entries: list[GazetteerEntry] = []
+    for city in CITIES:
+        processed = PROCESSED_DIR / f"gazetteer_{city}.csv"
+        path = processed if processed.exists() else MANUAL_DIR / f"{city}.csv"
+        try:
+            entries.extend(load_csv(path))
+        except OSError as exc:
+            log.warning("gazetteer_csv_missing", extra={"path": str(path), "error": repr(exc)})
+    return tuple(entries)
 
 
 @dataclass
@@ -121,6 +125,13 @@ class MemoryPlaceSearch:
         saved_places: Sequence[SavedPlace],
         user_location: tuple[float, float] | None,
     ) -> list[PlaceHit]:
+        local = city_containing(*user_location) if user_location else None
+        if local:  # a good match in the user's city needs no scan of the other two
+            hits = self.index.search(
+                query, lang=lang, saved_places=saved_places, user_location=user_location, city=local
+            )
+            if hits and hits[0].match in ("saved", "exact", "prefix"):
+                return hits
         return self.index.search(query, lang=lang, saved_places=saved_places, user_location=user_location)
 
 
@@ -178,7 +189,7 @@ def _place(hit: PlaceHit) -> Place:
     return Place(name=hit.name, lat=hit.lat, lon=hit.lon)
 
 
-def _judge(hits: list[PlaceHit], query: str) -> Resolved | None:
+def _judge(hits: list[PlaceHit], query: str, local: str | None = None) -> Resolved | None:
     if not hits:
         return None
     top = hits[0]
@@ -192,6 +203,8 @@ def _judge(hits: list[PlaceHit], query: str) -> Resolved | None:
             for h in hits[1:]
             if top.score - h.score <= CLOSE_SCORES
             and haversine_m(top.lat, top.lon, h.lat, h.lon) > FAR_APART_M
+            # a similar name in another city is no rival for one in the user's city
+            and not (local is not None and top.city == local and h.city != local)
         ),
         None,
     )
@@ -211,9 +224,10 @@ async def resolve(
     geocode: Any = None,  # async (query, lang) -> list[{name, lat, lon, kind, city}] | None
 ) -> Resolved:
     best: Resolved | None = None
+    local = city_containing(*user_location) if user_location else None
     for q in variants(text):
         hits = await search.search(q, lang=lang, saved_places=saved_places, user_location=user_location)
-        judged = _judge(hits, text)
+        judged = _judge(hits, text, local)
         if judged is not None and judged.status == "ok" and judged.source in ("saved", "exact", "prefix"):
             return judged
         if judged is not None and (best is None or judged.confidence > best.confidence):

@@ -50,7 +50,7 @@ multimodal-transportation/          (= travel-agent/ from the docs)
 5. Conventions: ISO 8601 with `+05:30`; `_km`/`_m`, `_min`, `_inr` suffixes; coords `{lat, lon}`; crowd Low/Medium/High + crowd_score 0–1; safety 0–1 (1 safest); probabilities 0–1; IDs prefixed `PUN:`/`MUM:`/`NSK:`; languages en/hi/mr; every model output carries `model_version`.
 6. Weights: exactly time, cost, safety, crowd, walk, on_time; sum to 1.
 7. Warning codes: crowd_is_estimate, delay_is_estimate, safety_is_estimate, fare_is_estimate, live_bus_missing, traffic_unavailable, llm_parse_failed. Unknown codes are allowed in the app (generic banner).
-8. Fare stub is the RTO formula: `fare_is_estimate` comes from a fare's own `is_estimate` (auto/cab), not from being a stub.
+8. Fare stub is the RTO formula: `fare_is_estimate` comes from a fare's own `is_estimate` (auto/cab, and any fare slab still marked `provisional` in D4), not from being a stub.
 9. Label every estimate (crowd, seat chance, safety, auto/cab fare, on-time). Tickets always say Demo. `p_on_time` is shown only when `CALIBRATED_P_ON_TIME=true`.
 10. Privacy (DPDP): store only phone_hash; crowd_feedback and route_choices have no user id; round logged coordinates to 3 decimals; voice audio deleted after 24 h; Delete my data removes all user rows.
 11. Simulated training data is always marked `is_simulated=true` and a model trained on it is never presented as accurate.

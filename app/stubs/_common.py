@@ -15,6 +15,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Final, Literal
 
+from app.utils.cities import CITIES
 from app.utils.time import IST
 
 log = logging.getLogger("app.stubs")
@@ -22,11 +23,7 @@ log = logging.getLogger("app.stubs")
 Band = Literal["peak", "shoulder", "offpeak", "night"]
 
 # Weekday commuter peaks per city (start, end), local time. Shoulder = 1 h either side of a peak.
-PEAK_WINDOWS: Final[dict[str, tuple[tuple[time, time], ...]]] = {
-    "pune": ((time(8, 0), time(11, 0)), (time(17, 30), time(20, 30))),
-    "mumbai": ((time(7, 30), time(10, 30)), (time(17, 30), time(21, 0))),
-    "nashik": ((time(8, 30), time(10, 30)), (time(17, 30), time(19, 30))),
-}
+PEAK_WINDOWS: Final[dict[str, tuple[tuple[time, time], ...]]] = {k: c.peak_windows for k, c in CITIES.items()}
 NIGHT_START: Final = time(22, 0)
 NIGHT_END: Final = time(5, 30)
 SHOULDER_MIN: Final = 60

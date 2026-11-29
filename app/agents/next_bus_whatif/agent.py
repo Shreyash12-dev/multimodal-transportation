@@ -44,6 +44,7 @@ from app.schemas.agents import NextBusWhatIfInput, NextBusWhatIfOutput, ScoringI
 from app.schemas.journey import Journey, Leg, LegDeparture
 from app.schemas.response import Bus, NextBusAdvice, WhatIfItem
 from app.schemas.scoring import ScoredJourney
+from app.utils.cities import CITIES
 from app.utils.time import add_minutes, minutes_between, to_ist
 
 log = get_logger(__name__)
@@ -53,11 +54,7 @@ MIN_KNOWN: Final = 3
 SCHEDULE_REASON: Final = "estimate_from_schedule"
 LIVE_MISSING: Final = "live_bus_missing"
 # feed id per city and mode for an OTP departures query (routing/<city>/build-config.json feed ids)
-FEED_FOR: Final[dict[tuple[str, str], str]] = {
-    ("pune", "bus"): "PMPML",
-    ("mumbai", "bus"): "BEST",
-    ("nashik", "bus"): "NASHIK",
-}
+FEED_FOR: Final[dict[tuple[str, str], str]] = {(k, "bus"): c.bus_feed for k, c in CITIES.items()}
 
 ScoreFn = Callable[[ScoringInput], Awaitable[ScoringOutput]]
 

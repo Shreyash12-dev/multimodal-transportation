@@ -6,8 +6,11 @@ Exact + trigram search over name_en / name_hi / name_mr / aliases. One score sca
   prefix    1.2+  query starts a run of name words ("Hinjewadi Ph" -> Hinjewadi Phase 1)
   trigram   0-1   pg_trgm-style similarity / word similarity, also on the space-less form, so that
                   "dagdu sheth" ~ "Dagdusheth" and "Dagadusheth" ~ "Dagdusheth"
-A small bonus favours places near the user. "near X" phrasing in English, Hindi and Marathi ("near Swargate",
-"Swargate ke paas", "स्वारगेट के पास", "स्वारगेटजवळ") is stripped first and reported as near=True.
+A small bonus favours places near the user, and a match in the user's city sorts above an equally good one
+elsewhere (the same names repeat across Pune, Mumbai and Nashik); scores themselves are not changed by the
+city, so the acceptance thresholds mean the same everywhere. "near X" phrasing in English, Hindi and
+Marathi ("near Swargate", "Swargate ke paas", "स्वारगेट के पास", "स्वारगेटजवळ") is stripped first and
+reported as near=True.
 
 Two back ends share the same scorer: GazetteerIndex (in memory, from the processed CSV or DB rows; used by
 tests and as a cache) and search_db() (Postgres: pg_trgm % / <% operators on the GIN indexes fetch candidates,
@@ -26,12 +29,14 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Final, Literal
 
-from app.utils.geo import haversine_m
+from app.utils.geo import city_containing, haversine_m
 
 Match = Literal["saved", "exact", "prefix", "trigram"]
 MIN_SCORE: Final = 0.3
 NEAR_BONUS_MAX: Final = 0.1
 NEAR_BONUS_SCALE_KM: Final = 5.0
+CITY_BONUS: Final = 0.25  # sort order only: a match in the user's city beats an equal one in another city
+CITY_BONUS_MIN: Final = 0.45  # ... when it is a real match, not a faint trigram overlap
 
 # Generic words that mean "my saved place" (label -> words in en / hi / mr / transliterated).
 LABEL_SYNONYMS: Final[dict[str, frozenset[str]]] = {
@@ -307,7 +312,13 @@ def rank(
                 matched_text=text,
             )
         )
-    hits.sort(key=lambda h: (-h.score, h.name_en or h.name))
+    local = city_containing(*user_location) if user_location else None
+
+    def order(h: PlaceHit) -> tuple[float, str]:
+        bonus = CITY_BONUS if local and h.city == local and h.score >= CITY_BONUS_MIN else 0.0
+        return -(h.score + bonus), h.name_en or h.name
+
+    hits.sort(key=order)
     out: list[PlaceHit] = []
     seen: set[tuple[str, float, float]] = set()
     for h in hits:
@@ -386,7 +397,8 @@ WHERE (CAST(:city AS text) IS NULL OR city = :city)
 ORDER BY GREATEST(
     word_similarity(:q, name_en), word_similarity(:q, coalesce(name_hi, '')),
     word_similarity(:q, coalesce(name_mr, '')),
-    word_similarity(:q, travel_immutable_array_to_string(aliases))) DESC
+    word_similarity(:q, travel_immutable_array_to_string(aliases)))
+    + CASE WHEN city = CAST(:local AS text) THEN CAST(:bonus AS float) ELSE 0 END DESC
 LIMIT :n
 """
 
@@ -422,7 +434,15 @@ async def search_db(
     candidates: list[GazetteerEntry] = []
     if q:
         rows = await session.execute(
-            text(_CANDIDATES_SQL), {"q": q, "like": f"%{q}%", "city": city, "n": max(20, limit * 5)}
+            text(_CANDIDATES_SQL),
+            {
+                "q": q,
+                "like": f"%{q}%",
+                "city": city,
+                "local": city_containing(*user_location) if user_location else None,
+                "bonus": CITY_BONUS,
+                "n": max(20, limit * 5),
+            },
         )
         candidates = [entry_from_row(dict(r._mapping)) for r in rows]
     return rank(

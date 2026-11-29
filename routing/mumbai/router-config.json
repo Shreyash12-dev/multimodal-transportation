@@ -1,0 +1,29 @@
+{
+  "configVersion": "mumbai-v1",
+  "server": {
+    "apiProcessingTimeout": "PT3S"
+  },
+  "routingDefaults": {
+    "numItineraries": 5,
+    "searchWindow": "PT1H",
+    "transferSlack": "2m",
+    "waitReluctance": 1.0,
+    "walk": {
+      "speed": 1.33,
+      "reluctance": 2.0,
+      "boardCost": 300
+    },
+    "car": {
+      "reluctance": 2.0
+    },
+    "maxDirectStreetDuration": "PT2H",
+    "streetRoutingTimeout": "PT1S",
+    "itineraryFilters": {
+      "groupSimilarityKeepOne": 0.85,
+      "groupSimilarityKeepThree": 0.68
+    }
+  },
+  "transit": {
+    "maxNumberOfTransfers": 4
+  }
+}

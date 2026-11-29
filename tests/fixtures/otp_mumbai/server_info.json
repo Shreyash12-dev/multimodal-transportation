@@ -1,0 +1,19 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/otp/"
+ },
+ "response": {
+  "version": {
+   "patch": 0,
+   "qualifier": "",
+   "version": "2.6.0",
+   "major": 2,
+   "minor": 6
+  },
+  "config": {
+   "buildConfigVersion": "all-v1",
+   "routerConfigVersion": "all-v1"
+  }
+ }
+}

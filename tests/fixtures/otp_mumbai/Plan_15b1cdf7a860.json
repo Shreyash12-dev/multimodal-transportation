@@ -1,0 +1,2613 @@
+{
+ "request": {
+  "operationName": "Plan",
+  "query": "\nquery Plan($from: InputCoordinates!, $to: InputCoordinates!, $date: String!, $time: String!,\n           $arriveBy: Boolean, $modes: [TransportMode], $n: Int, $searchWindow: Long) {\n  plan(from: $from, to: $to, date: $date, time: $time, arriveBy: $arriveBy, transportModes: $modes,\n       numItineraries: $n, searchWindow: $searchWindow) {\n    routingErrors { code description }\n    itineraries {\n      startTime endTime duration walkDistance\n      legs {\n        mode startTime endTime distance duration transitLeg serviceDate\n        from { name lat lon stop { gtfsId name code } }\n        to { name lat lon stop { gtfsId name code } }\n        route { gtfsId shortName longName }\n        trip { gtfsId directionId stoptimes { stop { gtfsId } stopPosition } }\n        intermediatePlaces { name lat lon stop { gtfsId name } }\n        legGeometry { points }\n      }\n    }\n  }\n}\n",
+  "variables": {
+   "from": {
+    "lat": 19.1197,
+    "lon": 72.8464
+   },
+   "to": {
+    "lat": 19.065715,
+    "lon": 72.890487
+   },
+   "date": "2026-11-25",
+   "time": "08:00",
+   "arriveBy": false,
+   "modes": [
+    {
+     "mode": "RAIL"
+    },
+    {
+     "mode": "WALK"
+    }
+   ],
+   "n": 5,
+   "searchWindow": null
+  }
+ },
+ "response": {
+  "data": {
+   "plan": {
+    "routingErrors": [],
+    "itineraries": [
+     {
+      "startTime": 1795573890000,
+      "endTime": 1795576620000,
+      "duration": 2730,
+      "walkDistance": 244.09,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1795573890000,
+        "endTime": 1795574100000,
+        "distance": 244.09,
+        "duration": 210.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 19.1197,
+         "lon": 72.8464,
+         "stop": null
+        },
+        "to": {
+         "name": "Andheri",
+         "lat": 19.119296,
+         "lon": 72.846797,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_ANDHERI",
+          "name": "Andheri",
+          "code": null
+         }
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "ciusB_yr{LsBECR~@FFs@|BPDy@???A@EC?"
+        }
+       },
+       {
+        "mode": "RAIL",
+        "startTime": 1795574100000,
+        "endTime": 1795575060000,
+        "distance": 11191.07,
+        "duration": 960.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Andheri",
+         "lat": 19.119296,
+         "lon": 72.846797,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_ANDHERI",
+          "name": "Andheri",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Dadar",
+         "lat": 19.018978,
+         "lon": 72.842819,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_DADAR",
+          "name": "Dadar",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIRAIL:WR_FAST",
+         "shortName": "Western Fast",
+         "longName": "Western Line fast: Churchgate - Bhayandar"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:WR_FAST_0735_02",
+         "directionId": "1",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BHAYANDAR"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MIRA_ROAD"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DAHISAR"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BORIVALI"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DADAR"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CENTRAL"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GRANT_ROAD"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHARNI_ROAD"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MARINE_LINES"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHURCHGATE"
+           },
+           "stopPosition": 12
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Bandra",
+          "lat": 19.054716,
+          "lon": 72.840607,
+          "stop": {
+           "gtfsId": "MUMBAIRAIL:R_BANDRA",
+           "name": "Bandra"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "qfusBm{r{LrrKte@??j~EyL"
+        }
+       },
+       {
+        "mode": "RAIL",
+        "startTime": 1795575240000,
+        "endTime": 1795575780000,
+        "distance": 6399.11,
+        "duration": 540.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Dadar",
+         "lat": 19.018978,
+         "lon": 72.842819,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_DADAR",
+          "name": "Dadar",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Kurla",
+         "lat": 19.065332,
+         "lon": 72.878898,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_KURLA",
+          "name": "Kurla",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIRAIL:CR_FAST",
+         "shortName": "Central Fast",
+         "longName": "Central Line fast: CSMT - Kalyan"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:CR_FAST_0812_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CSMT"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BYCULLA"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DADAR"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KURLA"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GHATKOPAR"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_THANE"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DOMBIVLI"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KALYAN_JUNCTION"
+           },
+           "stopPosition": 8
+          }
+         ]
+        },
+        "intermediatePlaces": [],
+        "legGeometry": {
+         "points": "qsasBqbr{Lw`Ho`F"
+        }
+       },
+       {
+        "mode": "RAIL",
+        "startTime": 1795576200000,
+        "endTime": 1795576620000,
+        "distance": 3577.93,
+        "duration": 420.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Kurla",
+         "lat": 19.065332,
+         "lon": 72.878898,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_KURLA",
+          "name": "Kurla",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Tilak Nagar",
+         "lat": 19.065715,
+         "lon": 72.890487,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_TILAK_NAGAR",
+          "name": "Tilak Nagar",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIRAIL:HR_PANVEL",
+         "shortName": "Harbour Panvel",
+         "longName": "Harbour Line: CSMT - Panvel"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:HR_PANVEL_0812_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CSMT"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MASJID"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANDHURST_ROAD"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DOCKYARD_ROAD"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_REAY_ROAD"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_COTTON_GREEN"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SEWRI"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VADALA_ROAD"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GURU_TEGH_BAHADUR_NAGAR"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHUNA_BHATTI"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KURLA"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHEMBUR"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_TILAK_NAGAR"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GOVANDI"
+           },
+           "stopPosition": 14
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MANKHURD"
+           },
+           "stopPosition": 15
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VASHI"
+           },
+           "stopPosition": 16
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANPADA"
+           },
+           "stopPosition": 17
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_JUINAGAR"
+           },
+           "stopPosition": 18
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_NERUL"
+           },
+           "stopPosition": 19
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SEAWOODS"
+           },
+           "stopPosition": 20
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CBD_BELAPUR"
+           },
+           "stopPosition": 21
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHARGHAR"
+           },
+           "stopPosition": 22
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MANSAROVAR"
+           },
+           "stopPosition": 23
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHANDESHWAR"
+           },
+           "stopPosition": 24
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_PANVEL"
+           },
+           "stopPosition": 25
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Chembur",
+          "lat": 19.062608,
+          "lon": 72.90138,
+          "stop": {
+           "gtfsId": "MUMBAIRAIL:R_CHEMBUR",
+           "name": "Chembur"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "iujsBady{L`PqkC??mRbcA"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1795573950000,
+      "endTime": 1795576980000,
+      "duration": 3030,
+      "walkDistance": 244.09,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1795573950000,
+        "endTime": 1795574160000,
+        "distance": 244.09,
+        "duration": 210.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 19.1197,
+         "lon": 72.8464,
+         "stop": null
+        },
+        "to": {
+         "name": "Andheri",
+         "lat": 19.119296,
+         "lon": 72.846797,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_ANDHERI",
+          "name": "Andheri",
+          "code": null
+         }
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "ciusB_yr{LsBECR~@FFs@|BPDy@???A@EC?"
+        }
+       },
+       {
+        "mode": "RAIL",
+        "startTime": 1795574160000,
+        "endTime": 1795575600000,
+        "distance": 12166.5,
+        "duration": 1440.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Andheri",
+         "lat": 19.119296,
+         "lon": 72.846797,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_ANDHERI",
+          "name": "Andheri",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Vadala Road",
+         "lat": 19.016136,
+         "lon": 72.858852,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_VADALA_ROAD",
+          "name": "Vadala Road",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIRAIL:HR_GOREGAON",
+         "shortName": "Harbour Goregaon",
+         "longName": "Harbour Line: CSMT - Goregaon"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:HR_GOREGAON_0756_02",
+         "directionId": "1",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GOREGAON"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_RAM_MANDIR"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_JOGESHWARI_2"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VILE_PARLE"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANTA_CRUZ_2"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHAR_ROAD"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHIM_JUNCTION"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KING_S_CIRCLE"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VADALA_ROAD"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SEWRI"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_COTTON_GREEN"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_REAY_ROAD"
+           },
+           "stopPosition": 14
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DOCKYARD_ROAD"
+           },
+           "stopPosition": 15
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANDHURST_ROAD"
+           },
+           "stopPosition": 16
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MASJID"
+           },
+           "stopPosition": 17
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CSMT"
+           },
+           "stopPosition": 18
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Vile Parle",
+          "lat": 19.09998,
+          "lon": 72.844087,
+          "stop": {
+           "gtfsId": "MUMBAIRAIL:R_VILE_PARLE",
+           "name": "Vile Parle"
+          }
+         },
+         {
+          "name": "Santa Cruz",
+          "lat": 19.083903,
+          "lon": 72.841744,
+          "stop": {
+           "gtfsId": "MUMBAIRAIL:R_SANTA_CRUZ_2",
+           "name": "Santa Cruz"
+          }
+         },
+         {
+          "name": "Khar Road",
+          "lat": 19.069052,
+          "lon": 72.840191,
+          "stop": {
+           "gtfsId": "MUMBAIRAIL:R_KHAR_ROAD",
+           "name": "Khar Road"
+          }
+         },
+         {
+          "name": "Bandra",
+          "lat": 19.054716,
+          "lon": 72.840607,
+          "stop": {
+           "gtfsId": "MUMBAIRAIL:R_BANDRA",
+           "name": "Bandra"
+          }
+         },
+         {
+          "name": "Mahim Junction",
+          "lat": 19.040719,
+          "lon": 72.846737,
+          "stop": {
+           "gtfsId": "MUMBAIRAIL:R_MAHIM_JUNCTION",
+           "name": "Mahim Junction"
+          }
+         },
+         {
+          "name": "King's Circle",
+          "lat": 19.032037,
+          "lon": 72.857439,
+          "stop": {
+           "gtfsId": "MUMBAIRAIL:R_KING_S_CIRCLE",
+           "name": "King's Circle"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "qfusBm{r{LvwB|O??lcBrM??x{AtH??rxAqA??nvAie@??fu@{aA??jbB{G"
+        }
+       },
+       {
+        "mode": "RAIL",
+        "startTime": 1795575900000,
+        "endTime": 1795576980000,
+        "distance": 9518.01,
+        "duration": 1080.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Vadala Road",
+         "lat": 19.016136,
+         "lon": 72.858852,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_VADALA_ROAD",
+          "name": "Vadala Road",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Tilak Nagar",
+         "lat": 19.065715,
+         "lon": 72.890487,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_TILAK_NAGAR",
+          "name": "Tilak Nagar",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIRAIL:HR_PANVEL",
+         "shortName": "Harbour Panvel",
+         "longName": "Harbour Line: CSMT - Panvel"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:HR_PANVEL_0818_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CSMT"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MASJID"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANDHURST_ROAD"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DOCKYARD_ROAD"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_REAY_ROAD"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_COTTON_GREEN"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SEWRI"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VADALA_ROAD"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GURU_TEGH_BAHADUR_NAGAR"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHUNA_BHATTI"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KURLA"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHEMBUR"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_TILAK_NAGAR"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GOVANDI"
+           },
+           "stopPosition": 14
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MANKHURD"
+           },
+           "stopPosition": 15
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VASHI"
+           },
+           "stopPosition": 16
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANPADA"
+           },
+           "stopPosition": 17
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_JUINAGAR"
+           },
+           "stopPosition": 18
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_NERUL"
+           },
+           "stopPosition": 19
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SEAWOODS"
+           },
+           "stopPosition": 20
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CBD_BELAPUR"
+           },
+           "stopPosition": 21
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHARGHAR"
+           },
+           "stopPosition": 22
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MANSAROVAR"
+           },
+           "stopPosition": 23
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHANDESHWAR"
+           },
+           "stopPosition": 24
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_PANVEL"
+           },
+           "stopPosition": 25
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Guru Tegh Bahadur Nagar",
+          "lat": 19.038051,
+          "lon": 72.864284,
+          "stop": {
+           "gtfsId": "MUMBAIRAIL:R_GURU_TEGH_BAHADUR_NAGAR",
+           "name": "Guru Tegh Bahadur Nagar"
+          }
+         },
+         {
+          "name": "Chuna Bhatti",
+          "lat": 19.051831,
+          "lon": 72.868988,
+          "stop": {
+           "gtfsId": "MUMBAIRAIL:R_CHUNA_BHATTI",
+           "name": "Chuna Bhatti"
+          }
+         },
+         {
+          "name": "Kurla",
+          "lat": 19.065332,
+          "lon": 72.878898,
+          "stop": {
+           "gtfsId": "MUMBAIRAIL:R_KURLA",
+           "name": "Kurla"
+          }
+         },
+         {
+          "name": "Chembur",
+          "lat": 19.062608,
+          "lon": 72.90138,
+          "stop": {
+           "gtfsId": "MUMBAIRAIL:R_CHEMBUR",
+           "name": "Chembur"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "yaasByfu{L_hC}`@??cuAk\\??ksA}|@??`PqkC??mRbcA"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1795574190000,
+      "endTime": 1795576980000,
+      "duration": 2790,
+      "walkDistance": 244.09,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1795574190000,
+        "endTime": 1795574400000,
+        "distance": 244.09,
+        "duration": 210.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 19.1197,
+         "lon": 72.8464,
+         "stop": null
+        },
+        "to": {
+         "name": "Andheri",
+         "lat": 19.119296,
+         "lon": 72.846797,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_ANDHERI",
+          "name": "Andheri",
+          "code": null
+         }
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "ciusB_yr{LsBECR~@FFs@|BPDy@???A@EC?"
+        }
+       },
+       {
+        "mode": "RAIL",
+        "startTime": 1795574400000,
+        "endTime": 1795575360000,
+        "distance": 11191.07,
+        "duration": 960.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Andheri",
+         "lat": 19.119296,
+         "lon": 72.846797,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_ANDHERI",
+          "name": "Andheri",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Dadar",
+         "lat": 19.018978,
+         "lon": 72.842819,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_DADAR",
+          "name": "Dadar",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIRAIL:WR_FAST",
+         "shortName": "Western Fast",
+         "longName": "Western Line fast: Churchgate - Bhayandar"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:WR_FAST_0740_02",
+         "directionId": "1",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BHAYANDAR"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MIRA_ROAD"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DAHISAR"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BORIVALI"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DADAR"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CENTRAL"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GRANT_ROAD"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHARNI_ROAD"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MARINE_LINES"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHURCHGATE"
+           },
+           "stopPosition": 12
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Bandra",
+          "lat": 19.054716,
+          "lon": 72.840607,
+          "stop": {
+           "gtfsId": "MUMBAIRAIL:R_BANDRA",
+           "name": "Bandra"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "qfusBm{r{LrrKte@??j~EyL"
+        }
+       },
+       {
+        "mode": "RAIL",
+        "startTime": 1795575600000,
+        "endTime": 1795576140000,
+        "distance": 6399.11,
+        "duration": 540.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Dadar",
+         "lat": 19.018978,
+         "lon": 72.842819,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_DADAR",
+          "name": "Dadar",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Kurla",
+         "lat": 19.065332,
+         "lon": 72.878898,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_KURLA",
+          "name": "Kurla",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIRAIL:CR_FAST",
+         "shortName": "Central Fast",
+         "longName": "Central Line fast: CSMT - Kalyan"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:CR_FAST_0818_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CSMT"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BYCULLA"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DADAR"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KURLA"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GHATKOPAR"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_THANE"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DOMBIVLI"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KALYAN_JUNCTION"
+           },
+           "stopPosition": 8
+          }
+         ]
+        },
+        "intermediatePlaces": [],
+        "legGeometry": {
+         "points": "qsasBqbr{Lw`Ho`F"
+        }
+       },
+       {
+        "mode": "RAIL",
+        "startTime": 1795576560000,
+        "endTime": 1795576980000,
+        "distance": 3577.93,
+        "duration": 420.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Kurla",
+         "lat": 19.065332,
+         "lon": 72.878898,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_KURLA",
+          "name": "Kurla",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Tilak Nagar",
+         "lat": 19.065715,
+         "lon": 72.890487,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_TILAK_NAGAR",
+          "name": "Tilak Nagar",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIRAIL:HR_PANVEL",
+         "shortName": "Harbour Panvel",
+         "longName": "Harbour Line: CSMT - Panvel"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:HR_PANVEL_0818_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CSMT"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MASJID"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANDHURST_ROAD"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DOCKYARD_ROAD"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_REAY_ROAD"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_COTTON_GREEN"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SEWRI"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VADALA_ROAD"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GURU_TEGH_BAHADUR_NAGAR"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHUNA_BHATTI"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KURLA"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHEMBUR"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_TILAK_NAGAR"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GOVANDI"
+           },
+           "stopPosition": 14
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MANKHURD"
+           },
+           "stopPosition": 15
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VASHI"
+           },
+           "stopPosition": 16
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANPADA"
+           },
+           "stopPosition": 17
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_JUINAGAR"
+           },
+           "stopPosition": 18
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_NERUL"
+           },
+           "stopPosition": 19
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SEAWOODS"
+           },
+           "stopPosition": 20
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CBD_BELAPUR"
+           },
+           "stopPosition": 21
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHARGHAR"
+           },
+           "stopPosition": 22
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MANSAROVAR"
+           },
+           "stopPosition": 23
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHANDESHWAR"
+           },
+           "stopPosition": 24
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_PANVEL"
+           },
+           "stopPosition": 25
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Chembur",
+          "lat": 19.062608,
+          "lon": 72.90138,
+          "stop": {
+           "gtfsId": "MUMBAIRAIL:R_CHEMBUR",
+           "name": "Chembur"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "iujsBady{L`PqkC??mRbcA"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1795574790000,
+      "endTime": 1795577340000,
+      "duration": 2550,
+      "walkDistance": 244.09,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1795574790000,
+        "endTime": 1795575000000,
+        "distance": 244.09,
+        "duration": 210.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 19.1197,
+         "lon": 72.8464,
+         "stop": null
+        },
+        "to": {
+         "name": "Andheri",
+         "lat": 19.119296,
+         "lon": 72.846797,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_ANDHERI",
+          "name": "Andheri",
+          "code": null
+         }
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "ciusB_yr{LsBECR~@FFs@|BPDy@???A@EC?"
+        }
+       },
+       {
+        "mode": "RAIL",
+        "startTime": 1795575000000,
+        "endTime": 1795575960000,
+        "distance": 11191.07,
+        "duration": 960.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Andheri",
+         "lat": 19.119296,
+         "lon": 72.846797,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_ANDHERI",
+          "name": "Andheri",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Dadar",
+         "lat": 19.018978,
+         "lon": 72.842819,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_DADAR",
+          "name": "Dadar",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIRAIL:WR_FAST",
+         "shortName": "Western Fast",
+         "longName": "Western Line fast: Churchgate - Bhayandar"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:WR_FAST_0750_02",
+         "directionId": "1",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BHAYANDAR"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MIRA_ROAD"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DAHISAR"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BORIVALI"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DADAR"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CENTRAL"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GRANT_ROAD"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHARNI_ROAD"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MARINE_LINES"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHURCHGATE"
+           },
+           "stopPosition": 12
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Bandra",
+          "lat": 19.054716,
+          "lon": 72.840607,
+          "stop": {
+           "gtfsId": "MUMBAIRAIL:R_BANDRA",
+           "name": "Bandra"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "qfusBm{r{LrrKte@??j~EyL"
+        }
+       },
+       {
+        "mode": "RAIL",
+        "startTime": 1795576080000,
+        "endTime": 1795576800000,
+        "distance": 6407.05,
+        "duration": 720.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Dadar",
+         "lat": 19.018978,
+         "lon": 72.842819,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_DADAR",
+          "name": "Dadar",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Kurla",
+         "lat": 19.065332,
+         "lon": 72.878898,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_KURLA",
+          "name": "Kurla",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIRAIL:CR_SLOW",
+         "shortName": "Central Slow",
+         "longName": "Central Line slow: CSMT - Kalyan"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:CR_SLOW_0821_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CSMT"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MASJID"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANDHURST_ROAD"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BYCULLA"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHINCHPOKLI"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CURREY_ROAD"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_PAREL"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DADAR"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MATUNGA"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SION"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KURLA"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VIDYAVIHAR"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GHATKOPAR"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VIKHROLI"
+           },
+           "stopPosition": 14
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KANJUR_MARG"
+           },
+           "stopPosition": 15
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BHANDUP"
+           },
+           "stopPosition": 16
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_NAHUR"
+           },
+           "stopPosition": 17
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MULUND"
+           },
+           "stopPosition": 18
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_THANE"
+           },
+           "stopPosition": 19
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KALVA"
+           },
+           "stopPosition": 20
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBRA"
+           },
+           "stopPosition": 21
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DIVA_JUNCTION"
+           },
+           "stopPosition": 22
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KOPAR"
+           },
+           "stopPosition": 23
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DOMBIVLI"
+           },
+           "stopPosition": 24
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_THAKURLI"
+           },
+           "stopPosition": 25
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KALYAN_JUNCTION"
+           },
+           "stopPosition": 26
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Matunga",
+          "lat": 19.027484,
+          "lon": 72.850098,
+          "stop": {
+           "gtfsId": "MUMBAIRAIL:R_MATUNGA",
+           "name": "Matunga"
+          }
+         },
+         {
+          "name": "Sion",
+          "lat": 19.04751,
+          "lon": 72.86383,
+          "stop": {
+           "gtfsId": "MUMBAIRAIL:R_SION",
+           "name": "Sion"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "qsasBqbr{Let@ol@??e|BytA??knBe}A"
+        }
+       },
+       {
+        "mode": "RAIL",
+        "startTime": 1795576920000,
+        "endTime": 1795577340000,
+        "distance": 3577.93,
+        "duration": 420.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Kurla",
+         "lat": 19.065332,
+         "lon": 72.878898,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_KURLA",
+          "name": "Kurla",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Tilak Nagar",
+         "lat": 19.065715,
+         "lon": 72.890487,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_TILAK_NAGAR",
+          "name": "Tilak Nagar",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIRAIL:HR_PANVEL",
+         "shortName": "Harbour Panvel",
+         "longName": "Harbour Line: CSMT - Panvel"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:HR_PANVEL_0824_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CSMT"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MASJID"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANDHURST_ROAD"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DOCKYARD_ROAD"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_REAY_ROAD"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_COTTON_GREEN"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SEWRI"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VADALA_ROAD"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GURU_TEGH_BAHADUR_NAGAR"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHUNA_BHATTI"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KURLA"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHEMBUR"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_TILAK_NAGAR"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GOVANDI"
+           },
+           "stopPosition": 14
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MANKHURD"
+           },
+           "stopPosition": 15
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VASHI"
+           },
+           "stopPosition": 16
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANPADA"
+           },
+           "stopPosition": 17
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_JUINAGAR"
+           },
+           "stopPosition": 18
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_NERUL"
+           },
+           "stopPosition": 19
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SEAWOODS"
+           },
+           "stopPosition": 20
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CBD_BELAPUR"
+           },
+           "stopPosition": 21
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHARGHAR"
+           },
+           "stopPosition": 22
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MANSAROVAR"
+           },
+           "stopPosition": 23
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHANDESHWAR"
+           },
+           "stopPosition": 24
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_PANVEL"
+           },
+           "stopPosition": 25
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Chembur",
+          "lat": 19.062608,
+          "lon": 72.90138,
+          "stop": {
+           "gtfsId": "MUMBAIRAIL:R_CHEMBUR",
+           "name": "Chembur"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "iujsBady{L`PqkC??mRbcA"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1795575090000,
+      "endTime": 1795577700000,
+      "duration": 2610,
+      "walkDistance": 244.09,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1795575090000,
+        "endTime": 1795575300000,
+        "distance": 244.09,
+        "duration": 210.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 19.1197,
+         "lon": 72.8464,
+         "stop": null
+        },
+        "to": {
+         "name": "Andheri",
+         "lat": 19.119296,
+         "lon": 72.846797,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_ANDHERI",
+          "name": "Andheri",
+          "code": null
+         }
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "ciusB_yr{LsBECR~@FFs@|BPDy@???A@EC?"
+        }
+       },
+       {
+        "mode": "RAIL",
+        "startTime": 1795575300000,
+        "endTime": 1795576260000,
+        "distance": 11191.07,
+        "duration": 960.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Andheri",
+         "lat": 19.119296,
+         "lon": 72.846797,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_ANDHERI",
+          "name": "Andheri",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Dadar",
+         "lat": 19.018978,
+         "lon": 72.842819,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_DADAR",
+          "name": "Dadar",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIRAIL:WR_FAST",
+         "shortName": "Western Fast",
+         "longName": "Western Line fast: Churchgate - Bhayandar"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:WR_FAST_0755_02",
+         "directionId": "1",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BHAYANDAR"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MIRA_ROAD"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DAHISAR"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BORIVALI"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DADAR"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CENTRAL"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GRANT_ROAD"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHARNI_ROAD"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MARINE_LINES"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHURCHGATE"
+           },
+           "stopPosition": 12
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Bandra",
+          "lat": 19.054716,
+          "lon": 72.840607,
+          "stop": {
+           "gtfsId": "MUMBAIRAIL:R_BANDRA",
+           "name": "Bandra"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "qfusBm{r{LrrKte@??j~EyL"
+        }
+       },
+       {
+        "mode": "RAIL",
+        "startTime": 1795576380000,
+        "endTime": 1795577100000,
+        "distance": 6407.05,
+        "duration": 720.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Dadar",
+         "lat": 19.018978,
+         "lon": 72.842819,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_DADAR",
+          "name": "Dadar",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Kurla",
+         "lat": 19.065332,
+         "lon": 72.878898,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_KURLA",
+          "name": "Kurla",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIRAIL:CR_SLOW",
+         "shortName": "Central Slow",
+         "longName": "Central Line slow: CSMT - Kalyan"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:CR_SLOW_0826_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CSMT"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MASJID"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANDHURST_ROAD"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BYCULLA"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHINCHPOKLI"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CURREY_ROAD"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_PAREL"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DADAR"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MATUNGA"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SION"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KURLA"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VIDYAVIHAR"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GHATKOPAR"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VIKHROLI"
+           },
+           "stopPosition": 14
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KANJUR_MARG"
+           },
+           "stopPosition": 15
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BHANDUP"
+           },
+           "stopPosition": 16
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_NAHUR"
+           },
+           "stopPosition": 17
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MULUND"
+           },
+           "stopPosition": 18
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_THANE"
+           },
+           "stopPosition": 19
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KALVA"
+           },
+           "stopPosition": 20
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBRA"
+           },
+           "stopPosition": 21
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DIVA_JUNCTION"
+           },
+           "stopPosition": 22
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KOPAR"
+           },
+           "stopPosition": 23
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DOMBIVLI"
+           },
+           "stopPosition": 24
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_THAKURLI"
+           },
+           "stopPosition": 25
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KALYAN_JUNCTION"
+           },
+           "stopPosition": 26
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Matunga",
+          "lat": 19.027484,
+          "lon": 72.850098,
+          "stop": {
+           "gtfsId": "MUMBAIRAIL:R_MATUNGA",
+           "name": "Matunga"
+          }
+         },
+         {
+          "name": "Sion",
+          "lat": 19.04751,
+          "lon": 72.86383,
+          "stop": {
+           "gtfsId": "MUMBAIRAIL:R_SION",
+           "name": "Sion"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "qsasBqbr{Let@ol@??e|BytA??knBe}A"
+        }
+       },
+       {
+        "mode": "RAIL",
+        "startTime": 1795577280000,
+        "endTime": 1795577700000,
+        "distance": 3577.93,
+        "duration": 420.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Kurla",
+         "lat": 19.065332,
+         "lon": 72.878898,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_KURLA",
+          "name": "Kurla",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Tilak Nagar",
+         "lat": 19.065715,
+         "lon": 72.890487,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_TILAK_NAGAR",
+          "name": "Tilak Nagar",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIRAIL:HR_PANVEL",
+         "shortName": "Harbour Panvel",
+         "longName": "Harbour Line: CSMT - Panvel"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:HR_PANVEL_0830_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CSMT"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MASJID"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANDHURST_ROAD"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DOCKYARD_ROAD"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_REAY_ROAD"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_COTTON_GREEN"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SEWRI"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VADALA_ROAD"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GURU_TEGH_BAHADUR_NAGAR"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHUNA_BHATTI"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KURLA"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHEMBUR"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_TILAK_NAGAR"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GOVANDI"
+           },
+           "stopPosition": 14
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MANKHURD"
+           },
+           "stopPosition": 15
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VASHI"
+           },
+           "stopPosition": 16
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANPADA"
+           },
+           "stopPosition": 17
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_JUINAGAR"
+           },
+           "stopPosition": 18
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_NERUL"
+           },
+           "stopPosition": 19
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SEAWOODS"
+           },
+           "stopPosition": 20
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CBD_BELAPUR"
+           },
+           "stopPosition": 21
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHARGHAR"
+           },
+           "stopPosition": 22
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MANSAROVAR"
+           },
+           "stopPosition": 23
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHANDESHWAR"
+           },
+           "stopPosition": 24
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_PANVEL"
+           },
+           "stopPosition": 25
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Chembur",
+          "lat": 19.062608,
+          "lon": 72.90138,
+          "stop": {
+           "gtfsId": "MUMBAIRAIL:R_CHEMBUR",
+           "name": "Chembur"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "iujsBady{L`PqkC??mRbcA"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

@@ -2,7 +2,8 @@
 
 Rules come from the fare_rules table (D4). Until the DB is loaded they are read from
 ml/TravelAI/01_data/processed/fare_rules.csv; set_fare_rules() swaps in rows from the DB.
-- bus / metro / train: distance slabs (stage fares, metro slabs, rail second class); is_estimate false.
+- bus / metro / train: distance slabs (stage fares, metro slabs, rail second class); is_estimate false, except
+  when the slab used is still marked provisional in D4 (typed but not checked against a notice).
 - auto: RTO meter = base_fare for base_km, then per_km; min_fare; night_pct between 00:00 and 05:00.
 - cab: taxi meter x surge 1.0-1.3 (peak hour and long pickup wait raise it); is_estimate true.
 A city/mode with no rule uses a generic formula and is flagged as an estimate.
@@ -32,6 +33,7 @@ FALLBACK_CITY: Final = "pune"
 class Slab:
     max_km: float
     fare: float
+    provisional: bool = False
 
 
 @dataclass(frozen=True)
@@ -51,6 +53,13 @@ def _num(row: Mapping[str, Any], key: str, default: float = 0.0) -> float:
     return default if v is None or v == "" else float(v)
 
 
+def _provisional(row: Mapping[str, Any]) -> bool:
+    """CSV rows carry `verification`; fare_rules rows end `source` with it ("url (provisional)")."""
+    if str(row.get("verification") or "").strip() == "provisional":
+        return True
+    return str(row.get("source") or "").strip().endswith("(provisional)")
+
+
 def build_rules(rows: Iterable[Mapping[str, Any]]) -> dict[tuple[str, str], list[Slab] | Meter]:
     """Index fare_rules rows (CSV or DB) by (city, mode)."""
     slabs: dict[tuple[str, str], list[Slab]] = {}
@@ -58,7 +67,8 @@ def build_rules(rows: Iterable[Mapping[str, Any]]) -> dict[tuple[str, str], list
     for row in rows:
         key = (str(row["city"]).strip(), str(row["mode"]).strip())
         if str(row.get("kind", "")).strip() == "slab":
-            slabs.setdefault(key, []).append(Slab(_num(row, "max_km", 999.0), _num(row, "base_fare")))
+            slab = Slab(_num(row, "max_km", 999.0), _num(row, "base_fare"), _provisional(row))
+            slabs.setdefault(key, []).append(slab)
         else:
             meters[key] = Meter(
                 base_fare=_num(row, "base_fare"),
@@ -119,7 +129,7 @@ def _one(item: dict[str, Any]) -> dict[str, Any]:
         if isinstance(rule, list) and rule:
             slab = next((s for s in rule if km <= s.max_km), rule[-1])
             breakdown["base"] = round(slab.fare)
-            is_estimate = not exact
+            is_estimate = not exact or slab.provisional
         else:  # generic transit estimate
             breakdown["base"], breakdown["distance"] = 10, round(max(0.0, km - 5.0) * 1.5)
             is_estimate = True

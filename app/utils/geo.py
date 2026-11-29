@@ -15,6 +15,8 @@ from collections import defaultdict
 from collections.abc import Iterable
 from typing import Generic, TypeVar
 
+from app.utils.cities import CITIES
+
 EARTH_RADIUS_M = 6_371_000.0
 T = TypeVar("T")
 
@@ -67,20 +69,10 @@ class GridIndex(Generic[T]):
         return hits[0] if hits else None
 
 
-# min_lon, min_lat, max_lon, max_lat (same boxes as data_download/_dl.py CITY_BBOX)
-CITY_BBOX: dict[str, tuple[float, float, float, float]] = {
-    "pune": (73.70, 18.40, 74.05, 18.70),
-    "mumbai": (72.77, 18.89, 73.13, 19.30),
-    "nashik": (73.68, 19.92, 73.90, 20.08),
-}
-CITY_CENTER: dict[str, tuple[float, float]] = {
-    "pune": (18.5204, 73.8567),
-    "mumbai": (19.0760, 72.8777),
-    "nashik": (19.9975, 73.7898),
-}
-
-
-CITY_NAMES: dict[str, str] = {"pune": "Pune", "mumbai": "Mumbai", "nashik": "Nashik"}
+# min_lon, min_lat, max_lon, max_lat; the values live in app/utils/cities.py
+CITY_BBOX: dict[str, tuple[float, float, float, float]] = {k: c.bbox for k, c in CITIES.items()}
+CITY_CENTER: dict[str, tuple[float, float]] = {k: c.center for k, c in CITIES.items()}
+CITY_NAMES: dict[str, str] = {k: c.name for k, c in CITIES.items()}
 
 
 def city_containing(lat: float, lon: float) -> str | None:

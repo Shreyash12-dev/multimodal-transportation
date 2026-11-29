@@ -1,0 +1,1861 @@
+{
+ "request": {
+  "operationName": "Plan",
+  "query": "\nquery Plan($from: InputCoordinates!, $to: InputCoordinates!, $date: String!, $time: String!,\n           $arriveBy: Boolean, $modes: [TransportMode], $n: Int, $searchWindow: Long) {\n  plan(from: $from, to: $to, date: $date, time: $time, arriveBy: $arriveBy, transportModes: $modes,\n       numItineraries: $n, searchWindow: $searchWindow) {\n    routingErrors { code description }\n    itineraries {\n      startTime endTime duration walkDistance\n      legs {\n        mode startTime endTime distance duration transitLeg serviceDate\n        from { name lat lon stop { gtfsId name code } }\n        to { name lat lon stop { gtfsId name code } }\n        route { gtfsId shortName longName }\n        trip { gtfsId directionId stoptimes { stop { gtfsId } stopPosition } }\n        intermediatePlaces { name lat lon stop { gtfsId name } }\n        legGeometry { points }\n      }\n    }\n  }\n}\n",
+  "variables": {
+   "from": {
+    "lat": 19.1197,
+    "lon": 72.8464
+   },
+   "to": {
+    "lat": 19.0671,
+    "lon": 72.8657
+   },
+   "date": "2026-11-25",
+   "time": "08:00",
+   "arriveBy": false,
+   "modes": [
+    {
+     "mode": "BUS"
+    },
+    {
+     "mode": "SUBWAY"
+    },
+    {
+     "mode": "RAIL"
+    },
+    {
+     "mode": "WALK"
+    }
+   ],
+   "n": 5,
+   "searchWindow": 7200
+  }
+ },
+ "response": {
+  "data": {
+   "plan": {
+    "routingErrors": [],
+    "itineraries": [
+     {
+      "startTime": 1795574010000,
+      "endTime": 1795576987000,
+      "duration": 2977,
+      "walkDistance": 1347.03,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1795574010000,
+        "endTime": 1795574220000,
+        "distance": 244.09,
+        "duration": 210.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 19.1197,
+         "lon": 72.8464,
+         "stop": null
+        },
+        "to": {
+         "name": "Andheri",
+         "lat": 19.119296,
+         "lon": 72.846797,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_ANDHERI",
+          "name": "Andheri",
+          "code": null
+         }
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "ciusB_yr{LsBECR~@FFs@|BPDy@???A@EC?"
+        }
+       },
+       {
+        "mode": "RAIL",
+        "startTime": 1795574220000,
+        "endTime": 1795574820000,
+        "distance": 5630.02,
+        "duration": 600.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Andheri",
+         "lat": 19.119296,
+         "lon": 72.846797,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_ANDHERI",
+          "name": "Andheri",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Khar Road",
+         "lat": 19.069052,
+         "lon": 72.840191,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_KHAR_ROAD",
+          "name": "Khar Road",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIRAIL:WR_SLOW",
+         "shortName": "Western Slow",
+         "longName": "Western Line slow: Churchgate - Bhayandar"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:WR_SLOW_0727_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BHAYANDAR"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MIRA_ROAD"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DAHISAR"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BORIVALI"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KANDIVALI"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MALAD"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GOREGAON"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_RAM_MANDIR"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_JOGESHWARI"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VILE_PARLE"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANTA_CRUZ"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHAR_ROAD"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "stopPosition": 14
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHIM_JUNCTION"
+           },
+           "stopPosition": 15
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MATUNGA_ROAD"
+           },
+           "stopPosition": 16
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DADAR"
+           },
+           "stopPosition": 17
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_PRABHADEVI"
+           },
+           "stopPosition": 18
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_LOWER_PAREL"
+           },
+           "stopPosition": 19
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHALAXMI"
+           },
+           "stopPosition": 20
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CENTRAL"
+           },
+           "stopPosition": 21
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GRANT_ROAD"
+           },
+           "stopPosition": 22
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHARNI_ROAD"
+           },
+           "stopPosition": 23
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MARINE_LINES"
+           },
+           "stopPosition": 24
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHURCHGATE"
+           },
+           "stopPosition": 25
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Vile Parle",
+          "lat": 19.09998,
+          "lon": 72.844087,
+          "stop": {
+           "gtfsId": "MUMBAIRAIL:R_VILE_PARLE",
+           "name": "Vile Parle"
+          }
+         },
+         {
+          "name": "Santa Cruz",
+          "lat": 19.081629,
+          "lon": 72.841684,
+          "stop": {
+           "gtfsId": "MUMBAIRAIL:R_SANTA_CRUZ",
+           "name": "Santa Cruz"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "qfusBm{r{LvwB|O??tqB~M??pmAhH"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1795574820000,
+        "endTime": 1795575685000,
+        "distance": 951.47,
+        "duration": 865.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Khar Road",
+         "lat": 19.069052,
+         "lon": 72.840191,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_KHAR_ROAD",
+          "name": "Khar Road",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Bandra Terminus",
+         "lat": 19.06295,
+         "lon": 72.84154,
+         "stop": {
+          "gtfsId": "BEST:B_BANDRA_TERMINUS",
+          "name": "Bandra Terminus",
+          "code": null
+         }
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "qlksBerq{L?BrD`@f@BBg@\\B^BFcBj@BBsC@q@TADSl@EH?BCBCHWFSNHZNVNJLFRHRHFLBN@P?zBSTIr@aBFMPMRCVBTJn@Xp@XZLpBb@HBd@LDFXB?A"
+        }
+       },
+       {
+        "mode": "BUS",
+        "startTime": 1795575840000,
+        "endTime": 1795576860000,
+        "distance": 3592.86,
+        "duration": 1020.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Bandra Terminus",
+         "lat": 19.06295,
+         "lon": 72.84154,
+         "stop": {
+          "gtfsId": "BEST:B_BANDRA_TERMINUS",
+          "name": "Bandra Terminus",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Diamond Market",
+         "lat": 19.06668,
+         "lon": 72.86486,
+         "stop": {
+          "gtfsId": "BEST:B_DIAMOND_MARKET",
+          "name": "Diamond Market",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "BEST:M02",
+         "shortName": "M02",
+         "longName": "Bandra Terminus - Kurla Station via Bandra Kurla Complex"
+        },
+        "trip": {
+         "gtfsId": "BEST:M02_0834_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "BEST:B_BANDRA_TERMINUS"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_KALANAGAR"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_FAMILY_COURT"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_INCOME_TAX"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_BKC_POLICE"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_DIAMOND_MARKET"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_DIAMOND_BOURSE"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_KURLA_STN_W"
+           },
+           "stopPosition": 8
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Kalanagar",
+          "lat": 19.05349,
+          "lon": 72.8471,
+          "stop": {
+           "gtfsId": "BEST:B_KALANAGAR",
+           "name": "Kalanagar"
+          }
+         },
+         {
+          "name": "MMRDA / Family Court",
+          "lat": 19.05603,
+          "lon": 72.85147,
+          "stop": {
+           "gtfsId": "BEST:B_FAMILY_COURT",
+           "name": "MMRDA / Family Court"
+          }
+         },
+         {
+          "name": "Income Tax Office (BKC)",
+          "lat": 19.05899,
+          "lon": 72.85472,
+          "stop": {
+           "gtfsId": "BEST:B_INCOME_TAX",
+           "name": "Income Tax Office (BKC)"
+          }
+         },
+         {
+          "name": "Bandra Kurla Complex Police Station",
+          "lat": 19.06497,
+          "lon": 72.86148,
+          "stop": {
+           "gtfsId": "BEST:B_BKC_POLICE",
+           "name": "Bandra Kurla Complex Police Station"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "mfjsBqzq{Lbz@ya@??{NiZ??oQiS??kd@gi@??uIaT"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1795576860000,
+        "endTime": 1795576987000,
+        "distance": 151.47,
+        "duration": 127.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Diamond Market",
+         "lat": 19.06668,
+         "lon": 72.86486,
+         "stop": {
+          "gtfsId": "BEST:B_DIAMOND_MARKET",
+          "name": "Diamond Market",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 19.0671,
+         "lon": 72.8657,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "w}jsBilv{L?COHE@aAgBGKa@w@PFV?FA"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1795573970000,
+      "endTime": 1795577347000,
+      "duration": 3377,
+      "walkDistance": 655.92,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1795573970000,
+        "endTime": 1795574400000,
+        "distance": 504.45,
+        "duration": 430.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 19.1197,
+         "lon": 72.8464,
+         "stop": null
+        },
+        "to": {
+         "name": "Andheri Station (E) - Agarkar Chowk",
+         "lat": 19.11923,
+         "lon": 72.84849,
+         "stop": {
+          "gtfsId": "BEST:B_ANDHERI_STN_E",
+          "name": "Andheri Station (E) - Agarkar Chowk",
+          "code": null
+         }
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "ciusB_yr{LsBECR~@FFs@@QBa@De@HoABQ@QMA@y@fA?ZCdBGLa@HKJQUIo@Qa@CG??M"
+        }
+       },
+       {
+        "mode": "BUS",
+        "startTime": 1795574400000,
+        "endTime": 1795577220000,
+        "distance": 10712.94,
+        "duration": 2820.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Andheri Station (E) - Agarkar Chowk",
+         "lat": 19.11923,
+         "lon": 72.84849,
+         "stop": {
+          "gtfsId": "BEST:B_ANDHERI_STN_E",
+          "name": "Andheri Station (E) - Agarkar Chowk",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Diamond Market",
+         "lat": 19.06668,
+         "lon": 72.86486,
+         "stop": {
+          "gtfsId": "BEST:B_DIAMOND_MARKET",
+          "name": "Diamond Market",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "BEST:M01",
+         "shortName": "M01",
+         "longName": "Andheri Station (E) - Bandra Kurla Complex via Western Express Highway"
+        },
+        "trip": {
+         "gtfsId": "BEST:M01_0810_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "BEST:B_ANDHERI_STN_E"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_GUNDAVALI"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_HANUMAN_ROAD"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_VAKOLA"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_KALANAGAR"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_FAMILY_COURT"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_INCOME_TAX"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_BKC_POLICE"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_DIAMOND_MARKET"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_MMRDA_GROUNDS"
+           },
+           "stopPosition": 10
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Gundavali (Western Express Highway)",
+          "lat": 19.12053,
+          "lon": 72.8556,
+          "stop": {
+           "gtfsId": "BEST:B_GUNDAVALI",
+           "name": "Gundavali (Western Express Highway)"
+          }
+         },
+         {
+          "name": "Hanuman Road",
+          "lat": 19.10375,
+          "lon": 72.85287,
+          "stop": {
+           "gtfsId": "BEST:B_HANUMAN_ROAD",
+           "name": "Hanuman Road"
+          }
+         },
+         {
+          "name": "Vakola Police Station",
+          "lat": 19.08088,
+          "lon": 72.84654,
+          "stop": {
+           "gtfsId": "BEST:B_VAKOLA",
+           "name": "Vakola Police Station"
+          }
+         },
+         {
+          "name": "Kalanagar",
+          "lat": 19.05349,
+          "lon": 72.8471,
+          "stop": {
+           "gtfsId": "BEST:B_KALANAGAR",
+           "name": "Kalanagar"
+          }
+         },
+         {
+          "name": "MMRDA / Family Court",
+          "lat": 19.05603,
+          "lon": 72.85147,
+          "stop": {
+           "gtfsId": "BEST:B_FAMILY_COURT",
+           "name": "MMRDA / Family Court"
+          }
+         },
+         {
+          "name": "Income Tax Office (BKC)",
+          "lat": 19.05899,
+          "lon": 72.85472,
+          "stop": {
+           "gtfsId": "BEST:B_INCOME_TAX",
+           "name": "Income Tax Office (BKC)"
+          }
+         },
+         {
+          "name": "Bandra Kurla Complex Police Station",
+          "lat": 19.06497,
+          "lon": 72.86148,
+          "stop": {
+           "gtfsId": "BEST:B_BKC_POLICE",
+           "name": "Bandra Kurla Complex Police Station"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "efusBafs{LaGmk@??xgB`P??|mCpf@??djDoB??{NiZ??oQiS??kd@gi@??uIaT"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1795577220000,
+        "endTime": 1795577347000,
+        "distance": 151.47,
+        "duration": 127.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Diamond Market",
+         "lat": 19.06668,
+         "lon": 72.86486,
+         "stop": {
+          "gtfsId": "BEST:B_DIAMOND_MARKET",
+          "name": "Diamond Market",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 19.0671,
+         "lon": 72.8657,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "w}jsBilv{L?COHE@aAgBGKa@w@PFV?FA"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1795574490000,
+      "endTime": 1795577467000,
+      "duration": 2977,
+      "walkDistance": 1347.03,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1795574490000,
+        "endTime": 1795574700000,
+        "distance": 244.09,
+        "duration": 210.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 19.1197,
+         "lon": 72.8464,
+         "stop": null
+        },
+        "to": {
+         "name": "Andheri",
+         "lat": 19.119296,
+         "lon": 72.846797,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_ANDHERI",
+          "name": "Andheri",
+          "code": null
+         }
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "ciusB_yr{LsBECR~@FFs@|BPDy@???A@EC?"
+        }
+       },
+       {
+        "mode": "RAIL",
+        "startTime": 1795574700000,
+        "endTime": 1795575300000,
+        "distance": 5630.02,
+        "duration": 600.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Andheri",
+         "lat": 19.119296,
+         "lon": 72.846797,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_ANDHERI",
+          "name": "Andheri",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Khar Road",
+         "lat": 19.069052,
+         "lon": 72.840191,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_KHAR_ROAD",
+          "name": "Khar Road",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIRAIL:WR_SLOW",
+         "shortName": "Western Slow",
+         "longName": "Western Line slow: Churchgate - Bhayandar"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:WR_SLOW_0735_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BHAYANDAR"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MIRA_ROAD"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DAHISAR"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BORIVALI"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KANDIVALI"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MALAD"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GOREGAON"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_RAM_MANDIR"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_JOGESHWARI"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VILE_PARLE"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANTA_CRUZ"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHAR_ROAD"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "stopPosition": 14
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHIM_JUNCTION"
+           },
+           "stopPosition": 15
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MATUNGA_ROAD"
+           },
+           "stopPosition": 16
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DADAR"
+           },
+           "stopPosition": 17
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_PRABHADEVI"
+           },
+           "stopPosition": 18
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_LOWER_PAREL"
+           },
+           "stopPosition": 19
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHALAXMI"
+           },
+           "stopPosition": 20
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CENTRAL"
+           },
+           "stopPosition": 21
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GRANT_ROAD"
+           },
+           "stopPosition": 22
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHARNI_ROAD"
+           },
+           "stopPosition": 23
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MARINE_LINES"
+           },
+           "stopPosition": 24
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHURCHGATE"
+           },
+           "stopPosition": 25
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Vile Parle",
+          "lat": 19.09998,
+          "lon": 72.844087,
+          "stop": {
+           "gtfsId": "MUMBAIRAIL:R_VILE_PARLE",
+           "name": "Vile Parle"
+          }
+         },
+         {
+          "name": "Santa Cruz",
+          "lat": 19.081629,
+          "lon": 72.841684,
+          "stop": {
+           "gtfsId": "MUMBAIRAIL:R_SANTA_CRUZ",
+           "name": "Santa Cruz"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "qfusBm{r{LvwB|O??tqB~M??pmAhH"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1795575300000,
+        "endTime": 1795576165000,
+        "distance": 951.47,
+        "duration": 865.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Khar Road",
+         "lat": 19.069052,
+         "lon": 72.840191,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_KHAR_ROAD",
+          "name": "Khar Road",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Bandra Terminus",
+         "lat": 19.06295,
+         "lon": 72.84154,
+         "stop": {
+          "gtfsId": "BEST:B_BANDRA_TERMINUS",
+          "name": "Bandra Terminus",
+          "code": null
+         }
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "qlksBerq{L?BrD`@f@BBg@\\B^BFcBj@BBsC@q@TADSl@EH?BCBCHWFSNHZNVNJLFRHRHFLBN@P?zBSTIr@aBFMPMRCVBTJn@Xp@XZLpBb@HBd@LDFXB?A"
+        }
+       },
+       {
+        "mode": "BUS",
+        "startTime": 1795576320000,
+        "endTime": 1795577340000,
+        "distance": 3592.86,
+        "duration": 1020.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Bandra Terminus",
+         "lat": 19.06295,
+         "lon": 72.84154,
+         "stop": {
+          "gtfsId": "BEST:B_BANDRA_TERMINUS",
+          "name": "Bandra Terminus",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Diamond Market",
+         "lat": 19.06668,
+         "lon": 72.86486,
+         "stop": {
+          "gtfsId": "BEST:B_DIAMOND_MARKET",
+          "name": "Diamond Market",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "BEST:M02",
+         "shortName": "M02",
+         "longName": "Bandra Terminus - Kurla Station via Bandra Kurla Complex"
+        },
+        "trip": {
+         "gtfsId": "BEST:M02_0842_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "BEST:B_BANDRA_TERMINUS"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_KALANAGAR"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_FAMILY_COURT"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_INCOME_TAX"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_BKC_POLICE"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_DIAMOND_MARKET"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_DIAMOND_BOURSE"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_KURLA_STN_W"
+           },
+           "stopPosition": 8
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Kalanagar",
+          "lat": 19.05349,
+          "lon": 72.8471,
+          "stop": {
+           "gtfsId": "BEST:B_KALANAGAR",
+           "name": "Kalanagar"
+          }
+         },
+         {
+          "name": "MMRDA / Family Court",
+          "lat": 19.05603,
+          "lon": 72.85147,
+          "stop": {
+           "gtfsId": "BEST:B_FAMILY_COURT",
+           "name": "MMRDA / Family Court"
+          }
+         },
+         {
+          "name": "Income Tax Office (BKC)",
+          "lat": 19.05899,
+          "lon": 72.85472,
+          "stop": {
+           "gtfsId": "BEST:B_INCOME_TAX",
+           "name": "Income Tax Office (BKC)"
+          }
+         },
+         {
+          "name": "Bandra Kurla Complex Police Station",
+          "lat": 19.06497,
+          "lon": 72.86148,
+          "stop": {
+           "gtfsId": "BEST:B_BKC_POLICE",
+           "name": "Bandra Kurla Complex Police Station"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "mfjsBqzq{Lbz@ya@??{NiZ??oQiS??kd@gi@??uIaT"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1795577340000,
+        "endTime": 1795577467000,
+        "distance": 151.47,
+        "duration": 127.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Diamond Market",
+         "lat": 19.06668,
+         "lon": 72.86486,
+         "stop": {
+          "gtfsId": "BEST:B_DIAMOND_MARKET",
+          "name": "Diamond Market",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 19.0671,
+         "lon": 72.8657,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "w}jsBilv{L?COHE@aAgBGKa@w@PFV?FA"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1795574570000,
+      "endTime": 1795577947000,
+      "duration": 3377,
+      "walkDistance": 655.92,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1795574570000,
+        "endTime": 1795575000000,
+        "distance": 504.45,
+        "duration": 430.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 19.1197,
+         "lon": 72.8464,
+         "stop": null
+        },
+        "to": {
+         "name": "Andheri Station (E) - Agarkar Chowk",
+         "lat": 19.11923,
+         "lon": 72.84849,
+         "stop": {
+          "gtfsId": "BEST:B_ANDHERI_STN_E",
+          "name": "Andheri Station (E) - Agarkar Chowk",
+          "code": null
+         }
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "ciusB_yr{LsBECR~@FFs@@QBa@De@HoABQ@QMA@y@fA?ZCdBGLa@HKJQUIo@Qa@CG??M"
+        }
+       },
+       {
+        "mode": "BUS",
+        "startTime": 1795575000000,
+        "endTime": 1795577820000,
+        "distance": 10712.94,
+        "duration": 2820.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Andheri Station (E) - Agarkar Chowk",
+         "lat": 19.11923,
+         "lon": 72.84849,
+         "stop": {
+          "gtfsId": "BEST:B_ANDHERI_STN_E",
+          "name": "Andheri Station (E) - Agarkar Chowk",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Diamond Market",
+         "lat": 19.06668,
+         "lon": 72.86486,
+         "stop": {
+          "gtfsId": "BEST:B_DIAMOND_MARKET",
+          "name": "Diamond Market",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "BEST:M01",
+         "shortName": "M01",
+         "longName": "Andheri Station (E) - Bandra Kurla Complex via Western Express Highway"
+        },
+        "trip": {
+         "gtfsId": "BEST:M01_0820_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "BEST:B_ANDHERI_STN_E"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_GUNDAVALI"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_HANUMAN_ROAD"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_VAKOLA"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_KALANAGAR"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_FAMILY_COURT"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_INCOME_TAX"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_BKC_POLICE"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_DIAMOND_MARKET"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_MMRDA_GROUNDS"
+           },
+           "stopPosition": 10
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Gundavali (Western Express Highway)",
+          "lat": 19.12053,
+          "lon": 72.8556,
+          "stop": {
+           "gtfsId": "BEST:B_GUNDAVALI",
+           "name": "Gundavali (Western Express Highway)"
+          }
+         },
+         {
+          "name": "Hanuman Road",
+          "lat": 19.10375,
+          "lon": 72.85287,
+          "stop": {
+           "gtfsId": "BEST:B_HANUMAN_ROAD",
+           "name": "Hanuman Road"
+          }
+         },
+         {
+          "name": "Vakola Police Station",
+          "lat": 19.08088,
+          "lon": 72.84654,
+          "stop": {
+           "gtfsId": "BEST:B_VAKOLA",
+           "name": "Vakola Police Station"
+          }
+         },
+         {
+          "name": "Kalanagar",
+          "lat": 19.05349,
+          "lon": 72.8471,
+          "stop": {
+           "gtfsId": "BEST:B_KALANAGAR",
+           "name": "Kalanagar"
+          }
+         },
+         {
+          "name": "MMRDA / Family Court",
+          "lat": 19.05603,
+          "lon": 72.85147,
+          "stop": {
+           "gtfsId": "BEST:B_FAMILY_COURT",
+           "name": "MMRDA / Family Court"
+          }
+         },
+         {
+          "name": "Income Tax Office (BKC)",
+          "lat": 19.05899,
+          "lon": 72.85472,
+          "stop": {
+           "gtfsId": "BEST:B_INCOME_TAX",
+           "name": "Income Tax Office (BKC)"
+          }
+         },
+         {
+          "name": "Bandra Kurla Complex Police Station",
+          "lat": 19.06497,
+          "lon": 72.86148,
+          "stop": {
+           "gtfsId": "BEST:B_BKC_POLICE",
+           "name": "Bandra Kurla Complex Police Station"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "efusBafs{LaGmk@??xgB`P??|mCpf@??djDoB??{NiZ??oQiS??kd@gi@??uIaT"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1795577820000,
+        "endTime": 1795577947000,
+        "distance": 151.47,
+        "duration": 127.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Diamond Market",
+         "lat": 19.06668,
+         "lon": 72.86486,
+         "stop": {
+          "gtfsId": "BEST:B_DIAMOND_MARKET",
+          "name": "Diamond Market",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 19.0671,
+         "lon": 72.8657,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "w}jsBilv{L?COHE@aAgBGKa@w@PFV?FA"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1795574970000,
+      "endTime": 1795577947000,
+      "duration": 2977,
+      "walkDistance": 1347.03,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1795574970000,
+        "endTime": 1795575180000,
+        "distance": 244.09,
+        "duration": 210.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 19.1197,
+         "lon": 72.8464,
+         "stop": null
+        },
+        "to": {
+         "name": "Andheri",
+         "lat": 19.119296,
+         "lon": 72.846797,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_ANDHERI",
+          "name": "Andheri",
+          "code": null
+         }
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "ciusB_yr{LsBECR~@FFs@|BPDy@???A@EC?"
+        }
+       },
+       {
+        "mode": "RAIL",
+        "startTime": 1795575180000,
+        "endTime": 1795575780000,
+        "distance": 5630.02,
+        "duration": 600.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Andheri",
+         "lat": 19.119296,
+         "lon": 72.846797,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_ANDHERI",
+          "name": "Andheri",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Khar Road",
+         "lat": 19.069052,
+         "lon": 72.840191,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_KHAR_ROAD",
+          "name": "Khar Road",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "MUMBAIRAIL:WR_SLOW",
+         "shortName": "Western Slow",
+         "longName": "Western Line slow: Churchgate - Bhayandar"
+        },
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:WR_SLOW_0743_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BHAYANDAR"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MIRA_ROAD"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DAHISAR"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BORIVALI"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KANDIVALI"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MALAD"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GOREGAON"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_RAM_MANDIR"
+           },
+           "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_JOGESHWARI"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VILE_PARLE"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANTA_CRUZ"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHAR_ROAD"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "stopPosition": 14
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHIM_JUNCTION"
+           },
+           "stopPosition": 15
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MATUNGA_ROAD"
+           },
+           "stopPosition": 16
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DADAR"
+           },
+           "stopPosition": 17
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_PRABHADEVI"
+           },
+           "stopPosition": 18
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_LOWER_PAREL"
+           },
+           "stopPosition": 19
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHALAXMI"
+           },
+           "stopPosition": 20
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CENTRAL"
+           },
+           "stopPosition": 21
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GRANT_ROAD"
+           },
+           "stopPosition": 22
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHARNI_ROAD"
+           },
+           "stopPosition": 23
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MARINE_LINES"
+           },
+           "stopPosition": 24
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHURCHGATE"
+           },
+           "stopPosition": 25
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Vile Parle",
+          "lat": 19.09998,
+          "lon": 72.844087,
+          "stop": {
+           "gtfsId": "MUMBAIRAIL:R_VILE_PARLE",
+           "name": "Vile Parle"
+          }
+         },
+         {
+          "name": "Santa Cruz",
+          "lat": 19.081629,
+          "lon": 72.841684,
+          "stop": {
+           "gtfsId": "MUMBAIRAIL:R_SANTA_CRUZ",
+           "name": "Santa Cruz"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "qfusBm{r{LvwB|O??tqB~M??pmAhH"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1795575780000,
+        "endTime": 1795576645000,
+        "distance": 951.47,
+        "duration": 865.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Khar Road",
+         "lat": 19.069052,
+         "lon": 72.840191,
+         "stop": {
+          "gtfsId": "MUMBAIRAIL:R_KHAR_ROAD",
+          "name": "Khar Road",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Bandra Terminus",
+         "lat": 19.06295,
+         "lon": 72.84154,
+         "stop": {
+          "gtfsId": "BEST:B_BANDRA_TERMINUS",
+          "name": "Bandra Terminus",
+          "code": null
+         }
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "qlksBerq{L?BrD`@f@BBg@\\B^BFcBj@BBsC@q@TADSl@EH?BCBCHWFSNHZNVNJLFRHRHFLBN@P?zBSTIr@aBFMPMRCVBTJn@Xp@XZLpBb@HBd@LDFXB?A"
+        }
+       },
+       {
+        "mode": "BUS",
+        "startTime": 1795576800000,
+        "endTime": 1795577820000,
+        "distance": 3592.86,
+        "duration": 1020.0,
+        "transitLeg": true,
+        "serviceDate": "2026-11-25",
+        "from": {
+         "name": "Bandra Terminus",
+         "lat": 19.06295,
+         "lon": 72.84154,
+         "stop": {
+          "gtfsId": "BEST:B_BANDRA_TERMINUS",
+          "name": "Bandra Terminus",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Diamond Market",
+         "lat": 19.06668,
+         "lon": 72.86486,
+         "stop": {
+          "gtfsId": "BEST:B_DIAMOND_MARKET",
+          "name": "Diamond Market",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "BEST:M02",
+         "shortName": "M02",
+         "longName": "Bandra Terminus - Kurla Station via Bandra Kurla Complex"
+        },
+        "trip": {
+         "gtfsId": "BEST:M02_0850_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "BEST:B_BANDRA_TERMINUS"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_KALANAGAR"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_FAMILY_COURT"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_INCOME_TAX"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_BKC_POLICE"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_DIAMOND_MARKET"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_DIAMOND_BOURSE"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "BEST:B_KURLA_STN_W"
+           },
+           "stopPosition": 8
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "Kalanagar",
+          "lat": 19.05349,
+          "lon": 72.8471,
+          "stop": {
+           "gtfsId": "BEST:B_KALANAGAR",
+           "name": "Kalanagar"
+          }
+         },
+         {
+          "name": "MMRDA / Family Court",
+          "lat": 19.05603,
+          "lon": 72.85147,
+          "stop": {
+           "gtfsId": "BEST:B_FAMILY_COURT",
+           "name": "MMRDA / Family Court"
+          }
+         },
+         {
+          "name": "Income Tax Office (BKC)",
+          "lat": 19.05899,
+          "lon": 72.85472,
+          "stop": {
+           "gtfsId": "BEST:B_INCOME_TAX",
+           "name": "Income Tax Office (BKC)"
+          }
+         },
+         {
+          "name": "Bandra Kurla Complex Police Station",
+          "lat": 19.06497,
+          "lon": 72.86148,
+          "stop": {
+           "gtfsId": "BEST:B_BKC_POLICE",
+           "name": "Bandra Kurla Complex Police Station"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "mfjsBqzq{Lbz@ya@??{NiZ??oQiS??kd@gi@??uIaT"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1795577820000,
+        "endTime": 1795577947000,
+        "distance": 151.47,
+        "duration": 127.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Diamond Market",
+         "lat": 19.06668,
+         "lon": 72.86486,
+         "stop": {
+          "gtfsId": "BEST:B_DIAMOND_MARKET",
+          "name": "Diamond Market",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 19.0671,
+         "lon": 72.8657,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "w}jsBilv{L?COHE@aAgBGKa@w@PFV?FA"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

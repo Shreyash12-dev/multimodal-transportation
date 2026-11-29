@@ -11,13 +11,10 @@ from datetime import UTC, date, datetime, timedelta
 from functools import lru_cache
 from typing import Final
 
+from app.utils.cities import CITIES
 from app.utils.time import IST
 
-CITY_CENTERS: Final[dict[str, tuple[float, float]]] = {
-    "pune": (18.5204, 73.8567),
-    "mumbai": (19.0760, 72.8777),
-    "nashik": (19.9975, 73.7898),
-}
+CITY_CENTERS: Final[dict[str, tuple[float, float]]] = {k: c.center for k, c in CITIES.items()}
 _ZENITH_DEG: Final = 90.833  # official sunrise/sunset (refraction + solar disc)
 
 

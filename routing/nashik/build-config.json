@@ -1,0 +1,22 @@
+{
+  "configVersion": "nashik-v1",
+  "transitModelTimeZone": "Asia/Kolkata",
+  "transitServiceStart": "-P1Y",
+  "transitServiceEnd": "P2Y",
+  "areaVisibility": true,
+  "embedRouterConfig": false,
+  "transitFeeds": [
+    {
+      "type": "gtfs",
+      "feedId": "NASHIK",
+      "source": "nashik.gtfs.zip"
+    }
+  ],
+  "osm": [
+    {
+      "source": "nashik.osm.pbf",
+      "osmTagMapping": "default",
+      "timeZone": "Asia/Kolkata"
+    }
+  ]
+}

@@ -1,0 +1,8022 @@
+{
+ "request": {
+  "operationName": "Departures",
+  "query": "\nquery Departures($stop: String!, $start: Long!, $range: Int!, $n: Int!) {\n  stop(id: $stop) {\n    gtfsId name\n    stoptimesForPatterns(startTime: $start, timeRange: $range, numberOfDepartures: $n, omitNonPickups: true) {\n      pattern { code directionId route { gtfsId shortName } }\n      stoptimes {\n        scheduledDeparture serviceDay stopPosition\n        trip { gtfsId stoptimes { stop { gtfsId } scheduledArrival } }\n      }\n    }\n  }\n}\n",
+  "variables": {
+   "stop": "NASHIK:N_CBS",
+   "start": 1795576439,
+   "range": 10800,
+   "n": 4
+  }
+ },
+ "response": {
+  "data": {
+   "stop": {
+    "gtfsId": "NASHIK:N_CBS",
+    "name": "CBS (Mela Stand)",
+    "stoptimesForPatterns": [
+     {
+      "pattern": {
+       "code": "NASHIK:203I:1:01",
+       "directionId": 1,
+       "route": {
+        "gtfsId": "NASHIK:203I",
+        "shortName": "203I"
+       }
+      },
+      "stoptimes": [
+       {
+        "scheduledDeparture": 34740,
+        "serviceDay": 1795545000,
+        "stopPosition": 16,
+        "trip": {
+         "gtfsId": "NASHIK:203I_0915_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SYMBIOSIS"
+           },
+           "scheduledArrival": 33300
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPENDRA_NAGAR"
+           },
+           "scheduledArrival": 33360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GAURI_SHANKAR"
+           },
+           "scheduledArrival": 33480
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UTTAM_NAGAR"
+           },
+           "scheduledArrival": 33540
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAJRATNA_NAGAR"
+           },
+           "scheduledArrival": 33720
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PAWAN_NAGAR"
+           },
+           "scheduledArrival": 33780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAIGAD_CHOWK"
+           },
+           "scheduledArrival": 33900
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAVATA_NAGAR"
+           },
+           "scheduledArrival": 33960
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TRIMURTI_CHOWK"
+           },
+           "scheduledArrival": 34020
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR_PAWAN"
+           },
+           "scheduledArrival": 34140
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UNTWADI"
+           },
+           "scheduledArrival": 34200
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMBHAJI_CHOWK"
+           },
+           "scheduledArrival": 34320
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DAKSHIN_HANUMAN"
+           },
+           "scheduledArrival": 34440
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VED_MANDIR"
+           },
+           "scheduledArrival": 34560
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_CBS"
+           },
+           "scheduledArrival": 34680
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 34740
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHALIMAR"
+           },
+           "scheduledArrival": 34860
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANJMAL"
+           },
+           "scheduledArrival": 34980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SARDA_CIRCLE"
+           },
+           "scheduledArrival": 35040
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DDR_OFFICE"
+           },
+           "scheduledArrival": 35160
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "scheduledArrival": 35280
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "scheduledArrival": 35400
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "scheduledArrival": 35520
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_INDIRA_NAGAR"
+           },
+           "scheduledArrival": 35640
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JOGGING_TRACK"
+           },
+           "scheduledArrival": 35880
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAINATH_NAGAR"
+           },
+           "scheduledArrival": 36060
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VINAY_NAGAR"
+           },
+           "scheduledArrival": 36180
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHARAT_NAGAR"
+           },
+           "scheduledArrival": 36240
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LAXMI_MATA"
+           },
+           "scheduledArrival": 36300
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOKA_SCHOOL"
+           },
+           "scheduledArrival": 36360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALPATARU"
+           },
+           "scheduledArrival": 36420
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMRAPALI"
+           },
+           "scheduledArrival": 36540
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VIJAY_MAMATA"
+           },
+           "scheduledArrival": 36600
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBEDKAR_NAGAR"
+           },
+           "scheduledArrival": 36660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANDHI_NAGAR"
+           },
+           "scheduledArrival": 36780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR"
+           },
+           "scheduledArrival": 36960
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR_POLICE"
+           },
+           "scheduledArrival": 37080
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEHRU_NAGAR"
+           },
+           "scheduledArrival": 37140
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANDHSHALA"
+           },
+           "scheduledArrival": 37260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHIRWAD"
+           },
+           "scheduledArrival": 37380
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR"
+           },
+           "scheduledArrival": 37500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BYTCO"
+           },
+           "scheduledArrival": 37620
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DIVISIONAL_COMMISSIONER"
+           },
+           "scheduledArrival": 37680
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_ROAD"
+           },
+           "scheduledArrival": 37740
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 33840,
+        "serviceDay": 1795545000,
+        "stopPosition": 16,
+        "trip": {
+         "gtfsId": "NASHIK:203I_0900_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SYMBIOSIS"
+           },
+           "scheduledArrival": 32400
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPENDRA_NAGAR"
+           },
+           "scheduledArrival": 32460
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GAURI_SHANKAR"
+           },
+           "scheduledArrival": 32580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UTTAM_NAGAR"
+           },
+           "scheduledArrival": 32640
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAJRATNA_NAGAR"
+           },
+           "scheduledArrival": 32820
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PAWAN_NAGAR"
+           },
+           "scheduledArrival": 32880
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAIGAD_CHOWK"
+           },
+           "scheduledArrival": 33000
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAVATA_NAGAR"
+           },
+           "scheduledArrival": 33060
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TRIMURTI_CHOWK"
+           },
+           "scheduledArrival": 33120
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR_PAWAN"
+           },
+           "scheduledArrival": 33240
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UNTWADI"
+           },
+           "scheduledArrival": 33300
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMBHAJI_CHOWK"
+           },
+           "scheduledArrival": 33420
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DAKSHIN_HANUMAN"
+           },
+           "scheduledArrival": 33540
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VED_MANDIR"
+           },
+           "scheduledArrival": 33660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_CBS"
+           },
+           "scheduledArrival": 33780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 33840
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHALIMAR"
+           },
+           "scheduledArrival": 33960
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANJMAL"
+           },
+           "scheduledArrival": 34080
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SARDA_CIRCLE"
+           },
+           "scheduledArrival": 34140
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DDR_OFFICE"
+           },
+           "scheduledArrival": 34260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "scheduledArrival": 34380
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "scheduledArrival": 34500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "scheduledArrival": 34620
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_INDIRA_NAGAR"
+           },
+           "scheduledArrival": 34740
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JOGGING_TRACK"
+           },
+           "scheduledArrival": 34980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAINATH_NAGAR"
+           },
+           "scheduledArrival": 35160
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VINAY_NAGAR"
+           },
+           "scheduledArrival": 35280
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHARAT_NAGAR"
+           },
+           "scheduledArrival": 35340
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LAXMI_MATA"
+           },
+           "scheduledArrival": 35400
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOKA_SCHOOL"
+           },
+           "scheduledArrival": 35460
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALPATARU"
+           },
+           "scheduledArrival": 35520
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMRAPALI"
+           },
+           "scheduledArrival": 35640
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VIJAY_MAMATA"
+           },
+           "scheduledArrival": 35700
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBEDKAR_NAGAR"
+           },
+           "scheduledArrival": 35760
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANDHI_NAGAR"
+           },
+           "scheduledArrival": 35880
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR"
+           },
+           "scheduledArrival": 36060
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR_POLICE"
+           },
+           "scheduledArrival": 36180
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEHRU_NAGAR"
+           },
+           "scheduledArrival": 36240
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANDHSHALA"
+           },
+           "scheduledArrival": 36360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHIRWAD"
+           },
+           "scheduledArrival": 36480
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR"
+           },
+           "scheduledArrival": 36600
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BYTCO"
+           },
+           "scheduledArrival": 36720
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DIVISIONAL_COMMISSIONER"
+           },
+           "scheduledArrival": 36780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_ROAD"
+           },
+           "scheduledArrival": 36840
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 32940,
+        "serviceDay": 1795545000,
+        "stopPosition": 16,
+        "trip": {
+         "gtfsId": "NASHIK:203I_0845_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SYMBIOSIS"
+           },
+           "scheduledArrival": 31500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPENDRA_NAGAR"
+           },
+           "scheduledArrival": 31560
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GAURI_SHANKAR"
+           },
+           "scheduledArrival": 31680
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UTTAM_NAGAR"
+           },
+           "scheduledArrival": 31740
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAJRATNA_NAGAR"
+           },
+           "scheduledArrival": 31920
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PAWAN_NAGAR"
+           },
+           "scheduledArrival": 31980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAIGAD_CHOWK"
+           },
+           "scheduledArrival": 32100
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAVATA_NAGAR"
+           },
+           "scheduledArrival": 32160
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TRIMURTI_CHOWK"
+           },
+           "scheduledArrival": 32220
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR_PAWAN"
+           },
+           "scheduledArrival": 32340
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UNTWADI"
+           },
+           "scheduledArrival": 32400
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMBHAJI_CHOWK"
+           },
+           "scheduledArrival": 32520
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DAKSHIN_HANUMAN"
+           },
+           "scheduledArrival": 32640
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VED_MANDIR"
+           },
+           "scheduledArrival": 32760
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_CBS"
+           },
+           "scheduledArrival": 32880
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 32940
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHALIMAR"
+           },
+           "scheduledArrival": 33060
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANJMAL"
+           },
+           "scheduledArrival": 33180
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SARDA_CIRCLE"
+           },
+           "scheduledArrival": 33240
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DDR_OFFICE"
+           },
+           "scheduledArrival": 33360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "scheduledArrival": 33480
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "scheduledArrival": 33600
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "scheduledArrival": 33720
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_INDIRA_NAGAR"
+           },
+           "scheduledArrival": 33840
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JOGGING_TRACK"
+           },
+           "scheduledArrival": 34080
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAINATH_NAGAR"
+           },
+           "scheduledArrival": 34260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VINAY_NAGAR"
+           },
+           "scheduledArrival": 34380
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHARAT_NAGAR"
+           },
+           "scheduledArrival": 34440
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LAXMI_MATA"
+           },
+           "scheduledArrival": 34500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOKA_SCHOOL"
+           },
+           "scheduledArrival": 34560
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALPATARU"
+           },
+           "scheduledArrival": 34620
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMRAPALI"
+           },
+           "scheduledArrival": 34740
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VIJAY_MAMATA"
+           },
+           "scheduledArrival": 34800
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBEDKAR_NAGAR"
+           },
+           "scheduledArrival": 34860
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANDHI_NAGAR"
+           },
+           "scheduledArrival": 34980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR"
+           },
+           "scheduledArrival": 35160
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR_POLICE"
+           },
+           "scheduledArrival": 35280
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEHRU_NAGAR"
+           },
+           "scheduledArrival": 35340
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANDHSHALA"
+           },
+           "scheduledArrival": 35460
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHIRWAD"
+           },
+           "scheduledArrival": 35580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR"
+           },
+           "scheduledArrival": 35700
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BYTCO"
+           },
+           "scheduledArrival": 35820
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DIVISIONAL_COMMISSIONER"
+           },
+           "scheduledArrival": 35880
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_ROAD"
+           },
+           "scheduledArrival": 35940
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 32040,
+        "serviceDay": 1795545000,
+        "stopPosition": 16,
+        "trip": {
+         "gtfsId": "NASHIK:203I_0830_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SYMBIOSIS"
+           },
+           "scheduledArrival": 30600
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPENDRA_NAGAR"
+           },
+           "scheduledArrival": 30660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GAURI_SHANKAR"
+           },
+           "scheduledArrival": 30780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UTTAM_NAGAR"
+           },
+           "scheduledArrival": 30840
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAJRATNA_NAGAR"
+           },
+           "scheduledArrival": 31020
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PAWAN_NAGAR"
+           },
+           "scheduledArrival": 31080
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAIGAD_CHOWK"
+           },
+           "scheduledArrival": 31200
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAVATA_NAGAR"
+           },
+           "scheduledArrival": 31260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TRIMURTI_CHOWK"
+           },
+           "scheduledArrival": 31320
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR_PAWAN"
+           },
+           "scheduledArrival": 31440
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UNTWADI"
+           },
+           "scheduledArrival": 31500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMBHAJI_CHOWK"
+           },
+           "scheduledArrival": 31620
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DAKSHIN_HANUMAN"
+           },
+           "scheduledArrival": 31740
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VED_MANDIR"
+           },
+           "scheduledArrival": 31860
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_CBS"
+           },
+           "scheduledArrival": 31980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 32040
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHALIMAR"
+           },
+           "scheduledArrival": 32160
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANJMAL"
+           },
+           "scheduledArrival": 32280
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SARDA_CIRCLE"
+           },
+           "scheduledArrival": 32340
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DDR_OFFICE"
+           },
+           "scheduledArrival": 32460
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "scheduledArrival": 32580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "scheduledArrival": 32700
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "scheduledArrival": 32820
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_INDIRA_NAGAR"
+           },
+           "scheduledArrival": 32940
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JOGGING_TRACK"
+           },
+           "scheduledArrival": 33180
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAINATH_NAGAR"
+           },
+           "scheduledArrival": 33360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VINAY_NAGAR"
+           },
+           "scheduledArrival": 33480
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHARAT_NAGAR"
+           },
+           "scheduledArrival": 33540
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LAXMI_MATA"
+           },
+           "scheduledArrival": 33600
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOKA_SCHOOL"
+           },
+           "scheduledArrival": 33660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALPATARU"
+           },
+           "scheduledArrival": 33720
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMRAPALI"
+           },
+           "scheduledArrival": 33840
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VIJAY_MAMATA"
+           },
+           "scheduledArrival": 33900
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBEDKAR_NAGAR"
+           },
+           "scheduledArrival": 33960
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANDHI_NAGAR"
+           },
+           "scheduledArrival": 34080
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR"
+           },
+           "scheduledArrival": 34260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR_POLICE"
+           },
+           "scheduledArrival": 34380
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEHRU_NAGAR"
+           },
+           "scheduledArrival": 34440
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANDHSHALA"
+           },
+           "scheduledArrival": 34560
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHIRWAD"
+           },
+           "scheduledArrival": 34680
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR"
+           },
+           "scheduledArrival": 34800
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BYTCO"
+           },
+           "scheduledArrival": 34920
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DIVISIONAL_COMMISSIONER"
+           },
+           "scheduledArrival": 34980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_ROAD"
+           },
+           "scheduledArrival": 35040
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "pattern": {
+       "code": "NASHIK:201I:0:01",
+       "directionId": 0,
+       "route": {
+        "gtfsId": "NASHIK:201I",
+        "shortName": "201I"
+       }
+      },
+      "stoptimes": [
+       {
+        "scheduledDeparture": 36000,
+        "serviceDay": 1795545000,
+        "stopPosition": 29,
+        "trip": {
+         "gtfsId": "NASHIK:201I_0910_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_ROAD"
+           },
+           "scheduledArrival": 33000
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DIVISIONAL_COMMISSIONER"
+           },
+           "scheduledArrival": 33060
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BYTCO"
+           },
+           "scheduledArrival": 33180
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR"
+           },
+           "scheduledArrival": 33240
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHIRWAD"
+           },
+           "scheduledArrival": 33360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANDHSHALA"
+           },
+           "scheduledArrival": 33480
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEHRU_NAGAR"
+           },
+           "scheduledArrival": 33600
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR_POLICE"
+           },
+           "scheduledArrival": 33660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR"
+           },
+           "scheduledArrival": 33780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANDHI_NAGAR"
+           },
+           "scheduledArrival": 34020
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBEDKAR_NAGAR"
+           },
+           "scheduledArrival": 34080
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VIJAY_MAMATA"
+           },
+           "scheduledArrival": 34140
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMRAPALI"
+           },
+           "scheduledArrival": 34260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALPATARU"
+           },
+           "scheduledArrival": 34320
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOKA_SCHOOL"
+           },
+           "scheduledArrival": 34380
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LAXMI_MATA"
+           },
+           "scheduledArrival": 34440
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHARAT_NAGAR"
+           },
+           "scheduledArrival": 34500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VINAY_NAGAR"
+           },
+           "scheduledArrival": 34560
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAINATH_NAGAR"
+           },
+           "scheduledArrival": 34740
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JOGGING_TRACK"
+           },
+           "scheduledArrival": 34860
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_INDIRA_NAGAR"
+           },
+           "scheduledArrival": 35100
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "scheduledArrival": 35220
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "scheduledArrival": 35340
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "scheduledArrival": 35460
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DDR_OFFICE"
+           },
+           "scheduledArrival": 35580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SARDA_CIRCLE"
+           },
+           "scheduledArrival": 35700
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANJMAL"
+           },
+           "scheduledArrival": 35760
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHALIMAR"
+           },
+           "scheduledArrival": 35880
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 36000
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_CBS"
+           },
+           "scheduledArrival": 36120
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VED_MANDIR"
+           },
+           "scheduledArrival": 36240
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAYAT_SAMITI"
+           },
+           "scheduledArrival": 36300
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DUDH_DAIRY"
+           },
+           "scheduledArrival": 36420
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_POLICE_ACADEMY"
+           },
+           "scheduledArrival": 36540
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ABB_CIRCLE"
+           },
+           "scheduledArrival": 36660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ITI_SATPUR"
+           },
+           "scheduledArrival": 36780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UJJWAL_AGENCY"
+           },
+           "scheduledArrival": 36900
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_POLICE"
+           },
+           "scheduledArrival": 36960
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_MNC"
+           },
+           "scheduledArrival": 37080
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ESI_HOSPITAL"
+           },
+           "scheduledArrival": 37140
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_BUS_STAND"
+           },
+           "scheduledArrival": 37200
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MANPA_DAWAKHANA"
+           },
+           "scheduledArrival": 37260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHIVAJI_VIDYALAYA"
+           },
+           "scheduledArrival": 37320
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_COLONY"
+           },
+           "scheduledArrival": 37380
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMTA_NAGAR"
+           },
+           "scheduledArrival": 37440
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANAND_CHHAYA"
+           },
+           "scheduledArrival": 37440
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAVARKAR_NAGAR"
+           },
+           "scheduledArrival": 37500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAJYA_KARMACHARI"
+           },
+           "scheduledArrival": 37560
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOK_NAGAR_POLICE"
+           },
+           "scheduledArrival": 37620
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOK_NAGAR"
+           },
+           "scheduledArrival": 37680
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_MAHINDRA_GATE"
+           },
+           "scheduledArrival": 37740
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHRAMIK_NAGAR"
+           },
+           "scheduledArrival": 37800
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CARBON_NAKA"
+           },
+           "scheduledArrival": 37860
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHIVAJI_NAGAR_BARDAN"
+           },
+           "scheduledArrival": 37920
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHAWAR_TOWER"
+           },
+           "scheduledArrival": 37920
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DHRUV_NAGAR"
+           },
+           "scheduledArrival": 37980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MOTIWALA"
+           },
+           "scheduledArrival": 38040
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BARDAN_PHATA"
+           },
+           "scheduledArrival": 38100
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 34800,
+        "serviceDay": 1795545000,
+        "stopPosition": 29,
+        "trip": {
+         "gtfsId": "NASHIK:201I_0850_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_ROAD"
+           },
+           "scheduledArrival": 31800
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DIVISIONAL_COMMISSIONER"
+           },
+           "scheduledArrival": 31860
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BYTCO"
+           },
+           "scheduledArrival": 31980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR"
+           },
+           "scheduledArrival": 32040
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHIRWAD"
+           },
+           "scheduledArrival": 32160
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANDHSHALA"
+           },
+           "scheduledArrival": 32280
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEHRU_NAGAR"
+           },
+           "scheduledArrival": 32400
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR_POLICE"
+           },
+           "scheduledArrival": 32460
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR"
+           },
+           "scheduledArrival": 32580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANDHI_NAGAR"
+           },
+           "scheduledArrival": 32820
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBEDKAR_NAGAR"
+           },
+           "scheduledArrival": 32880
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VIJAY_MAMATA"
+           },
+           "scheduledArrival": 32940
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMRAPALI"
+           },
+           "scheduledArrival": 33060
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALPATARU"
+           },
+           "scheduledArrival": 33120
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOKA_SCHOOL"
+           },
+           "scheduledArrival": 33180
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LAXMI_MATA"
+           },
+           "scheduledArrival": 33240
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHARAT_NAGAR"
+           },
+           "scheduledArrival": 33300
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VINAY_NAGAR"
+           },
+           "scheduledArrival": 33360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAINATH_NAGAR"
+           },
+           "scheduledArrival": 33540
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JOGGING_TRACK"
+           },
+           "scheduledArrival": 33660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_INDIRA_NAGAR"
+           },
+           "scheduledArrival": 33900
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "scheduledArrival": 34020
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "scheduledArrival": 34140
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "scheduledArrival": 34260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DDR_OFFICE"
+           },
+           "scheduledArrival": 34380
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SARDA_CIRCLE"
+           },
+           "scheduledArrival": 34500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANJMAL"
+           },
+           "scheduledArrival": 34560
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHALIMAR"
+           },
+           "scheduledArrival": 34680
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 34800
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_CBS"
+           },
+           "scheduledArrival": 34920
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VED_MANDIR"
+           },
+           "scheduledArrival": 35040
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAYAT_SAMITI"
+           },
+           "scheduledArrival": 35100
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DUDH_DAIRY"
+           },
+           "scheduledArrival": 35220
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_POLICE_ACADEMY"
+           },
+           "scheduledArrival": 35340
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ABB_CIRCLE"
+           },
+           "scheduledArrival": 35460
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ITI_SATPUR"
+           },
+           "scheduledArrival": 35580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UJJWAL_AGENCY"
+           },
+           "scheduledArrival": 35700
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_POLICE"
+           },
+           "scheduledArrival": 35760
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_MNC"
+           },
+           "scheduledArrival": 35880
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ESI_HOSPITAL"
+           },
+           "scheduledArrival": 35940
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_BUS_STAND"
+           },
+           "scheduledArrival": 36000
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MANPA_DAWAKHANA"
+           },
+           "scheduledArrival": 36060
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHIVAJI_VIDYALAYA"
+           },
+           "scheduledArrival": 36120
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_COLONY"
+           },
+           "scheduledArrival": 36180
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMTA_NAGAR"
+           },
+           "scheduledArrival": 36240
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANAND_CHHAYA"
+           },
+           "scheduledArrival": 36240
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAVARKAR_NAGAR"
+           },
+           "scheduledArrival": 36300
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAJYA_KARMACHARI"
+           },
+           "scheduledArrival": 36360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOK_NAGAR_POLICE"
+           },
+           "scheduledArrival": 36420
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOK_NAGAR"
+           },
+           "scheduledArrival": 36480
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_MAHINDRA_GATE"
+           },
+           "scheduledArrival": 36540
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHRAMIK_NAGAR"
+           },
+           "scheduledArrival": 36600
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CARBON_NAKA"
+           },
+           "scheduledArrival": 36660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHIVAJI_NAGAR_BARDAN"
+           },
+           "scheduledArrival": 36720
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHAWAR_TOWER"
+           },
+           "scheduledArrival": 36720
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DHRUV_NAGAR"
+           },
+           "scheduledArrival": 36780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MOTIWALA"
+           },
+           "scheduledArrival": 36840
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BARDAN_PHATA"
+           },
+           "scheduledArrival": 36900
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 33600,
+        "serviceDay": 1795545000,
+        "stopPosition": 29,
+        "trip": {
+         "gtfsId": "NASHIK:201I_0830_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_ROAD"
+           },
+           "scheduledArrival": 30600
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DIVISIONAL_COMMISSIONER"
+           },
+           "scheduledArrival": 30660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BYTCO"
+           },
+           "scheduledArrival": 30780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR"
+           },
+           "scheduledArrival": 30840
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHIRWAD"
+           },
+           "scheduledArrival": 30960
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANDHSHALA"
+           },
+           "scheduledArrival": 31080
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEHRU_NAGAR"
+           },
+           "scheduledArrival": 31200
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR_POLICE"
+           },
+           "scheduledArrival": 31260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR"
+           },
+           "scheduledArrival": 31380
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANDHI_NAGAR"
+           },
+           "scheduledArrival": 31620
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBEDKAR_NAGAR"
+           },
+           "scheduledArrival": 31680
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VIJAY_MAMATA"
+           },
+           "scheduledArrival": 31740
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMRAPALI"
+           },
+           "scheduledArrival": 31860
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALPATARU"
+           },
+           "scheduledArrival": 31920
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOKA_SCHOOL"
+           },
+           "scheduledArrival": 31980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LAXMI_MATA"
+           },
+           "scheduledArrival": 32040
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHARAT_NAGAR"
+           },
+           "scheduledArrival": 32100
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VINAY_NAGAR"
+           },
+           "scheduledArrival": 32160
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAINATH_NAGAR"
+           },
+           "scheduledArrival": 32340
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JOGGING_TRACK"
+           },
+           "scheduledArrival": 32460
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_INDIRA_NAGAR"
+           },
+           "scheduledArrival": 32700
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "scheduledArrival": 32820
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "scheduledArrival": 32940
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "scheduledArrival": 33060
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DDR_OFFICE"
+           },
+           "scheduledArrival": 33180
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SARDA_CIRCLE"
+           },
+           "scheduledArrival": 33300
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANJMAL"
+           },
+           "scheduledArrival": 33360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHALIMAR"
+           },
+           "scheduledArrival": 33480
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 33600
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_CBS"
+           },
+           "scheduledArrival": 33720
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VED_MANDIR"
+           },
+           "scheduledArrival": 33840
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAYAT_SAMITI"
+           },
+           "scheduledArrival": 33900
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DUDH_DAIRY"
+           },
+           "scheduledArrival": 34020
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_POLICE_ACADEMY"
+           },
+           "scheduledArrival": 34140
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ABB_CIRCLE"
+           },
+           "scheduledArrival": 34260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ITI_SATPUR"
+           },
+           "scheduledArrival": 34380
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UJJWAL_AGENCY"
+           },
+           "scheduledArrival": 34500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_POLICE"
+           },
+           "scheduledArrival": 34560
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_MNC"
+           },
+           "scheduledArrival": 34680
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ESI_HOSPITAL"
+           },
+           "scheduledArrival": 34740
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_BUS_STAND"
+           },
+           "scheduledArrival": 34800
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MANPA_DAWAKHANA"
+           },
+           "scheduledArrival": 34860
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHIVAJI_VIDYALAYA"
+           },
+           "scheduledArrival": 34920
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_COLONY"
+           },
+           "scheduledArrival": 34980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMTA_NAGAR"
+           },
+           "scheduledArrival": 35040
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANAND_CHHAYA"
+           },
+           "scheduledArrival": 35040
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAVARKAR_NAGAR"
+           },
+           "scheduledArrival": 35100
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAJYA_KARMACHARI"
+           },
+           "scheduledArrival": 35160
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOK_NAGAR_POLICE"
+           },
+           "scheduledArrival": 35220
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOK_NAGAR"
+           },
+           "scheduledArrival": 35280
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_MAHINDRA_GATE"
+           },
+           "scheduledArrival": 35340
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHRAMIK_NAGAR"
+           },
+           "scheduledArrival": 35400
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CARBON_NAKA"
+           },
+           "scheduledArrival": 35460
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHIVAJI_NAGAR_BARDAN"
+           },
+           "scheduledArrival": 35520
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHAWAR_TOWER"
+           },
+           "scheduledArrival": 35520
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DHRUV_NAGAR"
+           },
+           "scheduledArrival": 35580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MOTIWALA"
+           },
+           "scheduledArrival": 35640
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BARDAN_PHATA"
+           },
+           "scheduledArrival": 35700
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 32400,
+        "serviceDay": 1795545000,
+        "stopPosition": 29,
+        "trip": {
+         "gtfsId": "NASHIK:201I_0810_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_ROAD"
+           },
+           "scheduledArrival": 29400
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DIVISIONAL_COMMISSIONER"
+           },
+           "scheduledArrival": 29460
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BYTCO"
+           },
+           "scheduledArrival": 29580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR"
+           },
+           "scheduledArrival": 29640
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHIRWAD"
+           },
+           "scheduledArrival": 29760
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANDHSHALA"
+           },
+           "scheduledArrival": 29880
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEHRU_NAGAR"
+           },
+           "scheduledArrival": 30000
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR_POLICE"
+           },
+           "scheduledArrival": 30060
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR"
+           },
+           "scheduledArrival": 30180
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANDHI_NAGAR"
+           },
+           "scheduledArrival": 30420
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBEDKAR_NAGAR"
+           },
+           "scheduledArrival": 30480
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VIJAY_MAMATA"
+           },
+           "scheduledArrival": 30540
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMRAPALI"
+           },
+           "scheduledArrival": 30660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALPATARU"
+           },
+           "scheduledArrival": 30720
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOKA_SCHOOL"
+           },
+           "scheduledArrival": 30780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LAXMI_MATA"
+           },
+           "scheduledArrival": 30840
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHARAT_NAGAR"
+           },
+           "scheduledArrival": 30900
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VINAY_NAGAR"
+           },
+           "scheduledArrival": 30960
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAINATH_NAGAR"
+           },
+           "scheduledArrival": 31140
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JOGGING_TRACK"
+           },
+           "scheduledArrival": 31260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_INDIRA_NAGAR"
+           },
+           "scheduledArrival": 31500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "scheduledArrival": 31620
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "scheduledArrival": 31740
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "scheduledArrival": 31860
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DDR_OFFICE"
+           },
+           "scheduledArrival": 31980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SARDA_CIRCLE"
+           },
+           "scheduledArrival": 32100
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANJMAL"
+           },
+           "scheduledArrival": 32160
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHALIMAR"
+           },
+           "scheduledArrival": 32280
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 32400
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_CBS"
+           },
+           "scheduledArrival": 32520
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VED_MANDIR"
+           },
+           "scheduledArrival": 32640
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAYAT_SAMITI"
+           },
+           "scheduledArrival": 32700
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DUDH_DAIRY"
+           },
+           "scheduledArrival": 32820
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_POLICE_ACADEMY"
+           },
+           "scheduledArrival": 32940
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ABB_CIRCLE"
+           },
+           "scheduledArrival": 33060
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ITI_SATPUR"
+           },
+           "scheduledArrival": 33180
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UJJWAL_AGENCY"
+           },
+           "scheduledArrival": 33300
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_POLICE"
+           },
+           "scheduledArrival": 33360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_MNC"
+           },
+           "scheduledArrival": 33480
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ESI_HOSPITAL"
+           },
+           "scheduledArrival": 33540
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_BUS_STAND"
+           },
+           "scheduledArrival": 33600
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MANPA_DAWAKHANA"
+           },
+           "scheduledArrival": 33660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHIVAJI_VIDYALAYA"
+           },
+           "scheduledArrival": 33720
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_COLONY"
+           },
+           "scheduledArrival": 33780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMTA_NAGAR"
+           },
+           "scheduledArrival": 33840
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANAND_CHHAYA"
+           },
+           "scheduledArrival": 33840
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAVARKAR_NAGAR"
+           },
+           "scheduledArrival": 33900
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAJYA_KARMACHARI"
+           },
+           "scheduledArrival": 33960
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOK_NAGAR_POLICE"
+           },
+           "scheduledArrival": 34020
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOK_NAGAR"
+           },
+           "scheduledArrival": 34080
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_MAHINDRA_GATE"
+           },
+           "scheduledArrival": 34140
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHRAMIK_NAGAR"
+           },
+           "scheduledArrival": 34200
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CARBON_NAKA"
+           },
+           "scheduledArrival": 34260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHIVAJI_NAGAR_BARDAN"
+           },
+           "scheduledArrival": 34320
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHAWAR_TOWER"
+           },
+           "scheduledArrival": 34320
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DHRUV_NAGAR"
+           },
+           "scheduledArrival": 34380
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MOTIWALA"
+           },
+           "scheduledArrival": 34440
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BARDAN_PHATA"
+           },
+           "scheduledArrival": 34500
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "pattern": {
+       "code": "NASHIK:201I:1:01",
+       "directionId": 1,
+       "route": {
+        "gtfsId": "NASHIK:201I",
+        "shortName": "201I"
+       }
+      },
+      "stoptimes": [
+       {
+        "scheduledDeparture": 35040,
+        "serviceDay": 1795545000,
+        "stopPosition": 30,
+        "trip": {
+         "gtfsId": "NASHIK:201I_0910_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BARDAN_PHATA"
+           },
+           "scheduledArrival": 33000
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MOTIWALA"
+           },
+           "scheduledArrival": 33060
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DHRUV_NAGAR"
+           },
+           "scheduledArrival": 33120
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHAWAR_TOWER"
+           },
+           "scheduledArrival": 33120
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHIVAJI_NAGAR_BARDAN"
+           },
+           "scheduledArrival": 33180
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CARBON_NAKA"
+           },
+           "scheduledArrival": 33240
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHRAMIK_NAGAR"
+           },
+           "scheduledArrival": 33300
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_MAHINDRA_GATE"
+           },
+           "scheduledArrival": 33360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOK_NAGAR"
+           },
+           "scheduledArrival": 33420
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOK_NAGAR_POLICE"
+           },
+           "scheduledArrival": 33480
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAJYA_KARMACHARI"
+           },
+           "scheduledArrival": 33540
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAVARKAR_NAGAR"
+           },
+           "scheduledArrival": 33600
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANAND_CHHAYA"
+           },
+           "scheduledArrival": 33660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMTA_NAGAR"
+           },
+           "scheduledArrival": 33660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_COLONY"
+           },
+           "scheduledArrival": 33720
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHIVAJI_VIDYALAYA"
+           },
+           "scheduledArrival": 33780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MANPA_DAWAKHANA"
+           },
+           "scheduledArrival": 33840
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_BUS_STAND"
+           },
+           "scheduledArrival": 33900
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ESI_HOSPITAL"
+           },
+           "scheduledArrival": 33960
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_MNC"
+           },
+           "scheduledArrival": 34020
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_POLICE"
+           },
+           "scheduledArrival": 34140
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UJJWAL_AGENCY"
+           },
+           "scheduledArrival": 34200
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ITI_SATPUR"
+           },
+           "scheduledArrival": 34320
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ABB_CIRCLE"
+           },
+           "scheduledArrival": 34440
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_POLICE_ACADEMY"
+           },
+           "scheduledArrival": 34560
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DUDH_DAIRY"
+           },
+           "scheduledArrival": 34620
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAYAT_SAMITI"
+           },
+           "scheduledArrival": 34740
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VED_MANDIR"
+           },
+           "scheduledArrival": 34860
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_CBS"
+           },
+           "scheduledArrival": 34980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 35040
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHALIMAR"
+           },
+           "scheduledArrival": 35220
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANJMAL"
+           },
+           "scheduledArrival": 35280
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SARDA_CIRCLE"
+           },
+           "scheduledArrival": 35400
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DDR_OFFICE"
+           },
+           "scheduledArrival": 35520
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "scheduledArrival": 35580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "scheduledArrival": 35700
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "scheduledArrival": 35820
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_INDIRA_NAGAR"
+           },
+           "scheduledArrival": 36000
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JOGGING_TRACK"
+           },
+           "scheduledArrival": 36180
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAINATH_NAGAR"
+           },
+           "scheduledArrival": 36360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VINAY_NAGAR"
+           },
+           "scheduledArrival": 36540
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHARAT_NAGAR"
+           },
+           "scheduledArrival": 36600
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LAXMI_MATA"
+           },
+           "scheduledArrival": 36660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOKA_SCHOOL"
+           },
+           "scheduledArrival": 36720
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALPATARU"
+           },
+           "scheduledArrival": 36780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMRAPALI"
+           },
+           "scheduledArrival": 36840
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VIJAY_MAMATA"
+           },
+           "scheduledArrival": 36900
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBEDKAR_NAGAR"
+           },
+           "scheduledArrival": 37020
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANDHI_NAGAR"
+           },
+           "scheduledArrival": 37080
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR"
+           },
+           "scheduledArrival": 37260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR_POLICE"
+           },
+           "scheduledArrival": 37440
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEHRU_NAGAR"
+           },
+           "scheduledArrival": 37500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANDHSHALA"
+           },
+           "scheduledArrival": 37620
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHIRWAD"
+           },
+           "scheduledArrival": 37740
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR"
+           },
+           "scheduledArrival": 37860
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BYTCO"
+           },
+           "scheduledArrival": 37920
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DIVISIONAL_COMMISSIONER"
+           },
+           "scheduledArrival": 37980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_ROAD"
+           },
+           "scheduledArrival": 38100
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 33840,
+        "serviceDay": 1795545000,
+        "stopPosition": 30,
+        "trip": {
+         "gtfsId": "NASHIK:201I_0850_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BARDAN_PHATA"
+           },
+           "scheduledArrival": 31800
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MOTIWALA"
+           },
+           "scheduledArrival": 31860
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DHRUV_NAGAR"
+           },
+           "scheduledArrival": 31920
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHAWAR_TOWER"
+           },
+           "scheduledArrival": 31920
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHIVAJI_NAGAR_BARDAN"
+           },
+           "scheduledArrival": 31980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CARBON_NAKA"
+           },
+           "scheduledArrival": 32040
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHRAMIK_NAGAR"
+           },
+           "scheduledArrival": 32100
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_MAHINDRA_GATE"
+           },
+           "scheduledArrival": 32160
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOK_NAGAR"
+           },
+           "scheduledArrival": 32220
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOK_NAGAR_POLICE"
+           },
+           "scheduledArrival": 32280
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAJYA_KARMACHARI"
+           },
+           "scheduledArrival": 32340
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAVARKAR_NAGAR"
+           },
+           "scheduledArrival": 32400
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANAND_CHHAYA"
+           },
+           "scheduledArrival": 32460
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMTA_NAGAR"
+           },
+           "scheduledArrival": 32460
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_COLONY"
+           },
+           "scheduledArrival": 32520
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHIVAJI_VIDYALAYA"
+           },
+           "scheduledArrival": 32580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MANPA_DAWAKHANA"
+           },
+           "scheduledArrival": 32640
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_BUS_STAND"
+           },
+           "scheduledArrival": 32700
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ESI_HOSPITAL"
+           },
+           "scheduledArrival": 32760
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_MNC"
+           },
+           "scheduledArrival": 32820
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_POLICE"
+           },
+           "scheduledArrival": 32940
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UJJWAL_AGENCY"
+           },
+           "scheduledArrival": 33000
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ITI_SATPUR"
+           },
+           "scheduledArrival": 33120
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ABB_CIRCLE"
+           },
+           "scheduledArrival": 33240
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_POLICE_ACADEMY"
+           },
+           "scheduledArrival": 33360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DUDH_DAIRY"
+           },
+           "scheduledArrival": 33420
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAYAT_SAMITI"
+           },
+           "scheduledArrival": 33540
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VED_MANDIR"
+           },
+           "scheduledArrival": 33660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_CBS"
+           },
+           "scheduledArrival": 33780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 33840
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHALIMAR"
+           },
+           "scheduledArrival": 34020
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANJMAL"
+           },
+           "scheduledArrival": 34080
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SARDA_CIRCLE"
+           },
+           "scheduledArrival": 34200
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DDR_OFFICE"
+           },
+           "scheduledArrival": 34320
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "scheduledArrival": 34380
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "scheduledArrival": 34500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "scheduledArrival": 34620
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_INDIRA_NAGAR"
+           },
+           "scheduledArrival": 34800
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JOGGING_TRACK"
+           },
+           "scheduledArrival": 34980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAINATH_NAGAR"
+           },
+           "scheduledArrival": 35160
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VINAY_NAGAR"
+           },
+           "scheduledArrival": 35340
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHARAT_NAGAR"
+           },
+           "scheduledArrival": 35400
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LAXMI_MATA"
+           },
+           "scheduledArrival": 35460
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOKA_SCHOOL"
+           },
+           "scheduledArrival": 35520
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALPATARU"
+           },
+           "scheduledArrival": 35580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMRAPALI"
+           },
+           "scheduledArrival": 35640
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VIJAY_MAMATA"
+           },
+           "scheduledArrival": 35700
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBEDKAR_NAGAR"
+           },
+           "scheduledArrival": 35820
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANDHI_NAGAR"
+           },
+           "scheduledArrival": 35880
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR"
+           },
+           "scheduledArrival": 36060
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR_POLICE"
+           },
+           "scheduledArrival": 36240
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEHRU_NAGAR"
+           },
+           "scheduledArrival": 36300
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANDHSHALA"
+           },
+           "scheduledArrival": 36420
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHIRWAD"
+           },
+           "scheduledArrival": 36540
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR"
+           },
+           "scheduledArrival": 36660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BYTCO"
+           },
+           "scheduledArrival": 36720
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DIVISIONAL_COMMISSIONER"
+           },
+           "scheduledArrival": 36780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_ROAD"
+           },
+           "scheduledArrival": 36900
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 32640,
+        "serviceDay": 1795545000,
+        "stopPosition": 30,
+        "trip": {
+         "gtfsId": "NASHIK:201I_0830_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BARDAN_PHATA"
+           },
+           "scheduledArrival": 30600
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MOTIWALA"
+           },
+           "scheduledArrival": 30660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DHRUV_NAGAR"
+           },
+           "scheduledArrival": 30720
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHAWAR_TOWER"
+           },
+           "scheduledArrival": 30720
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHIVAJI_NAGAR_BARDAN"
+           },
+           "scheduledArrival": 30780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CARBON_NAKA"
+           },
+           "scheduledArrival": 30840
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHRAMIK_NAGAR"
+           },
+           "scheduledArrival": 30900
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_MAHINDRA_GATE"
+           },
+           "scheduledArrival": 30960
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOK_NAGAR"
+           },
+           "scheduledArrival": 31020
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOK_NAGAR_POLICE"
+           },
+           "scheduledArrival": 31080
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAJYA_KARMACHARI"
+           },
+           "scheduledArrival": 31140
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAVARKAR_NAGAR"
+           },
+           "scheduledArrival": 31200
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANAND_CHHAYA"
+           },
+           "scheduledArrival": 31260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMTA_NAGAR"
+           },
+           "scheduledArrival": 31260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_COLONY"
+           },
+           "scheduledArrival": 31320
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHIVAJI_VIDYALAYA"
+           },
+           "scheduledArrival": 31380
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MANPA_DAWAKHANA"
+           },
+           "scheduledArrival": 31440
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_BUS_STAND"
+           },
+           "scheduledArrival": 31500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ESI_HOSPITAL"
+           },
+           "scheduledArrival": 31560
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_MNC"
+           },
+           "scheduledArrival": 31620
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_POLICE"
+           },
+           "scheduledArrival": 31740
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UJJWAL_AGENCY"
+           },
+           "scheduledArrival": 31800
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ITI_SATPUR"
+           },
+           "scheduledArrival": 31920
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ABB_CIRCLE"
+           },
+           "scheduledArrival": 32040
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_POLICE_ACADEMY"
+           },
+           "scheduledArrival": 32160
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DUDH_DAIRY"
+           },
+           "scheduledArrival": 32220
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAYAT_SAMITI"
+           },
+           "scheduledArrival": 32340
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VED_MANDIR"
+           },
+           "scheduledArrival": 32460
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_CBS"
+           },
+           "scheduledArrival": 32580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 32640
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHALIMAR"
+           },
+           "scheduledArrival": 32820
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANJMAL"
+           },
+           "scheduledArrival": 32880
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SARDA_CIRCLE"
+           },
+           "scheduledArrival": 33000
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DDR_OFFICE"
+           },
+           "scheduledArrival": 33120
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "scheduledArrival": 33180
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "scheduledArrival": 33300
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "scheduledArrival": 33420
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_INDIRA_NAGAR"
+           },
+           "scheduledArrival": 33600
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JOGGING_TRACK"
+           },
+           "scheduledArrival": 33780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAINATH_NAGAR"
+           },
+           "scheduledArrival": 33960
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VINAY_NAGAR"
+           },
+           "scheduledArrival": 34140
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHARAT_NAGAR"
+           },
+           "scheduledArrival": 34200
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LAXMI_MATA"
+           },
+           "scheduledArrival": 34260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOKA_SCHOOL"
+           },
+           "scheduledArrival": 34320
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALPATARU"
+           },
+           "scheduledArrival": 34380
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMRAPALI"
+           },
+           "scheduledArrival": 34440
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VIJAY_MAMATA"
+           },
+           "scheduledArrival": 34500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBEDKAR_NAGAR"
+           },
+           "scheduledArrival": 34620
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANDHI_NAGAR"
+           },
+           "scheduledArrival": 34680
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR"
+           },
+           "scheduledArrival": 34860
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR_POLICE"
+           },
+           "scheduledArrival": 35040
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEHRU_NAGAR"
+           },
+           "scheduledArrival": 35100
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANDHSHALA"
+           },
+           "scheduledArrival": 35220
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHIRWAD"
+           },
+           "scheduledArrival": 35340
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR"
+           },
+           "scheduledArrival": 35460
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BYTCO"
+           },
+           "scheduledArrival": 35520
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DIVISIONAL_COMMISSIONER"
+           },
+           "scheduledArrival": 35580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_ROAD"
+           },
+           "scheduledArrival": 35700
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 31440,
+        "serviceDay": 1795545000,
+        "stopPosition": 30,
+        "trip": {
+         "gtfsId": "NASHIK:201I_0810_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BARDAN_PHATA"
+           },
+           "scheduledArrival": 29400
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MOTIWALA"
+           },
+           "scheduledArrival": 29460
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DHRUV_NAGAR"
+           },
+           "scheduledArrival": 29520
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHAWAR_TOWER"
+           },
+           "scheduledArrival": 29520
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHIVAJI_NAGAR_BARDAN"
+           },
+           "scheduledArrival": 29580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CARBON_NAKA"
+           },
+           "scheduledArrival": 29640
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHRAMIK_NAGAR"
+           },
+           "scheduledArrival": 29700
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_MAHINDRA_GATE"
+           },
+           "scheduledArrival": 29760
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOK_NAGAR"
+           },
+           "scheduledArrival": 29820
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOK_NAGAR_POLICE"
+           },
+           "scheduledArrival": 29880
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAJYA_KARMACHARI"
+           },
+           "scheduledArrival": 29940
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAVARKAR_NAGAR"
+           },
+           "scheduledArrival": 30000
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANAND_CHHAYA"
+           },
+           "scheduledArrival": 30060
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMTA_NAGAR"
+           },
+           "scheduledArrival": 30060
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_COLONY"
+           },
+           "scheduledArrival": 30120
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHIVAJI_VIDYALAYA"
+           },
+           "scheduledArrival": 30180
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MANPA_DAWAKHANA"
+           },
+           "scheduledArrival": 30240
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_BUS_STAND"
+           },
+           "scheduledArrival": 30300
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ESI_HOSPITAL"
+           },
+           "scheduledArrival": 30360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_MNC"
+           },
+           "scheduledArrival": 30420
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_POLICE"
+           },
+           "scheduledArrival": 30540
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UJJWAL_AGENCY"
+           },
+           "scheduledArrival": 30600
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ITI_SATPUR"
+           },
+           "scheduledArrival": 30720
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ABB_CIRCLE"
+           },
+           "scheduledArrival": 30840
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_POLICE_ACADEMY"
+           },
+           "scheduledArrival": 30960
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DUDH_DAIRY"
+           },
+           "scheduledArrival": 31020
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAYAT_SAMITI"
+           },
+           "scheduledArrival": 31140
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VED_MANDIR"
+           },
+           "scheduledArrival": 31260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_CBS"
+           },
+           "scheduledArrival": 31380
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 31440
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHALIMAR"
+           },
+           "scheduledArrival": 31620
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANJMAL"
+           },
+           "scheduledArrival": 31680
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SARDA_CIRCLE"
+           },
+           "scheduledArrival": 31800
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DDR_OFFICE"
+           },
+           "scheduledArrival": 31920
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "scheduledArrival": 31980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "scheduledArrival": 32100
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "scheduledArrival": 32220
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_INDIRA_NAGAR"
+           },
+           "scheduledArrival": 32400
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JOGGING_TRACK"
+           },
+           "scheduledArrival": 32580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAINATH_NAGAR"
+           },
+           "scheduledArrival": 32760
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VINAY_NAGAR"
+           },
+           "scheduledArrival": 32940
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHARAT_NAGAR"
+           },
+           "scheduledArrival": 33000
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LAXMI_MATA"
+           },
+           "scheduledArrival": 33060
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOKA_SCHOOL"
+           },
+           "scheduledArrival": 33120
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALPATARU"
+           },
+           "scheduledArrival": 33180
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMRAPALI"
+           },
+           "scheduledArrival": 33240
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VIJAY_MAMATA"
+           },
+           "scheduledArrival": 33300
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBEDKAR_NAGAR"
+           },
+           "scheduledArrival": 33420
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANDHI_NAGAR"
+           },
+           "scheduledArrival": 33480
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR"
+           },
+           "scheduledArrival": 33660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR_POLICE"
+           },
+           "scheduledArrival": 33840
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEHRU_NAGAR"
+           },
+           "scheduledArrival": 33900
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANDHSHALA"
+           },
+           "scheduledArrival": 34020
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHIRWAD"
+           },
+           "scheduledArrival": 34140
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR"
+           },
+           "scheduledArrival": 34260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BYTCO"
+           },
+           "scheduledArrival": 34320
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DIVISIONAL_COMMISSIONER"
+           },
+           "scheduledArrival": 34380
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_ROAD"
+           },
+           "scheduledArrival": 34500
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "pattern": {
+       "code": "NASHIK:203I:0:01",
+       "directionId": 0,
+       "route": {
+        "gtfsId": "NASHIK:203I",
+        "shortName": "203I"
+       }
+      },
+      "stoptimes": [
+       {
+        "scheduledDeparture": 34500,
+        "serviceDay": 1795545000,
+        "stopPosition": 29,
+        "trip": {
+         "gtfsId": "NASHIK:203I_0845_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_ROAD"
+           },
+           "scheduledArrival": 31500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DIVISIONAL_COMMISSIONER"
+           },
+           "scheduledArrival": 31560
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BYTCO"
+           },
+           "scheduledArrival": 31680
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR"
+           },
+           "scheduledArrival": 31740
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHIRWAD"
+           },
+           "scheduledArrival": 31860
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANDHSHALA"
+           },
+           "scheduledArrival": 31980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEHRU_NAGAR"
+           },
+           "scheduledArrival": 32100
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR_POLICE"
+           },
+           "scheduledArrival": 32160
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR"
+           },
+           "scheduledArrival": 32280
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANDHI_NAGAR"
+           },
+           "scheduledArrival": 32520
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBEDKAR_NAGAR"
+           },
+           "scheduledArrival": 32580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VIJAY_MAMATA"
+           },
+           "scheduledArrival": 32640
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMRAPALI"
+           },
+           "scheduledArrival": 32760
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALPATARU"
+           },
+           "scheduledArrival": 32820
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOKA_SCHOOL"
+           },
+           "scheduledArrival": 32880
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LAXMI_MATA"
+           },
+           "scheduledArrival": 32940
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHARAT_NAGAR"
+           },
+           "scheduledArrival": 33000
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VINAY_NAGAR"
+           },
+           "scheduledArrival": 33060
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAINATH_NAGAR"
+           },
+           "scheduledArrival": 33240
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JOGGING_TRACK"
+           },
+           "scheduledArrival": 33360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_INDIRA_NAGAR"
+           },
+           "scheduledArrival": 33600
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "scheduledArrival": 33720
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "scheduledArrival": 33840
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "scheduledArrival": 33960
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DDR_OFFICE"
+           },
+           "scheduledArrival": 34080
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SARDA_CIRCLE"
+           },
+           "scheduledArrival": 34200
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANJMAL"
+           },
+           "scheduledArrival": 34260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHALIMAR"
+           },
+           "scheduledArrival": 34380
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 34500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_CBS"
+           },
+           "scheduledArrival": 34620
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VED_MANDIR"
+           },
+           "scheduledArrival": 34740
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DAKSHIN_HANUMAN"
+           },
+           "scheduledArrival": 34800
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMBHAJI_CHOWK"
+           },
+           "scheduledArrival": 34920
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UNTWADI"
+           },
+           "scheduledArrival": 35040
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR_PAWAN"
+           },
+           "scheduledArrival": 35160
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TRIMURTI_CHOWK"
+           },
+           "scheduledArrival": 35220
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAVATA_NAGAR"
+           },
+           "scheduledArrival": 35280
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAIGAD_CHOWK"
+           },
+           "scheduledArrival": 35400
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PAWAN_NAGAR"
+           },
+           "scheduledArrival": 35460
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAJRATNA_NAGAR"
+           },
+           "scheduledArrival": 35580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UTTAM_NAGAR"
+           },
+           "scheduledArrival": 35700
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GAURI_SHANKAR"
+           },
+           "scheduledArrival": 35820
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPENDRA_NAGAR"
+           },
+           "scheduledArrival": 35880
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SYMBIOSIS"
+           },
+           "scheduledArrival": 35940
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 33600,
+        "serviceDay": 1795545000,
+        "stopPosition": 29,
+        "trip": {
+         "gtfsId": "NASHIK:203I_0830_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_ROAD"
+           },
+           "scheduledArrival": 30600
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DIVISIONAL_COMMISSIONER"
+           },
+           "scheduledArrival": 30660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BYTCO"
+           },
+           "scheduledArrival": 30780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR"
+           },
+           "scheduledArrival": 30840
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHIRWAD"
+           },
+           "scheduledArrival": 30960
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANDHSHALA"
+           },
+           "scheduledArrival": 31080
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEHRU_NAGAR"
+           },
+           "scheduledArrival": 31200
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR_POLICE"
+           },
+           "scheduledArrival": 31260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR"
+           },
+           "scheduledArrival": 31380
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANDHI_NAGAR"
+           },
+           "scheduledArrival": 31620
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBEDKAR_NAGAR"
+           },
+           "scheduledArrival": 31680
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VIJAY_MAMATA"
+           },
+           "scheduledArrival": 31740
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMRAPALI"
+           },
+           "scheduledArrival": 31860
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALPATARU"
+           },
+           "scheduledArrival": 31920
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOKA_SCHOOL"
+           },
+           "scheduledArrival": 31980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LAXMI_MATA"
+           },
+           "scheduledArrival": 32040
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHARAT_NAGAR"
+           },
+           "scheduledArrival": 32100
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VINAY_NAGAR"
+           },
+           "scheduledArrival": 32160
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAINATH_NAGAR"
+           },
+           "scheduledArrival": 32340
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JOGGING_TRACK"
+           },
+           "scheduledArrival": 32460
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_INDIRA_NAGAR"
+           },
+           "scheduledArrival": 32700
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "scheduledArrival": 32820
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "scheduledArrival": 32940
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "scheduledArrival": 33060
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DDR_OFFICE"
+           },
+           "scheduledArrival": 33180
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SARDA_CIRCLE"
+           },
+           "scheduledArrival": 33300
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANJMAL"
+           },
+           "scheduledArrival": 33360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHALIMAR"
+           },
+           "scheduledArrival": 33480
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 33600
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_CBS"
+           },
+           "scheduledArrival": 33720
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VED_MANDIR"
+           },
+           "scheduledArrival": 33840
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DAKSHIN_HANUMAN"
+           },
+           "scheduledArrival": 33900
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMBHAJI_CHOWK"
+           },
+           "scheduledArrival": 34020
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UNTWADI"
+           },
+           "scheduledArrival": 34140
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR_PAWAN"
+           },
+           "scheduledArrival": 34260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TRIMURTI_CHOWK"
+           },
+           "scheduledArrival": 34320
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAVATA_NAGAR"
+           },
+           "scheduledArrival": 34380
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAIGAD_CHOWK"
+           },
+           "scheduledArrival": 34500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PAWAN_NAGAR"
+           },
+           "scheduledArrival": 34560
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAJRATNA_NAGAR"
+           },
+           "scheduledArrival": 34680
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UTTAM_NAGAR"
+           },
+           "scheduledArrival": 34800
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GAURI_SHANKAR"
+           },
+           "scheduledArrival": 34920
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPENDRA_NAGAR"
+           },
+           "scheduledArrival": 34980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SYMBIOSIS"
+           },
+           "scheduledArrival": 35040
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 32700,
+        "serviceDay": 1795545000,
+        "stopPosition": 29,
+        "trip": {
+         "gtfsId": "NASHIK:203I_0815_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_ROAD"
+           },
+           "scheduledArrival": 29700
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DIVISIONAL_COMMISSIONER"
+           },
+           "scheduledArrival": 29760
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BYTCO"
+           },
+           "scheduledArrival": 29880
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR"
+           },
+           "scheduledArrival": 29940
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHIRWAD"
+           },
+           "scheduledArrival": 30060
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANDHSHALA"
+           },
+           "scheduledArrival": 30180
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEHRU_NAGAR"
+           },
+           "scheduledArrival": 30300
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR_POLICE"
+           },
+           "scheduledArrival": 30360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR"
+           },
+           "scheduledArrival": 30480
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANDHI_NAGAR"
+           },
+           "scheduledArrival": 30720
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBEDKAR_NAGAR"
+           },
+           "scheduledArrival": 30780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VIJAY_MAMATA"
+           },
+           "scheduledArrival": 30840
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMRAPALI"
+           },
+           "scheduledArrival": 30960
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALPATARU"
+           },
+           "scheduledArrival": 31020
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOKA_SCHOOL"
+           },
+           "scheduledArrival": 31080
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LAXMI_MATA"
+           },
+           "scheduledArrival": 31140
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHARAT_NAGAR"
+           },
+           "scheduledArrival": 31200
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VINAY_NAGAR"
+           },
+           "scheduledArrival": 31260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAINATH_NAGAR"
+           },
+           "scheduledArrival": 31440
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JOGGING_TRACK"
+           },
+           "scheduledArrival": 31560
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_INDIRA_NAGAR"
+           },
+           "scheduledArrival": 31800
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "scheduledArrival": 31920
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "scheduledArrival": 32040
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "scheduledArrival": 32160
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DDR_OFFICE"
+           },
+           "scheduledArrival": 32280
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SARDA_CIRCLE"
+           },
+           "scheduledArrival": 32400
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANJMAL"
+           },
+           "scheduledArrival": 32460
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHALIMAR"
+           },
+           "scheduledArrival": 32580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 32700
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_CBS"
+           },
+           "scheduledArrival": 32820
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VED_MANDIR"
+           },
+           "scheduledArrival": 32940
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DAKSHIN_HANUMAN"
+           },
+           "scheduledArrival": 33000
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMBHAJI_CHOWK"
+           },
+           "scheduledArrival": 33120
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UNTWADI"
+           },
+           "scheduledArrival": 33240
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR_PAWAN"
+           },
+           "scheduledArrival": 33360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TRIMURTI_CHOWK"
+           },
+           "scheduledArrival": 33420
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAVATA_NAGAR"
+           },
+           "scheduledArrival": 33480
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAIGAD_CHOWK"
+           },
+           "scheduledArrival": 33600
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PAWAN_NAGAR"
+           },
+           "scheduledArrival": 33660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAJRATNA_NAGAR"
+           },
+           "scheduledArrival": 33780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UTTAM_NAGAR"
+           },
+           "scheduledArrival": 33900
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GAURI_SHANKAR"
+           },
+           "scheduledArrival": 34020
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPENDRA_NAGAR"
+           },
+           "scheduledArrival": 34080
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SYMBIOSIS"
+           },
+           "scheduledArrival": 34140
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 31800,
+        "serviceDay": 1795545000,
+        "stopPosition": 29,
+        "trip": {
+         "gtfsId": "NASHIK:203I_0800_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_ROAD"
+           },
+           "scheduledArrival": 28800
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DIVISIONAL_COMMISSIONER"
+           },
+           "scheduledArrival": 28860
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BYTCO"
+           },
+           "scheduledArrival": 28980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR"
+           },
+           "scheduledArrival": 29040
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHIRWAD"
+           },
+           "scheduledArrival": 29160
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ANDHSHALA"
+           },
+           "scheduledArrival": 29280
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEHRU_NAGAR"
+           },
+           "scheduledArrival": 29400
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR_POLICE"
+           },
+           "scheduledArrival": 29460
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPNAGAR"
+           },
+           "scheduledArrival": 29580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANDHI_NAGAR"
+           },
+           "scheduledArrival": 29820
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBEDKAR_NAGAR"
+           },
+           "scheduledArrival": 29880
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VIJAY_MAMATA"
+           },
+           "scheduledArrival": 29940
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMRAPALI"
+           },
+           "scheduledArrival": 30060
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALPATARU"
+           },
+           "scheduledArrival": 30120
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHOKA_SCHOOL"
+           },
+           "scheduledArrival": 30180
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LAXMI_MATA"
+           },
+           "scheduledArrival": 30240
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHARAT_NAGAR"
+           },
+           "scheduledArrival": 30300
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VINAY_NAGAR"
+           },
+           "scheduledArrival": 30360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAINATH_NAGAR"
+           },
+           "scheduledArrival": 30540
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JOGGING_TRACK"
+           },
+           "scheduledArrival": 30660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_INDIRA_NAGAR"
+           },
+           "scheduledArrival": 30900
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "scheduledArrival": 31020
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "scheduledArrival": 31140
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "scheduledArrival": 31260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DDR_OFFICE"
+           },
+           "scheduledArrival": 31380
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SARDA_CIRCLE"
+           },
+           "scheduledArrival": 31500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GANJMAL"
+           },
+           "scheduledArrival": 31560
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHALIMAR"
+           },
+           "scheduledArrival": 31680
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 31800
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_CBS"
+           },
+           "scheduledArrival": 31920
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VED_MANDIR"
+           },
+           "scheduledArrival": 32040
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DAKSHIN_HANUMAN"
+           },
+           "scheduledArrival": 32100
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMBHAJI_CHOWK"
+           },
+           "scheduledArrival": 32220
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UNTWADI"
+           },
+           "scheduledArrival": 32340
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DATTA_MANDIR_PAWAN"
+           },
+           "scheduledArrival": 32460
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TRIMURTI_CHOWK"
+           },
+           "scheduledArrival": 32520
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAVATA_NAGAR"
+           },
+           "scheduledArrival": 32580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAIGAD_CHOWK"
+           },
+           "scheduledArrival": 32700
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PAWAN_NAGAR"
+           },
+           "scheduledArrival": 32760
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAJRATNA_NAGAR"
+           },
+           "scheduledArrival": 32880
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UTTAM_NAGAR"
+           },
+           "scheduledArrival": 33000
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GAURI_SHANKAR"
+           },
+           "scheduledArrival": 33120
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UPENDRA_NAGAR"
+           },
+           "scheduledArrival": 33180
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SYMBIOSIS"
+           },
+           "scheduledArrival": 33240
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "pattern": {
+       "code": "NASHIK:107:0:01",
+       "directionId": 0,
+       "route": {
+        "gtfsId": "NASHIK:107",
+        "shortName": "107"
+       }
+      },
+      "stoptimes": [
+       {
+        "scheduledDeparture": 36840,
+        "serviceDay": 1795545000,
+        "stopPosition": 7,
+        "trip": {
+         "gtfsId": "NASHIK:107_1000_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TAPOVAN"
+           },
+           "scheduledArrival": 36000
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMBHAJI_NAKA"
+           },
+           "scheduledArrival": 36120
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_DEPOT"
+           },
+           "scheduledArrival": 36240
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_OLD_ADGAON_NAKA"
+           },
+           "scheduledArrival": 36360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_KARANJA"
+           },
+           "scheduledArrival": 36480
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAVIWAR_KARANJA"
+           },
+           "scheduledArrival": 36660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 36840
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ADIVASI_BHAVAN"
+           },
+           "scheduledArrival": 36960
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALIKA_MANDIR"
+           },
+           "scheduledArrival": 37080
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "scheduledArrival": 37140
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "scheduledArrival": 37260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "scheduledArrival": 37380
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHUJBAL_FARM"
+           },
+           "scheduledArrival": 37560
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DECCAN_PUMP"
+           },
+           "scheduledArrival": 37560
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LEKHA_NAGAR"
+           },
+           "scheduledArrival": 37620
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CIDCO_OFFICE"
+           },
+           "scheduledArrival": 37740
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_STATE_BANK_CIDCO"
+           },
+           "scheduledArrival": 37800
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RANE_NAGAR"
+           },
+           "scheduledArrival": 37920
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHENDRA_HOUSE"
+           },
+           "scheduledArrival": 38040
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHWIN_NAGAR"
+           },
+           "scheduledArrival": 38100
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PATHARDI_PHATA"
+           },
+           "scheduledArrival": 38220
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_EXPRESS_INN"
+           },
+           "scheduledArrival": 38340
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LOKMAT"
+           },
+           "scheduledArrival": 38460
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PHALKE_SMARAK"
+           },
+           "scheduledArrival": 38580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GARWARE"
+           },
+           "scheduledArrival": 38760
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GLAXO"
+           },
+           "scheduledArrival": 38880
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_POWER_HOUSE"
+           },
+           "scheduledArrival": 39000
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SIEMENS"
+           },
+           "scheduledArrival": 39060
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_CLUSTER"
+           },
+           "scheduledArrival": 39180
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_XLO_POINT"
+           },
+           "scheduledArrival": 39240
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBAD_JALKUMBH"
+           },
+           "scheduledArrival": 39360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBAD_GAON"
+           },
+           "scheduledArrival": 39480
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 35040,
+        "serviceDay": 1795545000,
+        "stopPosition": 7,
+        "trip": {
+         "gtfsId": "NASHIK:107_0930_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TAPOVAN"
+           },
+           "scheduledArrival": 34200
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMBHAJI_NAKA"
+           },
+           "scheduledArrival": 34320
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_DEPOT"
+           },
+           "scheduledArrival": 34440
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_OLD_ADGAON_NAKA"
+           },
+           "scheduledArrival": 34560
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_KARANJA"
+           },
+           "scheduledArrival": 34680
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAVIWAR_KARANJA"
+           },
+           "scheduledArrival": 34860
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 35040
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ADIVASI_BHAVAN"
+           },
+           "scheduledArrival": 35160
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALIKA_MANDIR"
+           },
+           "scheduledArrival": 35280
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "scheduledArrival": 35340
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "scheduledArrival": 35460
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "scheduledArrival": 35580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHUJBAL_FARM"
+           },
+           "scheduledArrival": 35760
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DECCAN_PUMP"
+           },
+           "scheduledArrival": 35760
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LEKHA_NAGAR"
+           },
+           "scheduledArrival": 35820
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CIDCO_OFFICE"
+           },
+           "scheduledArrival": 35940
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_STATE_BANK_CIDCO"
+           },
+           "scheduledArrival": 36000
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RANE_NAGAR"
+           },
+           "scheduledArrival": 36120
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHENDRA_HOUSE"
+           },
+           "scheduledArrival": 36240
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHWIN_NAGAR"
+           },
+           "scheduledArrival": 36300
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PATHARDI_PHATA"
+           },
+           "scheduledArrival": 36420
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_EXPRESS_INN"
+           },
+           "scheduledArrival": 36540
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LOKMAT"
+           },
+           "scheduledArrival": 36660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PHALKE_SMARAK"
+           },
+           "scheduledArrival": 36780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GARWARE"
+           },
+           "scheduledArrival": 36960
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GLAXO"
+           },
+           "scheduledArrival": 37080
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_POWER_HOUSE"
+           },
+           "scheduledArrival": 37200
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SIEMENS"
+           },
+           "scheduledArrival": 37260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_CLUSTER"
+           },
+           "scheduledArrival": 37380
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_XLO_POINT"
+           },
+           "scheduledArrival": 37440
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBAD_JALKUMBH"
+           },
+           "scheduledArrival": 37560
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBAD_GAON"
+           },
+           "scheduledArrival": 37680
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 33240,
+        "serviceDay": 1795545000,
+        "stopPosition": 7,
+        "trip": {
+         "gtfsId": "NASHIK:107_0900_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TAPOVAN"
+           },
+           "scheduledArrival": 32400
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMBHAJI_NAKA"
+           },
+           "scheduledArrival": 32520
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_DEPOT"
+           },
+           "scheduledArrival": 32640
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_OLD_ADGAON_NAKA"
+           },
+           "scheduledArrival": 32760
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_KARANJA"
+           },
+           "scheduledArrival": 32880
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAVIWAR_KARANJA"
+           },
+           "scheduledArrival": 33060
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 33240
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ADIVASI_BHAVAN"
+           },
+           "scheduledArrival": 33360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALIKA_MANDIR"
+           },
+           "scheduledArrival": 33480
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "scheduledArrival": 33540
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "scheduledArrival": 33660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "scheduledArrival": 33780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHUJBAL_FARM"
+           },
+           "scheduledArrival": 33960
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DECCAN_PUMP"
+           },
+           "scheduledArrival": 33960
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LEKHA_NAGAR"
+           },
+           "scheduledArrival": 34020
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CIDCO_OFFICE"
+           },
+           "scheduledArrival": 34140
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_STATE_BANK_CIDCO"
+           },
+           "scheduledArrival": 34200
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RANE_NAGAR"
+           },
+           "scheduledArrival": 34320
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHENDRA_HOUSE"
+           },
+           "scheduledArrival": 34440
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHWIN_NAGAR"
+           },
+           "scheduledArrival": 34500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PATHARDI_PHATA"
+           },
+           "scheduledArrival": 34620
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_EXPRESS_INN"
+           },
+           "scheduledArrival": 34740
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LOKMAT"
+           },
+           "scheduledArrival": 34860
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PHALKE_SMARAK"
+           },
+           "scheduledArrival": 34980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GARWARE"
+           },
+           "scheduledArrival": 35160
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GLAXO"
+           },
+           "scheduledArrival": 35280
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_POWER_HOUSE"
+           },
+           "scheduledArrival": 35400
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SIEMENS"
+           },
+           "scheduledArrival": 35460
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_CLUSTER"
+           },
+           "scheduledArrival": 35580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_XLO_POINT"
+           },
+           "scheduledArrival": 35640
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBAD_JALKUMBH"
+           },
+           "scheduledArrival": 35760
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBAD_GAON"
+           },
+           "scheduledArrival": 35880
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 31440,
+        "serviceDay": 1795545000,
+        "stopPosition": 7,
+        "trip": {
+         "gtfsId": "NASHIK:107_0830_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TAPOVAN"
+           },
+           "scheduledArrival": 30600
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMBHAJI_NAKA"
+           },
+           "scheduledArrival": 30720
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_DEPOT"
+           },
+           "scheduledArrival": 30840
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_OLD_ADGAON_NAKA"
+           },
+           "scheduledArrival": 30960
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_KARANJA"
+           },
+           "scheduledArrival": 31080
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAVIWAR_KARANJA"
+           },
+           "scheduledArrival": 31260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 31440
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ADIVASI_BHAVAN"
+           },
+           "scheduledArrival": 31560
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALIKA_MANDIR"
+           },
+           "scheduledArrival": 31680
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "scheduledArrival": 31740
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "scheduledArrival": 31860
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "scheduledArrival": 31980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHUJBAL_FARM"
+           },
+           "scheduledArrival": 32160
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DECCAN_PUMP"
+           },
+           "scheduledArrival": 32160
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LEKHA_NAGAR"
+           },
+           "scheduledArrival": 32220
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CIDCO_OFFICE"
+           },
+           "scheduledArrival": 32340
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_STATE_BANK_CIDCO"
+           },
+           "scheduledArrival": 32400
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RANE_NAGAR"
+           },
+           "scheduledArrival": 32520
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHENDRA_HOUSE"
+           },
+           "scheduledArrival": 32640
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHWIN_NAGAR"
+           },
+           "scheduledArrival": 32700
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PATHARDI_PHATA"
+           },
+           "scheduledArrival": 32820
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_EXPRESS_INN"
+           },
+           "scheduledArrival": 32940
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LOKMAT"
+           },
+           "scheduledArrival": 33060
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PHALKE_SMARAK"
+           },
+           "scheduledArrival": 33180
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GARWARE"
+           },
+           "scheduledArrival": 33360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GLAXO"
+           },
+           "scheduledArrival": 33480
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_POWER_HOUSE"
+           },
+           "scheduledArrival": 33600
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SIEMENS"
+           },
+           "scheduledArrival": 33660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_CLUSTER"
+           },
+           "scheduledArrival": 33780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_XLO_POINT"
+           },
+           "scheduledArrival": 33840
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBAD_JALKUMBH"
+           },
+           "scheduledArrival": 33960
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBAD_GAON"
+           },
+           "scheduledArrival": 34080
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "pattern": {
+       "code": "NASHIK:107:1:01",
+       "directionId": 1,
+       "route": {
+        "gtfsId": "NASHIK:107",
+        "shortName": "107"
+       }
+      },
+      "stoptimes": [
+       {
+        "scheduledDeparture": 36840,
+        "serviceDay": 1795545000,
+        "stopPosition": 26,
+        "trip": {
+         "gtfsId": "NASHIK:107_0930_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBAD_GAON"
+           },
+           "scheduledArrival": 34200
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBAD_JALKUMBH"
+           },
+           "scheduledArrival": 34320
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_XLO_POINT"
+           },
+           "scheduledArrival": 34440
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_CLUSTER"
+           },
+           "scheduledArrival": 34500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SIEMENS"
+           },
+           "scheduledArrival": 34620
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_POWER_HOUSE"
+           },
+           "scheduledArrival": 34740
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GLAXO"
+           },
+           "scheduledArrival": 34800
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GARWARE"
+           },
+           "scheduledArrival": 34980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PHALKE_SMARAK"
+           },
+           "scheduledArrival": 35100
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LOKMAT"
+           },
+           "scheduledArrival": 35220
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_EXPRESS_INN"
+           },
+           "scheduledArrival": 35340
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PATHARDI_PHATA"
+           },
+           "scheduledArrival": 35460
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHWIN_NAGAR"
+           },
+           "scheduledArrival": 35580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHENDRA_HOUSE"
+           },
+           "scheduledArrival": 35700
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RANE_NAGAR"
+           },
+           "scheduledArrival": 35760
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_STATE_BANK_CIDCO"
+           },
+           "scheduledArrival": 35880
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CIDCO_OFFICE"
+           },
+           "scheduledArrival": 36000
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LEKHA_NAGAR"
+           },
+           "scheduledArrival": 36120
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DECCAN_PUMP"
+           },
+           "scheduledArrival": 36120
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHUJBAL_FARM"
+           },
+           "scheduledArrival": 36180
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "scheduledArrival": 36300
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "scheduledArrival": 36420
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "scheduledArrival": 36540
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALIKA_MANDIR"
+           },
+           "scheduledArrival": 36600
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ADIVASI_BHAVAN"
+           },
+           "scheduledArrival": 36720
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 36840
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAVIWAR_KARANJA"
+           },
+           "scheduledArrival": 37080
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_KARANJA"
+           },
+           "scheduledArrival": 37260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_OLD_ADGAON_NAKA"
+           },
+           "scheduledArrival": 37380
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_DEPOT"
+           },
+           "scheduledArrival": 37500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMBHAJI_NAKA"
+           },
+           "scheduledArrival": 37560
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TAPOVAN"
+           },
+           "scheduledArrival": 37680
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 35040,
+        "serviceDay": 1795545000,
+        "stopPosition": 26,
+        "trip": {
+         "gtfsId": "NASHIK:107_0900_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBAD_GAON"
+           },
+           "scheduledArrival": 32400
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBAD_JALKUMBH"
+           },
+           "scheduledArrival": 32520
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_XLO_POINT"
+           },
+           "scheduledArrival": 32640
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_CLUSTER"
+           },
+           "scheduledArrival": 32700
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SIEMENS"
+           },
+           "scheduledArrival": 32820
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_POWER_HOUSE"
+           },
+           "scheduledArrival": 32940
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GLAXO"
+           },
+           "scheduledArrival": 33000
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GARWARE"
+           },
+           "scheduledArrival": 33180
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PHALKE_SMARAK"
+           },
+           "scheduledArrival": 33300
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LOKMAT"
+           },
+           "scheduledArrival": 33420
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_EXPRESS_INN"
+           },
+           "scheduledArrival": 33540
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PATHARDI_PHATA"
+           },
+           "scheduledArrival": 33660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHWIN_NAGAR"
+           },
+           "scheduledArrival": 33780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHENDRA_HOUSE"
+           },
+           "scheduledArrival": 33900
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RANE_NAGAR"
+           },
+           "scheduledArrival": 33960
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_STATE_BANK_CIDCO"
+           },
+           "scheduledArrival": 34080
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CIDCO_OFFICE"
+           },
+           "scheduledArrival": 34200
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LEKHA_NAGAR"
+           },
+           "scheduledArrival": 34320
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DECCAN_PUMP"
+           },
+           "scheduledArrival": 34320
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHUJBAL_FARM"
+           },
+           "scheduledArrival": 34380
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "scheduledArrival": 34500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "scheduledArrival": 34620
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "scheduledArrival": 34740
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALIKA_MANDIR"
+           },
+           "scheduledArrival": 34800
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ADIVASI_BHAVAN"
+           },
+           "scheduledArrival": 34920
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 35040
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAVIWAR_KARANJA"
+           },
+           "scheduledArrival": 35280
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_KARANJA"
+           },
+           "scheduledArrival": 35460
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_OLD_ADGAON_NAKA"
+           },
+           "scheduledArrival": 35580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_DEPOT"
+           },
+           "scheduledArrival": 35700
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMBHAJI_NAKA"
+           },
+           "scheduledArrival": 35760
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TAPOVAN"
+           },
+           "scheduledArrival": 35880
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 33240,
+        "serviceDay": 1795545000,
+        "stopPosition": 26,
+        "trip": {
+         "gtfsId": "NASHIK:107_0830_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBAD_GAON"
+           },
+           "scheduledArrival": 30600
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBAD_JALKUMBH"
+           },
+           "scheduledArrival": 30720
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_XLO_POINT"
+           },
+           "scheduledArrival": 30840
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_CLUSTER"
+           },
+           "scheduledArrival": 30900
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SIEMENS"
+           },
+           "scheduledArrival": 31020
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_POWER_HOUSE"
+           },
+           "scheduledArrival": 31140
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GLAXO"
+           },
+           "scheduledArrival": 31200
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GARWARE"
+           },
+           "scheduledArrival": 31380
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PHALKE_SMARAK"
+           },
+           "scheduledArrival": 31500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LOKMAT"
+           },
+           "scheduledArrival": 31620
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_EXPRESS_INN"
+           },
+           "scheduledArrival": 31740
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PATHARDI_PHATA"
+           },
+           "scheduledArrival": 31860
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHWIN_NAGAR"
+           },
+           "scheduledArrival": 31980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHENDRA_HOUSE"
+           },
+           "scheduledArrival": 32100
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RANE_NAGAR"
+           },
+           "scheduledArrival": 32160
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_STATE_BANK_CIDCO"
+           },
+           "scheduledArrival": 32280
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CIDCO_OFFICE"
+           },
+           "scheduledArrival": 32400
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LEKHA_NAGAR"
+           },
+           "scheduledArrival": 32520
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DECCAN_PUMP"
+           },
+           "scheduledArrival": 32520
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHUJBAL_FARM"
+           },
+           "scheduledArrival": 32580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "scheduledArrival": 32700
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "scheduledArrival": 32820
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "scheduledArrival": 32940
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALIKA_MANDIR"
+           },
+           "scheduledArrival": 33000
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ADIVASI_BHAVAN"
+           },
+           "scheduledArrival": 33120
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 33240
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAVIWAR_KARANJA"
+           },
+           "scheduledArrival": 33480
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_KARANJA"
+           },
+           "scheduledArrival": 33660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_OLD_ADGAON_NAKA"
+           },
+           "scheduledArrival": 33780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_DEPOT"
+           },
+           "scheduledArrival": 33900
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMBHAJI_NAKA"
+           },
+           "scheduledArrival": 33960
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TAPOVAN"
+           },
+           "scheduledArrival": 34080
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 31440,
+        "serviceDay": 1795545000,
+        "stopPosition": 26,
+        "trip": {
+         "gtfsId": "NASHIK:107_0800_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBAD_GAON"
+           },
+           "scheduledArrival": 28800
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_AMBAD_JALKUMBH"
+           },
+           "scheduledArrival": 28920
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_XLO_POINT"
+           },
+           "scheduledArrival": 29040
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NASHIK_CLUSTER"
+           },
+           "scheduledArrival": 29100
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SIEMENS"
+           },
+           "scheduledArrival": 29220
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_POWER_HOUSE"
+           },
+           "scheduledArrival": 29340
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GLAXO"
+           },
+           "scheduledArrival": 29400
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GARWARE"
+           },
+           "scheduledArrival": 29580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PHALKE_SMARAK"
+           },
+           "scheduledArrival": 29700
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LOKMAT"
+           },
+           "scheduledArrival": 29820
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_EXPRESS_INN"
+           },
+           "scheduledArrival": 29940
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PATHARDI_PHATA"
+           },
+           "scheduledArrival": 30060
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ASHWIN_NAGAR"
+           },
+           "scheduledArrival": 30180
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHENDRA_HOUSE"
+           },
+           "scheduledArrival": 30300
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RANE_NAGAR"
+           },
+           "scheduledArrival": 30360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_STATE_BANK_CIDCO"
+           },
+           "scheduledArrival": 30480
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CIDCO_OFFICE"
+           },
+           "scheduledArrival": 30600
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_LEKHA_NAGAR"
+           },
+           "scheduledArrival": 30720
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DECCAN_PUMP"
+           },
+           "scheduledArrival": 30720
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_BHUJBAL_FARM"
+           },
+           "scheduledArrival": 30780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_GOVIND_NAGAR"
+           },
+           "scheduledArrival": 30900
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PRAKASH_PUMP"
+           },
+           "scheduledArrival": 31020
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MAHAMARG"
+           },
+           "scheduledArrival": 31140
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_KALIKA_MANDIR"
+           },
+           "scheduledArrival": 31200
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ADIVASI_BHAVAN"
+           },
+           "scheduledArrival": 31320
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 31440
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAVIWAR_KARANJA"
+           },
+           "scheduledArrival": 31680
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_KARANJA"
+           },
+           "scheduledArrival": 31860
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_OLD_ADGAON_NAKA"
+           },
+           "scheduledArrival": 31980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_DEPOT"
+           },
+           "scheduledArrival": 32100
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMBHAJI_NAKA"
+           },
+           "scheduledArrival": 32160
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TAPOVAN"
+           },
+           "scheduledArrival": 32280
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "pattern": {
+       "code": "NASHIK:145:1:01",
+       "directionId": 1,
+       "route": {
+        "gtfsId": "NASHIK:145",
+        "shortName": "145"
+       }
+      },
+      "stoptimes": [
+       {
+        "scheduledDeparture": 37380,
+        "serviceDay": 1795545000,
+        "stopPosition": 17,
+        "trip": {
+         "gtfsId": "NASHIK:145_0950_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PIMPALGAON_BAHULA"
+           },
+           "scheduledArrival": 35400
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JADHAV_SANKUL"
+           },
+           "scheduledArrival": 35700
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PAPAYA_NURSERY"
+           },
+           "scheduledArrival": 36060
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MANPA_DAWAKHANA"
+           },
+           "scheduledArrival": 36240
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_BUS_STAND"
+           },
+           "scheduledArrival": 36300
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ESI_HOSPITAL"
+           },
+           "scheduledArrival": 36300
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_MNC"
+           },
+           "scheduledArrival": 36360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_POLICE"
+           },
+           "scheduledArrival": 36480
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UJJWAL_AGENCY"
+           },
+           "scheduledArrival": 36540
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ITI_SATPUR"
+           },
+           "scheduledArrival": 36660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ABB_CIRCLE"
+           },
+           "scheduledArrival": 36780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_POLICE_ACADEMY"
+           },
+           "scheduledArrival": 36840
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DUDH_DAIRY"
+           },
+           "scheduledArrival": 36960
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAYAT_SAMITI"
+           },
+           "scheduledArrival": 37080
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VED_MANDIR"
+           },
+           "scheduledArrival": 37140
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_CBS"
+           },
+           "scheduledArrival": 37260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 37380
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHALIMAR"
+           },
+           "scheduledArrival": 37500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAVIWAR_KARANJA"
+           },
+           "scheduledArrival": 37620
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_KARANJA"
+           },
+           "scheduledArrival": 37740
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_OLD_ADGAON_NAKA"
+           },
+           "scheduledArrival": 37860
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_DEPOT"
+           },
+           "scheduledArrival": 37980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMBHAJI_NAKA"
+           },
+           "scheduledArrival": 38040
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TAPOVAN"
+           },
+           "scheduledArrival": 38160
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 35880,
+        "serviceDay": 1795545000,
+        "stopPosition": 17,
+        "trip": {
+         "gtfsId": "NASHIK:145_0925_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PIMPALGAON_BAHULA"
+           },
+           "scheduledArrival": 33900
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JADHAV_SANKUL"
+           },
+           "scheduledArrival": 34200
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PAPAYA_NURSERY"
+           },
+           "scheduledArrival": 34560
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MANPA_DAWAKHANA"
+           },
+           "scheduledArrival": 34740
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_BUS_STAND"
+           },
+           "scheduledArrival": 34800
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ESI_HOSPITAL"
+           },
+           "scheduledArrival": 34800
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_MNC"
+           },
+           "scheduledArrival": 34860
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_POLICE"
+           },
+           "scheduledArrival": 34980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UJJWAL_AGENCY"
+           },
+           "scheduledArrival": 35040
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ITI_SATPUR"
+           },
+           "scheduledArrival": 35160
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ABB_CIRCLE"
+           },
+           "scheduledArrival": 35280
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_POLICE_ACADEMY"
+           },
+           "scheduledArrival": 35340
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DUDH_DAIRY"
+           },
+           "scheduledArrival": 35460
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAYAT_SAMITI"
+           },
+           "scheduledArrival": 35580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VED_MANDIR"
+           },
+           "scheduledArrival": 35640
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_CBS"
+           },
+           "scheduledArrival": 35760
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 35880
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHALIMAR"
+           },
+           "scheduledArrival": 36000
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAVIWAR_KARANJA"
+           },
+           "scheduledArrival": 36120
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_KARANJA"
+           },
+           "scheduledArrival": 36240
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_OLD_ADGAON_NAKA"
+           },
+           "scheduledArrival": 36360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_DEPOT"
+           },
+           "scheduledArrival": 36480
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMBHAJI_NAKA"
+           },
+           "scheduledArrival": 36540
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TAPOVAN"
+           },
+           "scheduledArrival": 36660
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 34380,
+        "serviceDay": 1795545000,
+        "stopPosition": 17,
+        "trip": {
+         "gtfsId": "NASHIK:145_0900_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PIMPALGAON_BAHULA"
+           },
+           "scheduledArrival": 32400
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JADHAV_SANKUL"
+           },
+           "scheduledArrival": 32700
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PAPAYA_NURSERY"
+           },
+           "scheduledArrival": 33060
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MANPA_DAWAKHANA"
+           },
+           "scheduledArrival": 33240
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_BUS_STAND"
+           },
+           "scheduledArrival": 33300
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ESI_HOSPITAL"
+           },
+           "scheduledArrival": 33300
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_MNC"
+           },
+           "scheduledArrival": 33360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_POLICE"
+           },
+           "scheduledArrival": 33480
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UJJWAL_AGENCY"
+           },
+           "scheduledArrival": 33540
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ITI_SATPUR"
+           },
+           "scheduledArrival": 33660
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ABB_CIRCLE"
+           },
+           "scheduledArrival": 33780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_POLICE_ACADEMY"
+           },
+           "scheduledArrival": 33840
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DUDH_DAIRY"
+           },
+           "scheduledArrival": 33960
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAYAT_SAMITI"
+           },
+           "scheduledArrival": 34080
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VED_MANDIR"
+           },
+           "scheduledArrival": 34140
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_CBS"
+           },
+           "scheduledArrival": 34260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 34380
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHALIMAR"
+           },
+           "scheduledArrival": 34500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAVIWAR_KARANJA"
+           },
+           "scheduledArrival": 34620
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_KARANJA"
+           },
+           "scheduledArrival": 34740
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_OLD_ADGAON_NAKA"
+           },
+           "scheduledArrival": 34860
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_DEPOT"
+           },
+           "scheduledArrival": 34980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMBHAJI_NAKA"
+           },
+           "scheduledArrival": 35040
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TAPOVAN"
+           },
+           "scheduledArrival": 35160
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 32880,
+        "serviceDay": 1795545000,
+        "stopPosition": 17,
+        "trip": {
+         "gtfsId": "NASHIK:145_0835_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PIMPALGAON_BAHULA"
+           },
+           "scheduledArrival": 30900
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JADHAV_SANKUL"
+           },
+           "scheduledArrival": 31200
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PAPAYA_NURSERY"
+           },
+           "scheduledArrival": 31560
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MANPA_DAWAKHANA"
+           },
+           "scheduledArrival": 31740
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_BUS_STAND"
+           },
+           "scheduledArrival": 31800
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ESI_HOSPITAL"
+           },
+           "scheduledArrival": 31800
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_MNC"
+           },
+           "scheduledArrival": 31860
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_POLICE"
+           },
+           "scheduledArrival": 31980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UJJWAL_AGENCY"
+           },
+           "scheduledArrival": 32040
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ITI_SATPUR"
+           },
+           "scheduledArrival": 32160
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ABB_CIRCLE"
+           },
+           "scheduledArrival": 32280
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_POLICE_ACADEMY"
+           },
+           "scheduledArrival": 32340
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DUDH_DAIRY"
+           },
+           "scheduledArrival": 32460
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAYAT_SAMITI"
+           },
+           "scheduledArrival": 32580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VED_MANDIR"
+           },
+           "scheduledArrival": 32640
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_CBS"
+           },
+           "scheduledArrival": 32760
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 32880
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHALIMAR"
+           },
+           "scheduledArrival": 33000
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAVIWAR_KARANJA"
+           },
+           "scheduledArrival": 33120
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_KARANJA"
+           },
+           "scheduledArrival": 33240
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_OLD_ADGAON_NAKA"
+           },
+           "scheduledArrival": 33360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_DEPOT"
+           },
+           "scheduledArrival": 33480
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMBHAJI_NAKA"
+           },
+           "scheduledArrival": 33540
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TAPOVAN"
+           },
+           "scheduledArrival": 33660
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "pattern": {
+       "code": "NASHIK:145:0:01",
+       "directionId": 0,
+       "route": {
+        "gtfsId": "NASHIK:145",
+        "shortName": "145"
+       }
+      },
+      "stoptimes": [
+       {
+        "scheduledDeparture": 36240,
+        "serviceDay": 1795545000,
+        "stopPosition": 8,
+        "trip": {
+         "gtfsId": "NASHIK:145_0950_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TAPOVAN"
+           },
+           "scheduledArrival": 35400
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMBHAJI_NAKA"
+           },
+           "scheduledArrival": 35520
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_DEPOT"
+           },
+           "scheduledArrival": 35580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_OLD_ADGAON_NAKA"
+           },
+           "scheduledArrival": 35700
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_KARANJA"
+           },
+           "scheduledArrival": 35820
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAVIWAR_KARANJA"
+           },
+           "scheduledArrival": 36000
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHALIMAR"
+           },
+           "scheduledArrival": 36060
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 36240
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_CBS"
+           },
+           "scheduledArrival": 36300
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VED_MANDIR"
+           },
+           "scheduledArrival": 36420
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAYAT_SAMITI"
+           },
+           "scheduledArrival": 36480
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DUDH_DAIRY"
+           },
+           "scheduledArrival": 36600
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_POLICE_ACADEMY"
+           },
+           "scheduledArrival": 36720
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ABB_CIRCLE"
+           },
+           "scheduledArrival": 36780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ITI_SATPUR"
+           },
+           "scheduledArrival": 36900
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UJJWAL_AGENCY"
+           },
+           "scheduledArrival": 37020
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_POLICE"
+           },
+           "scheduledArrival": 37080
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_MNC"
+           },
+           "scheduledArrival": 37200
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ESI_HOSPITAL"
+           },
+           "scheduledArrival": 37260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_BUS_STAND"
+           },
+           "scheduledArrival": 37320
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MANPA_DAWAKHANA"
+           },
+           "scheduledArrival": 37320
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PAPAYA_NURSERY"
+           },
+           "scheduledArrival": 37500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JADHAV_SANKUL"
+           },
+           "scheduledArrival": 37860
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PIMPALGAON_BAHULA"
+           },
+           "scheduledArrival": 38160
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 34740,
+        "serviceDay": 1795545000,
+        "stopPosition": 8,
+        "trip": {
+         "gtfsId": "NASHIK:145_0925_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TAPOVAN"
+           },
+           "scheduledArrival": 33900
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMBHAJI_NAKA"
+           },
+           "scheduledArrival": 34020
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_DEPOT"
+           },
+           "scheduledArrival": 34080
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_OLD_ADGAON_NAKA"
+           },
+           "scheduledArrival": 34200
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_KARANJA"
+           },
+           "scheduledArrival": 34320
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAVIWAR_KARANJA"
+           },
+           "scheduledArrival": 34500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHALIMAR"
+           },
+           "scheduledArrival": 34560
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 34740
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_CBS"
+           },
+           "scheduledArrival": 34800
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VED_MANDIR"
+           },
+           "scheduledArrival": 34920
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAYAT_SAMITI"
+           },
+           "scheduledArrival": 34980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DUDH_DAIRY"
+           },
+           "scheduledArrival": 35100
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_POLICE_ACADEMY"
+           },
+           "scheduledArrival": 35220
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ABB_CIRCLE"
+           },
+           "scheduledArrival": 35280
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ITI_SATPUR"
+           },
+           "scheduledArrival": 35400
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UJJWAL_AGENCY"
+           },
+           "scheduledArrival": 35520
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_POLICE"
+           },
+           "scheduledArrival": 35580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_MNC"
+           },
+           "scheduledArrival": 35700
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ESI_HOSPITAL"
+           },
+           "scheduledArrival": 35760
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_BUS_STAND"
+           },
+           "scheduledArrival": 35820
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MANPA_DAWAKHANA"
+           },
+           "scheduledArrival": 35820
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PAPAYA_NURSERY"
+           },
+           "scheduledArrival": 36000
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JADHAV_SANKUL"
+           },
+           "scheduledArrival": 36360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PIMPALGAON_BAHULA"
+           },
+           "scheduledArrival": 36660
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 33240,
+        "serviceDay": 1795545000,
+        "stopPosition": 8,
+        "trip": {
+         "gtfsId": "NASHIK:145_0900_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TAPOVAN"
+           },
+           "scheduledArrival": 32400
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMBHAJI_NAKA"
+           },
+           "scheduledArrival": 32520
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_DEPOT"
+           },
+           "scheduledArrival": 32580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_OLD_ADGAON_NAKA"
+           },
+           "scheduledArrival": 32700
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_KARANJA"
+           },
+           "scheduledArrival": 32820
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAVIWAR_KARANJA"
+           },
+           "scheduledArrival": 33000
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHALIMAR"
+           },
+           "scheduledArrival": 33060
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 33240
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_CBS"
+           },
+           "scheduledArrival": 33300
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VED_MANDIR"
+           },
+           "scheduledArrival": 33420
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAYAT_SAMITI"
+           },
+           "scheduledArrival": 33480
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DUDH_DAIRY"
+           },
+           "scheduledArrival": 33600
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_POLICE_ACADEMY"
+           },
+           "scheduledArrival": 33720
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ABB_CIRCLE"
+           },
+           "scheduledArrival": 33780
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ITI_SATPUR"
+           },
+           "scheduledArrival": 33900
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UJJWAL_AGENCY"
+           },
+           "scheduledArrival": 34020
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_POLICE"
+           },
+           "scheduledArrival": 34080
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_MNC"
+           },
+           "scheduledArrival": 34200
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ESI_HOSPITAL"
+           },
+           "scheduledArrival": 34260
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_BUS_STAND"
+           },
+           "scheduledArrival": 34320
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MANPA_DAWAKHANA"
+           },
+           "scheduledArrival": 34320
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PAPAYA_NURSERY"
+           },
+           "scheduledArrival": 34500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JADHAV_SANKUL"
+           },
+           "scheduledArrival": 34860
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PIMPALGAON_BAHULA"
+           },
+           "scheduledArrival": 35160
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 31740,
+        "serviceDay": 1795545000,
+        "stopPosition": 8,
+        "trip": {
+         "gtfsId": "NASHIK:145_0835_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_TAPOVAN"
+           },
+           "scheduledArrival": 30900
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SAMBHAJI_NAKA"
+           },
+           "scheduledArrival": 31020
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_DEPOT"
+           },
+           "scheduledArrival": 31080
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_OLD_ADGAON_NAKA"
+           },
+           "scheduledArrival": 31200
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAVATI_KARANJA"
+           },
+           "scheduledArrival": 31320
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_RAVIWAR_KARANJA"
+           },
+           "scheduledArrival": 31500
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SHALIMAR"
+           },
+           "scheduledArrival": 31560
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_CBS"
+           },
+           "scheduledArrival": 31740
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_NEW_CBS"
+           },
+           "scheduledArrival": 31800
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_VED_MANDIR"
+           },
+           "scheduledArrival": 31920
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PANCHAYAT_SAMITI"
+           },
+           "scheduledArrival": 31980
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_DUDH_DAIRY"
+           },
+           "scheduledArrival": 32100
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_POLICE_ACADEMY"
+           },
+           "scheduledArrival": 32220
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ABB_CIRCLE"
+           },
+           "scheduledArrival": 32280
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ITI_SATPUR"
+           },
+           "scheduledArrival": 32400
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_UJJWAL_AGENCY"
+           },
+           "scheduledArrival": 32520
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_POLICE"
+           },
+           "scheduledArrival": 32580
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_MNC"
+           },
+           "scheduledArrival": 32700
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_ESI_HOSPITAL"
+           },
+           "scheduledArrival": 32760
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_SATPUR_BUS_STAND"
+           },
+           "scheduledArrival": 32820
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_MANPA_DAWAKHANA"
+           },
+           "scheduledArrival": 32820
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PAPAYA_NURSERY"
+           },
+           "scheduledArrival": 33000
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_JADHAV_SANKUL"
+           },
+           "scheduledArrival": 33360
+          },
+          {
+           "stop": {
+            "gtfsId": "NASHIK:N_PIMPALGAON_BAHULA"
+           },
+           "scheduledArrival": 33660
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

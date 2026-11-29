@@ -150,7 +150,9 @@ def main(argv: list[str] | None = None) -> int:
     _dl.copy_manual_to_raw(timetable_csv, "railways", f"{args.city}_{args.kind}_timetable")
     stations, timetable = _dl.read_csv(stations_csv), _dl.read_csv(timetable_csv)
     _dl.write_csv(_dl.PROCESSED / f"{args.city}_{args.kind}_timetable.csv", timetable, TIMETABLE_FIELDS)
-    feed = f"{args.city}_rail" if args.kind == "rail" else f"{args.city}metro"
+    # the metro feed name matches the one build_gtfs_pune.py / build_gtfs_city.py write (punemetro, mumbai_metro)
+    metro_feed = "punemetro" if args.city == "pune" else f"{args.city}_metro"
+    feed = f"{args.city}_rail" if args.kind == "rail" else metro_feed
     folder = _dl.INTERIM / "gtfs" / feed
     res = timetable_to_gtfs(stations, timetable, folder, args.kind)
     out_zip = _dl.PROCESSED / "gtfs" / _dl.dated_name(feed, "zip")

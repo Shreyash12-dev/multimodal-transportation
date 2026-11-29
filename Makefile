@@ -38,24 +38,28 @@ test-services:
 	docker compose --profile ml up -d --build --wait postgres redis ml-serving
 	docker compose --profile test run --rm --build --no-deps -v "$(CURDIR):/srv" -e ML_SERVING_URL=http://ml-serving:9000 tests python -m pytest -q -p no:cacheprovider
 
-# Reference data for one city in Backend Guide §11 order (CITY=pune by default)
-CITY ?= pune
+# Reference data in Backend Guide §11 order (CITIES="mumbai" for one city; default all three)
+CITIES ?= pune mumbai nashik
 load: migrate
-	$(PY) scripts/load_gtfs.py --city $(CITY)
-	$(PY) scripts/build_headways.py --city $(CITY)
-	$(PY) scripts/load_fares.py --city $(CITY)
-	$(PY) scripts/load_gazetteer.py --city $(CITY)
-	$(PY) scripts/load_auto_stands.py --city $(CITY)
+	for c in $(CITIES); do \
+	  $(PY) scripts/load_gtfs.py --city $$c && \
+	  $(PY) scripts/build_headways.py --city $$c && \
+	  $(PY) scripts/load_fares.py --city $$c && \
+	  $(PY) scripts/load_gazetteer.py --city $$c && \
+	  $(PY) scripts/load_auto_stands.py --city $$c && \
+	  $(PY) scripts/load_osm_features.py --city $$c || exit 1; \
+	done
 	$(PY) scripts/load_holidays.py
-	$(PY) scripts/load_osm_features.py --city $(CITY)
 	$(PY) scripts/seed_db.py
 
-# OpenTripPlanner for Pune: build routing/pune/graph.obj (data copied by scripts/build_otp_graph.ps1 on Windows;
-# on Linux copy the GTFS zips + pune.osm.pbf into routing/pune/ first), then serve
+# OpenTripPlanner: build routing/$(GRAPH)/graph.obj (data copied by scripts/build_otp_graph.ps1 on Windows; on
+# Linux copy the GTFS zips and <city>.osm.pbf files named in its build-config.json there first), then serve it.
+# GRAPH=all is the three-city graph; for one city also set OTP_HEALTH_FEEDS to its feeds.
 OTP_IMAGE ?= opentripplanner/opentripplanner:2.6.0
+GRAPH ?= all
 otp:
-	docker run --rm -v "$(CURDIR)/routing/pune:/var/opentripplanner" -e JAVA_TOOL_OPTIONS=-Xmx3g $(OTP_IMAGE) --build --save
-	docker compose --profile routing up -d --wait otp
+	docker run --rm -v "$(CURDIR)/routing/$(GRAPH):/var/opentripplanner" -e JAVA_TOOL_OPTIONS=-Xmx2g $(OTP_IMAGE) --build --save
+	OTP_GRAPH=$(GRAPH) docker compose --profile routing up -d --wait otp
 
 # ML pipeline (Phase 11): clean -> simulate -> features -> train -> compare; approval stays manual
 ml-train:

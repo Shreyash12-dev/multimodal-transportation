@@ -1,0 +1,70 @@
+{
+ "request": {
+  "operationName": "Plan",
+  "query": "\nquery Plan($from: InputCoordinates!, $to: InputCoordinates!, $date: String!, $time: String!,\n           $arriveBy: Boolean, $modes: [TransportMode], $n: Int, $searchWindow: Long) {\n  plan(from: $from, to: $to, date: $date, time: $time, arriveBy: $arriveBy, transportModes: $modes,\n       numItineraries: $n, searchWindow: $searchWindow) {\n    routingErrors { code description }\n    itineraries {\n      startTime endTime duration walkDistance\n      legs {\n        mode startTime endTime distance duration transitLeg serviceDate\n        from { name lat lon stop { gtfsId name code } }\n        to { name lat lon stop { gtfsId name code } }\n        route { gtfsId shortName longName }\n        trip { gtfsId directionId stoptimes { stop { gtfsId } stopPosition } }\n        intermediatePlaces { name lat lon stop { gtfsId name } }\n        legGeometry { points }\n      }\n    }\n  }\n}\n",
+  "variables": {
+   "from": {
+    "lat": 19.1197,
+    "lon": 72.8464
+   },
+   "to": {
+    "lat": 19.0671,
+    "lon": 72.8657
+   },
+   "date": "2026-11-25",
+   "time": "08:00",
+   "arriveBy": false,
+   "modes": [
+    {
+     "mode": "CAR"
+    }
+   ],
+   "n": 5,
+   "searchWindow": null
+  }
+ },
+ "response": {
+  "data": {
+   "plan": {
+    "routingErrors": [],
+    "itineraries": [
+     {
+      "startTime": 1795573800000,
+      "endTime": 1795574726000,
+      "duration": 926,
+      "walkDistance": 0.0,
+      "legs": [
+       {
+        "mode": "CAR",
+        "startTime": 1795573800000,
+        "endTime": 1795574726000,
+        "distance": 10868.49,
+        "duration": 926.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 19.1197,
+         "lon": 72.8464,
+         "stop": null
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 19.0671,
+         "lon": 72.8657,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "whusBywr{LE@EDELGNIZSz@l@NVFXJnA\\bAXx@P|Bh@dBd@vAh@`Ax@PPJLLe@@IlAiGN}@\\sFNcAb@wCB_@@_@AY?KQS?}B@w@NgBBWJc@ZcAJ_@l@{AVg@jAwBhAsBZg@FO`@f@d@PN@P?DAFGr@YLGZOh@Wh@IVAT@V@v@@dABl@Jj@JhAR^Bf@BX@JAl@Er@EHAHa@NeALgARBhB\\dCXh@Dl@@l@ADAd@AtCWNBVBbIgAhDk@XEp@O`AObB[zAQdAGZAj@@`A?bADp@V~@ZjAb@~@\\jAj@hFxA~FtAbBb@bAVxA`@vAj@tAz@jA~@nAnAz@nAj@dAHNHLL`@^fA\\bB\\xBZfCRrBRbBJjATlBVrAT~@Tj@j@fAfAhAdAx@v@b@j@TD@d@Lz@N^Df@@d@?l@C`AKhAQt@WbAi@vAcA^YnD_D~@m@f@Y|@a@dAWr@Md@EVWj@OPEf@Ix@Q|BY`@CtAMzDc@dBQJAt@ED?VAVAN?z`@P@UJcAJaA`@uEHk@JuAJaAh@sEBSFcA@eAGkAW_Ba@{AQ]aDuGO]Mc@Uc@Gi@AY@u@b@eEFk@NyABSV}BFYTiBZ{CNcARu@NmA@WTCPCl@MRC^Kb@K~@WfAYhD{@j@[FG`@_@^m@BGTo@Jk@@C@KB]@GBu@?MEa@Kq@i@_B]eAc@sAiAiDoBsEM_@Uq@Sk@Oe@CIWu@Y_AUo@e@uAEOK[ESCODKs@wByAkEEMj@S~AUvA]tCo@ZK|@e@\\QRGl@Ov@Uz@U\\QBXFf@Jp@Jp@Tv@Xr@^t@bEzHj@fAZl@FJVd@p@nAHPFJxFrKPFV?FA"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

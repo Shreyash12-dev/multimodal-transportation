@@ -1,0 +1,23 @@
+{
+ "request": {
+  "operationName": "Nearest",
+  "query": "\nquery Nearest($lat: Float!, $lon: Float!, $max: Int!, $n: Int!, $modes: [Mode]) {\n  nearest(lat: $lat, lon: $lon, maxDistance: $max, maxResults: $n, filterByPlaceTypes: [STOP],\n          filterByModes: $modes) {\n    edges { node { distance place { ... on Stop { gtfsId name lat lon vehicleMode } } } }\n  }\n}\n",
+  "variables": {
+   "lat": 19.99999,
+   "lon": 73.78077,
+   "max": 15000,
+   "n": 1,
+   "modes": [
+    "SUBWAY",
+    "RAIL"
+   ]
+  }
+ },
+ "response": {
+  "data": {
+   "nearest": {
+    "edges": []
+   }
+  }
+ }
+}

@@ -19,7 +19,7 @@ import { usePlan, type PickTarget } from '@/store/plan';
 import { usePrefs } from '@/store/prefs';
 import { spacing, useTheme } from '@/theme';
 import type { LatLon, PlaceValue } from '@/types';
-import { cityOf, FALLBACK_CITIES } from '@/utils/geo';
+import { cityOf, detectCity, FALLBACK_CITIES } from '@/utils/geo';
 import { currentPoint } from '@/utils/location';
 
 type Notice = 'outsideArea' | 'locationDenied' | 'locationFailed' | null;
@@ -48,8 +48,15 @@ export default function Places() {
   const [asking, setAsking] = useState(false);
   const [locating, setLocating] = useState(false);
 
+  const origin = usePlan((s) => s.origin);
+  const destination = usePlan((s) => s.destination);
   const cities = config.data?.cities ?? FALLBACK_CITIES;
-  const near = location.point && cityOf(location.point, cities) ? location.point : null;
+  // The other end of the trip says which city is meant, before the phone's position.
+  const other = target === 'origin' ? destination : origin;
+  const current = target === 'origin' ? origin : destination;
+  const city = detectCity([other, location.point, current], cities);
+  // Search and map lean towards the phone when it is in that city, else towards the other end.
+  const near = [location.point, other].find((p) => p && cityOf(p, cities) === city) ?? null;
   const q = useDebounced(query.trim(), 350);
   const results = useQuery({
     queryKey: ['places', q, lang, near?.lat.toFixed(3), near?.lon.toFixed(3)],
@@ -102,7 +109,8 @@ export default function Places() {
   ) : null;
 
   if (mapOpen) {
-    const center = pin ?? near ?? cities[0]!.center;
+    const cityCenter = (cities.find((c) => c.city === city) ?? cities[0]!).center;
+    const center = pin ?? near ?? cityCenter;
     return (
       <View style={{ flex: 1, backgroundColor: colors.background }}>
         <Header title={t('places.pickOnMap')} onBack={() => setMapOpen(false)} />

@@ -19,21 +19,11 @@ from typing import Any, Final
 
 from app.schemas.common import LatLon
 from app.schemas.journey import Journey, Leg, LegEndpoint
+from app.utils.cities import CITIES, FEED_CITY
 from app.utils.geo import city_for_point, decode_polyline, haversine_m, thin_polyline
 from app.utils.time import IST
 
-CITY_PREFIX: Final = {"pune": "PUN", "mumbai": "MUM", "nashik": "NSK"}
-# build-config.json feedId -> city
-FEED_CITY: Final[dict[str, str]] = {
-    "PMPML": "pune",
-    "PUNEMETRO": "pune",
-    "PUNERAIL": "pune",
-    "BEST": "mumbai",
-    "MUMBAIMETRO": "mumbai",
-    "MUMBAIRAIL": "mumbai",
-    "NASHIK": "nashik",
-    "NASHIKRAIL": "nashik",
-}
+CITY_PREFIX: Final = {k: c.prefix for k, c in CITIES.items()}
 MODE_MAP: Final[dict[str, str]] = {
     "WALK": "walk",
     "BUS": "bus",

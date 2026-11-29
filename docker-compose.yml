@@ -80,21 +80,33 @@ services:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
 
-  # OpenTripPlanner 2 for Pune. Build the graph first: scripts/build_otp_graph.ps1 (writes routing/pune/graph.obj).
-  # RAM: serving the Pune graph needs ~1.5-2 GB heap; the build (separate container) peaks at ~2.5 GB.
+  # OpenTripPlanner 2: ONE graph with Pune, Mumbai and Nashik (routing/all). Build it first:
+  # scripts/build_otp_graph.ps1 (writes routing/all/graph.obj). Measured RAM: routing/README.md.
+  # OTP_GRAPH=<city> serves a single city's graph instead (set OTP_HEALTH_FEEDS to its feeds; the build script
+  # does both).
   otp:
     image: opentripplanner/opentripplanner:2.6.0
     profiles: [routing]
     command: --load --serve
     ports: ["${OTP_PORT:-8081}:8080"]
-    volumes: ["./routing/pune:/var/opentripplanner"]
+    volumes: ["./routing/${OTP_GRAPH:-all}:/var/opentripplanner"]
     environment:
-      JAVA_TOOL_OPTIONS: -Xmx2g
-    mem_limit: 3g
+      JAVA_TOOL_OPTIONS: -Xmx${OTP_HEAP:-1536m}
+      OTP_HEALTH_FEEDS: ${OTP_HEALTH_FEEDS:-PMPML PUNEMETRO BEST MUMBAIMETRO MUMBAIRAIL NASHIK}
+    mem_limit: ${OTP_MEM_LIMIT:-2g}
     restart: unless-stopped
     healthcheck:
-      # the image has bash but no curl: a TCP connect to the HTTP port means the graph is loaded and serving
-      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080"]
+      # every city's feeds must be loaded (the image has bash but no curl)
+      test:
+        - CMD
+        - bash
+        - -c
+        - |
+          body='{"query":"{feeds{feedId}}"}'
+          exec 3<>/dev/tcp/127.0.0.1/8080 || exit 1
+          printf 'POST /otp/gtfs/v1 HTTP/1.1\r\nHost: localhost\r\nContent-Type: application/json\r\nConnection: close\r\nContent-Length: %s\r\n\r\n%s' "$${#body}" "$$body" >&3
+          reply=$$(cat <&3)
+          for feed in $$OTP_HEALTH_FEEDS; do [[ $$reply == *"\"$$feed\""* ]] || exit 1; done
       interval: 10s
       timeout: 5s
       start_period: 90s

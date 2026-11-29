@@ -1,0 +1,22 @@
+route_id,relation_id,short_name,long_name,agency,mode,bus_type,headway_peak_min,headway_offpeak_min,speed_kmh,anchor_stop,first_anchor,service_start,service_end,number_verified,notes
+# OSM route relations used for Mumbai (d2b_osm_lines.py). OSM has the stop order and positions; headways, speeds and service hours here are ASSUMPTIONS from general knowledge, not read from any timetable.,,,,,,,,,,,,,,,
+WR_SLOW,11511059,Western Slow,Western Line slow: Churchgate - Bhayandar,WR,train,,4,8,34,,,04:15,24:30,true,all stations; the line continues to Virar outside the box
+WR_FAST,11094509,Western Fast,Western Line fast: Churchgate - Bhayandar,WR,train,,5,12,45,,,05:00,24:00,true,
+CR_SLOW,11491271,Central Slow,Central Line slow: CSMT - Kalyan,CR,train,,5,9,34,,,04:15,24:30,true,all stations; branches beyond Kalyan are outside the box
+CR_FAST,9953730,Central Fast,Central Line fast: CSMT - Kalyan,CR,train,,6,15,45,,,05:00,24:00,true,
+HR_PANVEL,8130328,Harbour Panvel,Harbour Line: CSMT - Panvel,CR,train,,6,12,34,,,04:30,24:15,true,
+HR_GOREGAON,9623798,Harbour Goregaon,Harbour Line: CSMT - Goregaon,CR,train,,10,18,32,,,05:00,23:45,true,
+L1,3808111,Line 1,Metro Line 1: Versova - Ghatkopar,MMOPL,metro,,4,8,30,,,05:30,23:30,true,
+L2A,13989912,Line 2A,Metro Line 2A: Andheri West - Dahisar East,MMMOCL,metro,,7,10,32,,,05:30,23:00,true,
+L2B,20403809,Line 2B,Metro Line 2B: Chembur - Mandale,MMMOCL,metro,,10,14,30,,,06:00,22:30,true,open section only
+L3,7898597,Line 3,Metro Line 3: Aarey JVLR - Cuffe Parade,MMRC,metro,,6,8,34,,,05:55,22:30,true,
+L7,13989914,Line 7,Metro Line 7: Gundavali - Dahisar East,MMMOCL,metro,,7,10,32,,,05:30,23:00,true,
+L9,20403865,Line 9,Metro Line 9: Dahisar East - Kashigaon,MMMOCL,metro,,10,14,30,,,06:00,22:30,true,open section only
+211,8134397,211,Father Agnel Ashram - Bandra Bus Station (W),BEST,bus,standard,15,20,13,,,06:00,22:30,true,
+212,17252500,212,Bandra Reclamation - Sewri,BEST,bus,standard,15,20,15,,,06:00,22:30,true,
+214,17252504,214,Bandra Bus Station (W) - Mount Mary Steps,BEST,bus,standard,15,20,12,,,06:00,22:30,true,
+219,17256906,219,Bandra Bus Station (W) - Bandra Reclamation,BEST,bus,standard,15,20,13,,,06:00,22:30,true,
+266,17327868,266,Jhulelal Chowk - Andheri Sports Complex,BEST,bus,standard,15,20,13,,,06:00,22:30,true,
+424,17735525,424,IIT Main Gate - Swami Samarth Nagar,BEST,bus,standard,15,20,15,,,06:00,22:30,true,
+500,6903687,500,Vikhroli Depot - Airoli Sector 4,BEST,bus,standard,15,25,18,,,06:00,22:30,true,
+A-234,17260464,A-234,Gyan Sagar School - Versova,BEST,bus,ac,15,20,13,,,06:00,22:30,true,

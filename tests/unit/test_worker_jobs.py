@@ -17,6 +17,7 @@ from app.clients import gtfs_rt
 from app.clients.model_client import ModelResult
 from app.core.config import get_settings
 from app.data.reference import StaticReferenceData
+from app.utils.geo import CITY_BBOX
 from app.utils.time import IST
 from tests.unit.test_booking_monitoring import trip_feed, vehicle_feed
 from worker import jobs
@@ -105,11 +106,40 @@ async def test_traffic_poll_without_a_key_writes_nothing(
 def test_corridor_config_has_10_to_20_per_city() -> None:
     cities = jobs.load_corridors()
     assert set(cities) == {"pune", "mumbai", "nashik"}
-    for items in cities.values():
+    for city, items in cities.items():
         assert 10 <= len(items) <= 20
         assert len({c["id"] for c in items}) == len(items)
         for c in items:
             assert len(c["from"]) == 2 and len(c["to"]) == 2 and c["from"] != c["to"]
+            min_lon, min_lat, max_lon, max_lat = CITY_BBOX[city]
+            for lat, lon in (c["from"], c["to"]):  # PUN-C03 starts 700 m west of the Pune box
+                assert min_lat - 0.01 <= lat <= max_lat + 0.01, c["id"]
+                assert min_lon - 0.01 <= lon <= max_lon + 0.01, c["id"]
+
+
+async def test_weather_warm_up_covers_all_three_cities(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    seen: list[str] = []
+
+    async def fake_warm(names: Any, days: Any, cache: Any) -> int:
+        seen.extend(names)
+        return len(names) * len(days)
+
+    monkeypatch.setattr(jobs, "warm_weather", fake_warm)
+    assert await jobs.warm_weather_job(ctx(tmp_path)) == 6
+    assert seen == ["pune", "mumbai", "nashik"]
+
+
+async def test_traffic_poll_covers_all_three_cities(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    async def fake_route(client: Any, q: Any) -> tuple[float, float]:
+        return 20.0, 5.0
+
+    monkeypatch.setattr(jobs, "provider_enabled", lambda: True)
+    monkeypatch.setattr(jobs, "corridor_route", fake_route)
+    written = await jobs.traffic_poll_job(ctx(tmp_path))  # the committed worker/corridors.json
+    assert written == {city: len(items) for city, items in jobs.load_corridors().items()}
+    assert {p.name.split("_")[1] for p in (tmp_path / "traffic").glob("*.csv")} == set(written)
 
 
 # ---------------------------------------------------------------- live buses (D8)

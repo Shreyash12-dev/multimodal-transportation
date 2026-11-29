@@ -1,0 +1,13 @@
+city,name,lat,lon,vehicle,source,notes
+# Seed list of auto-rickshaw stands at Nashik hubs. Coordinates approximate (~100 m); replace/extend with the D11 field survey and OSM amenity=taxi.
+nashik,Nashik Road Station auto stand,19.9482,73.8416,auto,manual,
+nashik,CBS auto stand,19.9998,73.7810,auto,manual,
+nashik,New CBS auto stand,19.9982,73.7804,auto,manual,
+nashik,Shalimar auto stand,20.0006,73.7865,auto,manual,
+nashik,Panchavati Karanja auto stand,20.0096,73.7944,auto,manual,
+nashik,Nimani auto stand,20.0115,73.7965,auto,manual,
+nashik,Mumbai Naka auto stand,19.9875,73.7836,auto,manual,
+nashik,Dwarka Circle auto stand,19.9940,73.7972,auto,manual,
+nashik,Satpur auto stand,19.9911,73.7318,auto,manual,
+nashik,Pathardi Phata auto stand,19.9566,73.7584,auto,manual,
+nashik,Bytco Point auto stand,19.9542,73.8379,auto,manual,

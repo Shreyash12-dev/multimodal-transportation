@@ -1,0 +1,2974 @@
+{
+ "request": {
+  "operationName": "Departures",
+  "query": "\nquery Departures($stop: String!, $start: Long!, $range: Int!, $n: Int!) {\n  stop(id: $stop) {\n    gtfsId name\n    stoptimesForPatterns(startTime: $start, timeRange: $range, numberOfDepartures: $n, omitNonPickups: true) {\n      pattern { code directionId route { gtfsId shortName } }\n      stoptimes {\n        scheduledDeparture serviceDay stopPosition\n        trip { gtfsId stoptimes { stop { gtfsId } scheduledArrival } }\n      }\n    }\n  }\n}\n",
+  "variables": {
+   "stop": "MUMBAIRAIL:R_ANDHERI",
+   "start": 1795574099,
+   "range": 10800,
+   "n": 4
+  }
+ },
+ "response": {
+  "data": {
+   "stop": {
+    "gtfsId": "MUMBAIRAIL:R_ANDHERI",
+    "name": "Andheri",
+    "stoptimesForPatterns": [
+     {
+      "pattern": {
+       "code": "MUMBAIRAIL:WR_FAST:1:01",
+       "directionId": 1,
+       "route": {
+        "gtfsId": "MUMBAIRAIL:WR_FAST",
+        "shortName": "Western Fast"
+       }
+      },
+      "stoptimes": [
+       {
+        "scheduledDeparture": 30000,
+        "serviceDay": 1795545000,
+        "stopPosition": 5,
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:WR_FAST_0750_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BHAYANDAR"
+           },
+           "scheduledArrival": 28200
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MIRA_ROAD"
+           },
+           "scheduledArrival": 28500
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DAHISAR"
+           },
+           "scheduledArrival": 28800
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BORIVALI"
+           },
+           "scheduledArrival": 28980
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "scheduledArrival": 30000
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "scheduledArrival": 30600
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DADAR"
+           },
+           "scheduledArrival": 30960
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CENTRAL"
+           },
+           "scheduledArrival": 31440
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GRANT_ROAD"
+           },
+           "scheduledArrival": 31500
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHARNI_ROAD"
+           },
+           "scheduledArrival": 31620
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MARINE_LINES"
+           },
+           "scheduledArrival": 31680
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHURCHGATE"
+           },
+           "scheduledArrival": 31800
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 29700,
+        "serviceDay": 1795545000,
+        "stopPosition": 5,
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:WR_FAST_0745_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BHAYANDAR"
+           },
+           "scheduledArrival": 27900
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MIRA_ROAD"
+           },
+           "scheduledArrival": 28200
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DAHISAR"
+           },
+           "scheduledArrival": 28500
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BORIVALI"
+           },
+           "scheduledArrival": 28680
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "scheduledArrival": 29700
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "scheduledArrival": 30300
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DADAR"
+           },
+           "scheduledArrival": 30660
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CENTRAL"
+           },
+           "scheduledArrival": 31140
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GRANT_ROAD"
+           },
+           "scheduledArrival": 31200
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHARNI_ROAD"
+           },
+           "scheduledArrival": 31320
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MARINE_LINES"
+           },
+           "scheduledArrival": 31380
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHURCHGATE"
+           },
+           "scheduledArrival": 31500
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 29400,
+        "serviceDay": 1795545000,
+        "stopPosition": 5,
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:WR_FAST_0740_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BHAYANDAR"
+           },
+           "scheduledArrival": 27600
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MIRA_ROAD"
+           },
+           "scheduledArrival": 27900
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DAHISAR"
+           },
+           "scheduledArrival": 28200
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BORIVALI"
+           },
+           "scheduledArrival": 28380
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "scheduledArrival": 29400
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "scheduledArrival": 30000
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DADAR"
+           },
+           "scheduledArrival": 30360
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CENTRAL"
+           },
+           "scheduledArrival": 30840
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GRANT_ROAD"
+           },
+           "scheduledArrival": 30900
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHARNI_ROAD"
+           },
+           "scheduledArrival": 31020
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MARINE_LINES"
+           },
+           "scheduledArrival": 31080
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHURCHGATE"
+           },
+           "scheduledArrival": 31200
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 29100,
+        "serviceDay": 1795545000,
+        "stopPosition": 5,
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:WR_FAST_0735_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BHAYANDAR"
+           },
+           "scheduledArrival": 27300
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MIRA_ROAD"
+           },
+           "scheduledArrival": 27600
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DAHISAR"
+           },
+           "scheduledArrival": 27900
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BORIVALI"
+           },
+           "scheduledArrival": 28080
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "scheduledArrival": 29100
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "scheduledArrival": 29700
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DADAR"
+           },
+           "scheduledArrival": 30060
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CENTRAL"
+           },
+           "scheduledArrival": 30540
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GRANT_ROAD"
+           },
+           "scheduledArrival": 30600
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHARNI_ROAD"
+           },
+           "scheduledArrival": 30720
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MARINE_LINES"
+           },
+           "scheduledArrival": 30780
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHURCHGATE"
+           },
+           "scheduledArrival": 30900
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "pattern": {
+       "code": "MUMBAIRAIL:HR_GOREGAON:1:01",
+       "directionId": 1,
+       "route": {
+        "gtfsId": "MUMBAIRAIL:HR_GOREGAON",
+        "shortName": "Harbour Goregaon"
+       }
+      },
+      "stoptimes": [
+       {
+        "scheduledDeparture": 30960,
+        "serviceDay": 1795545000,
+        "stopPosition": 4,
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:HR_GOREGAON_0826_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GOREGAON"
+           },
+           "scheduledArrival": 30360
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_RAM_MANDIR"
+           },
+           "scheduledArrival": 30540
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_JOGESHWARI_2"
+           },
+           "scheduledArrival": 30660
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "scheduledArrival": 30960
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VILE_PARLE"
+           },
+           "scheduledArrival": 31200
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANTA_CRUZ_2"
+           },
+           "scheduledArrival": 31440
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHAR_ROAD"
+           },
+           "scheduledArrival": 31620
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "scheduledArrival": 31800
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHIM_JUNCTION"
+           },
+           "scheduledArrival": 32040
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KING_S_CIRCLE"
+           },
+           "scheduledArrival": 32160
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VADALA_ROAD"
+           },
+           "scheduledArrival": 32400
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SEWRI"
+           },
+           "scheduledArrival": 32640
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_COTTON_GREEN"
+           },
+           "scheduledArrival": 32820
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_REAY_ROAD"
+           },
+           "scheduledArrival": 32940
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DOCKYARD_ROAD"
+           },
+           "scheduledArrival": 33120
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANDHURST_ROAD"
+           },
+           "scheduledArrival": 33180
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MASJID"
+           },
+           "scheduledArrival": 33300
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CSMT"
+           },
+           "scheduledArrival": 33480
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 30360,
+        "serviceDay": 1795545000,
+        "stopPosition": 4,
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:HR_GOREGAON_0816_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GOREGAON"
+           },
+           "scheduledArrival": 29760
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_RAM_MANDIR"
+           },
+           "scheduledArrival": 29940
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_JOGESHWARI_2"
+           },
+           "scheduledArrival": 30060
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "scheduledArrival": 30360
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VILE_PARLE"
+           },
+           "scheduledArrival": 30600
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANTA_CRUZ_2"
+           },
+           "scheduledArrival": 30840
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHAR_ROAD"
+           },
+           "scheduledArrival": 31020
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "scheduledArrival": 31200
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHIM_JUNCTION"
+           },
+           "scheduledArrival": 31440
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KING_S_CIRCLE"
+           },
+           "scheduledArrival": 31560
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VADALA_ROAD"
+           },
+           "scheduledArrival": 31800
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SEWRI"
+           },
+           "scheduledArrival": 32040
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_COTTON_GREEN"
+           },
+           "scheduledArrival": 32220
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_REAY_ROAD"
+           },
+           "scheduledArrival": 32340
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DOCKYARD_ROAD"
+           },
+           "scheduledArrival": 32520
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANDHURST_ROAD"
+           },
+           "scheduledArrival": 32580
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MASJID"
+           },
+           "scheduledArrival": 32700
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CSMT"
+           },
+           "scheduledArrival": 32880
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 29760,
+        "serviceDay": 1795545000,
+        "stopPosition": 4,
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:HR_GOREGAON_0806_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GOREGAON"
+           },
+           "scheduledArrival": 29160
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_RAM_MANDIR"
+           },
+           "scheduledArrival": 29340
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_JOGESHWARI_2"
+           },
+           "scheduledArrival": 29460
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "scheduledArrival": 29760
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VILE_PARLE"
+           },
+           "scheduledArrival": 30000
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANTA_CRUZ_2"
+           },
+           "scheduledArrival": 30240
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHAR_ROAD"
+           },
+           "scheduledArrival": 30420
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "scheduledArrival": 30600
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHIM_JUNCTION"
+           },
+           "scheduledArrival": 30840
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KING_S_CIRCLE"
+           },
+           "scheduledArrival": 30960
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VADALA_ROAD"
+           },
+           "scheduledArrival": 31200
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SEWRI"
+           },
+           "scheduledArrival": 31440
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_COTTON_GREEN"
+           },
+           "scheduledArrival": 31620
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_REAY_ROAD"
+           },
+           "scheduledArrival": 31740
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DOCKYARD_ROAD"
+           },
+           "scheduledArrival": 31920
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANDHURST_ROAD"
+           },
+           "scheduledArrival": 31980
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MASJID"
+           },
+           "scheduledArrival": 32100
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CSMT"
+           },
+           "scheduledArrival": 32280
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 29160,
+        "serviceDay": 1795545000,
+        "stopPosition": 4,
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:HR_GOREGAON_0756_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GOREGAON"
+           },
+           "scheduledArrival": 28560
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_RAM_MANDIR"
+           },
+           "scheduledArrival": 28740
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_JOGESHWARI_2"
+           },
+           "scheduledArrival": 28860
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "scheduledArrival": 29160
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VILE_PARLE"
+           },
+           "scheduledArrival": 29400
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANTA_CRUZ_2"
+           },
+           "scheduledArrival": 29640
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHAR_ROAD"
+           },
+           "scheduledArrival": 29820
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "scheduledArrival": 30000
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHIM_JUNCTION"
+           },
+           "scheduledArrival": 30240
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KING_S_CIRCLE"
+           },
+           "scheduledArrival": 30360
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VADALA_ROAD"
+           },
+           "scheduledArrival": 30600
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SEWRI"
+           },
+           "scheduledArrival": 30840
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_COTTON_GREEN"
+           },
+           "scheduledArrival": 31020
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_REAY_ROAD"
+           },
+           "scheduledArrival": 31140
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DOCKYARD_ROAD"
+           },
+           "scheduledArrival": 31320
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANDHURST_ROAD"
+           },
+           "scheduledArrival": 31380
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MASJID"
+           },
+           "scheduledArrival": 31500
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CSMT"
+           },
+           "scheduledArrival": 31680
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "pattern": {
+       "code": "MUMBAIRAIL:WR_FAST:0:01",
+       "directionId": 0,
+       "route": {
+        "gtfsId": "MUMBAIRAIL:WR_FAST",
+        "shortName": "Western Fast"
+       }
+      },
+      "stoptimes": [
+       {
+        "scheduledDeparture": 30000,
+        "serviceDay": 1795545000,
+        "stopPosition": 8,
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:WR_FAST_0750_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHURCHGATE"
+           },
+           "scheduledArrival": 28200
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MARINE_LINES"
+           },
+           "scheduledArrival": 28320
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHARNI_ROAD"
+           },
+           "scheduledArrival": 28380
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GRANT_ROAD"
+           },
+           "scheduledArrival": 28500
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CENTRAL"
+           },
+           "scheduledArrival": 28560
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DADAR"
+           },
+           "scheduledArrival": 29040
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "scheduledArrival": 29400
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "scheduledArrival": 30000
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BORIVALI"
+           },
+           "scheduledArrival": 31020
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DAHISAR"
+           },
+           "scheduledArrival": 31200
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MIRA_ROAD"
+           },
+           "scheduledArrival": 31500
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BHAYANDAR"
+           },
+           "scheduledArrival": 31800
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 29700,
+        "serviceDay": 1795545000,
+        "stopPosition": 8,
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:WR_FAST_0745_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHURCHGATE"
+           },
+           "scheduledArrival": 27900
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MARINE_LINES"
+           },
+           "scheduledArrival": 28020
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHARNI_ROAD"
+           },
+           "scheduledArrival": 28080
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GRANT_ROAD"
+           },
+           "scheduledArrival": 28200
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CENTRAL"
+           },
+           "scheduledArrival": 28260
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DADAR"
+           },
+           "scheduledArrival": 28740
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "scheduledArrival": 29100
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "scheduledArrival": 29700
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BORIVALI"
+           },
+           "scheduledArrival": 30720
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DAHISAR"
+           },
+           "scheduledArrival": 30900
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MIRA_ROAD"
+           },
+           "scheduledArrival": 31200
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BHAYANDAR"
+           },
+           "scheduledArrival": 31500
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 29400,
+        "serviceDay": 1795545000,
+        "stopPosition": 8,
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:WR_FAST_0740_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHURCHGATE"
+           },
+           "scheduledArrival": 27600
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MARINE_LINES"
+           },
+           "scheduledArrival": 27720
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHARNI_ROAD"
+           },
+           "scheduledArrival": 27780
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GRANT_ROAD"
+           },
+           "scheduledArrival": 27900
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CENTRAL"
+           },
+           "scheduledArrival": 27960
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DADAR"
+           },
+           "scheduledArrival": 28440
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "scheduledArrival": 28800
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "scheduledArrival": 29400
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BORIVALI"
+           },
+           "scheduledArrival": 30420
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DAHISAR"
+           },
+           "scheduledArrival": 30600
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MIRA_ROAD"
+           },
+           "scheduledArrival": 30900
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BHAYANDAR"
+           },
+           "scheduledArrival": 31200
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 29100,
+        "serviceDay": 1795545000,
+        "stopPosition": 8,
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:WR_FAST_0735_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHURCHGATE"
+           },
+           "scheduledArrival": 27300
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MARINE_LINES"
+           },
+           "scheduledArrival": 27420
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHARNI_ROAD"
+           },
+           "scheduledArrival": 27480
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GRANT_ROAD"
+           },
+           "scheduledArrival": 27600
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CENTRAL"
+           },
+           "scheduledArrival": 27660
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DADAR"
+           },
+           "scheduledArrival": 28140
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "scheduledArrival": 28500
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "scheduledArrival": 29100
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BORIVALI"
+           },
+           "scheduledArrival": 30120
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DAHISAR"
+           },
+           "scheduledArrival": 30300
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MIRA_ROAD"
+           },
+           "scheduledArrival": 30600
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BHAYANDAR"
+           },
+           "scheduledArrival": 30900
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "pattern": {
+       "code": "MUMBAIRAIL:WR_SLOW:1:01",
+       "directionId": 1,
+       "route": {
+        "gtfsId": "MUMBAIRAIL:WR_SLOW",
+        "shortName": "Western Slow"
+       }
+      },
+      "stoptimes": [
+       {
+        "scheduledDeparture": 29940,
+        "serviceDay": 1795545000,
+        "stopPosition": 16,
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:WR_SLOW_0739_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHURCHGATE"
+           },
+           "scheduledArrival": 27540
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MARINE_LINES"
+           },
+           "scheduledArrival": 27720
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHARNI_ROAD"
+           },
+           "scheduledArrival": 27780
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GRANT_ROAD"
+           },
+           "scheduledArrival": 27900
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CENTRAL"
+           },
+           "scheduledArrival": 28020
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHALAXMI"
+           },
+           "scheduledArrival": 28200
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_LOWER_PAREL"
+           },
+           "scheduledArrival": 28380
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_PRABHADEVI"
+           },
+           "scheduledArrival": 28500
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DADAR"
+           },
+           "scheduledArrival": 28680
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MATUNGA_ROAD"
+           },
+           "scheduledArrival": 28800
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHIM_JUNCTION"
+           },
+           "scheduledArrival": 28980
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "scheduledArrival": 29160
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHAR_ROAD"
+           },
+           "scheduledArrival": 29340
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANTA_CRUZ"
+           },
+           "scheduledArrival": 29460
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VILE_PARLE"
+           },
+           "scheduledArrival": 29700
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "scheduledArrival": 29940
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_JOGESHWARI"
+           },
+           "scheduledArrival": 30180
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_RAM_MANDIR"
+           },
+           "scheduledArrival": 30360
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GOREGAON"
+           },
+           "scheduledArrival": 30540
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MALAD"
+           },
+           "scheduledArrival": 30780
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KANDIVALI"
+           },
+           "scheduledArrival": 31020
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BORIVALI"
+           },
+           "scheduledArrival": 31320
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DAHISAR"
+           },
+           "scheduledArrival": 31560
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MIRA_ROAD"
+           },
+           "scheduledArrival": 31980
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BHAYANDAR"
+           },
+           "scheduledArrival": 32340
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 29700,
+        "serviceDay": 1795545000,
+        "stopPosition": 16,
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:WR_SLOW_0735_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHURCHGATE"
+           },
+           "scheduledArrival": 27300
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MARINE_LINES"
+           },
+           "scheduledArrival": 27480
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHARNI_ROAD"
+           },
+           "scheduledArrival": 27540
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GRANT_ROAD"
+           },
+           "scheduledArrival": 27660
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CENTRAL"
+           },
+           "scheduledArrival": 27780
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHALAXMI"
+           },
+           "scheduledArrival": 27960
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_LOWER_PAREL"
+           },
+           "scheduledArrival": 28140
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_PRABHADEVI"
+           },
+           "scheduledArrival": 28260
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DADAR"
+           },
+           "scheduledArrival": 28440
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MATUNGA_ROAD"
+           },
+           "scheduledArrival": 28560
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHIM_JUNCTION"
+           },
+           "scheduledArrival": 28740
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "scheduledArrival": 28920
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHAR_ROAD"
+           },
+           "scheduledArrival": 29100
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANTA_CRUZ"
+           },
+           "scheduledArrival": 29220
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VILE_PARLE"
+           },
+           "scheduledArrival": 29460
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "scheduledArrival": 29700
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_JOGESHWARI"
+           },
+           "scheduledArrival": 29940
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_RAM_MANDIR"
+           },
+           "scheduledArrival": 30120
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GOREGAON"
+           },
+           "scheduledArrival": 30300
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MALAD"
+           },
+           "scheduledArrival": 30540
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KANDIVALI"
+           },
+           "scheduledArrival": 30780
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BORIVALI"
+           },
+           "scheduledArrival": 31080
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DAHISAR"
+           },
+           "scheduledArrival": 31320
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MIRA_ROAD"
+           },
+           "scheduledArrival": 31740
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BHAYANDAR"
+           },
+           "scheduledArrival": 32100
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 29460,
+        "serviceDay": 1795545000,
+        "stopPosition": 16,
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:WR_SLOW_0731_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHURCHGATE"
+           },
+           "scheduledArrival": 27060
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MARINE_LINES"
+           },
+           "scheduledArrival": 27240
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHARNI_ROAD"
+           },
+           "scheduledArrival": 27300
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GRANT_ROAD"
+           },
+           "scheduledArrival": 27420
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CENTRAL"
+           },
+           "scheduledArrival": 27540
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHALAXMI"
+           },
+           "scheduledArrival": 27720
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_LOWER_PAREL"
+           },
+           "scheduledArrival": 27900
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_PRABHADEVI"
+           },
+           "scheduledArrival": 28020
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DADAR"
+           },
+           "scheduledArrival": 28200
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MATUNGA_ROAD"
+           },
+           "scheduledArrival": 28320
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHIM_JUNCTION"
+           },
+           "scheduledArrival": 28500
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "scheduledArrival": 28680
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHAR_ROAD"
+           },
+           "scheduledArrival": 28860
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANTA_CRUZ"
+           },
+           "scheduledArrival": 28980
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VILE_PARLE"
+           },
+           "scheduledArrival": 29220
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "scheduledArrival": 29460
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_JOGESHWARI"
+           },
+           "scheduledArrival": 29700
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_RAM_MANDIR"
+           },
+           "scheduledArrival": 29880
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GOREGAON"
+           },
+           "scheduledArrival": 30060
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MALAD"
+           },
+           "scheduledArrival": 30300
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KANDIVALI"
+           },
+           "scheduledArrival": 30540
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BORIVALI"
+           },
+           "scheduledArrival": 30840
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DAHISAR"
+           },
+           "scheduledArrival": 31080
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MIRA_ROAD"
+           },
+           "scheduledArrival": 31500
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BHAYANDAR"
+           },
+           "scheduledArrival": 31860
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 29220,
+        "serviceDay": 1795545000,
+        "stopPosition": 16,
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:WR_SLOW_0727_02",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHURCHGATE"
+           },
+           "scheduledArrival": 26820
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MARINE_LINES"
+           },
+           "scheduledArrival": 27000
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHARNI_ROAD"
+           },
+           "scheduledArrival": 27060
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GRANT_ROAD"
+           },
+           "scheduledArrival": 27180
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CENTRAL"
+           },
+           "scheduledArrival": 27300
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHALAXMI"
+           },
+           "scheduledArrival": 27480
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_LOWER_PAREL"
+           },
+           "scheduledArrival": 27660
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_PRABHADEVI"
+           },
+           "scheduledArrival": 27780
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DADAR"
+           },
+           "scheduledArrival": 27960
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MATUNGA_ROAD"
+           },
+           "scheduledArrival": 28080
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHIM_JUNCTION"
+           },
+           "scheduledArrival": 28260
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "scheduledArrival": 28440
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHAR_ROAD"
+           },
+           "scheduledArrival": 28620
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANTA_CRUZ"
+           },
+           "scheduledArrival": 28740
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VILE_PARLE"
+           },
+           "scheduledArrival": 28980
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "scheduledArrival": 29220
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_JOGESHWARI"
+           },
+           "scheduledArrival": 29460
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_RAM_MANDIR"
+           },
+           "scheduledArrival": 29640
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GOREGAON"
+           },
+           "scheduledArrival": 29820
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MALAD"
+           },
+           "scheduledArrival": 30060
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KANDIVALI"
+           },
+           "scheduledArrival": 30300
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BORIVALI"
+           },
+           "scheduledArrival": 30600
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DAHISAR"
+           },
+           "scheduledArrival": 30840
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MIRA_ROAD"
+           },
+           "scheduledArrival": 31260
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BHAYANDAR"
+           },
+           "scheduledArrival": 31620
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "pattern": {
+       "code": "MUMBAIRAIL:HR_GOREGAON:0:01",
+       "directionId": 0,
+       "route": {
+        "gtfsId": "MUMBAIRAIL:HR_GOREGAON",
+        "shortName": "Harbour Goregaon"
+       }
+      },
+      "stoptimes": [
+       {
+        "scheduledDeparture": 31080,
+        "serviceDay": 1795545000,
+        "stopPosition": 15,
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:HR_GOREGAON_0756_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CSMT"
+           },
+           "scheduledArrival": 28560
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MASJID"
+           },
+           "scheduledArrival": 28740
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANDHURST_ROAD"
+           },
+           "scheduledArrival": 28860
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DOCKYARD_ROAD"
+           },
+           "scheduledArrival": 28920
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_REAY_ROAD"
+           },
+           "scheduledArrival": 29100
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_COTTON_GREEN"
+           },
+           "scheduledArrival": 29220
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SEWRI"
+           },
+           "scheduledArrival": 29400
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VADALA_ROAD"
+           },
+           "scheduledArrival": 29640
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KING_S_CIRCLE"
+           },
+           "scheduledArrival": 29880
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHIM_JUNCTION"
+           },
+           "scheduledArrival": 30000
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "scheduledArrival": 30240
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHAR_ROAD"
+           },
+           "scheduledArrival": 30420
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANTA_CRUZ_2"
+           },
+           "scheduledArrival": 30600
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VILE_PARLE"
+           },
+           "scheduledArrival": 30840
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "scheduledArrival": 31080
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_JOGESHWARI_2"
+           },
+           "scheduledArrival": 31380
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_RAM_MANDIR"
+           },
+           "scheduledArrival": 31500
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GOREGAON"
+           },
+           "scheduledArrival": 31680
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 30480,
+        "serviceDay": 1795545000,
+        "stopPosition": 15,
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:HR_GOREGAON_0746_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CSMT"
+           },
+           "scheduledArrival": 27960
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MASJID"
+           },
+           "scheduledArrival": 28140
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANDHURST_ROAD"
+           },
+           "scheduledArrival": 28260
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DOCKYARD_ROAD"
+           },
+           "scheduledArrival": 28320
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_REAY_ROAD"
+           },
+           "scheduledArrival": 28500
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_COTTON_GREEN"
+           },
+           "scheduledArrival": 28620
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SEWRI"
+           },
+           "scheduledArrival": 28800
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VADALA_ROAD"
+           },
+           "scheduledArrival": 29040
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KING_S_CIRCLE"
+           },
+           "scheduledArrival": 29280
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHIM_JUNCTION"
+           },
+           "scheduledArrival": 29400
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "scheduledArrival": 29640
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHAR_ROAD"
+           },
+           "scheduledArrival": 29820
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANTA_CRUZ_2"
+           },
+           "scheduledArrival": 30000
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VILE_PARLE"
+           },
+           "scheduledArrival": 30240
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "scheduledArrival": 30480
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_JOGESHWARI_2"
+           },
+           "scheduledArrival": 30780
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_RAM_MANDIR"
+           },
+           "scheduledArrival": 30900
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GOREGAON"
+           },
+           "scheduledArrival": 31080
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 29880,
+        "serviceDay": 1795545000,
+        "stopPosition": 15,
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:HR_GOREGAON_0736_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CSMT"
+           },
+           "scheduledArrival": 27360
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MASJID"
+           },
+           "scheduledArrival": 27540
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANDHURST_ROAD"
+           },
+           "scheduledArrival": 27660
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DOCKYARD_ROAD"
+           },
+           "scheduledArrival": 27720
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_REAY_ROAD"
+           },
+           "scheduledArrival": 27900
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_COTTON_GREEN"
+           },
+           "scheduledArrival": 28020
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SEWRI"
+           },
+           "scheduledArrival": 28200
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VADALA_ROAD"
+           },
+           "scheduledArrival": 28440
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KING_S_CIRCLE"
+           },
+           "scheduledArrival": 28680
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHIM_JUNCTION"
+           },
+           "scheduledArrival": 28800
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "scheduledArrival": 29040
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHAR_ROAD"
+           },
+           "scheduledArrival": 29220
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANTA_CRUZ_2"
+           },
+           "scheduledArrival": 29400
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VILE_PARLE"
+           },
+           "scheduledArrival": 29640
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "scheduledArrival": 29880
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_JOGESHWARI_2"
+           },
+           "scheduledArrival": 30180
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_RAM_MANDIR"
+           },
+           "scheduledArrival": 30300
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GOREGAON"
+           },
+           "scheduledArrival": 30480
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 29280,
+        "serviceDay": 1795545000,
+        "stopPosition": 15,
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:HR_GOREGAON_0726_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CSMT"
+           },
+           "scheduledArrival": 26760
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MASJID"
+           },
+           "scheduledArrival": 26940
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANDHURST_ROAD"
+           },
+           "scheduledArrival": 27060
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DOCKYARD_ROAD"
+           },
+           "scheduledArrival": 27120
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_REAY_ROAD"
+           },
+           "scheduledArrival": 27300
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_COTTON_GREEN"
+           },
+           "scheduledArrival": 27420
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SEWRI"
+           },
+           "scheduledArrival": 27600
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VADALA_ROAD"
+           },
+           "scheduledArrival": 27840
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KING_S_CIRCLE"
+           },
+           "scheduledArrival": 28080
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHIM_JUNCTION"
+           },
+           "scheduledArrival": 28200
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "scheduledArrival": 28440
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHAR_ROAD"
+           },
+           "scheduledArrival": 28620
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANTA_CRUZ_2"
+           },
+           "scheduledArrival": 28800
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VILE_PARLE"
+           },
+           "scheduledArrival": 29040
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "scheduledArrival": 29280
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_JOGESHWARI_2"
+           },
+           "scheduledArrival": 29580
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_RAM_MANDIR"
+           },
+           "scheduledArrival": 29700
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GOREGAON"
+           },
+           "scheduledArrival": 29880
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "pattern": {
+       "code": "MUMBAIRAIL:WR_SLOW:0:01",
+       "directionId": 0,
+       "route": {
+        "gtfsId": "MUMBAIRAIL:WR_SLOW",
+        "shortName": "Western Slow"
+       }
+      },
+      "stoptimes": [
+       {
+        "scheduledDeparture": 29940,
+        "serviceDay": 1795545000,
+        "stopPosition": 10,
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:WR_SLOW_0739_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BHAYANDAR"
+           },
+           "scheduledArrival": 27540
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MIRA_ROAD"
+           },
+           "scheduledArrival": 27900
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DAHISAR"
+           },
+           "scheduledArrival": 28320
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BORIVALI"
+           },
+           "scheduledArrival": 28560
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KANDIVALI"
+           },
+           "scheduledArrival": 28860
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MALAD"
+           },
+           "scheduledArrival": 29100
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GOREGAON"
+           },
+           "scheduledArrival": 29340
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_RAM_MANDIR"
+           },
+           "scheduledArrival": 29520
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_JOGESHWARI"
+           },
+           "scheduledArrival": 29700
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "scheduledArrival": 29940
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VILE_PARLE"
+           },
+           "scheduledArrival": 30180
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANTA_CRUZ"
+           },
+           "scheduledArrival": 30420
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHAR_ROAD"
+           },
+           "scheduledArrival": 30540
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "scheduledArrival": 30720
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHIM_JUNCTION"
+           },
+           "scheduledArrival": 30900
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MATUNGA_ROAD"
+           },
+           "scheduledArrival": 31080
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DADAR"
+           },
+           "scheduledArrival": 31200
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_PRABHADEVI"
+           },
+           "scheduledArrival": 31380
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_LOWER_PAREL"
+           },
+           "scheduledArrival": 31500
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHALAXMI"
+           },
+           "scheduledArrival": 31680
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CENTRAL"
+           },
+           "scheduledArrival": 31860
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GRANT_ROAD"
+           },
+           "scheduledArrival": 31980
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHARNI_ROAD"
+           },
+           "scheduledArrival": 32100
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MARINE_LINES"
+           },
+           "scheduledArrival": 32160
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHURCHGATE"
+           },
+           "scheduledArrival": 32340
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 29700,
+        "serviceDay": 1795545000,
+        "stopPosition": 10,
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:WR_SLOW_0735_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BHAYANDAR"
+           },
+           "scheduledArrival": 27300
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MIRA_ROAD"
+           },
+           "scheduledArrival": 27660
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DAHISAR"
+           },
+           "scheduledArrival": 28080
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BORIVALI"
+           },
+           "scheduledArrival": 28320
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KANDIVALI"
+           },
+           "scheduledArrival": 28620
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MALAD"
+           },
+           "scheduledArrival": 28860
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GOREGAON"
+           },
+           "scheduledArrival": 29100
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_RAM_MANDIR"
+           },
+           "scheduledArrival": 29280
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_JOGESHWARI"
+           },
+           "scheduledArrival": 29460
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "scheduledArrival": 29700
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VILE_PARLE"
+           },
+           "scheduledArrival": 29940
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANTA_CRUZ"
+           },
+           "scheduledArrival": 30180
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHAR_ROAD"
+           },
+           "scheduledArrival": 30300
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "scheduledArrival": 30480
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHIM_JUNCTION"
+           },
+           "scheduledArrival": 30660
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MATUNGA_ROAD"
+           },
+           "scheduledArrival": 30840
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DADAR"
+           },
+           "scheduledArrival": 30960
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_PRABHADEVI"
+           },
+           "scheduledArrival": 31140
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_LOWER_PAREL"
+           },
+           "scheduledArrival": 31260
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHALAXMI"
+           },
+           "scheduledArrival": 31440
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CENTRAL"
+           },
+           "scheduledArrival": 31620
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GRANT_ROAD"
+           },
+           "scheduledArrival": 31740
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHARNI_ROAD"
+           },
+           "scheduledArrival": 31860
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MARINE_LINES"
+           },
+           "scheduledArrival": 31920
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHURCHGATE"
+           },
+           "scheduledArrival": 32100
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 29460,
+        "serviceDay": 1795545000,
+        "stopPosition": 10,
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:WR_SLOW_0731_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BHAYANDAR"
+           },
+           "scheduledArrival": 27060
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MIRA_ROAD"
+           },
+           "scheduledArrival": 27420
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DAHISAR"
+           },
+           "scheduledArrival": 27840
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BORIVALI"
+           },
+           "scheduledArrival": 28080
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KANDIVALI"
+           },
+           "scheduledArrival": 28380
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MALAD"
+           },
+           "scheduledArrival": 28620
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GOREGAON"
+           },
+           "scheduledArrival": 28860
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_RAM_MANDIR"
+           },
+           "scheduledArrival": 29040
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_JOGESHWARI"
+           },
+           "scheduledArrival": 29220
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "scheduledArrival": 29460
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VILE_PARLE"
+           },
+           "scheduledArrival": 29700
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANTA_CRUZ"
+           },
+           "scheduledArrival": 29940
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHAR_ROAD"
+           },
+           "scheduledArrival": 30060
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "scheduledArrival": 30240
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHIM_JUNCTION"
+           },
+           "scheduledArrival": 30420
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MATUNGA_ROAD"
+           },
+           "scheduledArrival": 30600
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DADAR"
+           },
+           "scheduledArrival": 30720
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_PRABHADEVI"
+           },
+           "scheduledArrival": 30900
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_LOWER_PAREL"
+           },
+           "scheduledArrival": 31020
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHALAXMI"
+           },
+           "scheduledArrival": 31200
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CENTRAL"
+           },
+           "scheduledArrival": 31380
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GRANT_ROAD"
+           },
+           "scheduledArrival": 31500
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHARNI_ROAD"
+           },
+           "scheduledArrival": 31620
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MARINE_LINES"
+           },
+           "scheduledArrival": 31680
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHURCHGATE"
+           },
+           "scheduledArrival": 31860
+          }
+         ]
+        }
+       },
+       {
+        "scheduledDeparture": 29220,
+        "serviceDay": 1795545000,
+        "stopPosition": 10,
+        "trip": {
+         "gtfsId": "MUMBAIRAIL:WR_SLOW_0727_01",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BHAYANDAR"
+           },
+           "scheduledArrival": 26820
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MIRA_ROAD"
+           },
+           "scheduledArrival": 27180
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DAHISAR"
+           },
+           "scheduledArrival": 27600
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BORIVALI"
+           },
+           "scheduledArrival": 27840
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KANDIVALI"
+           },
+           "scheduledArrival": 28140
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MALAD"
+           },
+           "scheduledArrival": 28380
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GOREGAON"
+           },
+           "scheduledArrival": 28620
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_RAM_MANDIR"
+           },
+           "scheduledArrival": 28800
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_JOGESHWARI"
+           },
+           "scheduledArrival": 28980
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_ANDHERI"
+           },
+           "scheduledArrival": 29220
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_VILE_PARLE"
+           },
+           "scheduledArrival": 29460
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_SANTA_CRUZ"
+           },
+           "scheduledArrival": 29700
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_KHAR_ROAD"
+           },
+           "scheduledArrival": 29820
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_BANDRA"
+           },
+           "scheduledArrival": 30000
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHIM_JUNCTION"
+           },
+           "scheduledArrival": 30180
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MATUNGA_ROAD"
+           },
+           "scheduledArrival": 30360
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_DADAR"
+           },
+           "scheduledArrival": 30480
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_PRABHADEVI"
+           },
+           "scheduledArrival": 30660
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_LOWER_PAREL"
+           },
+           "scheduledArrival": 30780
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MAHALAXMI"
+           },
+           "scheduledArrival": 30960
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MUMBAI_CENTRAL"
+           },
+           "scheduledArrival": 31140
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_GRANT_ROAD"
+           },
+           "scheduledArrival": 31260
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHARNI_ROAD"
+           },
+           "scheduledArrival": 31380
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_MARINE_LINES"
+           },
+           "scheduledArrival": 31440
+          },
+          {
+           "stop": {
+            "gtfsId": "MUMBAIRAIL:R_CHURCHGATE"
+           },
+           "scheduledArrival": 31620
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

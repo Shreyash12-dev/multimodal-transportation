@@ -1,0 +1,8 @@
+date,end_date,city,kind,name,event_flag,source_url,verification,notes
+# D7 events of one city (state holidays and festivals are in maharashtra_2026.csv). verification: official | news | provisional.,,,,,,,,
+2026-09-13,2026-09-20,mumbai,event,Mount Mary Fair (Bandra),event,https://mountmarybasilica.com,provisional,fair week starting the Sunday after 8 September - from general knowledge; the source page was not read
+2026-12-06,,mumbai,event,Mahaparinirvan Din (Chaityabhoomi Dadar),festival_major,https://www.mcgm.gov.in,provisional,very large gathering at Dadar every year - from general knowledge; the source page was not read
+2026-10-31,,nashik,event,Simhastha Kumbh Mela flag hoisting (Ramkund and Trimbakeshwar),festival_major,https://www.deccanchronicle.com/nation/nashik-kumbh-mela-2027-to-begin-with-flag-hoisting-on-october-31-2026-1882836,news,the Simhastha period runs to July 2028; only the major days are flagged
+2027-08-02,,nashik,event,Simhastha Kumbh Mela first Amrit Snan,festival_major,https://www.deccanherald.com/india/maharashtra/cm-fadnavis-announces-schedule-of-simhastha-kumbh-mela-3567647,news,Maharashtra government schedule (June 2025); one outlet lists 29 July
+2027-08-31,,nashik,event,Simhastha Kumbh Mela second Amrit Snan,festival_major,https://www.deccanherald.com/india/maharashtra/cm-fadnavis-announces-schedule-of-simhastha-kumbh-mela-3567647,news,
+2027-09-11,2027-09-12,nashik,event,Simhastha Kumbh Mela third Amrit Snan (Trimbakeshwar 12 September),festival_major,https://www.deccanherald.com/india/maharashtra/cm-fadnavis-announces-schedule-of-simhastha-kumbh-mela-3567647,news,

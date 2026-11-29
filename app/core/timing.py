@@ -32,7 +32,7 @@ NODE_TIMEOUT_MS: Final[dict[str, int]] = {
     "start": 150,
     "conversation": 900,  # LLM parse 600 ms + place lookup; voice adds ASR_TIMEOUT_MS (outside the deadline)
     "clarify": 150,
-    "route_planner": 600,
+    "route_planner": 1000,  # above every city's planner budget (400 ms; Mumbai 800 ms, utils/cities)
     "last_mile": 450,
     "transit_scoring": 450,
     "finish_scoring": 450,

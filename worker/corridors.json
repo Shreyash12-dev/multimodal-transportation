@@ -1,5 +1,5 @@
 {
-  "description": "Road corridors polled every 15 minutes for D9 (Doc 1 §6 D8/D9): rows timestamp, corridor_id, api_eta_min, distance_km in ml/TravelAI/01_data/raw/traffic/traffic_<city>_<date>.csv. Pune ends are the D5 manual gazetteer coordinates; Mumbai and Nashik ends are approximate (~200 m) landmark points to check before relying on them. Edit freely; ids must stay stable once data is collected.",
+  "description": "Road corridors polled every 15 minutes for D9 (Doc 1 §6 D8/D9): rows timestamp, corridor_id, api_eta_min, distance_km in ml/TravelAI/01_data/raw/traffic/traffic_<city>_<date>.csv. Pune ends are the D5 manual gazetteer coordinates; Mumbai and Nashik ends are landmark points (~200 m), checked against the OpenStreetMap-based gazetteer on 2026-11-29. Edit freely; ids must stay stable once data is collected.",
   "cities": {
     "pune": [
       {"id": "PUN-C01", "name": "Hinjewadi Phase 1 - Swargate", "from": [18.5913, 73.7389], "to": [18.5018, 73.8636]},
@@ -33,16 +33,16 @@
       {"id": "MUM-C12", "name": "Dadar - Lower Parel", "from": [19.0176, 72.8436], "to": [18.9953, 72.8300]}
     ],
     "nashik": [
-      {"id": "NSK-C01", "name": "CBS - Nashik Road Station", "from": [19.9987, 73.7898], "to": [19.9467, 73.8410]},
-      {"id": "NSK-C02", "name": "CBS - Panchavati", "from": [19.9987, 73.7898], "to": [20.0071, 73.7928]},
-      {"id": "NSK-C03", "name": "CBS - Ambad MIDC", "from": [19.9987, 73.7898], "to": [19.9530, 73.7380]},
-      {"id": "NSK-C04", "name": "CBS - Satpur MIDC", "from": [19.9987, 73.7898], "to": [20.0110, 73.7380]},
+      {"id": "NSK-C01", "name": "CBS - Nashik Road Station", "from": [19.9999, 73.7808], "to": [19.9467, 73.8410]},
+      {"id": "NSK-C02", "name": "CBS - Panchavati", "from": [19.9999, 73.7808], "to": [20.0071, 73.7928]},
+      {"id": "NSK-C03", "name": "CBS - Ambad MIDC", "from": [19.9999, 73.7808], "to": [19.9530, 73.7380]},
+      {"id": "NSK-C04", "name": "CBS - Satpur MIDC", "from": [19.9999, 73.7808], "to": [19.9910, 73.7316]},
       {"id": "NSK-C05", "name": "College Road - Nashik Road Station", "from": [20.0050, 73.7640], "to": [19.9467, 73.8410]},
-      {"id": "NSK-C06", "name": "Indira Nagar - CBS", "from": [19.9780, 73.7850], "to": [19.9987, 73.7898]},
-      {"id": "NSK-C07", "name": "Gangapur Road - CBS", "from": [20.0150, 73.7550], "to": [19.9987, 73.7898]},
-      {"id": "NSK-C08", "name": "Dwarka Circle - Nashik Road Station", "from": [19.9900, 73.8050], "to": [19.9467, 73.8410]},
+      {"id": "NSK-C06", "name": "Indira Nagar - CBS", "from": [19.9780, 73.7850], "to": [19.9999, 73.7808]},
+      {"id": "NSK-C07", "name": "Gangapur Road - CBS", "from": [20.0150, 73.7550], "to": [19.9999, 73.7808]},
+      {"id": "NSK-C08", "name": "Dwarka Circle - Nashik Road Station", "from": [19.9941, 73.7971], "to": [19.9467, 73.8410]},
       {"id": "NSK-C09", "name": "Panchavati - Nashik Road Station", "from": [20.0071, 73.7928], "to": [19.9467, 73.8410]},
-      {"id": "NSK-C10", "name": "Trimbak Naka - Satpur MIDC", "from": [20.0000, 73.7800], "to": [20.0110, 73.7380]}
+      {"id": "NSK-C10", "name": "Trimbak Naka - Satpur MIDC", "from": [20.0000, 73.7800], "to": [19.9910, 73.7316]}
     ]
   }
 }
