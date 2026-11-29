@@ -1,9 +1,11 @@
 // The UI kit. Screens and feature components build from these and src/theme (CLAUDE.md "Design rules").
 export { Badge, metroLine, ModeBadge, Tag, useModeColors } from './Badge';
-export { BottomSheet } from './BottomSheet';
+export { BottomSheet, SheetScreen } from './BottomSheet';
 export { Button, IconButton, type ButtonProps, type ButtonVariant } from './Button';
 export { Card, type CardProps } from './Card';
+export { CardList, type CardListProps } from './CardList';
 export { Chip, type ChipProps } from './Chip';
+export { DataRow } from './DataRow';
 export { EmptyState, type StateAction } from './EmptyState';
 export { Header } from './Header';
 export { Icon, MODE_ICONS, type IconName, type Mode } from './Icon';

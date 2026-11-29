@@ -46,6 +46,21 @@ export function formatMinutes(minutes: number, lang: Language): string {
   return localDigits(rest ? `${hours} ${u.h} ${rest} ${u.min}` : `${hours} ${u.h}`, lang);
 }
 
+/** A probability the backend sends as 0-1: 0.88 -> "88%". */
+export function formatPercent(value: number, lang: Language): string {
+  return localDigits(`${Math.round(value * 100)}%`, lang);
+}
+
+/** A 0-1 score shown out of 100: 0.72 -> "72". Only the scale changes. */
+export function outOfHundred(value: number, lang: Language): string {
+  return localDigits(String(Math.round(value * 100)), lang);
+}
+
+/** How long a leg lasts, read off its own depart and arrive times, to label it. */
+export function legMinutes(leg: { depart: string; arrive: string }): number {
+  return Math.max(0, Math.round((Date.parse(leg.arrive) - Date.parse(leg.depart)) / 60_000));
+}
+
 /** Part of the day, as Hindi and Marathi say clock times. */
 function dayPeriod(hour: number, lang: 'hi' | 'mr'): string {
   const [morning, noon, evening, night] =

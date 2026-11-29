@@ -13,6 +13,9 @@ export type {
   Metrics,
   NextBusAdvice,
   WhatIfItem,
+  Bus,
+  LegEndpoint,
+  MileSegment,
 } from './generated/final_response';
 export type { CityInfo } from './generated/config';
 export type { PlaceSuggestion } from './generated/place_suggestions';

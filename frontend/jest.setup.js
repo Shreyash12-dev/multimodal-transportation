@@ -36,5 +36,23 @@ jest.mock('expo-location', () => ({
   getLastKnownPositionAsync: jest.fn(),
 }));
 jest.mock('@expo/vector-icons/MaterialCommunityIcons', () => () => null);
+// The phone map is native: plain views stand in, keeping the props so tests can read what was drawn.
+jest.mock('react-native-maps', () => {
+  const React = require('react');
+  const { View } = require('react-native');
+  const stand = (name) => {
+    const Stand = (props) =>
+      React.createElement(View, { testID: props.testID ?? name, ...props }, props.children);
+    Stand.displayName = name;
+    return Stand;
+  };
+  return {
+    __esModule: true,
+    default: stand('MapView'),
+    Marker: stand('Marker'),
+    Polyline: stand('Polyline'),
+    UrlTile: stand('UrlTile'),
+  };
+});
 // Animations do not run in tests. (The library's own mock loads its native start-up code, which fails here.)
 jest.mock('react-native-reanimated', () => require('./mocks/reanimated'));

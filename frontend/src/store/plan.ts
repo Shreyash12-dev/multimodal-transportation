@@ -29,6 +29,10 @@ interface PlanState {
   lastResponse: FinalResponse | null;
   /** The latest answer with routes: what Results shows, kept through later questions, errors and restarts. */
   lastResults: FinalResponse | null;
+  /** The request that produced lastResults: a re-plan starts from it. */
+  lastResultsRequest: OrchestratorInput | null;
+  /** What the user typed for the current request_id, with their answers to its questions. */
+  said: string | null;
   selectedJourneyId: string | null;
   recentPlaces: PlaceValue[];
 
@@ -61,8 +65,32 @@ const EMPTY = {
   currentRequest: null,
   lastResponse: null,
   lastResults: null,
+  lastResultsRequest: null,
+  said: null,
   selectedJourneyId: null,
 };
+
+/**
+ * A re-plan gets a new request_id, so the backend no longer holds the earlier half of a question and answer:
+ * keep the user's words together.
+ */
+function spoken(
+  s: Pick<PlanState, 'said' | 'currentRequest' | 'lastResponse'>,
+  request: OrchestratorInput,
+): string | null {
+  if (request.input_type !== 'text' || !request.text) return null;
+  const sameQuestion = s.currentRequest?.request_id === request.request_id;
+  if (!sameQuestion || !s.said) return request.text;
+  const answering = s.lastResponse?.status === 'clarify' && !s.said.endsWith(request.text);
+  return answering ? `${s.said} ${request.text}` : s.said;
+}
+
+/** The request behind an answer, as a later re-plan should repeat it. */
+function behind(s: Pick<PlanState, 'currentRequest' | 'said'>, requestId: string): OrchestratorInput | null {
+  const request = s.currentRequest;
+  if (request?.request_id !== requestId) return null;
+  return request.input_type === 'text' && s.said ? { ...request, text: s.said } : request;
+}
 
 const samePlace = (a: PlaceValue, b: PlaceValue) => a.lat === b.lat && a.lon === b.lon;
 
@@ -95,13 +123,15 @@ export const usePlan = create<PlanState>()(
       setSliderWeights: (sliderWeights) => set({ sliderWeights }),
       setNightOverride: (nightOverride) => set({ nightOverride }),
       setDemoTime: (demoTime) => set({ demoTime }),
-      sent: (currentRequest) => set({ currentRequest }),
+      sent: (currentRequest) => set((s) => ({ currentRequest, said: spoken(s, currentRequest) })),
       answered: (response) =>
-        set({
+        set((s) => ({
           lastResponse: response,
           selectedJourneyId: null,
-          ...(response.status === 'ok' ? { lastResults: response } : {}),
-        }),
+          ...(response.status === 'ok'
+            ? { lastResults: response, lastResultsRequest: behind(s, response.request_id) }
+            : {}),
+        })),
       dismissClarify: () =>
         set((s) => (s.lastResponse?.status === 'clarify' ? { lastResponse: null, currentRequest: null } : {})),
       selectJourney: (selectedJourneyId) => set({ selectedJourneyId }),
@@ -112,7 +142,11 @@ export const usePlan = create<PlanState>()(
       version: 1,
       storage: createJSONStorage(() => storage),
       // Only what must survive a restart or be shown offline.
-      partialize: (s) => ({ lastResults: s.lastResults, recentPlaces: s.recentPlaces }),
+      partialize: (s) => ({
+        lastResults: s.lastResults,
+        lastResultsRequest: s.lastResultsRequest,
+        recentPlaces: s.recentPlaces,
+      }),
     },
   ),
 );

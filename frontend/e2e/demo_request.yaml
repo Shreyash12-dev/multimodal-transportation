@@ -57,10 +57,38 @@ appId: host.exp.exponent
           id: chip-apply
       - tapOn:
           id: plan-send
+# S07: the ranked list, then a route (S08), its next-bus advice (S09) and the other departure times (S10).
 - extendedWaitUntil:
     visible:
-      id: result-status
+      id: results
     timeout: 15000
+- scrollUntilVisible:
+    element:
+      id: journey-card
+- scrollUntilVisible:
+    element:
+      id: next-bus-strip
+- tapOn:
+    id: next-bus-strip
 - assertVisible:
-    id: result-option
+    id: next-bus-decision
+- tapOn:
+    id: sheet-close
+- scrollUntilVisible:
+    element:
+      id: segment-whatif
+    direction: UP
+- tapOn:
+    id: segment-whatif
+- assertVisible:
+    id: whatif-option
+- tapOn:
+    id: sheet-close
+- scrollUntilVisible:
+    element:
+      text: View route
+- tapOn:
+    text: View route
     index: 0
+- assertVisible:
+    id: route-book

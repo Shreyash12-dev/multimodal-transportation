@@ -81,8 +81,17 @@ export function WeightsSheet({
   visible,
   onClose,
   onUseSaved,
+  onDone,
+  doneLabel,
   ...editor
-}: WeightsEditorProps & { visible: boolean; onClose: () => void; onUseSaved?: () => void }) {
+}: WeightsEditorProps & {
+  visible: boolean;
+  onClose: () => void;
+  onUseSaved?: () => void;
+  /** What the main button does when it is more than closing (Results re-plans). */
+  onDone?: () => void;
+  doneLabel?: string;
+}) {
   const { t } = useTranslation();
   return (
     <BottomSheet visible={visible} title={t('weights.title')} onClose={onClose}>
@@ -90,7 +99,7 @@ export function WeightsSheet({
       {onUseSaved ? (
         <Button label={t('weights.useSaved')} variant="secondary" onPress={onUseSaved} testID="weights-saved" />
       ) : null}
-      <Button label={t('common.done')} onPress={onClose} testID="weights-done" />
+      <Button label={doneLabel ?? t('common.done')} onPress={onDone ?? onClose} testID="weights-done" />
     </BottomSheet>
   );
 }

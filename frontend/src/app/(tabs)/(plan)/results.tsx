@@ -1,33 +1,84 @@
-// Placeholder for S07 (Phase 13): a summary of the raw response. Display only: nothing is computed here.
+// S07 Results: the ranked journeys, what was removed, and the explanation. Display only: the order, scores,
+// reasons and fares are the backend's.
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { CrowdBadge } from '@/components/CrowdBadge';
+import { BudgetSheet } from '@/components/BudgetSheet';
 import { EmptyOrErrorState } from '@/components/EmptyOrErrorState';
-import { EstimateTag } from '@/components/EstimateTag';
-import { AppText, Button, Card, Chip, Header, ListItem, ModeBadge, Row, Screen } from '@/components/ui';
+import { JourneyCard } from '@/components/JourneyCard';
+import { LoadingStages } from '@/components/LoadingStages';
+import { ModeStrip } from '@/components/ModeStrip';
+import { ResultsSummary } from '@/components/ResultsSummary';
+import { SpeakerButton } from '@/components/SpeakerButton';
+import {
+  AppText,
+  Button,
+  Card,
+  CardList,
+  Header,
+  IconButton,
+  ListItem,
+  Row,
+  Screen,
+  SegmentedTabs,
+} from '@/components/ui';
 import { WarningsBanner } from '@/components/WarningsBanner';
+import { WeightsSheet } from '@/components/WeightsSheet';
 import { useConfig } from '@/hooks/useConfig';
-import { reasonText, removedText } from '@/i18n/codes';
+import { useOnline } from '@/hooks/useOnline';
+import { useReplan } from '@/hooks/useReplan';
+import { useTripNames } from '@/hooks/useTripNames';
+import { removedText } from '@/i18n/codes';
+import { LANGUAGE_NAMES } from '@/i18n/content';
 import { usePlan } from '@/store/plan';
 import { usePrefs } from '@/store/prefs';
-import type { Leg } from '@/types';
-import { formatDistance, formatInr, formatMinutes, formatTime, localDigits } from '@/utils/format';
+import type { Language, Recommendation, Removed, Weights } from '@/types';
+import { findRecommendation, isNoRoute, removedReason } from '@/utils/results';
+import { normaliseWeights, WEIGHT_KEYS } from '@/utils/weights';
+
+type Tab = 'ranked' | 'removed' | 'whatif';
+type ResultRow = { kind: 'ranked'; recommendation: Recommendation } | { kind: 'removed'; item: Removed };
+
+const LANGUAGES: Language[] = ['en', 'hi', 'mr'];
+const sameWeights = (a: Weights, b: Weights) => WEIGHT_KEYS.every((k) => a[k] === b[k]);
 
 export default function Results() {
   const { t } = useTranslation();
-  const lang = usePrefs((s) => s.language);
+  const language = usePrefs((s) => s.language);
+  const savedWeights = usePrefs((s) => s.weights);
   const response = usePlan((s) => s.lastResults);
+  const request = usePlan((s) => s.lastResultsRequest);
+  const sliderWeights = usePlan((s) => s.sliderWeights);
   const config = useConfig();
-  const [raw, setRaw] = useState(false);
+  const online = useOnline();
+  const { destinationName } = useTripNames();
+  const replan = useReplan();
 
+  const [tab, setTab] = useState<Tab>('ranked');
+  const [pulled, setPulled] = useState(false);
+  const [draft, setDraft] = useState<Weights | null>(null);
+  const [budgetOpen, setBudgetOpen] = useState(false);
+
+  const showOnTime = config.data?.show_p_on_time === true;
   const back = () => (router.canGoBack() ? router.back() : router.replace('/plan'));
-  const header = <Header title={t('results.title')} onBack={back} />;
+
+  const openRoute = useCallback((journeyId: string) => {
+    usePlan.getState().selectJourney(journeyId);
+    router.push(`/route/${journeyId}`);
+  }, []);
+  const openNextBus = useCallback(() => router.push('/nextbus'), []);
+  const rows = useMemo<ResultRow[]>(
+    () =>
+      tab === 'removed'
+        ? (response?.removed ?? []).map((item) => ({ kind: 'removed', item }))
+        : (response?.recommendations ?? []).map((recommendation) => ({ kind: 'ranked', recommendation })),
+    [response, tab],
+  );
 
   if (!response) {
     return (
-      <Screen testID="results" header={header}>
+      <Screen testID="results" header={<Header title={t('results.title')} onBack={back} />}>
         <EmptyOrErrorState
           illustration="map"
           title={t('results.none')}
@@ -38,98 +89,218 @@ export default function Results() {
   }
 
   const warnings = response.warnings ?? [];
-  const crowdEstimate = warnings.includes('crowd_is_estimate');
-  const legName = (leg: Leg) =>
-    `${t(`modes.${leg.mode}`)}${leg.route_short_name ? ` ${leg.route_short_name}` : ''}`;
+  const noRoute = isNoRoute(response);
+  const hasWhatIf = (response.what_if ?? []).length > 0;
+  const askedWeights = request?.ui_overrides?.weights ?? sliderWeights ?? savedWeights;
+
+  const refresh = () => {
+    if (!online) return;
+    setPulled(true);
+    replan.send({});
+  };
+  const again = (change: Parameters<typeof replan.send>[0]) => {
+    setPulled(false);
+    replan.send(change);
+  };
+  const chooseLanguage = (next: Language) => {
+    if (next === language) return;
+    usePrefs.getState().setLanguage(next);
+    // The explanation is written by the backend, so ask for it again.
+    again({ language: next });
+  };
+  const editWeights = () => setDraft(askedWeights);
+  const applyWeights = () => {
+    const next = draft;
+    setDraft(null);
+    if (!next || sameWeights(normaliseWeights(next), normaliseWeights(askedWeights))) return;
+    usePlan.getState().setSliderWeights(next);
+    again({ weights: next });
+  };
+
+  const renderRow = (row: ResultRow) => {
+    if (row.kind === 'ranked') {
+      const { recommendation } = row;
+      const first = recommendation.rank === 1;
+      return (
+        <JourneyCard
+          recommendation={recommendation}
+          warnings={warnings}
+          showOnTime={showOnTime}
+          leaveBy={first ? response.latest_safe_departure : null}
+          nextBus={first ? response.next_bus_advice : null}
+          removedCode={removedReason(response, recommendation.journey.journey_id)}
+          onOpen={openRoute}
+          onNextBus={openNextBus}
+        />
+      );
+    }
+    const { journey_id: id, reason } = row.item;
+    // Only a closest option is described; for the others the response gives the id and the reason.
+    const known = findRecommendation(response, id);
+    return (
+      <Card testID={`removed-${id}`}>
+        <ListItem
+          icon="close-circle-outline"
+          title={removedText(reason, t)}
+          subtitle={t('results.removedRef', { id })}
+        />
+        {known ? <ModeStrip legs={known.journey.legs} warnings={warnings} /> : null}
+      </Card>
+    );
+  };
+
+  const explanation = response.explanation_text ? (
+    <>
+      <AppText testID="explanation">{response.explanation_text}</AppText>
+      {response.audio_url ? (
+        <SpeakerButton url={response.audio_url} label={t('results.playExplanation')} />
+      ) : null}
+    </>
+  ) : null;
+
+  const top = (
+    <>
+      <SegmentedTabs<Language>
+        value={language}
+        onChange={chooseLanguage}
+        options={LANGUAGES.map((value) => ({
+          value,
+          label: LANGUAGE_NAMES[value],
+          disabled: replan.pending,
+        }))}
+      />
+      <ResultsSummary
+        request={request}
+        response={response}
+        destinationName={destinationName}
+        presets={config.data?.slider_presets}
+      />
+      {!online ? (
+        <EmptyOrErrorState testID="offline" icon="cloud-off-outline" title={t('errors.offline')} />
+      ) : null}
+      {replan.pending ? <LoadingStages /> : null}
+      {replan.failure ? (
+        <EmptyOrErrorState
+          testID="replan-error"
+          title={t('errors.title')}
+          message={replan.failure}
+          actions={[
+            { label: t('common.retry'), onPress: replan.retry, testID: 'replan-retry', disabled: !online },
+          ]}
+        />
+      ) : null}
+      <WarningsBanner warnings={warnings} />
+
+      {noRoute ? (
+        <Card testID="no-route">
+          <AppText variant="heading">{t('results.noRouteTitle')}</AppText>
+          {explanation}
+          {(response.recommendations ?? []).length > 0 ? (
+            <AppText variant="small" muted>
+              {t('results.closest')}
+            </AppText>
+          ) : null}
+          <Button
+            testID="raise-budget"
+            label={t('results.raiseBudget')}
+            icon="cash-plus"
+            variant="cta"
+            disabled={!online || replan.pending}
+            onPress={() => setBudgetOpen(true)}
+          />
+          <Button
+            testID="edit-weights"
+            label={t('results.editWeights')}
+            icon="tune-variant"
+            variant="secondary"
+            disabled={!online || replan.pending}
+            onPress={editWeights}
+          />
+        </Card>
+      ) : explanation ? (
+        <Card testID="explanation-card">{explanation}</Card>
+      ) : null}
+
+      <SegmentedTabs<Tab>
+        value={tab}
+        onChange={(next) => (next === 'whatif' ? router.push('/whatif') : setTab(next))}
+        options={[
+          { value: 'ranked', label: t('results.ranked') },
+          { value: 'removed', label: t('results.removed') },
+          { value: 'whatif', label: t('results.whatif'), disabled: !hasWhatIf },
+        ]}
+      />
+    </>
+  );
 
   return (
-    <Screen testID="results" header={header}>
-      <AppText variant="small" muted>
-        {t('results.preview')}
-      </AppText>
-      <Row>
-        <AppText variant="caption" muted testID="result-status">
-          {`${t('results.status')}: ${response.status} · ${response.request_id}`}
-        </AppText>
-        <AppText variant="caption" muted numeric>
-          {t('results.latency', { ms: localDigits(String(response.latency_ms), lang) })}
-        </AppText>
-      </Row>
-      <WarningsBanner warnings={warnings} />
-      {response.explanation_text ? (
-        <Card>
-          <AppText testID="explanation">{response.explanation_text}</AppText>
-        </Card>
-      ) : null}
-
-      <AppText variant="heading">{t('results.ranked')}</AppText>
-      {(response.recommendations ?? []).length === 0 ? (
-        <AppText muted>{t('results.noRoutes')}</AppText>
-      ) : null}
-      {(response.recommendations ?? []).map(({ rank, journey, metrics, reasons }) => (
-        <Card key={journey.journey_id} testID="result-option" selected={rank === 1}>
-          <Row style={{ justifyContent: 'space-between' }}>
-            <AppText variant="heading">{t('results.rank', { rank: localDigits(String(rank), lang) })}</AppText>
-            <AppText variant="title" numeric>
-              {formatInr(metrics.total_cost_inr, lang, metrics.cost_is_estimate)}
-            </AppText>
-          </Row>
-          {metrics.cost_is_estimate ? <EstimateTag /> : null}
-          {journey.legs.map((leg) => (
-            <Row key={leg.leg_id}>
-              <ModeBadge mode={leg.mode} routeId={leg.route_id} label={legName(leg)} />
-              <AppText variant="small" numeric muted>
-                {`${formatTime(leg.depart, lang)} – ${formatTime(leg.arrive, lang)}`}
-              </AppText>
-            </Row>
-          ))}
-          <Row>
-            <AppText weight="medium" numeric>
-              {`${t('results.time')}: ${formatMinutes(metrics.time_min_p50, lang)}`}
-            </AppText>
-            {warnings.includes('delay_is_estimate') ? <EstimateTag /> : null}
-          </Row>
-          <AppText numeric>{`${t('results.walk')}: ${formatDistance(metrics.walk_m, lang)}`}</AppText>
-          <CrowdBadge level={metrics.crowd_level} estimate={crowdEstimate} />
-          <Row>
-            {(reasons ?? []).map((code) => {
-              const text = reasonText(code, t, lang, config.data?.show_p_on_time);
-              return text ? <Chip key={code} label={text} icon="check" /> : null;
-            })}
-          </Row>
-        </Card>
-      ))}
-
-      {(response.removed ?? []).length ? (
-        <>
-          <AppText variant="heading">{t('results.removed')}</AppText>
-          <Card testID="result-removed">
-            {(response.removed ?? []).map((item) => (
-              <ListItem
-                key={item.journey_id}
-                icon="close-circle-outline"
-                title={removedText(item.reason, t)}
-                subtitle={item.journey_id}
+    <Screen
+      testID="results"
+      scroll={false}
+      header={
+        <Header
+          title={t('results.title')}
+          onBack={back}
+          action={
+            <Row wrap={false}>
+              <IconButton
+                testID="results-refresh"
+                icon="refresh"
+                label={t('results.refresh')}
+                variant="plain"
+                disabled={!online || replan.pending}
+                onPress={refresh}
               />
-            ))}
-          </Card>
-        </>
-      ) : null}
-
-      <Button
-        label={t('results.raw')}
-        variant="ghost"
-        icon={raw ? 'chevron-up' : 'chevron-down'}
-        onPress={() => setRaw(!raw)}
-        testID="result-raw"
-      />
-      {raw ? (
-        <Card>
-          <AppText variant="caption" selectable testID="raw-json">
-            {JSON.stringify(response, null, 2)}
+              <IconButton
+                testID="results-weights"
+                icon="tune-variant"
+                label={t('weights.title')}
+                variant="plain"
+                disabled={replan.pending}
+                onPress={editWeights}
+              />
+            </Row>
+          }
+        />
+      }
+    >
+      <CardList<ResultRow>
+        // A new answer starts from the top.
+        key={response.request_id}
+        testID="results-list"
+        data={rows}
+        keyOf={(row) =>
+          row.kind === 'ranked' ? row.recommendation.journey.journey_id : `removed-${row.item.journey_id}`
+        }
+        renderCard={renderRow}
+        header={top}
+        empty={
+          <AppText muted center testID="list-empty">
+            {t(tab === 'removed' ? 'results.noneRemoved' : 'results.noRoutes')}
           </AppText>
-        </Card>
-      ) : null}
+        }
+        refreshing={pulled && replan.pending}
+        onRefresh={refresh}
+      />
+
+      <WeightsSheet
+        visible={draft !== null}
+        value={draft ?? askedWeights}
+        presets={config.data?.slider_presets}
+        onChange={setDraft}
+        onClose={() => setDraft(null)}
+        onDone={applyWeights}
+        doneLabel={t('results.applyWeights')}
+      />
+      <BudgetSheet
+        visible={budgetOpen}
+        current={request?.form?.constraints?.max_cost_inr}
+        onClose={() => setBudgetOpen(false)}
+        onApply={(maxCostInr) => {
+          usePlan.getState().setChips({ maxCostInr });
+          again({ maxCostInr });
+        }}
+      />
     </Screen>
   );
 }

@@ -1,8 +1,8 @@
 # PROGRESS
 
-Last updated: 2026-11-29 · Current phase: **12.5 done on web** (design system and visual polish; the phone
-check is yours; all trained models are still **simulated**, none in production) · Next: **Phase 13** (results
-screens, per your phase prompts)
+Last updated: 2026-11-29 · Current phase: **13 done on web** (frontend decide flow, S07–S10; the phone check is
+yours; all trained models are still **simulated**, none in production) · Next: **Phase 14** (book and travel:
+S11 onwards, per your phase prompts)
 
 **Ports are fixed** (CLAUDE.md "Ports"): api 8001, postgres 5433, redis 6380, otp 8081, ml-serving 9001,
 lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do not change them.
@@ -51,9 +51,9 @@ lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do no
   FCM push, worker jobs incl. the nightly export schedule)
 - [x] 14 — (delivered as your Phase 11: cleaning, features, simulated data, training, trained-model loaders,
   compare / approve, model swap)
-- [~] 15 — Frontend I: Expo scaffold, generated types, mock server, i18n, S01–S06 done (your Phase 12);
-  S07, S08, S14 pending
-- [ ] 16 — Frontend II: S09–S13, S15–S16, voice, Maestro e2e
+- [~] 15 — Frontend I: Expo scaffold, generated types, mock server, i18n, S01–S06 (your Phase 12), S07–S08 (your
+  Phase 13); S14 pending
+- [~] 16 — Frontend II: S09–S10 done (your Phase 13); S11–S13, S15–S16 and Maestro e2e pending
 - [ ] 17 — Hardening: latency + caching, privacy review (Delete my data done in 6), deploy, Mumbai and Nashik
 
 ## Phase 0 — GAP table (audit 2026-11-27)
@@ -1030,6 +1030,44 @@ mode, in all three languages, check: fonts (Devanagari marks not cut), the drawi
 bottom sheets, the swap button, the map, loading stages, the toast; then the phone's largest font size, "remove
 animations", and TalkBack on Plan.
 
+## Phase 13 — frontend decide flow: S07–S10 (done on web 2026-11-29)
+
+Sources: your Phase 13 prompt; Frontend Guide §4–§8. Display only: the app ranks, filters, scores and prices
+nothing. No backend code, port, contract or field name changed.
+
+| Screen / part | Contents |
+|---|---|
+| S07 `results.tsx` | FlashList of `JourneyCard`s with pull-to-refresh and a Refresh button; language switch; summary chips; priorities sheet; explanation card (speaker only with `audio_url`); warnings banner; Ranked / Removed / What-if tabs; next-bus strip on option 1; no-route state with Raise budget and Edit weights |
+| `JourneyCard` | rank, score, mode strip with durations, p50 and "up to p90", cost (`~` when estimated), crowd, seat chance, walk, safety, on-time chance or "Leave by", reason chips |
+| S08 `route/[journeyId].tsx` | map (Leaflet on web, react-native-maps on a phone), leg timeline, details with safety factors and accessibility ("Unknown" if missing), first / last-mile cards, "How we estimated this", Compare variants, Book |
+| S09 `nextbus.tsx` | sheet route: up to 4 buses, Wait / Take banner with the reason, "Schedule based" tag and softer wording, Take this bus / Wait for next |
+| S10 `whatif.tsx` | sheet route: a tab per departure, latest safe departure, "Use this time" -> form request -> fresh Results |
+| `booking/[journeyId].tsx` | placeholder with the Demo label (S11 is not built) |
+| Logic | `utils/replan.ts` (request builder), `utils/results.ts`, `utils/route_geometry.ts`, `hooks/useReplan.ts` |
+| UI kit | new `CardList`, `DataRow`, `SheetScreen`; map line tokens in `theme/` |
+| i18n | all new strings, next-bus reason codes and model names in en / hi / mr |
+
+**Verification (2026-11-29).**
+- `npm test`: **241 passed** (91 new); `tsc --noEmit`, lint and `expo-doctor` clean; `.\tasks.ps1 test-services`:
+  **1025 passed**.
+- Web (headless Edge) against the real backend on 8001 with Demo time on, in en (390 px), hi (390 px) and mr
+  (320 px, dark): chat sentence -> clarifying question (no LLM key) -> Form -> Results: **walk > Bus PUN:125 >
+  walk, Rs 40, rank 1**; three routes under Removed as **"Over budget"**; the explanation names Auto + Metro
+  (Rs 237) -> route detail with the map -> next-bus sheet from the route and from Results -> What-if -> "Use this
+  time" (+20 min) -> new results. Also: the no-route state (budget Rs 20) and Raise budget, new priorities,
+  language switch, deep links to `/nextbus` and `/whatif`. The automatic screen check (off-screen or clipped
+  text, targets under 44 px, unnamed controls, non-Mukta text) reported nothing; no console errors or warnings.
+  The tour script is a scratch tool, not in the repo.
+- Android bundle builds from the dev server.
+- **Phone (Expo Go): not checked.**
+
+### Phase 13 phone check (yours)
+
+Restart the dev server (`cd frontend; npm start -- --clear`; new package `@shopify/flash-list`). Plan the demo
+with the Form tab, then check: scrolling and pull-to-refresh on Results, the route map (tiles, lines, stop dots,
+the two pins), both sheets (open, close, back button, their place above the tab bar), the language switch, the
+largest font size and TalkBack on a card.
+
 ## Decisions and deviations
 
 - `USE_STUB_FARE=true` in `.env.example` (docs say false) until ml-serving is up — per Phase 0 instruction.
@@ -1274,6 +1312,22 @@ animations", and TalkBack on Plan.
   - Swapping places turns "My location" into a destination point; swapping back restores it.
   - Saving preferences shows a toast.
 
+- Phase 13 choices:
+  - A re-plan of a **form** request repeats the form. A **typed or spoken** request is sent again as text (also
+    for new priorities, instead of the form the prompt names): the response does not carry the parsed limits, so a
+    form would silently drop the user's budget or deadline. "Use this time" and "Raise budget" need a form; after a
+    typed request it is built from the best journey's ends, without those limits (the What-if sheet says so).
+  - Crowd, seat chance and safety always carry the Estimate tag (CLAUDE.md rule 9), not only under their warning.
+  - Safety and score are shown out of 100; no "safe / unsafe" thresholds were invented.
+  - "Leave by" appears on option 1 only: `latest_safe_departure` is worked out for that journey.
+  - Leg durations on the mode strip are read from each leg's own depart and arrive times.
+  - `model_versions` is read from the recommendation, beside `metrics` (Phase 1 decision).
+  - The no-route state is recognised by every recommendation also being in `removed`.
+  - Compare variants needs both journeys among the recommendations (`variant_of`).
+  - Take this bus opens the route; Wait for next closes the sheet and shows the next arrival. Neither calls the
+    backend (there is no endpoint for it).
+  - Cost breakdown shows the total and the auto / cab first and last mile: the response has no per-leg fare.
+
 ## Known issues
 
 0. **(Phase 4) The demo date 2026-11-10 is Diwali Balipratipada, a Maharashtra public holiday**
@@ -1439,8 +1493,29 @@ animations", and TalkBack on Plan.
 59. (Phase 12.5) Metro line colours come from a community source; no demo response contains a metro leg, so the
     coloured badge is covered by a unit test but has not been seen on a screen.
 
+60. (Phase 13) On the real backend the typed demo sentence still ends in a question (no LLM key, known issue 46);
+    Results were verified through the Form tab. With mocks the sentence reaches Results.
+61. (Phase 13) `removed` carries only `journey_id` and `reason`, so the Removed tab cannot name a route ("Auto +
+    Metro" appears only in the explanation). It shows the reason and the id; only a closest option shows its modes.
+62. (Phase 13) The response has no parsed limits (known issue 47): after a typed request the summary shows the
+    words sent, and "Use this time" or "Raise budget" cannot repeat limits stated in them.
+63. (Phase 13) The live route engine is uneven (known issue 21): in browser runs one plan answered
+    `routing_unavailable` (Retry worked), some answers lacked the metro (`routing_partial`) and one lacked the
+    next-bus advice (`next_bus_unavailable`, so no strip). On live data "Leave +20 min" arrives 9:01 and gives the
+    no-route state.
+64. (Phase 13) Not seen on live data, only in tests: the on-time chance (flag off), the speaker button (no TTS),
+    Compare variants (no walk / auto pair in the demo answers) and metro legs on the map.
+65. (Phase 13) Phone behaviour of S07–S10 is unchecked; 60 fps with 30 cards was not measured (the test only
+    shows that FlashList draws part of the list).
+66. (Phase 13) Marathi minutes are not inflected ("१ मिनिटे").
+
 ## Needs from user
 
+- [ ] (Phase 13) Do the phone check in the Phase 13 section.
+- [ ] (Phase 13) Decide on two optional response fields (additive): the modes of each `removed` journey, and the
+      parsed constraints. They close known issues 61 and 62.
+- [ ] (Phase 13) A native Hindi / Marathi speaker to review the new strings (`results`, `route`, `nextbus`,
+      `whatif` in `frontend/src/i18n/`).
 - [ ] (Phase 12.5) Do the phone check in the Phase 12.5 section.
 - [ ] (Phase 12.5) Decide whether the consent screen should offer the language choice first (known issue 58).
 - [ ] (Phase 12.5) Optional: an app icon and splash artwork; confirm the metro colours with Maha-Metro.
@@ -1580,6 +1655,12 @@ animations", and TalkBack on Plan.
 
 - Frontend Guide §14 (Phase 12.5): [~] Devanagari fonts checked (web). [x] Estimate tags use icon and text. [~]
   §12 manual checks (large font, screen reader, low-end phone) still to do on a device.
+
+- Frontend Guide §14 (Phase 13): [~] Screens: S01–S10 of 16. [x] Every estimate on these screens carries a visible
+  Estimate tag. [~] Full example runs end to end on stub models (web, real backend, through the form; typed text
+  needs an LLM key). [~] Three languages complete for these screens; checked on web.
+- Frontend Guide §12 (Phase 13): [x] component tests for JourneyCard (crowd levels, estimate flags, long Marathi).
+  [ ] manual device checks.
 
 ## Phase 4 verification (2026-11-27, before Phase 5)
 

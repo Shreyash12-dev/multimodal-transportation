@@ -1,7 +1,7 @@
 # frontend/: the travel app (Expo SDK 58, TypeScript)
 
 `travel-app/` of Frontend Guide §10. It talks only to the backend under `/v1/`; ranking, filtering and scoring
-stay on the server. Screens S01-S06 are built; Results, Trips and Profile are placeholders.
+stay on the server. Screens S01-S10 are built; Booking (S11), Trips and Profile are placeholders.
 
 ## Requirements
 
@@ -50,6 +50,15 @@ New-NetFirewallRule -DisplayName "Expo dev server 8082" -Direction Inbound -Prot
 `Public` is included because Windows often marks a home Wi-Fi or hotspot as public. Remove the rules with
 `Remove-NetFirewallRule -DisplayName "Travel API 8001"` when you no longer need them.
 
+## Results screens
+
+- The app shows what `/v1/plan` answered. It never ranks, filters, scores or works out fares.
+- A re-plan (language, priorities, refresh, budget, "Use this time") always has a new `request_id`
+  (`src/utils/replan.ts`). A form request is repeated as a form. A typed or spoken request is sent again as text,
+  because the response does not carry the limits it understood; a new departure time or budget needs a form, so
+  those typed limits are then not repeated (the What-if sheet says so).
+- Without an LLM key the backend answers Chat with a question: use the Form tab to reach Results.
+
 ## Checks
 
 ```powershell
@@ -66,13 +75,13 @@ npm run fixtures    # refresh mocks/fixtures from ../tests/fixtures
 
 | Folder | Contents |
 |---|---|
-| `src/app/` | routes: `(auth)` S01-S04, `(tabs)` Plan / Trips / Profile |
+| `src/app/` | routes: `(auth)` S01-S04, `(tabs)` Plan (S05-S10) / Trips / Profile; S09 and S10 are sheet routes |
 | `src/theme/` | design tokens: Pune Street palette, sizes, type scale, Mukta |
 | `src/components/ui/` | the UI kit every screen is built from |
-| `src/components/`, `src/maps/` | feature components, the map picker (phone and web versions) |
+| `src/components/`, `src/maps/` | feature components; the map picker and route map (phone and web versions) |
 | `src/api/` | `client.ts` (token, refresh, timeout) and one file per area |
 | `src/store/` | session (secure store), prefs, plan |
-| `src/utils/` | weights, format, time, request builder, model labels |
+| `src/utils/` | weights, format, time, request and re-plan builders, response lookups, model labels |
 | `src/i18n/` | `en.json`, `hi.json`, `mr.json` |
 | `src/types/` | `generated/` from the contracts; auth request types by hand |
 | `mocks/` | mock handlers and fixture copies |

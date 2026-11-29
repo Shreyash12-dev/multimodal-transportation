@@ -30,6 +30,30 @@ export function removedText(code: string, t: TFunction): string {
   return t(known ? `removedReasons.${known}` : 'removedReasons.generic');
 }
 
+// Agent 6 reason codes (app/agents/next_bus_whatif/next_bus_rule.py) plus the schedule one (Doc 2).
+const NEXT_BUS = [
+  'next_bus_less_crowded',
+  'no_next_bus',
+  'first_bus_not_crowded',
+  'next_bus_not_less_crowded',
+  'wait_too_long',
+  'low_on_time_prob_if_wait',
+  'too_late_if_wait',
+  'over_budget_if_wait',
+  'crowd_not_priority',
+  'estimate_from_schedule',
+] as const;
+
+export function nextBusReasonText(code: string, t: TFunction): string {
+  const known = NEXT_BUS.find((r) => r === code);
+  return t(`nextbus.reasons.${known ?? 'generic'}`);
+}
+
+/** Frontend Guide §8: without live bus positions the advice rests on the timetable, and says so. */
+export function isScheduleBased(reasonCode: string, warnings: readonly string[] = []): boolean {
+  return reasonCode === 'estimate_from_schedule' || warnings.includes('live_bus_missing');
+}
+
 export type WarningKey = 'estimates' | 'llm_parse_failed' | 'live_bus_missing' | 'traffic_unavailable' | 'generic';
 
 const ESTIMATE_CODES = [

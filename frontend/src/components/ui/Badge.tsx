@@ -83,7 +83,21 @@ export function useModeColors(mode: Mode, routeId?: string | null): Pair {
   }
 }
 
-export function ModeBadge({ mode, label, routeId }: { mode: Mode; label: string; routeId?: string | null }) {
+export function ModeBadge({ mode, label, routeId, accessibilityLabel }: {
+  mode: Mode;
+  label: string;
+  routeId?: string | null;
+  /** What a screen reader says when the label alone does not name the mode. */
+  accessibilityLabel?: string;
+}) {
   const pair = useModeColors(mode, routeId);
-  return <Label testID={`mode-${mode}`} icon={MODE_ICONS[mode]} text={label} pair={pair} />;
+  return (
+    <Label
+      testID={`mode-${mode}`}
+      icon={MODE_ICONS[mode]}
+      text={label}
+      pair={pair}
+      accessibilityLabel={accessibilityLabel}
+    />
+  );
 }
