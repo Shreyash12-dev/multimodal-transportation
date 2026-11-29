@@ -83,6 +83,25 @@ compose service URLs (`postgres:5432`, `redis:6379`, `otp:8080`, `ml-serving:900
 Compose project name is `multimodal-transportation`; never rename it to `travel-agent` (it would take over the other
 stack's containers and volumes).
 
+## Design rules (app, from Phase 12.5; Phases 13-14 follow them)
+- Colours and sizes come only from `frontend/src/theme` (`useTheme()`, `spacing`, `radius`, `size`, `type`, `motion`). No
+  hex / rgb values and no numeric style sizes in `src/` outside `theme/` (`__tests__/design.test.ts` fails on them).
+  The palette is "Pune Street"; do not add colours without asking.
+- Screens are built from `frontend/src/components/ui` (Button, Card, Chip, Badge, Tag, ModeBadge, SegmentedTabs,
+  BottomSheet, Input, SearchBar, OtpInput, SliderRow, ListItem, SwitchRow, Stepper, Header, Screen, EmptyState,
+  Illustration, Skeleton, Toast, PageDots, AppText, Icon). Text, TextInput, Modal, Pressable and Switch from
+  react-native are lint errors outside the kit: if something is missing, add it to the kit.
+- One `cta` button (auto yellow) per screen, for the main action. `primary` is rail green. Accent is for highlights only.
+- Radius 8 for controls, 14-16 for cards; flat cards with a 1 px border; one shadow level (`raised`) for what floats.
+  Banned: purple/indigo gradients, glassmorphism or blur, glow or neon, emoji as icons, pill shapes everywhere,
+  stock 3D illustrations.
+- Icons: Material Design Icons through `Icon` only; transport modes use `MODE_ICONS`. Crowd, estimate and mode are always
+  icon + text. Metro legs use their line colour, bus legs rail green.
+- Font Mukta 400 / 500 / 600 through `AppText`; `numeric` for times and prices.
+- Accessibility: text contrast AA, touch targets 44 or more, a label on every control, text may grow (no fixed heights
+  around text), rows wrap or shrink for long Marathi and Hindi text, animations respect reduced motion.
+- Every new string goes into `en.json`, `hi.json` and `mr.json`.
+
 ## Commands
 - Services: `docker compose up -d postgres redis otp` (add `--profile ml --profile lang` for model and language services)
 - API: `uvicorn app.main:app --reload --port 8001` (or the `api` container on 8001) · Worker: `arq worker.main.WorkerSettings`

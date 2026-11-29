@@ -2,7 +2,10 @@
 import { View } from 'react-native';
 
 import { AppText } from '@/components/ui';
-import { spacing } from '@/theme';
+import { palettes, spacing } from '@/theme';
+
+// Map tiles are light in both modes, so the label is too.
+const { surface, text } = palettes.light;
 
 export function MapAttribution() {
   return (
@@ -13,11 +16,11 @@ export function MapAttribution() {
         right: 0,
         bottom: 0,
         zIndex: 1000,
-        backgroundColor: 'rgba(255, 255, 255, 0.85)',
+        backgroundColor: surface,
         paddingHorizontal: spacing.xs,
       }}
     >
-      <AppText variant="small" color="#1A1A1A">
+      <AppText variant="caption" color={text}>
         © OpenStreetMap contributors
       </AppText>
     </View>

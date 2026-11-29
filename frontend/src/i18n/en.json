@@ -18,7 +18,11 @@
     "estimate": "est.",
     "estimateLong": "Estimate"
   },
-  "tabs": { "plan": "Plan", "trips": "Trips", "profile": "Profile" },
+  "tabs": {
+    "plan": "Plan",
+    "trips": "Trips",
+    "profile": "Profile"
+  },
   "onboarding": {
     "card1": {
       "title": "Compare every way to travel",
@@ -47,7 +51,10 @@
     },
     "offlineConfig": "Could not reach the server. You can continue; it will be checked again."
   },
-  "language": { "title": "Choose your language", "subtitle": "You can change it later." },
+  "language": {
+    "title": "Choose your language",
+    "subtitle": "You can change it later."
+  },
   "login": {
     "title": "Sign in",
     "demo": "Demo login",
@@ -60,7 +67,8 @@
     "changeNumber": "Change number",
     "invalidPhone": "Enter a valid mobile number.",
     "invalidOtp": "Enter the 6-digit code.",
-    "wrongCode": "That code did not work. Check it, or request a new one."
+    "wrongCode": "That code did not work. Check it, or request a new one.",
+    "subtitle": "Your number is used only to sign you in."
   },
   "setup": {
     "title": "Set your preferences",
@@ -71,9 +79,15 @@
     "permissions": "Permissions",
     "save": "Save and continue",
     "saveFailed": "Your preferences could not be saved.",
-    "loadFailed": "Saved preferences could not be loaded."
+    "loadFailed": "Saved preferences could not be loaded.",
+    "saved": "Preferences saved"
   },
-  "night": { "auto": "Auto", "on": "On", "off": "Off", "toggle": "Night mode (safer routes)" },
+  "night": {
+    "auto": "Auto",
+    "on": "On",
+    "off": "Off",
+    "toggle": "Night mode (safer routes)"
+  },
   "weights": {
     "title": "Priorities",
     "button": "Priorities",
@@ -102,7 +116,11 @@
     "to": "To",
     "myLocation": "My location",
     "chooseDestination": "Where to?",
-    "tabs": { "text": "Chat", "voice": "Voice", "form": "Form" },
+    "tabs": {
+      "text": "Chat",
+      "voice": "Voice",
+      "form": "Form"
+    },
     "chatPlaceholder": "Where do you want to go, and by when?",
     "examples": "Try one of these",
     "chatChipsHint": "The destination and limits here are used by the Form tab. In Chat and Voice, say them in your request.",
@@ -124,7 +142,10 @@
       "routes": "Finding routes",
       "scoring": "Scoring",
       "ranking": "Ranking"
-    }
+    },
+    "hero": "Where to?",
+    "heroSubtitle": "Bus, metro, train, auto and cab, side by side",
+    "swap": "Swap start and destination"
   },
   "chips": {
     "budget": "Budget",
@@ -232,8 +253,20 @@
     "low_on_time_prob": "Unlikely to be on time",
     "generic": "Not suitable"
   },
-  "crowd": { "label": "Crowd", "Low": "Low crowd", "Medium": "Medium crowd", "High": "High crowd" },
-  "modes": { "walk": "Walk", "bus": "Bus", "metro": "Metro", "train": "Train", "auto": "Auto", "cab": "Cab" },
+  "crowd": {
+    "label": "Crowd",
+    "Low": "Low crowd",
+    "Medium": "Medium crowd",
+    "High": "High crowd"
+  },
+  "modes": {
+    "walk": "Walk",
+    "bus": "Bus",
+    "metro": "Metro",
+    "train": "Train",
+    "auto": "Auto",
+    "cab": "Cab"
+  },
   "permissions": {
     "location": {
       "title": "Use your location",
@@ -254,14 +287,23 @@
       "unavailable": "Not available in this version"
     }
   },
-  "trips": { "title": "Trips", "soon": "Your tickets and trip history will appear here in a later update." },
+  "trips": {
+    "title": "Trips",
+    "soon": "Your tickets and trip history will appear here in a later update.",
+    "emptyTitle": "No trips yet"
+  },
   "profile": {
     "title": "Profile",
     "soon": "Settings will appear here in a later update.",
     "logout": "Log out",
     "server": "Server: {{url}}",
     "mock": "Mock data (no server)",
-    "demoAccount": "Demo login"
+    "demoAccount": "Demo login",
+    "emptyTitle": "Settings are on the way"
   },
-  "model": { "rule": "Rule-based estimate", "learned": "Learned model", "unknown": "Estimate" }
+  "model": {
+    "rule": "Rule-based estimate",
+    "learned": "Learned model",
+    "unknown": "Estimate"
+  }
 }

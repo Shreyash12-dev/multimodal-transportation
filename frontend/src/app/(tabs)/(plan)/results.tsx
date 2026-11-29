@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { CrowdBadge } from '@/components/CrowdBadge';
 import { EmptyOrErrorState } from '@/components/EmptyOrErrorState';
 import { EstimateTag } from '@/components/EstimateTag';
-import { AppText, Button, Card, Chip, Row, Screen } from '@/components/ui';
+import { AppText, Button, Card, Chip, Header, ListItem, ModeBadge, Row, Screen } from '@/components/ui';
 import { WarningsBanner } from '@/components/WarningsBanner';
 import { useConfig } from '@/hooks/useConfig';
 import { reasonText, removedText } from '@/i18n/codes';
@@ -22,11 +22,14 @@ export default function Results() {
   const config = useConfig();
   const [raw, setRaw] = useState(false);
 
+  const back = () => (router.canGoBack() ? router.back() : router.replace('/plan'));
+  const header = <Header title={t('results.title')} onBack={back} />;
+
   if (!response) {
     return (
-      <Screen testID="results" edges={['left', 'right']}>
+      <Screen testID="results" header={header}>
         <EmptyOrErrorState
-          icon="map"
+          illustration="map"
           title={t('results.none')}
           actions={[{ label: t('common.back'), onPress: () => router.replace('/plan') }]}
         />
@@ -36,20 +39,19 @@ export default function Results() {
 
   const warnings = response.warnings ?? [];
   const crowdEstimate = warnings.includes('crowd_is_estimate');
-  const legText = (leg: Leg) =>
-    `${t(`modes.${leg.mode}`)}${leg.route_short_name ? ` ${leg.route_short_name}` : ''} ` +
-    `${formatTime(leg.depart, lang)} – ${formatTime(leg.arrive, lang)}`;
+  const legName = (leg: Leg) =>
+    `${t(`modes.${leg.mode}`)}${leg.route_short_name ? ` ${leg.route_short_name}` : ''}`;
 
   return (
-    <Screen testID="results" edges={['left', 'right']}>
+    <Screen testID="results" header={header}>
       <AppText variant="small" muted>
         {t('results.preview')}
       </AppText>
       <Row>
-        <AppText variant="small" testID="result-status">
+        <AppText variant="caption" muted testID="result-status">
           {`${t('results.status')}: ${response.status} · ${response.request_id}`}
         </AppText>
-        <AppText variant="small" muted>
+        <AppText variant="caption" muted numeric>
           {t('results.latency', { ms: localDigits(String(response.latency_ms), lang) })}
         </AppText>
       </Row>
@@ -61,31 +63,38 @@ export default function Results() {
       ) : null}
 
       <AppText variant="heading">{t('results.ranked')}</AppText>
-      {(response.recommendations ?? []).length === 0 ? <AppText muted>{t('results.noRoutes')}</AppText> : null}
+      {(response.recommendations ?? []).length === 0 ? (
+        <AppText muted>{t('results.noRoutes')}</AppText>
+      ) : null}
       {(response.recommendations ?? []).map(({ rank, journey, metrics, reasons }) => (
-        <Card key={journey.journey_id} testID="result-option">
-          <AppText weight="bold">{t('results.rank', { rank: localDigits(String(rank), lang) })}</AppText>
-          {journey.legs.map((leg) => (
-            <AppText key={leg.leg_id} variant="small">
-              {legText(leg)}
+        <Card key={journey.journey_id} testID="result-option" selected={rank === 1}>
+          <Row style={{ justifyContent: 'space-between' }}>
+            <AppText variant="heading">{t('results.rank', { rank: localDigits(String(rank), lang) })}</AppText>
+            <AppText variant="title" numeric>
+              {formatInr(metrics.total_cost_inr, lang, metrics.cost_is_estimate)}
             </AppText>
+          </Row>
+          {metrics.cost_is_estimate ? <EstimateTag /> : null}
+          {journey.legs.map((leg) => (
+            <Row key={leg.leg_id}>
+              <ModeBadge mode={leg.mode} routeId={leg.route_id} label={legName(leg)} />
+              <AppText variant="small" numeric muted>
+                {`${formatTime(leg.depart, lang)} – ${formatTime(leg.arrive, lang)}`}
+              </AppText>
+            </Row>
           ))}
           <Row>
-            <AppText weight="semibold">
-              {`${t('results.cost')}: ${formatInr(metrics.total_cost_inr, lang, metrics.cost_is_estimate)}`}
+            <AppText weight="medium" numeric>
+              {`${t('results.time')}: ${formatMinutes(metrics.time_min_p50, lang)}`}
             </AppText>
-            {metrics.cost_is_estimate ? <EstimateTag /> : null}
-          </Row>
-          <Row>
-            <AppText>{`${t('results.time')}: ${formatMinutes(metrics.time_min_p50, lang)}`}</AppText>
             {warnings.includes('delay_is_estimate') ? <EstimateTag /> : null}
           </Row>
-          <AppText>{`${t('results.walk')}: ${formatDistance(metrics.walk_m, lang)}`}</AppText>
+          <AppText numeric>{`${t('results.walk')}: ${formatDistance(metrics.walk_m, lang)}`}</AppText>
           <CrowdBadge level={metrics.crowd_level} estimate={crowdEstimate} />
           <Row>
             {(reasons ?? []).map((code) => {
               const text = reasonText(code, t, lang, config.data?.show_p_on_time);
-              return text ? <Chip key={code} label={text} /> : null;
+              return text ? <Chip key={code} label={text} icon="check" /> : null;
             })}
           </Row>
         </Card>
@@ -96,9 +105,12 @@ export default function Results() {
           <AppText variant="heading">{t('results.removed')}</AppText>
           <Card testID="result-removed">
             {(response.removed ?? []).map((item) => (
-              <AppText key={item.journey_id} variant="small">
-                {`${item.journey_id}: ${removedText(item.reason, t)}`}
-              </AppText>
+              <ListItem
+                key={item.journey_id}
+                icon="close-circle-outline"
+                title={removedText(item.reason, t)}
+                subtitle={item.journey_id}
+              />
             ))}
           </Card>
         </>
@@ -106,14 +118,14 @@ export default function Results() {
 
       <Button
         label={t('results.raw')}
-        variant="text"
+        variant="ghost"
         icon={raw ? 'chevron-up' : 'chevron-down'}
         onPress={() => setRaw(!raw)}
         testID="result-raw"
       />
       {raw ? (
         <Card>
-          <AppText variant="small" selectable testID="raw-json">
+          <AppText variant="caption" selectable testID="raw-json">
             {JSON.stringify(response, null, 2)}
           </AppText>
         </Card>

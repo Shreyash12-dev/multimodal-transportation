@@ -35,4 +35,6 @@ jest.mock('expo-location', () => ({
   getCurrentPositionAsync: jest.fn(),
   getLastKnownPositionAsync: jest.fn(),
 }));
-jest.mock('@expo/vector-icons/Ionicons', () => () => null);
+jest.mock('@expo/vector-icons/MaterialCommunityIcons', () => () => null);
+// Animations do not run in tests. (The library's own mock loads its native start-up code, which fails here.)
+jest.mock('react-native-reanimated', () => require('./mocks/reanimated'));

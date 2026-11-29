@@ -44,7 +44,10 @@ the data may be stored and whether it may be used for training. Download scripts
 | Item | Used for | URL | Licence / terms | Notes |
 |------|----------|-----|-----------------|-------|
 | OpenStreetMap standard raster tiles | "Pick on map" (S06) | https://tile.openstreetmap.org/{z}/{x}/{y}.png | Data ODbL 1.0; tile usage policy https://operations.osmfoundation.org/policies/tiles/ (light use only, identify the app, no bulk or offline download) | "© OpenStreetMap contributors" shown on every map. Development use: set `MAP_STYLE_URL` to an own or commercial tile server before launch |
-| Noto Sans, Noto Sans Devanagari (`@expo-google-fonts/*`) | app text in en / hi / mr | https://fonts.google.com/noto | SIL Open Font License 1.1 | bundled with the app |
+| Mukta (`@expo-google-fonts/mukta`, Ek Type) | app text in en / hi / mr | https://fonts.google.com/specimen/Mukta | SIL Open Font License 1.1 | weights 400, 500, 600 bundled with the app (Phase 12.5; replaced Noto Sans) |
+| Material Design Icons (through `@expo/vector-icons`) | app icons | https://pictogrammers.com/library/mdi/ | Apache-2.0 (icons and font) | one icon family |
+| Pune Metro line colours (Purple #903373, Aqua #007CB0) | metro badges | https://en.wikipedia.org/wiki/Module:Adjacent_stations/Pune_Metro | Wikipedia (CC BY-SA 4.0); two colour values read on 2026-11-29 | community source, no official Maha-Metro value found |
+| App illustrations (`frontend/src/components/ui/Illustration.tsx`) | onboarding and empty states | own work | Own | flat SVG drawn in code |
 | Backend API fixtures (`frontend/mocks/fixtures/`) | mock mode and tests | `tests/fixtures/` | Own data | copied by `npm run fixtures` |
 
 ## Pre-trained models (language service, Phase 9; downloaded at run time, not in Git)

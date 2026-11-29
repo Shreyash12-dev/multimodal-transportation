@@ -1,15 +1,15 @@
 // S06: place search, "Use my location", "Pick on map" and recent places. Returns {name, lat, lon}.
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { suggestPlaces } from '@/api/places';
 import { EmptyOrErrorState } from '@/components/EmptyOrErrorState';
 import { errorText } from '@/components/errorText';
 import { PermissionDialog } from '@/components/PermissionDialogs';
-import { AppText, Button, Card, Field, Icon, Screen, type IconName } from '@/components/ui';
+import { AppText, Button, Card, Header, ListItem, Screen, SearchBar, SkeletonList, type IconName } from '@/components/ui';
 import { useConfig } from '@/hooks/useConfig';
 import { useDebounced } from '@/hooks/useDebounced';
 import { useMyLocation } from '@/hooks/useMyLocation';
@@ -17,13 +17,19 @@ import { usePermission } from '@/hooks/usePermission';
 import { MapPicker } from '@/maps/MapPicker';
 import { usePlan, type PickTarget } from '@/store/plan';
 import { usePrefs } from '@/store/prefs';
-import { spacing, TOUCH, useTheme } from '@/theme';
-import { fontFamily } from '@/theme/fonts';
+import { spacing, useTheme } from '@/theme';
 import type { LatLon, PlaceValue } from '@/types';
 import { cityOf, FALLBACK_CITIES } from '@/utils/geo';
 import { currentPoint } from '@/utils/location';
 
 type Notice = 'outsideArea' | 'locationDenied' | 'locationFailed' | null;
+
+/** An icon for the kind of place the gazetteer returns. */
+const KIND_ICONS: Record<string, IconName> = {
+  college: 'school-outline',
+  station: 'train',
+  saved: 'star-outline',
+};
 
 export default function Places() {
   const { t } = useTranslation();
@@ -53,10 +59,14 @@ export default function Places() {
     staleTime: 5 * 60_000,
   });
 
-  const done = (place: PlaceValue | null) => {
-    usePlan.getState().pickPlace(target, place);
+  const leave = () => {
     if (router.canGoBack()) router.back();
     else router.replace('/plan');
+  };
+
+  const done = (place: PlaceValue | null) => {
+    usePlan.getState().pickPlace(target, place);
+    leave();
   };
 
   const locate = async () => {
@@ -83,46 +93,45 @@ export default function Places() {
   };
 
   const title = t(target === 'origin' ? 'places.titleOrigin' : 'places.titleDestination');
-  const header = (
-    <Stack.Screen options={{ title, headerTitleStyle: { fontFamily: fontFamily(title, 'semibold') } }} />
-  );
   const noticeText =
     notice === 'outsideArea' ? t('errors.outsideArea') : notice ? t(`places.${notice}`) : null;
+  const noticeLine = noticeText ? (
+    <AppText color={colors.danger} accessibilityLiveRegion="polite" testID="place-notice">
+      {noticeText}
+    </AppText>
+  ) : null;
 
   if (mapOpen) {
     const center = pin ?? near ?? cities[0]!.center;
     return (
-      <View style={{ flex: 1, padding: spacing.md, gap: spacing.sm, backgroundColor: colors.background }}>
-        {header}
-        <AppText muted>{t('places.mapHint')}</AppText>
-        <MapPicker
-          center={center}
-          pin={pin}
-          onPick={(point) => {
-            setPin(point);
-            setNotice(cityOf(point, cities) ? null : 'outsideArea');
-          }}
-        />
-        {noticeText ? (
-          <AppText color={colors.danger} accessibilityLiveRegion="polite" testID="place-notice">
-            {noticeText}
-          </AppText>
-        ) : null}
-        <Button
-          label={t('places.usePoint')}
-          onPress={confirmPin}
-          disabled={!pin || notice === 'outsideArea'}
-          testID="use-point"
-        />
-        <Button label={t('common.back')} variant="text" onPress={() => setMapOpen(false)} />
+      <View style={{ flex: 1, backgroundColor: colors.background }}>
+        <Header title={t('places.pickOnMap')} onBack={() => setMapOpen(false)} />
+        <View style={{ flex: 1, padding: spacing.lg, gap: spacing.md }}>
+          <AppText muted>{t('places.mapHint')}</AppText>
+          <MapPicker
+            center={center}
+            pin={pin}
+            onPick={(point) => {
+              setPin(point);
+              setNotice(cityOf(point, cities) ? null : 'outsideArea');
+            }}
+          />
+          {noticeLine}
+          <Button
+            label={t('places.usePoint')}
+            variant="cta"
+            onPress={confirmPin}
+            disabled={!pin || notice === 'outsideArea'}
+            testID="use-point"
+          />
+        </View>
       </View>
     );
   }
 
   return (
-    <Screen testID="places" edges={['left', 'right']}>
-      {header}
-      <Field
+    <Screen testID="places" header={<Header title={title} onBack={leave} />}>
+      <SearchBar
         testID="place-search"
         label={t('places.search')}
         value={query}
@@ -131,16 +140,10 @@ export default function Places() {
           setNotice(null);
         }}
         autoFocus
-        autoCorrect={false}
-        returnKeyType="search"
       />
-      {noticeText ? (
-        <AppText color={colors.danger} accessibilityLiveRegion="polite" testID="place-notice">
-          {noticeText}
-        </AppText>
-      ) : null}
+      {noticeLine}
       {notice === 'locationDenied' && permission.openSettings ? (
-        <Button label={t('common.openSettings')} variant="text" onPress={permission.openSettings} />
+        <Button label={t('common.openSettings')} variant="ghost" onPress={permission.openSettings} />
       ) : null}
 
       {query.trim().length >= 2 ? (
@@ -154,10 +157,10 @@ export default function Places() {
           results.data.items.length ? (
             <Card>
               {results.data.items.map((item) => (
-                <PlaceRow
+                <ListItem
                   key={`${item.name}-${item.lat}-${item.lon}`}
                   testID="place-result"
-                  icon="location"
+                  icon={KIND_ICONS[item.kind] ?? 'map-marker-outline'}
                   title={item.name}
                   subtitle={cities.find((c) => c.city === item.city)?.name}
                   onPress={() => done({ name: item.name, lat: item.lat, lon: item.lon })}
@@ -165,26 +168,28 @@ export default function Places() {
               ))}
             </Card>
           ) : (
-            <AppText muted testID="place-empty">
-              {t('places.noResults', { query: q })}
-            </AppText>
+            <EmptyOrErrorState
+              testID="place-empty"
+              illustration="search"
+              title={t('places.noResults', { query: q })}
+            />
           )
         ) : (
-          <AppText muted>{t('common.loading')}</AppText>
+          <SkeletonList testID="place-loading" />
         )
       ) : null}
 
       <Card>
-        <PlaceRow
+        <ListItem
           testID="use-my-location"
-          icon="locate"
+          icon="crosshairs-gps"
           title={t('places.useMyLocation')}
           subtitle={locating ? t('plan.locationChecking') : undefined}
           onPress={() => void chooseMyLocation()}
         />
-        <PlaceRow
+        <ListItem
           testID="pick-on-map"
-          icon="map"
+          icon="map-outline"
           title={t('places.pickOnMap')}
           onPress={() => {
             setNotice(null);
@@ -197,10 +202,10 @@ export default function Places() {
         <Card>
           <AppText variant="heading">{t('places.recent')}</AppText>
           {recent.map((place) => (
-            <PlaceRow
+            <ListItem
               key={`${place.lat}-${place.lon}`}
               testID="recent-place"
-              icon="time"
+              icon="history"
               title={place.name}
               onPress={() => done(place)}
             />
@@ -221,46 +226,5 @@ export default function Places() {
         }}
       />
     </Screen>
-  );
-}
-
-function PlaceRow({
-  icon,
-  title,
-  subtitle,
-  onPress,
-  testID,
-}: {
-  icon: IconName;
-  title: string;
-  subtitle?: string;
-  onPress: () => void;
-  testID: string;
-}) {
-  const { colors } = useTheme();
-  return (
-    <Pressable
-      testID={testID}
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={subtitle ? `${title}, ${subtitle}` : title}
-      style={({ pressed }) => ({
-        minHeight: TOUCH,
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: spacing.sm,
-        opacity: pressed ? 0.6 : 1,
-      })}
-    >
-      <Icon name={icon} color={colors.primary} />
-      <View style={{ flex: 1 }}>
-        <AppText>{title}</AppText>
-        {subtitle ? (
-          <AppText variant="small" muted>
-            {subtitle}
-          </AppText>
-        ) : null}
-      </View>
-    </Pressable>
   );
 }

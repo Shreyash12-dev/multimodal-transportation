@@ -11,7 +11,7 @@ export function SpeakerButton({ url, label }: { url: string; label: string }) {
     <Button
       label={label}
       icon="volume-high"
-      variant="text"
+      variant="ghost"
       testID="speaker"
       onPress={() => {
         void player.seekTo(0);

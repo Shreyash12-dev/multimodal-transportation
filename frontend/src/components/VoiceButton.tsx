@@ -2,19 +2,18 @@
 // long sentences). Stops by itself before the backend's 30 s limit.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { useRecorder } from '@/hooks/useRecorder';
-import { spacing, useTheme } from '@/theme';
+import { radius, size, spacing, useTheme } from '@/theme';
 import type { Recording } from '@/utils/recording';
 import { VOICE_MAX_SECONDS } from '@/utils/wav';
 
-import { AppText, Icon } from './ui';
+import { AppText, Icon, PressableScale } from './ui';
 
 const HOLD_MS = 500;
 const MIN_CLIP_S = 0.6;
 const BARS = 24;
-const SIZE = 112;
 
 export function VoiceButton({
   onClip,
@@ -86,18 +85,23 @@ export function VoiceButton({
   return (
     <View style={{ alignItems: 'center', gap: spacing.md }}>
       <View
-        style={{ flexDirection: 'row', alignItems: 'center', height: 48, gap: 3 }}
+        style={{ flexDirection: 'row', alignItems: 'center', height: size.waveHeight, gap: spacing.xxs }}
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
       >
         {wave.bars.map((value, index) => (
           <View
             key={index}
-            style={{ width: 4, borderRadius: 2, height: 4 + value * 44, backgroundColor: colors.primary }}
+            style={{
+              width: size.waveBar,
+              borderRadius: radius.bar,
+              height: size.waveBar + value * (size.waveHeight - size.waveBar),
+              backgroundColor: colors.primary,
+            }}
           />
         ))}
       </View>
-      <Pressable
+      <PressableScale
         testID="voice-button"
         onPressIn={pressIn}
         onPressOut={pressOut}
@@ -107,18 +111,22 @@ export function VoiceButton({
         accessibilityHint={t('voice.holdHint')}
         accessibilityState={{ disabled: Boolean(disabled), selected: isRecording }}
         style={{
-          width: SIZE,
-          height: SIZE,
-          borderRadius: SIZE / 2,
+          width: size.mic,
+          height: size.mic,
+          // The one round control: a microphone to hold.
+          borderRadius: size.mic / 2,
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: isRecording ? colors.danger : colors.primary,
-          opacity: disabled ? 0.45 : 1,
+          backgroundColor: disabled ? colors.sunken : isRecording ? colors.danger : colors.accent,
         }}
       >
-        <Icon name={isRecording ? 'stop' : 'mic'} size={48} color={isRecording ? colors.onDanger : colors.onPrimary} />
-      </Pressable>
-      <AppText weight="semibold" accessibilityLiveRegion="polite">
+        <Icon
+          name={isRecording ? 'stop' : 'microphone'}
+          size={size.iconXl}
+          color={disabled ? colors.textMuted : isRecording ? colors.onDanger : colors.onAccent}
+        />
+      </PressableScale>
+      <AppText weight="semibold" center accessibilityLiveRegion="polite">
         {isRecording ? t('voice.recording') : t('voice.hold')}
       </AppText>
       <AppText variant="small" muted center>

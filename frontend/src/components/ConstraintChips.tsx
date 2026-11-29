@@ -8,13 +8,13 @@ import { formatDistance, formatInr, formatTime } from '@/utils/format';
 import type { ChipValues } from '@/utils/request';
 import { parseClock } from '@/utils/time';
 
-import { Button, Chip, Field, Row, Sheet, type IconName } from './ui';
+import { BottomSheet, Button, Chip, Input, Row, type IconName } from './ui';
 
 export type ChipKey = 'maxCostInr' | 'arriveBy' | 'maxWalkM' | 'departAt';
 
 const SPEC: Record<ChipKey, { name: string; value: string; input: string; icon: IconName; clock: boolean }> = {
-  departAt: { name: 'departAt', value: 'departAtValue', input: 'clock', icon: 'play-circle', clock: true },
-  arriveBy: { name: 'arriveBy', value: 'arriveByValue', input: 'clock', icon: 'time', clock: true },
+  departAt: { name: 'departAt', value: 'departAtValue', input: 'clock', icon: 'play-circle-outline', clock: true },
+  arriveBy: { name: 'arriveBy', value: 'arriveByValue', input: 'clock', icon: 'clock-outline', clock: true },
   maxCostInr: { name: 'budget', value: 'budgetValue', input: 'rupees', icon: 'cash', clock: false },
   maxWalkM: { name: 'maxWalk', value: 'maxWalkValue', input: 'metres', icon: 'walk', clock: false },
 };
@@ -76,7 +76,7 @@ export function ConstraintChips({
             <Chip
               key={key}
               testID={`chip-${key}`}
-              icon={value == null ? 'add' : spec.icon}
+              icon={value == null ? 'plus' : spec.icon}
               label={label}
               accessibilityLabel={value == null ? label : `${label}. ${t('chips.edit', { name })}`}
               onPress={() => open(key)}
@@ -84,14 +84,14 @@ export function ConstraintChips({
           );
         })}
       </Row>
-      <Sheet
+      <BottomSheet
         visible={editing !== null}
         title={editing ? t(`chips.${SPEC[editing].name}`) : ''}
         onClose={() => setEditing(null)}
       >
         {editing ? (
           <>
-            <Field
+            <Input
               testID="chip-input"
               label={t(`chips.${SPEC[editing].input}`)}
               value={draft}
@@ -108,7 +108,7 @@ export function ConstraintChips({
             {values[editing] != null ? (
               <Button
                 label={t('chips.remove')}
-                variant="text"
+                variant="ghost"
                 testID="chip-remove"
                 onPress={() => {
                   onChange({ [editing]: null });
@@ -118,7 +118,7 @@ export function ConstraintChips({
             ) : null}
           </>
         ) : null}
-      </Sheet>
+      </BottomSheet>
     </>
   );
 }

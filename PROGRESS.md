@@ -1,7 +1,8 @@
 # PROGRESS
 
-Last updated: 2026-11-29 · Current phase: **12 done** (frontend foundation and S01-S06; all trained models
-are still **simulated**, none in production) · Next: **Phase 13** (results screens, per your phase prompts)
+Last updated: 2026-11-29 · Current phase: **12.5 done on web** (design system and visual polish; the phone
+check is yours; all trained models are still **simulated**, none in production) · Next: **Phase 13** (results
+screens, per your phase prompts)
 
 **Ports are fixed** (CLAUDE.md "Ports"): api 8001, postgres 5433, redis 6380, otp 8081, ml-serving 9001,
 lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do not change them.
@@ -989,6 +990,46 @@ In `.env` set `LLM_PROVIDER=anthropic` and `LLM_API_KEY=...` (or the openai-comp
 `docker compose up -d api`. The app needs no change: text and voice requests are then parsed instead of always
 ending in a question.
 
+## Phase 12.5 — design system and visual polish (done 2026-11-29)
+
+Source: your Phase 12.5 prompt. Rules for later phases: CLAUDE.md "Design rules". No API call, contract, port or
+backend file changed.
+
+**Built.**
+
+| Part | Contents |
+|---|---|
+| `src/theme` | Pune Street palette (light / dark), badge pairs, metro line colours, sizes, radius, type scale, motion, one shadow level; Mukta 400 / 500 / 600 (replaced Noto Sans) |
+| `src/components/ui` | Button (primary, cta, secondary, ghost, danger; loading), IconButton, Card, Chip, Badge, Tag, ModeBadge, SegmentedTabs, BottomSheet, Input, SearchBar, OtpInput, SliderRow, ListItem, SwitchRow, Stepper, Header, Screen, EmptyState, Illustration, Skeleton, Toast, PageDots, AppText, Icon |
+| Icons | Material Design Icons only; walk, bus, metro, train, auto (rickshaw), cab |
+| Screens | S01 illustrated cards with page dots; S02 three large choices; S03 six-box code entry; S04 preset chips and sliders, skeleton, saved toast; S05 "Where to?" hero, start / destination card with swap, example chips, yellow main button, animated loading stages; S06 search bar, skeleton, empty state; Results / Trips / Profile restyled |
+| Motion | screen transitions, press scale, sheet slide, stage and dot animation (react-native-reanimated); off with "reduce motion" |
+| Illustrations | own flat SVG drawings (react-native-svg) |
+
+**Verification (2026-11-29).**
+- `npm test`: **150 passed**; `tsc --noEmit`, lint and `expo-doctor` clean; `.\tasks.ps1 test-services`: 1025
+  passed.
+- `design.test.ts`: the specified colours, AA contrast of every text / fill pair in both modes, 3:1 control
+  edges, touch sizes, and no colour or size literal outside `src/theme`.
+- Browser tour of 30 screen states on mock data in **en, hi, mr x light, dark** (390 px), Marathi at 320 px,
+  with reduced motion, and with enlarged text (Marathi 320 px x1.5, Hindi 360 px x2, capped as the app caps it).
+  An automatic check per screen (off-screen or clipped or spilling text, targets under 44 px, unnamed controls,
+  non-Mukta text) reports nothing; it was tested against planted faults. Fixed on the way: clipped tab labels at
+  large text, SVG props breaking on web, a double focus ring, off-centre segment labels, a toast over the main
+  button, a press animation that undid disabled dimming. The tour script is a scratch tool, not in the repo.
+- Real backend through the dev server on 8082: login to results to log out, Bus 125 Rs 40 first. The first plan
+  after an idle spell timed out in the route engine (Retry worked, and that answer lacked the metro option:
+  `routing_partial`).
+- Android bundle builds from that server with the new fonts, drawings and components.
+- **Phone (Expo Go): not checked.** No Android tooling here.
+
+### Phone check (yours)
+
+Restart the dev server first (`cd frontend; npm start -- --clear`): new packages were added. In light and dark
+mode, in all three languages, check: fonts (Devanagari marks not cut), the drawings, the six code boxes, sliders,
+bottom sheets, the swap button, the map, loading stages, the toast; then the phone's largest font size, "remove
+animations", and TalkBack on Plan.
+
 ## Decisions and deviations
 
 - `USE_STUB_FARE=true` in `.env.example` (docs say false) until ml-serving is up — per Phase 0 instruction.
@@ -1221,6 +1262,18 @@ ending in a question.
   - Mock layer: plain handlers, not MSW. `npm run lint` calls ESLint directly (`expo lint` crashes on this PC
     when it starts npm).
 
+- Phase 12.5 choices:
+  - Mukta replaces Noto Sans / Noto Sans Devanagari (Frontend Guide §2), as the prompt asked.
+  - A fifth button style, `cta` (auto yellow), holds the one main action of a screen.
+  - Palette gaps: no dark laterite was given, so #B5532F is used there for fills only; in light mode it is not
+    used as text on the page background (4.46:1). Dark badge pairs, the "sunken" fill (the Estimate background),
+    errors (the High pair) and control edges (the muted text colour, because #E3DED3 is too faint for 3:1) are
+    derived choices.
+  - The dark hero is a surface card, not a large light-green block.
+  - Metro colours: Purple #903373, Aqua #007CB0 (Wikipedia). Other metro lines use rail green.
+  - Swapping places turns "My location" into a destination point; swapping back restores it.
+  - Saving preferences shows a toast.
+
 ## Known issues
 
 0. **(Phase 4) The demo date 2026-11-10 is Diwali Balipratipada, a Maharashtra public holiday**
@@ -1376,9 +1429,21 @@ ending in a question.
     breaking change, so nothing was changed. CI has no frontend job yet.
 54. (Phase 12) The question audio (speaker button) has not been heard: it needs voice replies and TTS inside
     the time budget.
+55. (Phase 12.5) **The new design has not been seen on a phone** (also known issue 45). Large text was imitated in
+    the browser, not set on a device; screen-reader order was not listened to.
+56. (Phase 12.5) Mukta has tabular figures for Latin digits only: times and prices in Devanagari digits do not
+    line up exactly.
+57. (Phase 12.5) The app icon and splash drawing are still Expo's default art (only their colours changed).
+58. (Phase 12.5) S01, with the consent text, comes before the language choice (Frontend Guide order), so a first
+    run shows it in English.
+59. (Phase 12.5) Metro line colours come from a community source; no demo response contains a metro leg, so the
+    coloured badge is covered by a unit test but has not been seen on a screen.
 
 ## Needs from user
 
+- [ ] (Phase 12.5) Do the phone check in the Phase 12.5 section.
+- [ ] (Phase 12.5) Decide whether the consent screen should offer the language choice first (known issue 58).
+- [ ] (Phase 12.5) Optional: an app icon and splash artwork; confirm the metro colours with Maha-Metro.
 - [ ] (Phase 12) Open the app on your Android phone (steps in the Phase 12 section) and report anything that
       fails, especially the map, the microphone and playback.
 - [ ] (Phase 12) A native Hindi / Marathi speaker to review `frontend/src/i18n/hi.json` and `mr.json`.
@@ -1512,6 +1577,9 @@ ending in a question.
   on web. [x] Sliders normalise to 1 and presets work. [~] Estimate tags on every estimate shown so far. [~]
   Voice record and upload work on web; phone and playback unverified. [ ] Full example on stub models: works
   through the form on the real backend, S07 comes in Phase 13.
+
+- Frontend Guide §14 (Phase 12.5): [~] Devanagari fonts checked (web). [x] Estimate tags use icon and text. [~]
+  §12 manual checks (large font, screen reader, low-end phone) still to do on a device.
 
 ## Phase 4 verification (2026-11-27, before Phase 5)
 

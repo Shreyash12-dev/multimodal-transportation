@@ -1,31 +1,20 @@
-// Noto Sans for Latin text and Noto Sans Devanagari for Hindi and Marathi (SIL Open Font License).
-import { NotoSans_400Regular } from '@expo-google-fonts/noto-sans/400Regular';
-import { NotoSans_600SemiBold } from '@expo-google-fonts/noto-sans/600SemiBold';
-import { NotoSans_700Bold } from '@expo-google-fonts/noto-sans/700Bold';
-import { NotoSansDevanagari_400Regular } from '@expo-google-fonts/noto-sans-devanagari/400Regular';
-import { NotoSansDevanagari_600SemiBold } from '@expo-google-fonts/noto-sans-devanagari/600SemiBold';
-import { NotoSansDevanagari_700Bold } from '@expo-google-fonts/noto-sans-devanagari/700Bold';
+// Mukta (Ek Type, SIL Open Font License): one family for Latin and Devanagari, in three weights.
+import { Mukta_400Regular } from '@expo-google-fonts/mukta/400Regular';
+import { Mukta_500Medium } from '@expo-google-fonts/mukta/500Medium';
+import { Mukta_600SemiBold } from '@expo-google-fonts/mukta/600SemiBold';
 
-export const FONT_FILES = {
-  NotoSans_400Regular,
-  NotoSans_600SemiBold,
-  NotoSans_700Bold,
-  NotoSansDevanagari_400Regular,
-  NotoSansDevanagari_600SemiBold,
-  NotoSansDevanagari_700Bold,
+export const FONT_FILES = { Mukta_400Regular, Mukta_500Medium, Mukta_600SemiBold };
+
+export type Weight = 'regular' | 'medium' | 'semibold';
+
+export const fontFamily: Record<Weight, keyof typeof FONT_FILES> = {
+  regular: 'Mukta_400Regular',
+  medium: 'Mukta_500Medium',
+  semibold: 'Mukta_600SemiBold',
 };
 
-export type Weight = 'regular' | 'semibold' | 'bold';
-
-const SUFFIX: Record<Weight, string> = {
-  regular: '400Regular',
-  semibold: '600SemiBold',
-  bold: '700Bold',
-};
-
-const DEVANAGARI = /[ऀ-ॿ]/;
-
-/** Devanagari text gets the Devanagari face whatever the app language is (S02 shows all three). */
-export function fontFamily(text: string, weight: Weight): string {
-  return `${DEVANAGARI.test(text) ? 'NotoSansDevanagari' : 'NotoSans'}_${SUFFIX[weight]}`;
-}
+/**
+ * Figures of equal width for times and prices, so columns line up. Mukta has them for Latin digits only;
+ * Devanagari digits keep their own widths.
+ */
+export const tabularNums: { fontVariant: 'tabular-nums'[] } = { fontVariant: ['tabular-nums'] };

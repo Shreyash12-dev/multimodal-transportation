@@ -3,6 +3,13 @@ import type { Language } from '@/types';
 
 export const LANGUAGE_NAMES: Record<Language, string> = { en: 'English', hi: 'हिन्दी', mr: 'मराठी' };
 
+/** The second line of each language button, in that language. */
+export const LANGUAGE_HINTS: Record<Language, string> = {
+  en: 'Continue in English',
+  hi: 'हिन्दी में आगे बढ़ें',
+  mr: 'मराठीत पुढे चला',
+};
+
 /** The acceptance demo sentence (CLAUDE.md) and its Hindi and Marathi forms. */
 export const DEMO_SENTENCE =
   "I have Rs 100, need to reach college by 9 AM, and don't want to walk much";

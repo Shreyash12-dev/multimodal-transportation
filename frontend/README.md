@@ -67,13 +67,21 @@ npm run fixtures    # refresh mocks/fixtures from ../tests/fixtures
 | Folder | Contents |
 |---|---|
 | `src/app/` | routes: `(auth)` S01-S04, `(tabs)` Plan / Trips / Profile |
-| `src/components/`, `src/maps/` | shared components, the map picker (phone and web versions) |
+| `src/theme/` | design tokens: Pune Street palette, sizes, type scale, Mukta |
+| `src/components/ui/` | the UI kit every screen is built from |
+| `src/components/`, `src/maps/` | feature components, the map picker (phone and web versions) |
 | `src/api/` | `client.ts` (token, refresh, timeout) and one file per area |
 | `src/store/` | session (secure store), prefs, plan |
 | `src/utils/` | weights, format, time, request builder, model labels |
 | `src/i18n/` | `en.json`, `hi.json`, `mr.json` |
 | `src/types/` | `generated/` from the contracts; auth request types by hand |
 | `mocks/` | mock handlers and fixture copies |
+
+## Design
+
+"Pune Street": rail green, auto yellow and laterite on warm paper, Mukta for Latin and Devanagari, Material Design
+Icons, flat cards with 1 px borders. The rules are in the repo's CLAUDE.md ("Design rules"); `design.test.ts` and a
+lint rule enforce the main ones. Tabular figures apply to Latin digits only (Mukta has none for Devanagari digits).
 
 ## Choices that depend on Expo Go
 

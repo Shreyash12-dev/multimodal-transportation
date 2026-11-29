@@ -14,7 +14,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   android: {
     package: 'dev.travelagent.app',
     adaptiveIcon: {
-      backgroundColor: '#E6F4FE',
+      backgroundColor: '#F6F3EC',
       foregroundImage: './assets/android-icon-foreground.png',
       backgroundImage: './assets/android-icon-background.png',
       monochromeImage: './assets/android-icon-monochrome.png',
@@ -26,7 +26,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-router',
     'expo-font',
     'expo-secure-store',
-    ['expo-splash-screen', { backgroundColor: '#0F5C63', image: './assets/splash-icon.png', imageWidth: 76 }],
+    ['expo-splash-screen', { backgroundColor: '#1F5C4A', image: './assets/splash-icon.png', imageWidth: 76 }],
     ['expo-location', { locationWhenInUsePermission: 'Your location is used as the start of your trip.' }],
     ['expo-audio', { microphonePermission: 'The microphone is used only while you record a request.' }],
   ],

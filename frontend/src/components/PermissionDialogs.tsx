@@ -3,14 +3,15 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { usePermission } from '@/hooks/usePermission';
+import { useTheme } from '@/theme';
 import type { PermissionKind } from '@/utils/permissions';
 
-import { AppText, Button, Card, Row, Sheet, Icon, type IconName } from './ui';
+import { AppText, BottomSheet, Button, Card, Icon, ListItem, type IconName } from './ui';
 
 const ICONS: Record<PermissionKind, IconName> = {
-  location: 'location',
-  microphone: 'mic',
-  notifications: 'notifications',
+  location: 'map-marker-outline',
+  microphone: 'microphone-outline',
+  notifications: 'bell-outline',
 };
 
 export function PermissionDialog({
@@ -26,31 +27,33 @@ export function PermissionDialog({
 }) {
   const { t } = useTranslation();
   return (
-    <Sheet visible={visible} title={t(`permissions.${kind}.title`)} onClose={onClose}>
+    <BottomSheet visible={visible} title={t(`permissions.${kind}.title`)} onClose={onClose}>
       <AppText>{t(`permissions.${kind}.body`)}</AppText>
-      <Button label={t('common.allow')} onPress={onAllow} testID="permission-allow" />
-      <Button label={t('common.notNow')} variant="text" onPress={onClose} testID="permission-later" />
-    </Sheet>
+      <Button label={t('common.allow')} variant="cta" onPress={onAllow} testID="permission-allow" />
+      <Button label={t('common.notNow')} variant="ghost" onPress={onClose} testID="permission-later" />
+    </BottomSheet>
   );
 }
 
-/** One permission as a row: what it is for, its state, and the button that fits the state. */
+/** One permission as a card: what it is for, its state, and the button that fits the state. */
 export function PermissionRow({ kind }: { kind: PermissionKind }) {
   const { t } = useTranslation();
+  const { colors } = useTheme();
   const { state, request, openSettings } = usePermission(kind);
   const [asking, setAsking] = useState(false);
   return (
     <Card testID={`permission-${kind}`}>
-      <Row style={{ flexWrap: 'nowrap' }}>
-        <Icon name={ICONS[kind]} />
-        <AppText weight="semibold" style={{ flex: 1 }}>
-          {t(`permissions.${kind}.title`)}
-        </AppText>
-        <Icon name={state === 'granted' ? 'checkmark-circle' : 'ellipse-outline'} />
-        <AppText variant="small" muted>
-          {state ? t(`permissions.status.${state}`) : t('common.loading')}
-        </AppText>
-      </Row>
+      <ListItem
+        icon={ICONS[kind]}
+        title={t(`permissions.${kind}.title`)}
+        subtitle={state ? t(`permissions.status.${state}`) : t('common.loading')}
+        trailing={
+          <Icon
+            name={state === 'granted' ? 'check-circle-outline' : 'circle-outline'}
+            color={state === 'granted' ? colors.primary : colors.textMuted}
+          />
+        }
+      />
       {state === 'undetermined' ? (
         <Button label={t('common.allow')} variant="secondary" onPress={() => setAsking(true)} />
       ) : null}

@@ -3,11 +3,12 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
+import Animated, { FadeInDown } from 'react-native-reanimated';
 
-import { radius, spacing, useTheme } from '@/theme';
+import { border, motion, radius, spacing, useTheme } from '@/theme';
 
 import { SpeakerButton } from './SpeakerButton';
-import { AppText, Button, Field, Icon } from './ui';
+import { AppText, Button, Icon, Input } from './ui';
 
 export interface ClarifyBubbleProps {
   question: string;
@@ -40,37 +41,38 @@ export function ClarifyBubble({
     setAnswer('');
   };
   return (
-    <View testID="clarify" style={{ gap: spacing.sm }}>
+    <View testID="clarify" style={{ gap: spacing.md }}>
       {transcript ? (
         <AppText variant="small" muted testID="transcript">
           {t('voice.heard', { text: transcript })}
         </AppText>
       ) : null}
-      <View
+      <Animated.View
+        entering={FadeInDown.duration(motion.slow)}
         accessibilityLiveRegion="polite"
         style={{
           alignSelf: 'flex-start',
-          maxWidth: '92%',
+          maxWidth: '94%',
           flexDirection: 'row',
-          gap: spacing.sm,
+          gap: spacing.md,
           backgroundColor: colors.surface,
-          borderWidth: 1,
-          borderColor: colors.border,
-          borderRadius: radius.lg,
-          borderBottomLeftRadius: 4,
-          padding: spacing.md,
+          borderWidth: border.thin,
+          borderColor: colors.primary,
+          borderRadius: radius.card,
+          borderBottomLeftRadius: radius.bar,
+          padding: spacing.lg,
         }}
       >
-        <Icon name="chatbubble-ellipses" color={colors.primary} />
+        <Icon name="chat-processing-outline" color={colors.primary} />
         <View style={{ flexShrink: 1 }}>
-          <AppText variant="small" muted>
+          <AppText variant="caption" muted>
             {t('clarify.title')}
           </AppText>
-          <AppText weight="semibold">{question}</AppText>
+          <AppText weight="medium">{question}</AppText>
         </View>
-      </View>
+      </Animated.View>
       {audioUrl ? <SpeakerButton url={audioUrl} label={t('clarify.play')} /> : null}
-      <Field
+      <Input
         testID="clarify-answer"
         label={t('clarify.placeholder')}
         value={answer}
@@ -81,13 +83,14 @@ export function ClarifyBubble({
       <Button
         testID="clarify-reply"
         label={t('clarify.reply')}
-        icon="send"
+        icon="send-outline"
+        variant="cta"
         onPress={send}
         busy={busy}
         disabled={disabled || !answer.trim()}
       />
       <Button testID="clarify-form" label={t('clarify.useForm')} variant="secondary" onPress={onUseForm} />
-      <Button testID="clarify-restart" label={t('clarify.startOver')} variant="text" onPress={onStartOver} />
+      <Button testID="clarify-restart" label={t('clarify.startOver')} variant="ghost" onPress={onStartOver} />
     </View>
   );
 }

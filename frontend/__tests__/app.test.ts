@@ -1,4 +1,4 @@
-// Translations, contrast, the first-run order, voice WAV, permissions and stores.
+// Translations, the first-run order, voice WAV, permissions and stores (design tokens: design.test.ts).
 import en from '@/i18n/en.json';
 import hi from '@/i18n/hi.json';
 import mr from '@/i18n/mr.json';
@@ -6,8 +6,6 @@ import { openClarification, usePlan } from '@/store/plan';
 import { usePrefs } from '@/store/prefs';
 import { signOut } from '@/store/signOut';
 import { useSession } from '@/store/session';
-import { palettes, type Colors } from '@/theme';
-import { fontFamily } from '@/theme/fonts';
 import type { FinalResponse } from '@/types';
 import { entryRoute } from '@/utils/entry';
 import { cityOf, FALLBACK_ORIGIN } from '@/utils/geo';
@@ -38,49 +36,6 @@ describe('translations', () => {
     }
   });
 
-  it('uses the Devanagari font for Devanagari text only', () => {
-    expect(fontFamily('मराठी', 'bold')).toBe('NotoSansDevanagari_700Bold');
-    expect(fontFamily('Bus 125', 'regular')).toBe('NotoSans_400Regular');
-  });
-});
-
-describe('contrast (WCAG AA)', () => {
-  const luminance = (hex: string) => {
-    const [r, g, b] = [1, 3, 5].map((i) => {
-      const c = parseInt(hex.slice(i, i + 2), 16) / 255;
-      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-    });
-    return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
-  };
-  const ratio = (a: string, b: string) => {
-    const [hi_, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-    return (hi_! + 0.05) / (lo! + 0.05);
-  };
-  const text: [keyof Colors, keyof Colors][] = [
-    ['text', 'background'],
-    ['text', 'surface'],
-    ['text', 'surfaceAlt'],
-    ['textMuted', 'background'],
-    ['textMuted', 'surface'],
-    ['primary', 'background'],
-    ['primary', 'surface'],
-    ['onPrimary', 'primary'],
-    ['onDanger', 'danger'],
-    ['danger', 'background'],
-    ['danger', 'surface'],
-    ['warningText', 'warningBg'],
-    ['crowdLow', 'surface'],
-    ['crowdMedium', 'surface'],
-    ['crowdHigh', 'surface'],
-  ];
-
-  it.each(['light', 'dark'] as const)('%s: text pairs reach 4.5:1 and borders 3:1', (mode) => {
-    const colors = palettes[mode];
-    for (const [fg, bg] of text) {
-      expect([fg, bg, ratio(colors[fg], colors[bg]) >= 4.5]).toEqual([fg, bg, true]);
-    }
-    expect(ratio(colors.border, colors.surface)).toBeGreaterThanOrEqual(3);
-  });
 });
 
 describe('first-run order', () => {

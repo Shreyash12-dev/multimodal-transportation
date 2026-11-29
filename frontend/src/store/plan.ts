@@ -15,6 +15,8 @@ interface PlanState {
   /** null = "My location". */
   origin: PlaceValue | null;
   destination: PlaceValue | null;
+  /** The destination that swapping made out of "My location", so swapping back restores it. */
+  myStandIn: PlaceValue | null;
   chips: ChipValues;
   /** Weights from the sliders for this plan; null = the sliders were not used. */
   sliderWeights: Weights | null;
@@ -33,6 +35,8 @@ interface PlanState {
   setInputType: (inputType: InputType) => void;
   setText: (text: string) => void;
   pickPlace: (target: PickTarget, place: PlaceValue | null) => void;
+  /** Exchange start and destination; `myPlace` stands in for "My location" when it becomes the destination. */
+  swapPlaces: (myPlace: PlaceValue) => void;
   setChips: (chips: Partial<ChipValues>) => void;
   setSliderWeights: (weights: Weights | null) => void;
   setNightOverride: (night: boolean | null) => void;
@@ -50,6 +54,7 @@ const EMPTY = {
   text: '',
   origin: null,
   destination: null,
+  myStandIn: null,
   chips: {} as ChipValues,
   sliderWeights: null,
   nightOverride: null,
@@ -76,6 +81,16 @@ export const usePlan = create<PlanState>()(
             ? [place, ...s.recentPlaces.filter((p) => !samePlace(p, place))].slice(0, MAX_RECENT)
             : s.recentPlaces,
         })),
+      swapPlaces: (myPlace) =>
+        set((s) => {
+          if (s.origin === null && s.destination === null) return {};
+          const mine = s.origin === null;
+          return {
+            origin: s.destination !== null && s.destination === s.myStandIn ? null : s.destination,
+            destination: s.origin ?? myPlace,
+            myStandIn: mine ? myPlace : null,
+          };
+        }),
       setChips: (chips) => set((s) => ({ chips: { ...s.chips, ...chips } })),
       setSliderWeights: (sliderWeights) => set({ sliderWeights }),
       setNightOverride: (nightOverride) => set({ nightOverride }),

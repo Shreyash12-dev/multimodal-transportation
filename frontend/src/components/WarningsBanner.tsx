@@ -10,7 +10,7 @@ import { AppText, Icon } from './ui';
 
 export function WarningsBanner({ warnings }: { warnings?: readonly string[] }) {
   const { t } = useTranslation();
-  const { colors } = useTheme();
+  const { badges } = useTheme();
   const { keys, unknown } = warningKeys(warnings ?? []);
   const unknownText = unknown.join(', ');
 
@@ -19,24 +19,23 @@ export function WarningsBanner({ warnings }: { warnings?: readonly string[] }) {
   }, [unknownText]);
 
   if (keys.length === 0) return null;
+  const pair = badges.medium;
   return (
     <View
       testID="warnings-banner"
       accessibilityRole="alert"
       style={{
         flexDirection: 'row',
-        gap: spacing.sm,
-        backgroundColor: colors.warningBg,
-        borderColor: colors.warningBorder,
-        borderWidth: 1,
-        borderRadius: radius.md,
-        padding: spacing.md,
+        gap: spacing.md,
+        backgroundColor: pair.bg,
+        borderRadius: radius.card,
+        padding: spacing.lg,
       }}
     >
-      <Icon name="warning" color={colors.warningText} />
+      <Icon name="alert-outline" color={pair.fg} />
       <View style={{ flex: 1, gap: spacing.xs }}>
         {keys.map((key) => (
-          <AppText key={key} variant="small" color={colors.warningText}>
+          <AppText key={key} variant="small" color={pair.fg}>
             {t(`warnings.${key}`)}
           </AppText>
         ))}

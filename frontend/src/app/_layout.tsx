@@ -10,11 +10,12 @@ import { useEffect, useState } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { shouldRetry } from '@/api/client';
+import { ToastHost } from '@/components/ui';
 import { watchNetwork } from '@/hooks/useOnline';
+import { useScreenOptions } from '@/hooks/useScreenOptions';
 import { usePrefs } from '@/store/prefs';
 import { useSession } from '@/store/session';
-import { useTheme } from '@/theme';
-import { FONT_FILES } from '@/theme/fonts';
+import { FONT_FILES, useTheme } from '@/theme';
 
 void SplashScreen.preventAutoHideAsync();
 watchNetwork();
@@ -29,6 +30,7 @@ export default function RootLayout() {
   const prefsReady = usePrefs((s) => s.hydrated);
   const setupUserId = usePrefs((s) => s.setupUserId);
   const { colors, dark } = useTheme();
+  const screenOptions = useScreenOptions('fade');
 
   useEffect(() => {
     void useSession.getState().hydrate();
@@ -60,7 +62,8 @@ export default function RootLayout() {
       background: colors.background,
       card: colors.surface,
       text: colors.text,
-      border: colors.surfaceAlt,
+      border: colors.border,
+      notification: colors.secondary,
     },
   };
 
@@ -69,7 +72,7 @@ export default function RootLayout() {
       <QueryClientProvider client={client}>
         <ThemeProvider value={navigation}>
           <StatusBar style="auto" />
-          <Stack screenOptions={{ headerShown: false }}>
+          <Stack screenOptions={screenOptions}>
             <Stack.Screen name="index" />
             <Stack.Protected guard={!inApp}>
               <Stack.Screen name="(auth)" />
@@ -78,6 +81,7 @@ export default function RootLayout() {
               <Stack.Screen name="(tabs)" />
             </Stack.Protected>
           </Stack>
+          <ToastHost />
         </ThemeProvider>
       </QueryClientProvider>
     </SafeAreaProvider>

@@ -5,7 +5,7 @@ import { useEffect, useRef, type ComponentRef } from 'react';
 import { View } from 'react-native';
 
 import { MAP_TILE_URL } from '@/api/config';
-import { radius, useTheme } from '@/theme';
+import { radius, size, useTheme } from '@/theme';
 
 import { MapAttribution } from './MapAttribution';
 import type { MapPickerProps } from './MapPicker';
@@ -56,8 +56,8 @@ export function MapPicker({ center, pin, onPick }: MapPickerProps) {
   }, [pin, colors.primary]);
 
   return (
-    <View style={{ flex: 1, minHeight: 320, borderRadius: radius.md, overflow: 'hidden' }}>
-      <View ref={host} testID="map" style={{ flex: 1, minHeight: 320, zIndex: 0 }} />
+    <View style={{ flex: 1, minHeight: size.map, borderRadius: radius.card, overflow: 'hidden' }}>
+      <View ref={host} testID="map" style={{ flex: 1, minHeight: size.map, zIndex: 0 }} />
       <MapAttribution />
     </View>
   );

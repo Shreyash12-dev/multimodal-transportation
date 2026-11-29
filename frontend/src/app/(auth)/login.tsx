@@ -3,16 +3,17 @@ import { useMutation } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
 
 import { requestOtp, verifyOtp } from '@/api/auth';
 import { isApiError } from '@/api/errors';
 import { errorText } from '@/components/errorText';
-import { AppText, Button, Field, Screen } from '@/components/ui';
-import { EstimateTag } from '@/components/EstimateTag';
+import { AppText, Button, Illustration, Input, OtpInput, Row, Screen, Tag } from '@/components/ui';
 import { useConfig } from '@/hooks/useConfig';
 import { usePlan } from '@/store/plan';
 import { usePrefs } from '@/store/prefs';
 import { useSession } from '@/store/session';
+import { size, spacing } from '@/theme';
 
 export default function Login() {
   const { t } = useTranslation();
@@ -67,14 +68,50 @@ export default function Login() {
     verify.mutate();
   };
 
+  const footer = codeSent ? (
+    <>
+      <Button
+        label={t('login.verify')}
+        variant="cta"
+        onPress={submitOtp}
+        busy={verify.isPending}
+        testID="login-verify"
+      />
+      <Button
+        label={t('login.changeNumber')}
+        variant="ghost"
+        testID="login-change"
+        onPress={() => {
+          setCodeSent(false);
+          setInvalid(false);
+          verify.reset();
+          send.reset();
+        }}
+      />
+    </>
+  ) : (
+    <Button label={t('login.sendCode')} variant="cta" onPress={submitPhone} busy={send.isPending} testID="login-send" />
+  );
+
   return (
-    <Screen testID="login" edges={['top', 'bottom', 'left', 'right']}>
-      <AppText variant="title">{t('login.title')}</AppText>
-      {demo ? <EstimateTag label={t('login.demo')} /> : null}
-      {codeSent ? (
-        <>
-          <AppText>{t('login.otpSent', { phone: phone.trim() })}</AppText>
-          <Field
+    <Screen testID="login" edges={['top', 'bottom', 'left', 'right']} footer={footer}>
+      <View style={{ flex: 1, justifyContent: 'center', gap: spacing.xl }}>
+        <View style={{ alignItems: 'center', gap: spacing.sm }}>
+          <Illustration name="trips" width={size.illustrationSm} />
+          <AppText variant="title" center>
+            {t('login.title')}
+          </AppText>
+          <AppText muted center>
+            {codeSent ? t('login.otpSent', { phone: phone.trim() }) : t('login.subtitle')}
+          </AppText>
+          {demo ? (
+            <Row style={{ justifyContent: 'center' }}>
+              <Tag label={t('login.demo')} icon="cellphone-message" />
+            </Row>
+          ) : null}
+        </View>
+        {codeSent ? (
+          <OtpInput
             testID="login-otp"
             label={t('login.otp')}
             value={otp}
@@ -83,31 +120,13 @@ export default function Login() {
               setInvalid(false);
               verify.reset();
             }}
-            keyboardType="number-pad"
-            autoComplete="one-time-code"
-            textContentType="oneTimeCode"
-            maxLength={6}
             error={invalid && !otpOk ? t('login.invalidOtp') : verifyMessage}
             onSubmitEditing={submitOtp}
-            autoFocus
           />
-          <Button label={t('login.verify')} onPress={submitOtp} busy={verify.isPending} testID="login-verify" />
-          <Button
-            label={t('login.changeNumber')}
-            variant="text"
-            testID="login-change"
-            onPress={() => {
-              setCodeSent(false);
-              setInvalid(false);
-              verify.reset();
-              send.reset();
-            }}
-          />
-        </>
-      ) : (
-        <>
-          <Field
+        ) : (
+          <Input
             testID="login-phone"
+            icon="phone-outline"
             label={t('login.phone')}
             placeholder={t('login.phonePlaceholder')}
             value={phone}
@@ -128,9 +147,8 @@ export default function Login() {
             }
             onSubmitEditing={submitPhone}
           />
-          <Button label={t('login.sendCode')} onPress={submitPhone} busy={send.isPending} testID="login-send" />
-        </>
-      )}
+        )}
+      </View>
     </Screen>
   );
 }

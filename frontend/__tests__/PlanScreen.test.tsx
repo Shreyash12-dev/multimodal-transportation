@@ -175,6 +175,20 @@ describe('S05 Plan', () => {
     expect(screen.queryByTestId('offline')).toBeNull();
   });
 
+  it('swaps start and destination', async () => {
+    await open();
+    expect(screen.getByTestId('swap-places').props.accessibilityState.disabled).toBe(true);
+    await act(async () => usePlan.getState().pickPlace('destination', { name: 'COEP', lat: 18.5293, lon: 73.8568 }));
+    await fireEvent.press(screen.getByTestId('swap-places'));
+    // "My location" (here the fallback point) becomes the destination.
+    expect(usePlan.getState().origin?.name).toBe('COEP');
+    expect(usePlan.getState().destination?.name).toBe('Hinjewadi Phase 1');
+    await fireEvent.press(screen.getByTestId('swap-places'));
+    // Swapping back restores "My location" as the start.
+    expect(usePlan.getState().origin).toBeNull();
+    expect(usePlan.getState().destination?.name).toBe('COEP');
+  });
+
   it('refuses points outside the three cities', async () => {
     usePlan.getState().pickPlace('destination', { name: 'Delhi', lat: 28.61, lon: 77.2 });
     await open();

@@ -2,22 +2,34 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
 
 import { getPreferences, putPreferences } from '@/api/user';
 import { EmptyOrErrorState } from '@/components/EmptyOrErrorState';
 import { errorText } from '@/components/errorText';
 import { PermissionRow } from '@/components/PermissionDialogs';
-import { AppText, Button, Card, Screen, Segmented, Stepper } from '@/components/ui';
+import { AppText, Button, Card, Screen, SegmentedTabs, showToast, SkeletonList, Stepper } from '@/components/ui';
 import { WeightsEditor } from '@/components/WeightsSheet';
 import { useConfig } from '@/hooks/useConfig';
 import { usePrefs } from '@/store/prefs';
 import { useSession } from '@/store/session';
+import { spacing } from '@/theme';
 import type { NightMode, Preferences } from '@/types';
 import { formatDistance } from '@/utils/format';
 
 const WALK_STEP_M = 100;
 const WALK_MAX_M = 5000;
 const NIGHT_MODES: NightMode[] = ['auto', 'on', 'off'];
+
+function Intro() {
+  const { t } = useTranslation();
+  return (
+    <View style={{ gap: spacing.xs }}>
+      <AppText variant="title">{t('setup.title')}</AppText>
+      <AppText muted>{t('setup.subtitle')}</AppText>
+    </View>
+  );
+}
 
 export default function Setup() {
   const { t } = useTranslation();
@@ -31,13 +43,11 @@ export default function Setup() {
     networkMode: 'always',
   });
 
+  if (saved.data) return <SetupForm saved={saved.data} presets={config.data?.slider_presets} />;
   return (
     <Screen testID="setup" edges={['top', 'bottom', 'left', 'right']}>
-      <AppText variant="title">{t('setup.title')}</AppText>
-      <AppText muted>{t('setup.subtitle')}</AppText>
-      {saved.data ? (
-        <SetupForm saved={saved.data} presets={config.data?.slider_presets} />
-      ) : saved.isError ? (
+      <Intro />
+      {saved.isError ? (
         // Saving without the stored values would overwrite them, so the form waits for them.
         <EmptyOrErrorState
           title={t('setup.loadFailed')}
@@ -46,20 +56,29 @@ export default function Setup() {
             { label: t('common.retry'), onPress: () => void saved.refetch(), testID: 'setup-retry' },
             {
               label: t('common.notNow'),
-              variant: 'text',
+              variant: 'ghost',
               onPress: () => userId && usePrefs.getState().finishSetup(userId),
               testID: 'setup-later',
             },
           ]}
         />
       ) : (
-        <AppText muted>{t('common.loading')}</AppText>
+        <>
+          <SkeletonList rows={4} testID="setup-loading" />
+          <SkeletonList rows={2} />
+        </>
       )}
     </Screen>
   );
 }
 
-function SetupForm({ saved, presets }: { saved: Preferences; presets?: Record<string, Preferences['weights']> | null }) {
+function SetupForm({
+  saved,
+  presets,
+}: {
+  saved: Preferences;
+  presets?: Record<string, Preferences['weights']> | null;
+}) {
   const { t } = useTranslation();
   const language = usePrefs((s) => s.language);
   const userId = useSession((s) => s.session?.userId);
@@ -82,12 +101,33 @@ function SetupForm({ saved, presets }: { saved: Preferences; presets?: Record<st
     networkMode: 'always',
     onSuccess: (result) => {
       usePrefs.getState().applyServer(result);
+      showToast(t('setup.saved'));
       finish();
     },
   });
 
   return (
-    <>
+    <Screen
+      testID="setup"
+      edges={['top', 'bottom', 'left', 'right']}
+      footer={
+        <Button
+          label={t('setup.save')}
+          variant="cta"
+          onPress={() => save.mutate()}
+          busy={save.isPending}
+          testID="setup-save"
+        />
+      }
+    >
+      <Intro />
+      {save.isError ? (
+        <EmptyOrErrorState
+          title={t('setup.saveFailed')}
+          message={errorText(save.error, t, language)}
+          actions={[{ label: t('common.notNow'), variant: 'ghost', onPress: () => void finish() }]}
+        />
+      ) : null}
       <Card>
         <AppText variant="heading">{t('setup.priorities')}</AppText>
         <WeightsEditor value={weights} onChange={setWeights} presets={presets} />
@@ -102,7 +142,7 @@ function SetupForm({ saved, presets }: { saved: Preferences; presets?: Record<st
       </Card>
       <Card>
         <AppText variant="heading">{t('setup.night')}</AppText>
-        <Segmented
+        <SegmentedTabs
           value={night}
           onChange={setNight}
           options={NIGHT_MODES.map((mode) => ({ value: mode, label: t(`night.${mode}`) }))}
@@ -112,14 +152,6 @@ function SetupForm({ saved, presets }: { saved: Preferences; presets?: Record<st
       <PermissionRow kind="location" />
       <PermissionRow kind="microphone" />
       <PermissionRow kind="notifications" />
-      {save.isError ? (
-        <EmptyOrErrorState
-          title={t('setup.saveFailed')}
-          message={errorText(save.error, t, language)}
-          actions={[{ label: t('common.notNow'), variant: 'text', onPress: () => void finish() }]}
-        />
-      ) : null}
-      <Button label={t('setup.save')} onPress={() => save.mutate()} busy={save.isPending} testID="setup-save" />
-    </>
+    </Screen>
   );
 }
