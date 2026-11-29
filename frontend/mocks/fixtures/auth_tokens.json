@@ -1,0 +1,9 @@
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1X2RlbW8iLCJ0eXBlIjoiYWNjZXNzIn0.fixture-signature",
+  "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1X2RlbW8iLCJ0eXBlIjoicmVmcmVzaCJ9.fixture-signature",
+  "token_type": "bearer",
+  "expires_in_s": 900,
+  "user_id": "u_demo",
+  "is_new_user": false,
+  "demo": true
+}

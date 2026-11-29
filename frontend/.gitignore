@@ -1,0 +1,17 @@
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+.metro-health-check*
+*.tsbuildinfo
+npm-debug.*
+
+# generated native folders (Continuous Native Generation)
+/ios
+/android
+
+# local settings
+.env
+.env.*
+!.env.example

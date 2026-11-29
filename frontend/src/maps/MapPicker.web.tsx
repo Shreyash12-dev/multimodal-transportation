@@ -1,0 +1,64 @@
+// "Pick on map" in the browser: Leaflet with the same tiles (react-native-maps has no web version).
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+import { useEffect, useRef, type ComponentRef } from 'react';
+import { View } from 'react-native';
+
+import { MAP_TILE_URL } from '@/api/config';
+import { radius, useTheme } from '@/theme';
+
+import { MapAttribution } from './MapAttribution';
+import type { MapPickerProps } from './MapPicker';
+
+export function MapPicker({ center, pin, onPick }: MapPickerProps) {
+  const { colors } = useTheme();
+  const host = useRef<ComponentRef<typeof View>>(null);
+  const map = useRef<L.Map | null>(null);
+  const marker = useRef<L.CircleMarker | null>(null);
+  const pick = useRef(onPick);
+  const first = useRef(center);
+
+  useEffect(() => {
+    pick.current = onPick;
+  }, [onPick]);
+
+  useEffect(() => {
+    // On web a View is a DOM element.
+    const element = host.current as unknown as HTMLElement | null;
+    if (!element) return undefined;
+    const instance = L.map(element, { attributionControl: false }).setView(
+      [first.current.lat, first.current.lon],
+      14,
+    );
+    L.tileLayer(MAP_TILE_URL, { maxZoom: 19 }).addTo(instance);
+    instance.on('click', (event: L.LeafletMouseEvent) =>
+      pick.current({ lat: event.latlng.lat, lon: event.latlng.lng }),
+    );
+    map.current = instance;
+    return () => {
+      instance.remove();
+      map.current = null;
+      marker.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!map.current) return;
+    marker.current?.remove();
+    marker.current = pin
+      ? L.circleMarker([pin.lat, pin.lon], {
+          radius: 10,
+          color: colors.primary,
+          fillColor: colors.primary,
+          fillOpacity: 0.8,
+        }).addTo(map.current)
+      : null;
+  }, [pin, colors.primary]);
+
+  return (
+    <View style={{ flex: 1, minHeight: 320, borderRadius: radius.md, overflow: 'hidden' }}>
+      <View ref={host} testID="map" style={{ flex: 1, minHeight: 320, zIndex: 0 }} />
+      <MapAttribution />
+    </View>
+  );
+}

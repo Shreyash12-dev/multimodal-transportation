@@ -1,7 +1,7 @@
 # PROGRESS
 
-Last updated: 2026-11-28 · Current phase: **11 done** (ML training pipeline; all trained models are
-**simulated**, none in production) · Next: **Phase 12** (per your phase prompts; not started)
+Last updated: 2026-11-29 · Current phase: **12 done** (frontend foundation and S01-S06; all trained models
+are still **simulated**, none in production) · Next: **Phase 13** (results screens, per your phase prompts)
 
 **Ports are fixed** (CLAUDE.md "Ports"): api 8001, postgres 5433, redis 6380, otp 8081, ml-serving 9001,
 lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do not change them.
@@ -23,6 +23,8 @@ lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do no
 > explanation wording (provisional Phase 11).
 > Your Phase 10 prompt was the booking demo, monitoring, alerts, push and the worker jobs (provisional Phase 13).
 > Your Phase 11 prompt was the ML person's weeks 3-7 as code (provisional Phase 14).
+> Your Phase 12 prompt was the frontend foundation and S01-S06 (first part of provisional Phase 15). Your plan
+> puts the full Results screen in Phase 13 and Trips / Profile in Phase 14.
 
 - [x] 0 — Structure, config, tooling
 - [x] 1 — Contracts (models + agents JSON Schemas) and Pydantic schemas, fixtures, contract tests
@@ -48,7 +50,8 @@ lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do no
   FCM push, worker jobs incl. the nightly export schedule)
 - [x] 14 — (delivered as your Phase 11: cleaning, features, simulated data, training, trained-model loaders,
   compare / approve, model swap)
-- [ ] 15 — Frontend I: Expo scaffold, generated types, mock server, i18n, S01–S08, S14
+- [~] 15 — Frontend I: Expo scaffold, generated types, mock server, i18n, S01–S06 done (your Phase 12);
+  S07, S08, S14 pending
 - [ ] 16 — Frontend II: S09–S13, S15–S16, voice, Maestro e2e
 - [ ] 17 — Hardening: latency + caching, privacy review (Delete my data done in 6), deploy, Mumbai and Nashik
 
@@ -912,6 +915,80 @@ runtime) with ml-serving up, so the ML, model-swap and live serving tests run in
 - New: `tests/unit/test_ml_training.py`, `tests/contract/test_model_swap.py` (Backend Guide §10.4 steps 2-5),
   `tests/integration/test_ml_serving_live.py`. CI installs `ml/requirements-train.txt`.
 
+## Phase 12 — frontend foundation and S01–S06 (done 2026-11-29)
+
+Sources: Frontend Guide (all of it); your Phase 12 prompt. Details: `frontend/README.md`.
+
+**Stack.** Expo SDK 58 (`expo` 58.1, React Native 0.88, React 19.3) with TypeScript 6, expo-router,
+TanStack Query, Zustand, i18next (en / hi / mr), Noto Sans + Noto Sans Devanagari, expo-audio,
+expo-secure-store, expo-location, expo-notifications, MMKV with an AsyncStorage fallback.
+
+**Map choice.** No Android SDK on this PC, so no MapLibre development build: `react-native-maps` with an
+OpenStreetMap `UrlTile` on phones (runs in Expo Go) and Leaflet on web, both behind `src/maps/MapPicker`.
+
+**Built.**
+
+| Part | Contents |
+|---|---|
+| `src/types/generated` | 16 contracts -> TypeScript (`npm run types`; a test fails when they are stale). Auth request bodies are typed by hand (no contract file) |
+| `mocks/` | copies of the 18 backend API fixtures (`npm run fixtures`) and simple handlers for every endpoint; `npm run mock` or `USE_MOCKS=true` |
+| `src/api` | base URL from the Expo host (port 8001), `localhost` on web, `API_BASE_URL` override; Bearer token; one shared silent refresh on 401, then login; 429; 6 s timeout (voice upload 15 s); offline / unreachable / timeout told apart; plan, booking, feedback, places, auth, voice, alerts, user |
+| `src/store` | session (secure store), prefs, plan (last routes and recent places cached) |
+| `src/utils` | weights, format (₹, ~, Devanagari digits, IST per language), time (+05:30, `r_` ids), model labels, request builder, sunset |
+| Components | WeightsSheet, ConstraintChips, ClarifyBubble, WarningsBanner, EmptyOrErrorState, PermissionDialogs, EstimateTag, CrowdBadge, VoiceButton, LoadingStages, MapPicker |
+| Screens | S01-S06; Results shows a summary of the raw response; Trips and Profile are placeholders (Profile has Log out) |
+
+**Verification (2026-11-29).**
+- `npm test`: **140 passed** (9 suites: weights, format and time, model labels and codes, request building incl.
+  the backend's demo form fixture, S05 on the mock handlers, ClarifyBubble, client 401 refresh, contract test,
+  translations / contrast / stores). `npm run lint`, `tsc --noEmit` and `expo-doctor` (20/20) are clean.
+- `.\tasks.ps1 test-services`: **1025 passed** in Docker. No backend code changed.
+- Web in headless Edge, mocks (English light, Marathi dark): onboarding to log out; the demo sentence gives the
+  fixture result (Bus 125 Rs 35 first; Metro + auto Rs 120 over budget).
+- Web against `http://localhost:8001`:
+  - demo login `9999999999` / `123456`, preferences saved (saved place "college" kept);
+  - search "college" -> COEP Technological University first (the saved place); "COEP" -> the same;
+  - demo sentence -> `clarify` + `llm_parse_failed` (no LLM key) -> "Use the form instead" -> same request_id ->
+    `ok`: **Bus 125 + walk Rs 40 first**, about 51 min, arriving 8:31; Auto + Metro (about Rs 237) over budget.
+    With a 500 m walk limit the plain bus is removed too and Auto + Bus 125 (about Rs 70) ranks first;
+  - Voice tab with a fake browser microphone and the language service up: WAV upload -> Whisper heard
+    "I need to reach college by 9am." -> clarifying question;
+  - the first plan right after an API restart answered `no_routes` (known issue 21); the app showed the error
+    state;
+  - second login skips setup; offline banner with Send disabled; a refused refresh returns to login; the 6th
+    code request in 15 minutes shows "Please wait".
+- CORS preflight from `http://localhost:8082` passes (already configured), and `/health` answers on the PC's
+  network IP.
+- Android: the Expo manifest served on the network IP carries `hostUri <PC-IP>:8082`, and the Android bundle
+  builds with the native map / recorder files. **Not run on a phone** (known issue 45).
+
+### Open the app on an Android phone (Expo Go)
+
+1. On the phone, install Expo Go for **SDK 58** from https://expo.dev/go.
+2. Phone and PC on the same Wi-Fi, or the PC connected to the phone's hotspot.
+3. On the PC, from the repo root:
+   `docker compose --profile routing up -d --wait postgres redis otp api` then `.\tasks.ps1 seed`
+4. `cd frontend; npm start` (port 8082). Scan the QR code with Expo Go. No IP is typed anywhere: the app uses
+   the PC address it was loaded from, port 8001. Without a backend: `npm run mock`.
+5. Log in with any mobile number and `123456` (`9999999999` has the saved "college"). Switch on **Demo time**
+   at the bottom of Plan, pick the destination, and use the Form tab (until there is an LLM key).
+6. If the app opens but cannot reach the server, try `http://<PC-IP>:8001/health` in the phone's browser
+   (`ipconfig` shows the IP). If it does not answer, run in an **administrator** PowerShell:
+
+```powershell
+New-NetFirewallRule -DisplayName "Travel API 8001" -Direction Inbound -Protocol TCP -LocalPort 8001 -Action Allow -Profile Private,Public
+New-NetFirewallRule -DisplayName "Expo dev server 8082" -Direction Inbound -Protocol TCP -LocalPort 8082 -Action Allow -Profile Private,Public
+```
+
+Windows already has "allow" rules for Docker Desktop Backend and Node.js on public networks on this PC, so the
+two rules may not be needed. `Public` is listed because this PC's Wi-Fi is marked public.
+
+### Adding the LLM key later
+
+In `.env` set `LLM_PROVIDER=anthropic` and `LLM_API_KEY=...` (or the openai-compatible settings), then
+`docker compose up -d api`. The app needs no change: text and voice requests are then parsed instead of always
+ending in a question.
+
 ## Decisions and deviations
 
 - `USE_STUB_FARE=true` in `.env.example` (docs say false) until ml-serving is up — per Phase 0 instruction.
@@ -1126,6 +1203,24 @@ runtime) with ml-serving up, so the ML, model-swap and live serving tests run in
     and stop_sequence 0 / stops_total 1 (the stops' order along a route is not in the DB yet).
   - The weather job runs hourly (spec) instead of every 30 min.
 
+- Phase 12 choices (the first three were agreed with the plan):
+  - Node 26 for the app (SDK 58 does not support Node 20); CLAUDE.md updated.
+  - Chat and voice requests carry no `form`, exactly as Frontend Guide §7. The chips are used by the Form tab,
+    and the clarify state offers "Use the form instead", which keeps the request_id.
+  - Skip on onboarding goes to the consent step, which must be accepted.
+  - `app.config.ts` instead of `app.json`, so `frontend/.env` can use the plain names `API_BASE_URL`,
+    `MAP_STYLE_URL`, `SENTRY_DSN`, `USE_MOCKS`. `MAP_STYLE_URL` is a raster tile template for now. Sentry is
+    not installed.
+  - `user_location` is the origin chip: a chosen start, else the phone's location, else Hinjewadi Phase 1.
+  - The form's walk chip starts from the saved `max_walk_m` (Phase 8 decision).
+  - The language chosen on the phone wins over the account's stored language.
+  - A different account on the same phone starts with empty preferences and plan cache.
+  - Setup does not save until the stored preferences have loaded, and never sends `saved_places`.
+  - The `NNpct_on_time` reason chip is hidden unless `config.show_p_on_time` is true (CLAUDE.md rule 9).
+  - Voice is 16 kHz mono WAV: expo-audio's PCM stream on phones, a Web Audio encoder on web.
+  - Mock layer: plain handlers, not MSW. `npm run lint` calls ESLint directly (`expo lint` crashes on this PC
+    when it starts npm).
+
 ## Known issues
 
 0. **(Phase 4) The demo date 2026-11-10 is Diwali Balipratipada, a Maharashtra public holiday**
@@ -1262,8 +1357,34 @@ runtime) with ml-serving up, so the ML, model-swap and live serving tests run in
     was already taken (`geocoder_throttled`). It passed in the six later runs that included it; the cause was
     not found.
 
+45. (Phase 12) **The app has not run on a phone.** Web is verified and the Android bundle builds, but Expo Go
+    behaviour is untested: recording, secure store, permissions, the map (the public OSM tile server may refuse
+    the Android map's requests; set `MAP_STYLE_URL` if tiles stay blank) and audio playback. The MMKV path
+    runs only in a development build and has never run.
+46. (Phase 12) Without an LLM key every chat and voice request ends in a clarifying question; only the form
+    returns routes.
+47. (Phase 12) The plan response has no parsed constraints, so the chips show only what the user set in the app.
+    An additive `FinalResponse` field would be needed to show what was understood.
+48. (Phase 12) The Maestro flows in `frontend/e2e/` are written but have never run (no Maestro or Android tools).
+49. (Phase 12) Log out removes the tokens from the phone but cannot revoke the refresh token (no logout
+    endpoint). On web, tokens are kept in localStorage.
+50. (Phase 12) On web the 429 message has no waiting time: CORS does not expose `Retry-After`.
+51. (Phase 12) Not yet in the app: Delete my data (the consent text promises deletion; the button comes with
+    S16), and the rating screen (the "Rate your last ride" banner opens the Trips placeholder).
+52. (Phase 12) The loading stages advance by time; `/v1/plan` reports no progress.
+53. (Phase 12) `npm audit` lists 20 moderate advisories inside Expo's own tool chain; the offered fix is a
+    breaking change, so nothing was changed. CI has no frontend job yet.
+54. (Phase 12) The question audio (speaker button) has not been heard: it needs voice replies and TTS inside
+    the time budget.
+
 ## Needs from user
 
+- [ ] (Phase 12) Open the app on your Android phone (steps in the Phase 12 section) and report anything that
+      fails, especially the map, the microphone and playback.
+- [ ] (Phase 12) A native Hindi / Marathi speaker to review `frontend/src/i18n/hi.json` and `mr.json`.
+- [ ] (Phase 12) Review the consent text on onboarding (`onboarding.consent` in `frontend/src/i18n/`) for DPDP.
+- [ ] (Phase 12) Before launch: a map tile provider (`MAP_STYLE_URL`); for MapLibre, MMKV and push, an Expo
+      account (EAS) or Android Studio to make development builds.
 - [ ] (Phase 11) Real training data: crowd feedback form live and collecting (D10), the auto / cab wait survey
       (D11, 300+ rows), sample trips with actual durations (`raw/traffic/sample_trips_*.csv`, 1,000+), a safety
       survey (`raw/safety/safety_survey_*.csv`, 200+) and 4-6 weeks of live-feed / traffic polls.
@@ -1385,6 +1506,12 @@ runtime) with ml-serving up, so the ML, model-swap and live serving tests run in
   for staging; nothing approved for production yet.
 - Backend Guide §10.4 (Phase 11): [x] steps 1-5 and 7 exercised in staging with crowd. [ ] step 6 (production)
   waits for a model that is better on real data.
+
+- Frontend Guide §14 (Phase 12): [x] App created, mock server and generated types working. [~] Screens: S01-S06
+  of 16, with loading, empty and error states. [~] Three languages complete for these screens; Devanagari checked
+  on web. [x] Sliders normalise to 1 and presets work. [~] Estimate tags on every estimate shown so far. [~]
+  Voice record and upload work on web; phone and playback unverified. [ ] Full example on stub models: works
+  through the form on the real backend, S07 comes in Phase 13.
 
 ## Phase 4 verification (2026-11-27, before Phase 5)
 

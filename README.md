@@ -33,7 +33,7 @@ something else takes it; containers keep their internal ports, so compose servic
 | otp (OpenTripPlanner) | 8081 | `OTP_PORT` | 8080 | http://localhost:8081/otp/ |
 | ml-serving | 9001 | `ML_PORT` | 9000 | http://localhost:9001/health |
 | lang-service | 9100 | `LANG_PORT` | 9100 | http://localhost:9100/health |
-| Expo dev server (frontend) | 8082 | - | - | `npx expo start --port 8082` |
+| Expo dev server (frontend) | 8082 | - | - | `cd frontend; npm start` (see [frontend/README.md](frontend/README.md)) |
 
 Compose project name: `multimodal-transportation`. Never `travel-agent`: that name belongs to the other stack, and
 reusing it would take over its containers and volumes.

@@ -1,0 +1,66 @@
+# Maestro: the acceptance demo from the Plan hub (run first_run.yaml first).
+#   maestro test -e APP_URL=exp://<PC-IP>:8082 e2e/demo_request.yaml
+# NOT YET RUN: there is no Maestro or Android tooling on the build PC (PROGRESS.md, Phase 12).
+appId: host.exp.exponent
+---
+- openLink: ${APP_URL}
+- extendedWaitUntil:
+    visible:
+      id: plan-send
+    timeout: 120000
+# destination "college" (the demo user's saved place)
+- tapOn:
+    id: chip-destination
+- tapOn:
+    id: place-search
+- inputText: college
+- tapOn:
+    id: place-result
+    index: 0
+- scrollUntilVisible:
+    element:
+      id: demo-time
+- tapOn:
+    id: demo-time
+- scrollUntilVisible:
+    element:
+      id: example-en
+    direction: UP
+- tapOn:
+    id: example-en
+- hideKeyboard
+- tapOn:
+    id: plan-send
+# With mocks the sentence is answered at once. Without an LLM key the backend asks a question: use the form.
+- runFlow:
+    when:
+      visible:
+        id: clarify
+    commands:
+      - scrollUntilVisible:
+          element:
+            id: clarify-form
+      - tapOn:
+          id: clarify-form
+      - scrollUntilVisible:
+          element:
+            id: chip-maxCostInr
+      - tapOn:
+          id: chip-maxCostInr
+      - inputText: '100'
+      - tapOn:
+          id: chip-apply
+      - tapOn:
+          id: chip-arriveBy
+      - inputText: '09:00'
+      - tapOn:
+          id: chip-apply
+      - tapOn:
+          id: plan-send
+- extendedWaitUntil:
+    visible:
+      id: result-status
+    timeout: 15000
+- assertVisible:
+    id: result-option
+    index: 0

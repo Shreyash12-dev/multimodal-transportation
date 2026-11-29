@@ -23,7 +23,8 @@ If two docs disagree on a field name, the contract JSON in Doc 1 / Doc 2 wins. A
 - Windows PC. Repo cloned at `D:\project1\multimodal-transportation` (GitHub `Shreyash12-dev/multimodal-transportation`).
 - Use PowerShell commands. `make` may not exist on Windows: provide `tasks.ps1` with the same targets as the Makefile
   (run, test, lint, schemas, seed, demo, up, down) and keep the Makefile for Linux/CI.
-- Python 3.11 venv at `.venv` (activate with `.venv\Scripts\Activate.ps1`). Node 20 LTS for the app.
+- Python 3.11 venv at `.venv` (activate with `.venv\Scripts\Activate.ps1`). Node 26 for the app (Expo SDK 58 needs
+  Node 22.13+, 24.3+ or 26; Node 20 is not supported).
 - Docker Desktop runs postgres (PostGIS), redis, otp, ml-serving, lang-service, worker.
 
 ## Repository layout (Doc 2 §7 + Backend Guide §3, plus ML and language services)
@@ -86,7 +87,7 @@ stack's containers and volumes).
 - Services: `docker compose up -d postgres redis otp` (add `--profile ml --profile lang` for model and language services)
 - API: `uvicorn app.main:app --reload --port 8001` (or the `api` container on 8001) · Worker: `arq worker.main.WorkerSettings`
 - Tests: `pytest -q` · Lint: `ruff check . ; mypy app`
-- App: `cd frontend; npx expo start --port 8082`
+- App: `cd frontend; npm start` (port 8082; `npm run mock` without a backend) · App checks: `npm test ; npm run lint ; npm run typecheck`
 
 ## Git commits
 - Commits are authored by the repo owner only. Do NOT add any "Co-Authored-By" trailer, "Generated with Claude Code" line, or session link to commit messages or PR descriptions. Plain, descriptive commit messages only.

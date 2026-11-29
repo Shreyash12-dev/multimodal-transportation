@@ -1,0 +1,267 @@
+{
+  "common": {
+    "next": "Next",
+    "skip": "Skip",
+    "back": "Back",
+    "done": "Done",
+    "cancel": "Cancel",
+    "retry": "Retry",
+    "clear": "Clear",
+    "close": "Close",
+    "allow": "Allow",
+    "notNow": "Not now",
+    "openSettings": "Open settings",
+    "loading": "Loading",
+    "continue": "Continue",
+    "increase": "Increase {{label}}",
+    "decrease": "Decrease {{label}}",
+    "estimate": "est.",
+    "estimateLong": "Estimate"
+  },
+  "tabs": { "plan": "Plan", "trips": "Trips", "profile": "Profile" },
+  "onboarding": {
+    "card1": {
+      "title": "Compare every way to travel",
+      "body": "Walk, bus, metro, train, auto and cab, side by side on money, time, safety and crowd."
+    },
+    "card2": {
+      "title": "Know when to leave",
+      "body": "See whether to take this bus or wait for the next one, and the latest safe time to start."
+    },
+    "card3": {
+      "title": "Speak your language",
+      "body": "Type or speak in Marathi, Hindi or English, or mix them."
+    },
+    "step": "Step {{current}} of {{total}}",
+    "consent": {
+      "title": "Your data and your consent",
+      "intro": "To plan your trips, this app uses the following. Each is used only for the purpose shown.",
+      "phone": "Phone number: to sign you in. Only a scrambled code of it is stored.",
+      "location": "Location: to start a trip from where you are. Stored coordinates are rounded in logs.",
+      "voice": "Voice and text: to understand your request. Voice recordings are deleted after 24 hours.",
+      "preferences": "Saved choices and demo bookings: to rank routes your way and show your tickets.",
+      "feedback": "Crowd taps: to improve crowd estimates. They are stored without your identity.",
+      "rights": "You can withdraw consent and have your data deleted at any time.",
+      "agree": "I agree and continue",
+      "required": "You need to agree before using the app."
+    },
+    "offlineConfig": "Could not reach the server. You can continue; it will be checked again."
+  },
+  "language": { "title": "Choose your language", "subtitle": "You can change it later." },
+  "login": {
+    "title": "Sign in",
+    "demo": "Demo login",
+    "phone": "Mobile number",
+    "phonePlaceholder": "10-digit mobile number",
+    "sendCode": "Send code",
+    "otp": "6-digit code",
+    "otpSent": "Enter the code sent to {{phone}}.",
+    "verify": "Sign in",
+    "changeNumber": "Change number",
+    "invalidPhone": "Enter a valid mobile number.",
+    "invalidOtp": "Enter the 6-digit code.",
+    "wrongCode": "That code did not work. Check it, or request a new one."
+  },
+  "setup": {
+    "title": "Set your preferences",
+    "subtitle": "Used whenever you do not say otherwise.",
+    "priorities": "What matters most?",
+    "maxWalk": "Longest walk",
+    "night": "Night mode",
+    "permissions": "Permissions",
+    "save": "Save and continue",
+    "saveFailed": "Your preferences could not be saved.",
+    "loadFailed": "Saved preferences could not be loaded."
+  },
+  "night": { "auto": "Auto", "on": "On", "off": "Off", "toggle": "Night mode (safer routes)" },
+  "weights": {
+    "title": "Priorities",
+    "button": "Priorities",
+    "buttonSet": "Priorities: {{name}}",
+    "custom": "Custom",
+    "hint": "Moving one slider adjusts the others. The total is always 100%.",
+    "useSaved": "Use my saved priorities",
+    "presets": {
+      "cheapest": "Cheapest",
+      "fastest": "Fastest",
+      "most_comfortable": "Most comfortable",
+      "safest": "Safest"
+    },
+    "keys": {
+      "time": "Time",
+      "cost": "Cost",
+      "safety": "Safety",
+      "crowd": "Less crowd",
+      "walk": "Less walking",
+      "on_time": "On time"
+    }
+  },
+  "plan": {
+    "title": "Plan a trip",
+    "from": "From",
+    "to": "To",
+    "myLocation": "My location",
+    "chooseDestination": "Where to?",
+    "tabs": { "text": "Chat", "voice": "Voice", "form": "Form" },
+    "chatPlaceholder": "Where do you want to go, and by when?",
+    "examples": "Try one of these",
+    "chatChipsHint": "The destination and limits here are used by the Form tab. In Chat and Voice, say them in your request.",
+    "send": "Find routes",
+    "departAt": "Leave at",
+    "departNow": "Now",
+    "needDestination": "Choose a destination first.",
+    "needText": "Type your request first.",
+    "locationFallback": "Location is off, so trips start at {{place}}.",
+    "locationChecking": "Finding your location",
+    "rate": "Rate your last ride",
+    "rateAction": "Rate",
+    "demoTime": "Demo time: 10 Nov 2026, 7:40 AM",
+    "developer": "Developer",
+    "offline": "No internet. Sending is off until you are back online.",
+    "lastResults": "Show last results",
+    "stages": {
+      "understanding": "Understanding",
+      "routes": "Finding routes",
+      "scoring": "Scoring",
+      "ranking": "Ranking"
+    }
+  },
+  "chips": {
+    "budget": "Budget",
+    "arriveBy": "Arrive by",
+    "maxWalk": "Walk limit",
+    "departAt": "Leave at",
+    "budgetValue": "Budget {{value}}",
+    "arriveByValue": "Arrive by {{value}}",
+    "maxWalkValue": "Walk under {{value}}",
+    "departAtValue": "Leave at {{value}}",
+    "add": "Add {{name}}",
+    "edit": "Edit {{name}}",
+    "remove": "Remove limit",
+    "rupees": "Amount in rupees",
+    "metres": "Distance in metres",
+    "clock": "Time (24-hour, for example 09:00)",
+    "invalidNumber": "Enter a number.",
+    "invalidClock": "Enter a time like 09:00."
+  },
+  "voice": {
+    "hold": "Hold to talk",
+    "holdHint": "Hold while you speak, or tap once to start and again to stop.",
+    "recording": "Recording",
+    "uploading": "Sending your recording",
+    "tooShort": "That was too short. Hold the button while you speak.",
+    "failed": "Recording did not work on this device.",
+    "heard": "We heard: “{{text}}”",
+    "correct": "Correct it by text",
+    "unavailable": "Voice is not available right now. Use Chat or Form.",
+    "denied": "The microphone is off for this app. Turn it on in settings to speak.",
+    "enable": "Allow the microphone"
+  },
+  "clarify": {
+    "title": "One question",
+    "placeholder": "Type your answer",
+    "reply": "Reply",
+    "useForm": "Use the form instead",
+    "startOver": "Start over",
+    "play": "Play the question"
+  },
+  "places": {
+    "titleOrigin": "Choose the start",
+    "titleDestination": "Choose the destination",
+    "search": "Search a place or landmark",
+    "useMyLocation": "Use my location",
+    "pickOnMap": "Pick on map",
+    "recent": "Recent places",
+    "noResults": "No places found for “{{query}}”.",
+    "searchFailed": "Search is not working right now.",
+    "mapHint": "Tap the map to place the pin.",
+    "usePoint": "Use this point",
+    "pinned": "Pinned point",
+    "locationDenied": "Location is off for this app.",
+    "locationFailed": "Your location could not be found."
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "offline": "No internet connection.",
+    "unreachable": "The server could not be reached.",
+    "unreachableAt": "The server at {{url}} could not be reached.",
+    "timeout": "The server did not answer in time.",
+    "server": "The server had a problem. Please try again.",
+    "rateLimited": "Please wait a moment, then try again.",
+    "rateLimitedFor": "Please wait a moment ({{seconds}} s), then try again.",
+    "outsideArea": "We cover Pune, Mumbai and Nashik.",
+    "clockSkew": "Check your phone's date and time, then try again.",
+    "generic": "The request could not be completed.",
+    "useSliders": "Use sliders instead"
+  },
+  "warnings": {
+    "estimates": "Some values are estimates.",
+    "llm_parse_failed": "We could not fully understand. Please check the chips.",
+    "live_bus_missing": "Live bus data is missing; next-bus advice is schedule based.",
+    "traffic_unavailable": "Live traffic is missing; auto and cab times are estimates.",
+    "generic": "Some information may be incomplete."
+  },
+  "results": {
+    "title": "Results",
+    "none": "No results yet. Plan a trip first.",
+    "preview": "Summary of the response. The full results screen comes in the next update.",
+    "ranked": "Ranked",
+    "removed": "Removed",
+    "status": "Status",
+    "latency": "Answered in {{ms}} ms",
+    "rank": "Option {{rank}}",
+    "time": "Time",
+    "cost": "Cost",
+    "walk": "Walk",
+    "noRoutes": "No ranked routes in this response.",
+    "raw": "Raw response"
+  },
+  "reasons": {
+    "cheapest": "Cheapest",
+    "fastest": "Fastest",
+    "low_walk": "Little walking",
+    "safest": "Safest",
+    "least_crowded": "Least crowded",
+    "step_free": "Step free",
+    "on_time": "{{percent}}% on time"
+  },
+  "removedReasons": {
+    "over_budget": "Over budget",
+    "too_late": "Arrives too late",
+    "over_walk_limit": "Too much walking",
+    "low_on_time_prob": "Unlikely to be on time",
+    "generic": "Not suitable"
+  },
+  "crowd": { "label": "Crowd", "Low": "Low crowd", "Medium": "Medium crowd", "High": "High crowd" },
+  "modes": { "walk": "Walk", "bus": "Bus", "metro": "Metro", "train": "Train", "auto": "Auto", "cab": "Cab" },
+  "permissions": {
+    "location": {
+      "title": "Use your location",
+      "body": "Your location is the start of your trip. You can also choose a start by hand."
+    },
+    "microphone": {
+      "title": "Use the microphone",
+      "body": "The microphone records only while you talk. Recordings are deleted after 24 hours."
+    },
+    "notifications": {
+      "title": "Allow notifications",
+      "body": "Get a message when your bus or train is delayed."
+    },
+    "status": {
+      "granted": "Allowed",
+      "denied": "Off",
+      "undetermined": "Not asked yet",
+      "unavailable": "Not available in this version"
+    }
+  },
+  "trips": { "title": "Trips", "soon": "Your tickets and trip history will appear here in a later update." },
+  "profile": {
+    "title": "Profile",
+    "soon": "Settings will appear here in a later update.",
+    "logout": "Log out",
+    "server": "Server: {{url}}",
+    "mock": "Mock data (no server)",
+    "demoAccount": "Demo login"
+  },
+  "model": { "rule": "Rule-based estimate", "learned": "Learned model", "unknown": "Estimate" }
+}

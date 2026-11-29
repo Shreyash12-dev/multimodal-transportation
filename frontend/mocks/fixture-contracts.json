@@ -1,0 +1,20 @@
+{
+  "alerts.json": "alerts",
+  "auth_tokens.json": "auth_tokens",
+  "booking.json": "booking_response",
+  "booking_request.json": "booking_request",
+  "bookings.json": "bookings_response",
+  "config.json": "config",
+  "demo_final_response.json": "final_response",
+  "feedback.json": "feedback_request",
+  "final_response.json": "final_response",
+  "final_response_clarify.json": "final_response",
+  "journey.json": "journey",
+  "orchestrator_input.json": "orchestrator_input",
+  "orchestrator_input_form.json": "orchestrator_input",
+  "parsed_request.json": "parsed_request",
+  "place_suggestions.json": "place_suggestions",
+  "preferences.json": "preferences",
+  "scored_journey.json": "scored_journey",
+  "voice_upload.json": "voice_upload"
+}

@@ -1,0 +1,37 @@
+# Maestro: S01 -> S04, then the Plan hub. Mock data or a backend in DEMO_MODE (OTP 123456).
+#   maestro test -e APP_URL=exp://<PC-IP>:8082 e2e/first_run.yaml
+# NOT YET RUN: there is no Maestro or Android tooling on the build PC (PROGRESS.md, Phase 12).
+appId: host.exp.exponent
+---
+- launchApp:
+    clearState: true
+- openLink: ${APP_URL}
+- extendedWaitUntil:
+    visible:
+      id: onboarding-skip
+    timeout: 120000
+- tapOn:
+    id: onboarding-skip
+- tapOn:
+    id: consent-agree
+- tapOn:
+    id: language-en
+- tapOn:
+    id: login-phone
+- inputText: '9999999999'
+- hideKeyboard
+- tapOn:
+    id: login-send
+- tapOn:
+    id: login-otp
+- inputText: '123456'
+- hideKeyboard
+- tapOn:
+    id: login-verify
+- scrollUntilVisible:
+    element:
+      id: setup-save
+- tapOn:
+    id: setup-save
+- assertVisible:
+    id: plan-send

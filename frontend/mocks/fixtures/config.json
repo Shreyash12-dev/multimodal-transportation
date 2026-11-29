@@ -1,0 +1,100 @@
+{
+  "show_p_on_time": false,
+  "voice_enabled": true,
+  "demo_mode": true,
+  "min_p_on_time": 0.7,
+  "default_weights": {
+    "time": 0.25,
+    "cost": 0.2,
+    "safety": 0.15,
+    "crowd": 0.15,
+    "walk": 0.15,
+    "on_time": 0.1
+  },
+  "night_weights": {
+    "time": 0.15,
+    "cost": 0.1,
+    "safety": 0.4,
+    "crowd": 0.1,
+    "walk": 0.1,
+    "on_time": 0.15
+  },
+  "slider_presets": {
+    "cheapest": {
+      "time": 0.15,
+      "cost": 0.4,
+      "safety": 0.1,
+      "crowd": 0.1,
+      "walk": 0.15,
+      "on_time": 0.1
+    },
+    "fastest": {
+      "time": 0.4,
+      "cost": 0.1,
+      "safety": 0.05,
+      "crowd": 0.1,
+      "walk": 0.1,
+      "on_time": 0.25
+    },
+    "most_comfortable": {
+      "time": 0.15,
+      "cost": 0.1,
+      "safety": 0.1,
+      "crowd": 0.35,
+      "walk": 0.2,
+      "on_time": 0.1
+    },
+    "safest": {
+      "time": 0.1,
+      "cost": 0.1,
+      "safety": 0.4,
+      "crowd": 0.15,
+      "walk": 0.1,
+      "on_time": 0.15
+    }
+  },
+  "cities": [
+    {
+      "city": "pune",
+      "name": "Pune",
+      "center": {
+        "lat": 18.5204,
+        "lon": 73.8567
+      },
+      "bbox": {
+        "min_lat": 18.4,
+        "min_lon": 73.7,
+        "max_lat": 18.7,
+        "max_lon": 74.05
+      }
+    },
+    {
+      "city": "mumbai",
+      "name": "Mumbai",
+      "center": {
+        "lat": 19.076,
+        "lon": 72.8777
+      },
+      "bbox": {
+        "min_lat": 18.89,
+        "min_lon": 72.77,
+        "max_lat": 19.3,
+        "max_lon": 73.13
+      }
+    },
+    {
+      "city": "nashik",
+      "name": "Nashik",
+      "center": {
+        "lat": 19.9975,
+        "lon": 73.7898
+      },
+      "bbox": {
+        "min_lat": 19.92,
+        "min_lon": 73.68,
+        "max_lat": 20.08,
+        "max_lon": 73.9
+      }
+    }
+  ]
+}

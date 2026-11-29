@@ -39,6 +39,14 @@ the data may be stored and whether it may be used for training. Download scripts
 | TomTom Routing (optional, `TRAFFIC_PROVIDER=tomtom`) | api_eta_min for auto / cab legs | https://api.tomtom.com/routing/1/calculateRoute | TomTom developer terms; check the caching / storage clause of the plan before enabling | Redis 15 min per corridor and slot | Phase 7, off until a key is set |
 | HERE Routing v8 (optional, `TRAFFIC_PROVIDER=here`) | same as TomTom | https://router.hereapi.com/v8/routes | HERE developer terms; check the caching clause of the plan before enabling | Redis 15 min per corridor and slot | Phase 7, off until a key is set |
 
+## Used by the app (`frontend/`, Phase 12)
+
+| Item | Used for | URL | Licence / terms | Notes |
+|------|----------|-----|-----------------|-------|
+| OpenStreetMap standard raster tiles | "Pick on map" (S06) | https://tile.openstreetmap.org/{z}/{x}/{y}.png | Data ODbL 1.0; tile usage policy https://operations.osmfoundation.org/policies/tiles/ (light use only, identify the app, no bulk or offline download) | "© OpenStreetMap contributors" shown on every map. Development use: set `MAP_STYLE_URL` to an own or commercial tile server before launch |
+| Noto Sans, Noto Sans Devanagari (`@expo-google-fonts/*`) | app text in en / hi / mr | https://fonts.google.com/noto | SIL Open Font License 1.1 | bundled with the app |
+| Backend API fixtures (`frontend/mocks/fixtures/`) | mock mode and tests | `tests/fixtures/` | Own data | copied by `npm run fixtures` |
+
 ## Pre-trained models (language service, Phase 9; downloaded at run time, not in Git)
 
 | Model | Used for | Source | Licence | Notes |
