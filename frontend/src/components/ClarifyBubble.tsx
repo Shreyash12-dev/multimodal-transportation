@@ -8,6 +8,7 @@ import Animated, { FadeInDown } from 'react-native-reanimated';
 import { border, motion, radius, spacing, useTheme } from '@/theme';
 
 import { SpeakerButton } from './SpeakerButton';
+import { TranscriptEcho } from './TranscriptEcho';
 import { AppText, Button, Icon, Input } from './ui';
 
 export interface ClarifyBubbleProps {
@@ -17,6 +18,8 @@ export interface ClarifyBubbleProps {
   onStartOver: () => void;
   audioUrl?: string | null;
   transcript?: string | null;
+  /** The corrected transcript, sent as a new text request. Without it the transcript is only shown. */
+  onCorrect?: (text: string) => void;
   busy?: boolean;
   disabled?: boolean;
 }
@@ -28,6 +31,7 @@ export function ClarifyBubble({
   onStartOver,
   audioUrl,
   transcript,
+  onCorrect,
   busy,
   disabled,
 }: ClarifyBubbleProps) {
@@ -46,6 +50,9 @@ export function ClarifyBubble({
         <AppText variant="small" muted testID="transcript">
           {t('voice.heard', { text: transcript })}
         </AppText>
+      ) : null}
+      {transcript && onCorrect ? (
+        <TranscriptEcho key={transcript} transcript={transcript} onSend={onCorrect} disabled={busy || disabled} />
       ) : null}
       <Animated.View
         entering={FadeInDown.duration(motion.slow)}

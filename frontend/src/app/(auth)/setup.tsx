@@ -11,11 +11,10 @@ import { PermissionRow } from '@/components/PermissionDialogs';
 import { AppText, Button, Card, Screen, SegmentedTabs, showToast, SkeletonList, Stepper } from '@/components/ui';
 import { WeightsEditor } from '@/components/WeightsSheet';
 import { useConfig } from '@/hooks/useConfig';
-import { usePrefs } from '@/store/prefs';
+import { useDistance, usePrefs } from '@/store/prefs';
 import { useSession } from '@/store/session';
 import { spacing } from '@/theme';
 import type { NightMode, Preferences } from '@/types';
-import { formatDistance } from '@/utils/format';
 
 const WALK_STEP_M = 100;
 const WALK_MAX_M = 5000;
@@ -82,6 +81,7 @@ function SetupForm({
   const { t } = useTranslation();
   const language = usePrefs((s) => s.language);
   const userId = useSession((s) => s.session?.userId);
+  const distance = useDistance();
   const [weights, setWeights] = useState(saved.weights);
   const [maxWalk, setMaxWalk] = useState(saved.max_walk_m ?? 800);
   const [night, setNight] = useState<NightMode>(saved.night_mode ?? 'auto');
@@ -135,7 +135,7 @@ function SetupForm({
       <Card>
         <Stepper
           label={t('setup.maxWalk')}
-          valueText={formatDistance(maxWalk, language)}
+          valueText={distance(maxWalk)}
           onMinus={() => setMaxWalk((v) => Math.max(0, v - WALK_STEP_M))}
           onPlus={() => setMaxWalk((v) => Math.min(WALK_MAX_M, v + WALK_STEP_M))}
         />

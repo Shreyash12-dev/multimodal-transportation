@@ -5,10 +5,10 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { reasonText, removedText } from '@/i18n/codes';
-import { usePrefs } from '@/store/prefs';
+import { useDistance, usePrefs } from '@/store/prefs';
 import { spacing, useTheme } from '@/theme';
 import type { NextBusAdvice, Recommendation } from '@/types';
-import { formatDistance, formatInr, formatMinutes, formatPercent, formatTime, localDigits } from '@/utils/format';
+import { formatInr, formatMinutes, formatPercent, formatTime, localDigits } from '@/utils/format';
 import { timeIsEstimate } from '@/utils/results';
 
 import { CrowdBadge } from './CrowdBadge';
@@ -58,6 +58,7 @@ function JourneyCardView({
 }: JourneyCardProps) {
   const { t } = useTranslation();
   const lang = usePrefs((s) => s.language);
+  const distance = useDistance();
   const { rank, score, journey, metrics, reasons } = recommendation;
   const open = () => onOpen(journey.journey_id);
   const number = localDigits(String(rank), lang);
@@ -114,7 +115,7 @@ function JourneyCardView({
         <SeatChance value={metrics.seat_chance} />
         <Fact
           icon="walk"
-          text={t('results.walkDistance', { distance: formatDistance(metrics.walk_m, lang) })}
+          text={t('results.walkDistance', { distance: distance(metrics.walk_m) })}
         />
         <SafetyChip score={metrics.safety_score} />
 

@@ -10,6 +10,9 @@ export const LANGUAGE_HINTS: Record<Language, string> = {
   mr: 'मराठीत पुढे चला',
 };
 
+/** The words laid over every ticket, shown in English whatever the app language is. */
+export const DEMO_WATERMARK = 'DEMO TICKET';
+
 /** The acceptance demo sentence (CLAUDE.md) and its Hindi and Marathi forms. */
 export const DEMO_SENTENCE =
   "I have Rs 100, need to reach college by 9 AM, and don't want to walk much";

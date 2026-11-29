@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { usePrefs } from '@/store/prefs';
-import { formatDistance, formatInr, formatTime } from '@/utils/format';
+import { useDistance, usePrefs } from '@/store/prefs';
+import { formatInr, formatTime } from '@/utils/format';
 import type { ChipValues } from '@/utils/request';
 import { parseClock } from '@/utils/time';
 
@@ -30,13 +30,14 @@ export function ConstraintChips({
 }) {
   const { t } = useTranslation();
   const lang = usePrefs((s) => s.language);
+  const distance = useDistance();
   const [editing, setEditing] = useState<ChipKey | null>(null);
   const [draft, setDraft] = useState('');
   const [error, setError] = useState<string | null>(null);
 
   const shown = (key: ChipKey, value: string | number): string => {
     if (key === 'maxCostInr') return formatInr(Number(value), lang);
-    if (key === 'maxWalkM') return formatDistance(Number(value), lang);
+    if (key === 'maxWalkM') return distance(Number(value));
     return formatTime(String(value), lang);
   };
 

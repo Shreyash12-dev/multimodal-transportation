@@ -1,0 +1,71 @@
+# Maestro: from the route detail (end of demo_request.yaml) book the route, open the ticket and the trip, and
+# send crowd feedback in two taps.
+#   maestro test -e APP_URL=exp://<PC-IP>:8082 e2e/full_demo.yaml
+# The demo-time trip (10 Nov 2026) counts as finished once that date has passed, which is why the ticket
+# offers "Rate this ride" straight away.
+# Not run with Maestro: there is no Maestro or Android tooling on the build PC (PROGRESS.md, Phase 14).
+appId: host.exp.exponent
+---
+# S11: the demo label stays on screen, one confirm button
+- tapOn:
+    id: route-book
+- assertVisible:
+    id: demo-pay-label
+- scrollUntilVisible:
+    element:
+      id: stepper-plus
+- tapOn:
+    id: stepper-plus
+- tapOn:
+    id: booking-confirm
+# S12
+- extendedWaitUntil:
+    visible:
+      id: qr-ticket
+    timeout: 15000
+- assertVisible:
+    text: Demo ticket
+# S13
+- tapOn:
+    id: ticket-open-trip
+- extendedWaitUntil:
+    visible:
+      id: trip-status
+    timeout: 15000
+- scrollUntilVisible:
+    element:
+      id: trip-ticket
+- tapOn:
+    id: header-back
+# S14: two taps
+- scrollUntilVisible:
+    element:
+      id: ticket-rate
+- tapOn:
+    id: ticket-rate
+- extendedWaitUntil:
+    visible:
+      id: feedback
+    timeout: 15000
+- scrollUntilVisible:
+    element:
+      id: tap-.*-Standing
+- tapOn:
+    id: tap-.*-Standing
+- scrollUntilVisible:
+    element:
+      id: board-yes-.*
+- tapOn:
+    id: board-yes-.*
+- extendedWaitUntil:
+    visible:
+      id: crowd-sent-.*
+    timeout: 15000
+# S15: the ride no longer asks to be rated
+- scrollUntilVisible:
+    element:
+      id: feedback-done
+- tapOn:
+    id: feedback-done
+- assertVisible:
+    id: trips

@@ -20,11 +20,23 @@ export interface ButtonProps {
   disabled?: boolean;
   /** Loading: a spinner replaces the icon and the button cannot be pressed. */
   busy?: boolean;
+  /** What a screen reader says when the label alone is not enough ("Show ticket, 10 Nov"). */
+  accessibilityLabel?: string;
   testID?: string;
   style?: StyleProp<ViewStyle>;
 }
 
-export function Button({ label, onPress, variant = 'primary', icon, disabled, busy, testID, style }: ButtonProps) {
+export function Button({
+  label,
+  onPress,
+  variant = 'primary',
+  icon,
+  disabled,
+  busy,
+  accessibilityLabel,
+  testID,
+  style,
+}: ButtonProps) {
   const { colors } = useTheme();
   const look = {
     primary: { bg: colors.primary, fg: colors.onPrimary, edge: colors.primary },
@@ -45,7 +57,7 @@ export function Button({ label, onPress, variant = 'primary', icon, disabled, bu
       onPress={onPress}
       disabled={off}
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={accessibilityLabel ?? label}
       accessibilityState={{ disabled: off, busy: Boolean(busy) }}
       style={[
         {

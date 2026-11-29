@@ -34,7 +34,9 @@ import { LANGUAGE_NAMES } from '@/i18n/content';
 import { usePlan } from '@/store/plan';
 import { usePrefs } from '@/store/prefs';
 import type { Language, Recommendation, Removed, Weights } from '@/types';
+import { effectiveWeights, nightActive } from '@/utils/night';
 import { findRecommendation, isNoRoute, removedReason } from '@/utils/results';
+import { nowIso } from '@/utils/time';
 import { normaliseWeights, WEIGHT_KEYS } from '@/utils/weights';
 
 type Tab = 'ranked' | 'removed' | 'whatif';
@@ -47,6 +49,7 @@ export default function Results() {
   const { t } = useTranslation();
   const language = usePrefs((s) => s.language);
   const savedWeights = usePrefs((s) => s.weights);
+  const nightMode = usePrefs((s) => s.nightMode);
   const response = usePlan((s) => s.lastResults);
   const request = usePlan((s) => s.lastResultsRequest);
   const sliderWeights = usePlan((s) => s.sliderWeights);
@@ -91,7 +94,28 @@ export default function Results() {
   const warnings = response.warnings ?? [];
   const noRoute = isNoRoute(response);
   const hasWhatIf = (response.what_if ?? []).length > 0;
-  const askedWeights = request?.ui_overrides?.weights ?? sliderWeights ?? savedWeights;
+  // The priorities this answer was ranked with, as the backend chose them.
+  const where = request?.user_location ?? request?.form?.origin;
+  const night = where
+    ? nightActive(
+        request?.ui_overrides?.night_mode,
+        nightMode,
+        request?.form?.depart_after ?? request?.now ?? nowIso(false),
+        where,
+      )
+    : false;
+  const askedWeights = effectiveWeights({
+    sliders: request?.ui_overrides?.weights ?? sliderWeights,
+    night,
+    nightWeights: config.data?.night_weights,
+    saved: savedWeights,
+  }).weights;
+  const editWords = (words: string) => {
+    usePlan.getState().dismissClarify();
+    usePlan.getState().setInputType('text');
+    usePlan.getState().setText(words);
+    router.dismissTo('/plan');
+  };
 
   const refresh = () => {
     if (!online) return;
@@ -174,6 +198,7 @@ export default function Results() {
         response={response}
         destinationName={destinationName}
         presets={config.data?.slider_presets}
+        onEditWords={editWords}
       />
       {!online ? (
         <EmptyOrErrorState testID="offline" icon="cloud-off-outline" title={t('errors.offline')} />

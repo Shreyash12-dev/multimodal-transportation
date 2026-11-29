@@ -3,27 +3,31 @@
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { usePrefs } from '@/store/prefs';
+import { useDistance, usePrefs } from '@/store/prefs';
 import { spacing } from '@/theme';
 import type { FinalResponse, OrchestratorInput, Weights } from '@/types';
-import { formatDistance, formatInr, formatTime } from '@/utils/format';
+import { formatInr, formatTime } from '@/utils/format';
 import { matchingPreset } from '@/utils/weights';
 
-import { AppText, Chip, Row } from './ui';
+import { AppText, Button, Chip, Row } from './ui';
 
 export function ResultsSummary({
   request,
   response,
   destinationName,
   presets,
+  onEditWords,
 }: {
   request: OrchestratorInput | null;
   response: FinalResponse;
   destinationName: string;
   presets?: Record<string, Weights> | null;
+  /** A spoken request: open the words as text, to correct what was misheard. */
+  onEditWords?: (words: string) => void;
 }) {
   const { t } = useTranslation();
   const lang = usePrefs((s) => s.language);
+  const distance = useDistance();
   const form = request?.form;
   const limits = form?.constraints;
   const weights = request?.ui_overrides?.weights;
@@ -36,6 +40,15 @@ export function ResultsSummary({
         <AppText variant="small" muted>
           {t('results.asked', { text: words })}
         </AppText>
+      ) : null}
+      {words && request?.input_type === 'voice' && onEditWords ? (
+        <Button
+          testID="edit-transcript"
+          label={t('voice.correct')}
+          icon="pencil-outline"
+          variant="secondary"
+          onPress={() => onEditWords(words)}
+        />
       ) : null}
       <Row>
         {form ? (
@@ -59,8 +72,11 @@ export function ResultsSummary({
           <Chip
             testID="summary-walk"
             icon="walk"
-            label={t('chips.maxWalkValue', { value: formatDistance(limits.max_walk_m, lang) })}
+            label={t('chips.maxWalkValue', { value: distance(limits.max_walk_m) })}
           />
+        ) : null}
+        {request?.ui_overrides?.night_mode ? (
+          <Chip testID="summary-night" icon="weather-night" label={t('night.on_chip')} />
         ) : null}
         {weights ? (
           <Chip

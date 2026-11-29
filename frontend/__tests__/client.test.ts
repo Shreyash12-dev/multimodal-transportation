@@ -1,6 +1,5 @@
 import NetInfo from '@react-native-community/netinfo';
 
-import { unratedTrip } from '@/api/booking';
 import { apiRequest, setTransport, shouldRetry } from '@/api/client';
 import { mediaUrl, resolveBaseUrl } from '@/api/config';
 import { ApiError } from '@/api/errors';
@@ -8,6 +7,7 @@ import { sendPlan } from '@/api/plan';
 import { buildUrl, httpTransport, type TransportRequest, type TransportResponse } from '@/api/transport';
 import { useSession } from '@/store/session';
 import type { BookingResponse, OrchestratorInput } from '@/types';
+import { unratedTrip } from '@/utils/trip';
 
 const session = { accessToken: 'old-access', refreshToken: 'refresh-1', userId: 'u_1', demo: true };
 const newTokens = {
@@ -231,7 +231,10 @@ describe('Rate your last ride', () => {
       trip('b_3', 'upcoming', false, '2026-11-11T10:00:00+05:30'),
       trip('b_4', 'past', false, '2026-11-09T08:00:00+05:30'),
     ];
-    expect(unratedTrip(list)?.booking_id).toBe('b_4');
-    expect(unratedTrip([])).toBeNull();
+    const now = '2026-11-10T12:00:00+05:30';
+    expect(unratedTrip(list, {}, now)?.booking_id).toBe('b_4');
+    // something already sent from this phone: nothing left to ask about that ride
+    expect(unratedTrip(list, { b_4: { legs: {}, stars: 5 } }, now)?.booking_id).toBe('b_1');
+    expect(unratedTrip([], {}, now)).toBeNull();
   });
 });

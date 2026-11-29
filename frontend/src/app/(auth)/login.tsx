@@ -10,9 +10,9 @@ import { isApiError } from '@/api/errors';
 import { errorText } from '@/components/errorText';
 import { AppText, Button, Illustration, Input, OtpInput, Row, Screen, Tag } from '@/components/ui';
 import { useConfig } from '@/hooks/useConfig';
-import { usePlan } from '@/store/plan';
 import { usePrefs } from '@/store/prefs';
 import { useSession } from '@/store/session';
+import { clearUserData } from '@/store/signOut';
 import { size, spacing } from '@/theme';
 
 export default function Login() {
@@ -40,8 +40,7 @@ export default function Login() {
       const known = usePrefs.getState().setupUserId === tokens.user_id;
       if (!known) {
         // A different account on this phone: nothing of the previous one is kept.
-        usePrefs.getState().resetUserDefaults();
-        usePlan.getState().reset();
+        clearUserData();
       }
       await useSession.getState().setTokens(tokens);
       // A known account goes straight to the app (the layout's gate moves it on).

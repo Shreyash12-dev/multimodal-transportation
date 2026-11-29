@@ -1,11 +1,10 @@
 // S05: the hub. Chat, voice and form input; clarify, loading and error states.
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { listBookings, unratedTrip } from '@/api/booking';
 import { USE_MOCKS } from '@/api/config';
 import { sendPlan } from '@/api/plan';
 import { uploadVoice } from '@/api/voice';
@@ -30,7 +29,9 @@ import {
   SwitchRow,
 } from '@/components/ui';
 import { VoiceButton } from '@/components/VoiceButton';
+import { VoiceUnavailable } from '@/components/VoiceUnavailable';
 import { WeightsSheet } from '@/components/WeightsSheet';
+import { useBookings } from '@/hooks/useBookings';
 import { useConfig } from '@/hooks/useConfig';
 import { useMyLocation } from '@/hooks/useMyLocation';
 import { useOnline } from '@/hooks/useOnline';
@@ -38,17 +39,23 @@ import { usePermission } from '@/hooks/usePermission';
 import { EXAMPLE_PROMPTS } from '@/i18n/content';
 import { openClarification, usePlan, type PickTarget } from '@/store/plan';
 import { usePrefs } from '@/store/prefs';
+import { useTrips } from '@/store/trips';
 import { size, spacing, useTheme } from '@/theme';
 import type { FinalResponse, InputType, OrchestratorInput, PlaceValue } from '@/types';
 import { cityOf, FALLBACK_CITIES, FALLBACK_ORIGIN } from '@/utils/geo';
+import { effectiveWeights, nightActive } from '@/utils/night';
 import type { PermissionKind } from '@/utils/permissions';
-import type { Recording } from '@/utils/recording';
+import { discardRecording, type Recording } from '@/utils/recording';
 import { buildPlanRequest } from '@/utils/request';
 import { isNight } from '@/utils/sun';
-import { nowIso } from '@/utils/time';
+import { atClock, nowIso } from '@/utils/time';
+import { unratedTrip } from '@/utils/trip';
 import { matchingPreset } from '@/utils/weights';
 
 type Outgoing = { request: OrchestratorInput } | { clip: Recording };
+
+// Why a typed or spoken request came back as a question.
+const PARSE_WARNINGS = ['asr_unavailable', 'asr_low_confidence', 'llm_parse_failed'] as const;
 
 export default function PlanScreen() {
   const { t } = useTranslation();
@@ -64,8 +71,10 @@ export default function PlanScreen() {
   const [weightsOpen, setWeightsOpen] = useState(false);
   const [problem, setProblem] = useState<'needText' | 'needDestination' | null>(null);
 
-  const rides = useQuery({ queryKey: ['bookings', 'past'], queryFn: () => listBookings('past') });
-  const unrated = rides.data ? unratedTrip(rides.data.bookings) : null;
+  const rides = useBookings();
+  const feedback = useTrips((s) => s.feedback);
+  const unrated = unratedTrip(rides.bookings, feedback, nowIso(false));
+  const hasTickets = Object.keys(rides.tickets).length > 0;
 
   const clarification = openClarification(plan);
   const cities = config.data?.cities ?? FALLBACK_CITIES;
@@ -78,8 +87,9 @@ export default function PlanScreen() {
 
   const voiceEnabled = config.data?.voice_enabled === true;
   const micBlocked = microphone.state === 'denied';
-  const voiceOff = !voiceEnabled || micBlocked;
-  const mode: InputType = plan.inputType === 'voice' && voiceOff ? 'text' : plan.inputType;
+  // Without the microphone the Voice tab is locked (Frontend Guide §8); with the voice service down it opens
+  // and says so.
+  const mode: InputType = plan.inputType === 'voice' && micBlocked ? 'text' : plan.inputType;
 
   /** "My location" as a place: the phone's position, else the fallback point. */
   const myPlace: PlaceValue = location.point
@@ -119,6 +129,8 @@ export default function PlanScreen() {
       let request: OrchestratorInput;
       if ('clip' in out) {
         const uploaded = await uploadVoice(out.clip);
+        // The server keeps the upload for 24 hours; the phone needs no copy of the recording.
+        discardRecording(out.clip);
         request = build('voice', { audioUrl: uploaded.audio_url });
       } else {
         request = out.request;
@@ -158,7 +170,20 @@ export default function PlanScreen() {
   const chooseTab = (tab: InputType) => {
     setProblem(null);
     plan.setInputType(tab);
-    if (tab === 'voice' && microphone.state === 'undetermined') setAsking('microphone');
+    if (tab !== 'voice') return;
+    // The language service may have come or gone since the app started.
+    void config.refetch();
+    // Not asked for when voice is known to be off.
+    if (config.data?.voice_enabled !== false && microphone.state === 'undetermined') setAsking('microphone');
+  };
+
+  /** The corrected words of a recording: a new text request, not an answer to the old question. */
+  const sendCorrected = (text: string) => {
+    submit.reset();
+    usePlan.getState().dismissClarify();
+    usePlan.getState().setInputType('text');
+    usePlan.getState().setText(text);
+    send('text', text);
   };
 
   const choose = (target: PickTarget) => router.push({ pathname: '/places', params: { target } });
@@ -168,13 +193,24 @@ export default function PlanScreen() {
     ? errorText(submit.error, t, prefs.language)
     : submit.data?.explanation_text || t('errors.server');
 
-  const nightNow = isNight(nowIso(plan.demoTime), userPoint.lat, userPoint.lon);
-  const nightValue = plan.nightOverride ?? prefs.nightMode !== 'off';
-  const weights = plan.sliderWeights ?? prefs.weights;
+  // The backend judges night by the departure time of a form, else by now.
+  const now = nowIso(plan.demoTime);
+  const leaving = mode === 'form' && chips.departAt ? atClock(now, chips.departAt, true) : now;
+  const afterSunset = isNight(leaving, userPoint.lat, userPoint.lon);
+  const night = nightActive(plan.nightOverride, prefs.nightMode, leaving, userPoint);
+  const { weights, source } = effectiveWeights({
+    sliders: plan.sliderWeights,
+    night,
+    nightWeights: config.data?.night_weights,
+    saved: prefs.weights,
+  });
   const preset = matchingPreset(weights, config.data?.slider_presets);
-  const weightsLabel = plan.sliderWeights
-    ? t('weights.buttonSet', { name: preset ? t(`weights.presets.${preset}`) : t('weights.custom') })
-    : t('weights.button');
+  const weightsLabel =
+    source === 'sliders'
+      ? t('weights.buttonSet', { name: preset ? t(`weights.presets.${preset}`) : t('weights.custom') })
+      : source === 'night'
+        ? t('weights.buttonSet', { name: t('night.weights') })
+        : t('weights.button');
   const sendDisabled = !online || outside || submit.isPending;
 
   return (
@@ -233,18 +269,40 @@ export default function PlanScreen() {
           icon="cloud-off-outline"
           title={t('errors.offline')}
           message={t('plan.offline')}
-          actions={
-            plan.lastResults
-              ? [{ label: t('plan.lastResults'), variant: 'secondary', onPress: () => router.push('/results') }]
-              : []
-          }
+          actions={[
+            ...(plan.lastResults
+              ? [
+                  {
+                    label: t('plan.lastResults'),
+                    variant: 'secondary' as const,
+                    onPress: () => router.push('/results'),
+                    testID: 'offline-results',
+                  },
+                ]
+              : []),
+            ...(hasTickets
+              ? [
+                  {
+                    label: t('plan.savedTickets'),
+                    variant: 'secondary' as const,
+                    onPress: () => router.push('/trips'),
+                    testID: 'offline-tickets',
+                  },
+                ]
+              : []),
+          ]}
         />
       ) : null}
 
       {unrated ? (
         <Card testID="rate-banner">
           <ListItem icon="star-outline" title={t('plan.rate')} />
-          <Button label={t('plan.rateAction')} variant="secondary" onPress={() => router.push('/trips')} />
+          <Button
+            testID="rate-action"
+            label={t('plan.rateAction')}
+            variant="secondary"
+            onPress={() => router.push(`/feedback/${unrated.booking_id}`, { withAnchor: true })}
+          />
         </Card>
       ) : null}
 
@@ -257,7 +315,7 @@ export default function PlanScreen() {
         onChange={chooseTab}
         options={[
           { value: 'text', label: t('plan.tabs.text'), icon: 'chat-outline' },
-          { value: 'voice', label: t('plan.tabs.voice'), icon: 'microphone-outline', disabled: voiceOff },
+          { value: 'voice', label: t('plan.tabs.voice'), icon: 'microphone-outline', disabled: micBlocked },
           { value: 'form', label: t('plan.tabs.form'), icon: 'format-list-bulleted' },
         ]}
       />
@@ -270,10 +328,6 @@ export default function PlanScreen() {
             <Button label={t('common.openSettings')} variant="ghost" onPress={microphone.openSettings} />
           ) : null}
         </View>
-      ) : config.data && !voiceEnabled ? (
-        <AppText variant="small" muted testID="voice-unavailable">
-          {t('voice.unavailable')}
-        </AppText>
       ) : null}
 
       {submit.isPending ? <LoadingStages /> : null}
@@ -303,6 +357,7 @@ export default function PlanScreen() {
               question={clarification.clarification_question ?? ''}
               audioUrl={clarification.audio_url}
               transcript={clarification.transcript}
+              onCorrect={sendCorrected}
               disabled={!online || outside}
               onReply={(answer) => send('text', answer)}
               onUseForm={() => plan.setInputType('form')}
@@ -312,11 +367,11 @@ export default function PlanScreen() {
               }}
             />
           ) : null}
-          {clarification?.warnings?.includes('llm_parse_failed') ? (
-            <AppText variant="small" muted testID="parse-failed">
-              {t('warnings.llm_parse_failed')}
+          {PARSE_WARNINGS.filter((code) => clarification?.warnings?.includes(code)).map((code) => (
+            <AppText key={code} variant="small" muted testID="parse-failed">
+              {t(`warnings.${code}`)}
             </AppText>
-          ) : null}
+          ))}
 
           {mode === 'text' && !clarification ? (
             <>
@@ -356,13 +411,21 @@ export default function PlanScreen() {
           ) : null}
 
           {mode === 'voice' ? (
-            <VoiceButton
-              disabled={!online || outside}
-              onClip={(clip) => {
-                usePlan.setState({ currentRequest: null });
-                submit.mutate({ clip });
-              }}
-            />
+            config.data && !voiceEnabled ? (
+              <VoiceUnavailable
+                checking={config.isFetching}
+                onUse={chooseTab}
+                onCheck={() => void config.refetch()}
+              />
+            ) : (
+              <VoiceButton
+                disabled={!online || outside}
+                onClip={(clip) => {
+                  usePlan.setState({ currentRequest: null });
+                  submit.mutate({ clip });
+                }}
+              />
+            )
           ) : null}
         </>
       ) : null}
@@ -387,14 +450,19 @@ export default function PlanScreen() {
           title={weightsLabel}
           onPress={() => setWeightsOpen(true)}
         />
-        {nightNow || plan.nightOverride !== null ? (
+        {afterSunset || prefs.nightMode === 'on' || plan.nightOverride !== null ? (
           <SwitchRow
             testID="night-toggle"
             icon="weather-night"
             label={t('night.toggle')}
-            value={nightValue}
+            value={night}
             onChange={plan.setNightOverride}
           />
+        ) : null}
+        {source === 'night' ? (
+          <AppText variant="small" muted testID="night-hint">
+            {t('night.hint')}
+          </AppText>
         ) : null}
       </Card>
 

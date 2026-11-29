@@ -1,4 +1,7 @@
 // Translations, the first-run order, voice WAV, permissions and stores (design tokens: design.test.ts).
+import { readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+
 import en from '@/i18n/en.json';
 import hi from '@/i18n/hi.json';
 import mr from '@/i18n/mr.json';
@@ -21,6 +24,14 @@ const flatten = (tree: Tree, prefix = ''): Record<string, string> =>
     {},
   );
 
+/** The app's source files whose name matches. */
+const sources = (name: RegExp, dir = path.resolve(__dirname, '../src')): string[] =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) return sources(name, full);
+    return name.test(entry.name) ? [full] : [];
+  });
+
 describe('translations', () => {
   const english = flatten(en);
   const holes = (text: string) => (text.match(/\{\{\w+\}\}/g) ?? []).sort();
@@ -32,10 +43,41 @@ describe('translations', () => {
     expect(Object.keys(other).sort()).toEqual(Object.keys(english).sort());
     for (const [key, text] of Object.entries(other)) {
       expect([key, holes(text)]).toEqual([key, holes(english[key]!)]);
+      // The data credit for Open-Meteo is mostly names and a licence code, but its first words are translated.
       expect([key, /[ऀ-ॿ]|\{\{/.test(text)]).toEqual([key, true]);
     }
   });
 
+  it('has every key the code asks for', () => {
+    const code = sources(/\.tsx?$/).map((f) => readFileSync(f, 'utf8'));
+    const sections = Object.keys(en).join('|');
+    // t('a.b'), and 'a.b' chosen first and passed to t() later
+    const literal = new RegExp(`'((?:${sections})(?:\\.[A-Za-z0-9_]+)+)'`, 'g');
+    const used = new Set(code.flatMap((text) => [...text.matchAll(literal)].map((m) => m[1]!)));
+    expect(used.size).toBeGreaterThan(150);
+    // 'voice.wav' is the uploaded file's name, not a key
+    expect([...used].filter((key) => !(key in english) && key !== 'voice.wav')).toEqual([]);
+    // t(`feedback.crowd.${value}`) and the like: the part before the value must exist
+    const template = new RegExp(`\`((?:${sections})(?:\\.[A-Za-z0-9_]+)*)\\.\\$\\{`, 'g');
+    const prefixes = new Set(code.flatMap((text) => [...text.matchAll(template)].map((m) => m[1]!)));
+    expect(prefixes.size).toBeGreaterThan(10);
+    const known = Object.keys(english);
+    expect([...prefixes].filter((p) => !known.some((key) => key.startsWith(`${p}.`)))).toEqual([]);
+  });
+
+  it('writes no text in a screen that bypasses the language files', () => {
+    // Words between JSX tags, or typed into a text prop.
+    const bare = />\s*[A-Z][a-z]+(?: [a-z]+)+[.?!]?\s*<\/|\b(?:label|title|message|placeholder|subtitle)="[A-Za-z]/;
+    expect(bare.test('<AppText>Delete my data</AppText>')).toBe(true);
+    expect(bare.test('<Button label="Delete" />')).toBe(true);
+    const offences = sources(/\.tsx$/).flatMap((file) =>
+      readFileSync(file, 'utf8')
+        .split('\n')
+        .filter((line) => bare.test(line))
+        .map((line) => `${path.basename(file)} ${line.trim()}`),
+    );
+    expect(offences).toEqual([]);
+  });
 });
 
 describe('first-run order', () => {

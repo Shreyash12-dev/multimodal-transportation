@@ -37,7 +37,13 @@ describe('WarningsBanner', () => {
     },
   );
 
-  it.each(['live_bus_missing', 'traffic_unavailable', 'llm_parse_failed'] as const)(
+  it.each([
+    'live_bus_missing',
+    'traffic_unavailable',
+    'llm_parse_failed',
+    'asr_unavailable',
+    'asr_low_confidence',
+  ] as const)(
     '%s has its own line',
     async (code) => {
       await render(<WarningsBanner warnings={[code]} />);

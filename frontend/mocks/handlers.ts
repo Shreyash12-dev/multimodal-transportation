@@ -2,9 +2,10 @@
 // Switched on with USE_MOCKS=true (`npm run mock`). Login: any phone number, OTP 123456.
 import type { Transport, TransportRequest, TransportResponse } from '@/api/transport';
 import type {
+  BookingRequest,
   BookingResponse,
-  BookingsResponse,
   ConfigResponse,
+  FeedbackRequest,
   FinalResponse,
   OrchestratorInput,
   PlaceSuggestResponse,
@@ -15,7 +16,6 @@ import type {
 
 import alerts from './fixtures/alerts.json';
 import tokens from './fixtures/auth_tokens.json';
-import booking from './fixtures/booking.json';
 import bookings from './fixtures/bookings.json';
 import config from './fixtures/config.json';
 import demoPlan from './fixtures/demo_final_response.json';
@@ -37,6 +37,68 @@ const CLARIFY: Record<string, string> = {
 const DESTINATIONS = ['college', 'coep', 'कॉलेज', 'कॉलेजला', 'स्वारगेट', 'swargate'];
 
 let saved = preferences as unknown as Preferences;
+
+const DEMO_PLAN = demoPlan as unknown as FinalResponse;
+
+const offered = (journeyId: string) =>
+  DEMO_PLAN.recommendations?.find((r) => r.journey.journey_id === journeyId);
+
+/** The fixture booking as a ride already taken and not yet rated, with its journey. */
+function pastRide(): BookingResponse {
+  const [ride] = bookings.bookings as unknown as BookingResponse[];
+  return {
+    ...ride!,
+    // from an earlier plan: booking the demo plan's route makes a new ticket
+    request_id: 'r_past0001',
+    journey: offered(ride!.journey_id ?? '')?.journey ?? null,
+    phase: 'past',
+    rated: false,
+  };
+}
+
+let booked: BookingResponse[] = [pastRide()];
+/** Bookings whose alert was already handed out: the backend returns each one once. */
+const alerted = new Set<string>();
+
+/** A fresh mock account (tests, and Delete my data). */
+export function resetMock(): void {
+  saved = preferences as unknown as Preferences;
+  booked = [pastRide()];
+  alerted.clear();
+}
+
+const minutesAfter = (iso: string, minutes: number): string => {
+  // The same +05:30 text, moved by whole minutes.
+  const ist = new Date(Date.parse(iso) + (330 + minutes) * 60_000).toISOString();
+  return `${ist.slice(0, 19)}+05:30`;
+};
+
+function makeBooking(body: BookingRequest): BookingResponse | null {
+  const option = offered(body.journey_id);
+  if (!option) return null;
+  const again = booked.find((b) => b.request_id === body.request_id && b.journey_id === body.journey_id);
+  if (again) return again;
+  const { journey, metrics } = option;
+  const id = `b_mock${String(booked.length).padStart(4, '0')}`;
+  const passengers = body.passengers ?? 1;
+  const valid_from = minutesAfter(journey.legs[0].depart, -10);
+  const valid_to = minutesAfter(journey.legs[journey.legs.length - 1]!.arrive, 60);
+  const made: BookingResponse = {
+    booking_id: id,
+    status: 'confirmed',
+    is_demo: true,
+    ticket: { qr_payload: `TKT|${id}|${body.journey_id}`, valid_from, valid_to },
+    total_cost_inr: metrics.total_cost_inr * passengers,
+    journey_id: body.journey_id,
+    request_id: body.request_id,
+    passengers,
+    journey,
+    phase: Date.now() > Date.parse(valid_to) ? 'past' : Date.now() < Date.parse(valid_from) ? 'upcoming' : 'active',
+    rated: false,
+  };
+  booked = [made, ...booked];
+  return made;
+}
 
 function plan(body: OrchestratorInput): FinalResponse {
   const understood =
@@ -90,6 +152,7 @@ function route({ method, path, body, query }: TransportRequest): TransportRespon
       return ok(saved);
     }
     case 'DELETE /v1/me':
+      resetMock();
       return ok({ deleted: true });
     case 'POST /v1/me/device-token':
       return ok({ registered: true });
@@ -99,17 +162,31 @@ function route({ method, path, body, query }: TransportRequest): TransportRespon
       return ok(voice as unknown as VoiceUploadResponse);
     case 'POST /v1/plan':
       return ok(plan(body as OrchestratorInput));
-    case 'POST /v1/book':
-      return ok(booking as unknown as BookingResponse);
+    case 'POST /v1/book': {
+      const made = makeBooking(body as BookingRequest);
+      return made ? ok(made) : fail(404, 'not_found', 'This plan has expired. Please plan the trip again.');
+    }
     case 'GET /v1/bookings':
-      return ok(bookings as unknown as BookingsResponse);
-    case 'GET /v1/alerts':
-      return ok(alerts);
-    case 'POST /v1/feedback':
+      return ok({ bookings: booked });
+    case 'GET /v1/alerts': {
+      const id = String(query?.booking_id ?? '');
+      if (!booked.some((b) => b.booking_id === id)) return fail(404, 'not_found', 'Booking not found');
+      const fresh = alerted.has(id) ? [] : alerts.alerts.map((a) => ({ ...a, id: `${a.id}_${id}`, booking_id: id }));
+      alerted.add(id);
+      return ok({ alerts: fresh });
+    }
+    case 'POST /v1/feedback': {
+      const rated = (body as FeedbackRequest).rating?.booking_id;
+      booked = booked.map((b) => (b.booking_id === rated ? { ...b, rated: true } : b));
       return ok({ feedback_saved: true });
-    default:
-      if (method === 'GET' && path.startsWith('/v1/bookings/')) return ok(booking);
+    }
+    default: {
+      if (method === 'GET' && path.startsWith('/v1/bookings/')) {
+        const found = booked.find((b) => b.booking_id === path.slice('/v1/bookings/'.length));
+        return found ? ok(found) : fail(404, 'not_found', 'Booking not found');
+      }
       return fail(404, 'not_found', `No mock for ${method} ${path}`);
+    }
   }
 }
 

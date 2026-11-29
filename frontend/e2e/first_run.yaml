@@ -1,6 +1,6 @@
 # Maestro: S01 -> S04, then the Plan hub. Mock data or a backend in DEMO_MODE (OTP 123456).
 #   maestro test -e APP_URL=exp://<PC-IP>:8082 e2e/first_run.yaml
-# NOT YET RUN: there is no Maestro or Android tooling on the build PC (PROGRESS.md, Phase 12).
+# Not run with Maestro: there is no Maestro or Android tooling on the build PC (PROGRESS.md, Phase 14).
 appId: host.exp.exponent
 ---
 - launchApp:

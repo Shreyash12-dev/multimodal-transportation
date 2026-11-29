@@ -54,9 +54,25 @@ export function Badge({ tone, icon, label, accessibilityLabel }: {
   return <Label icon={icon} text={label} pair={badges[tone]} accessibilityLabel={accessibilityLabel} />;
 }
 
-export function Tag({ label, icon = 'information-outline' }: { label: string; icon?: IconName }) {
+export function Tag({
+  label,
+  icon = 'information-outline',
+  testID,
+}: {
+  label: string;
+  icon?: IconName;
+  testID?: string;
+}) {
   const { colors } = useTheme();
-  return <Label icon={icon} text={label} pair={{ bg: colors.surface, fg: colors.textMuted }} edge={colors.controlBorder} />;
+  return (
+    <Label
+      testID={testID}
+      icon={icon}
+      text={label}
+      pair={{ bg: colors.surface, fg: colors.textMuted }}
+      edge={colors.controlBorder}
+    />
+  );
 }
 
 /** Pune Metro line of a route id ("PUN:PL" Purple, "PUN:AL" Aqua), else null. */

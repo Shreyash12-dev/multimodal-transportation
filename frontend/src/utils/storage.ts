@@ -1,4 +1,4 @@
-// Cache storage (preferences, last results, recent places; tickets in Phase 14). MMKV in a development or
+// Cache storage (preferences, last results, recent places, tickets, alerts). MMKV in a development or
 // store build; Expo Go has no MMKV native module, so it falls back to AsyncStorage (also used on web).
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { isRunningInExpoGo } from 'expo';

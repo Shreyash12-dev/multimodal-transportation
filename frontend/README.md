@@ -1,7 +1,7 @@
 # frontend/: the travel app (Expo SDK 58, TypeScript)
 
 `travel-app/` of Frontend Guide §10. It talks only to the backend under `/v1/`; ranking, filtering and scoring
-stay on the server. Screens S01-S10 are built; Booking (S11), Trips and Profile are placeholders.
+stay on the server. All 16 screens (S01-S16) are built.
 
 ## Requirements
 
@@ -21,8 +21,8 @@ with Expo Go. Demo login: any mobile number with code `123456`; `9999999999` is 
 
 Backend: from the repo root, `docker compose --profile routing up -d --wait postgres redis otp api`, then
 `.\tasks.ps1 seed`. Voice also needs the language service (`docker compose --profile lang up -d lang-service`);
-without it the Voice tab is disabled. The first plan after an API restart can fail while the route engine warms
-up: press Retry.
+without it the Voice tab says that voice is not available, and Chat and Form still work. The first plan after an
+API restart can fail while the route engine warms up: press Retry.
 
 ## Where the backend is (`src/api/config.ts`)
 
@@ -52,12 +52,43 @@ New-NetFirewallRule -DisplayName "Expo dev server 8082" -Direction Inbound -Prot
 
 ## Results screens
 
-- The app shows what `/v1/plan` answered. It never ranks, filters, scores or works out fares.
+- The app shows what `/v1/plan` answered. It never ranks, filters, scores or works out fares. The one sum it does
+  is the total on the booking review (cost x passengers, the booking agent's rule); the ticket shows the
+  backend's own total.
 - A re-plan (language, priorities, refresh, budget, "Use this time") always has a new `request_id`
   (`src/utils/replan.ts`). A form request is repeated as a form. A typed or spoken request is sent again as text,
   because the response does not carry the limits it understood; a new departure time or budget needs a form, so
   those typed limits are then not repeated (the What-if sheet says so).
-- Without an LLM key the backend answers Chat with a question: use the Form tab to reach Results.
+- Without an LLM key the backend answers Chat and Voice with a question: use the Form tab to reach Results.
+
+## Booking and travel
+
+- Tickets, alerts and the feedback already sent are kept on the phone (`src/store/trips.ts`; MMKV in a
+  development build, AsyncStorage in Expo Go and on web). A saved ticket opens without internet. In Expo Go the app
+  itself is loaded from the PC, so test offline with the app already open.
+- The trip screen asks `GET /v1/alerts` every 30 seconds while it is open. The backend returns each alert once.
+- A ticket is "expired" by the real clock; the trip timeline follows the app clock, which the developer's
+  **Demo time** switch fixes at 10 Nov 2026, 7:40.
+- Delete my data calls `DELETE /v1/me`, then removes everything the app saved and returns to the consent screen.
+
+To try a delay alert, book a trip that leaves soon (Demo time off), open it, and post an event with the service
+token from the repo's `.env`:
+
+```powershell
+$token = ((Get-Content ..\.env) -match '^SERVICE_TOKEN=')[0] -replace '^SERVICE_TOKEN=', ''
+Invoke-RestMethod -Method Post http://localhost:8001/internal/live-events `
+  -Headers @{ 'X-Service-Token' = $token } -ContentType 'application/json' `
+  -Body '{"live_events":[{"type":"delay","route_id":"PUN:125","delay_min":45}]}'
+```
+
+The alert offers "Find another route" only when the delay threatens the trip's "Arrive by" time.
+
+## Push notifications
+
+Push needs an Android development or store build: Expo Go cannot receive it, and the app says so. Create a
+Firebase Android app for `dev.travelagent.app`, set `GOOGLE_SERVICES_FILE` in `frontend/.env` to its
+`google-services.json` (never committed), build, and set `FCM_SERVICE_ACCOUNT_FILE` for the backend. Without
+Firebase the app logs it and relies on the 30-second check.
 
 ## Checks
 
@@ -69,19 +100,27 @@ npm run types       # regenerate src/types/generated from ../contracts/agents (c
 npm run fixtures    # refresh mocks/fixtures from ../tests/fixtures
 ```
 
-`e2e/*.yaml` are Maestro flows for Expo Go.
+## End-to-end flows (Maestro)
+
+```powershell
+maestro test -e APP_URL=exp://<PC-IP>:8082 e2e/full_demo.yaml
+```
+
+Login, plan, results, route, book, ticket, trip, feedback. The same flow is meant for `npm run mock` and for the
+real backend. It needs Maestro, adb and an Android phone or emulator.
 
 ## Layout
 
 | Folder | Contents |
 |---|---|
-| `src/app/` | routes: `(auth)` S01-S04, `(tabs)` Plan (S05-S10) / Trips / Profile; S09 and S10 are sheet routes |
+| `src/app/` | routes: `(auth)` S01-S04; `(tabs)`: `(plan)` S05-S11, `(trips)` S12-S15, Profile S16. S09 and S10 are sheet routes |
 | `src/theme/` | design tokens: Pune Street palette, sizes, type scale, Mukta |
 | `src/components/ui/` | the UI kit every screen is built from |
 | `src/components/`, `src/maps/` | feature components; the map picker and route map (phone and web versions) |
 | `src/api/` | `client.ts` (token, refresh, timeout) and one file per area |
-| `src/store/` | session (secure store), prefs, plan |
-| `src/utils/` | weights, format, time, request and re-plan builders, response lookups, model labels |
+| `src/store/` | session (secure store), prefs, plan, trips (tickets, alerts, feedback) |
+| `src/hooks/` | queries and actions the screens share |
+| `src/utils/` | weights, format, time, request / re-plan / rebook builders, trip and night rules, push |
 | `src/i18n/` | `en.json`, `hi.json`, `mr.json` |
 | `src/types/` | `generated/` from the contracts; auth request types by hand |
 | `mocks/` | mock handlers and fixture copies |
@@ -97,5 +136,5 @@ lint rule enforce the main ones. Tabular figures apply to Latin digits only (Muk
 | Need | In Expo Go | Later, in a development build |
 |---|---|---|
 | Map | `react-native-maps` + OSM raster tiles (web: Leaflet) | MapLibre |
-| Cache | AsyncStorage | MMKV (used automatically) |
-| Push permission | not available on Android | `expo-notifications` + FCM |
+| Cache and tickets | AsyncStorage | MMKV (used automatically) |
+| Push | not available | `expo-notifications` + FCM |

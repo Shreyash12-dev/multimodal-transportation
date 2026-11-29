@@ -19,6 +19,8 @@ export type {
 } from './generated/final_response';
 export type { CityInfo } from './generated/config';
 export type { PlaceSuggestion } from './generated/place_suggestions';
+export type { Alert } from './generated/alerts';
+export type { CrowdFeedback, RatingRequest } from './generated/feedback_request';
 export type { SavedPlaceIn } from './generated/preferences';
 
 export type Language = FinalResponseT['language'];

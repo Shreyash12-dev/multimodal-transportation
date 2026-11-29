@@ -1,0 +1,12 @@
+# Maestro: the whole demo — login, plan, results, route, book, ticket, feedback (Frontend Guide §4 and §12).
+# On mock data:      npm run mock                      (no backend needed)
+# On the real one:   docker compose up -d ... ; npm start
+#   maestro test -e APP_URL=exp://<PC-IP>:8082 e2e/full_demo.yaml
+# The same flow runs on both. On the real backend without an LLM key the typed sentence ends in a question, and
+# demo_request.yaml then fills in the form.
+# Not run with Maestro: there is no Maestro or Android tooling on the build PC (PROGRESS.md, Phase 14).
+appId: host.exp.exponent
+---
+- runFlow: first_run.yaml
+- runFlow: demo_request.yaml
+- runFlow: book_and_feedback.yaml

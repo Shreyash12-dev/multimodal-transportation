@@ -11,14 +11,16 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { shouldRetry } from '@/api/client';
 import { ToastHost } from '@/components/ui';
-import { watchNetwork } from '@/hooks/useOnline';
+import { watchAppFocus, watchNetwork } from '@/hooks/useOnline';
 import { useScreenOptions } from '@/hooks/useScreenOptions';
 import { usePrefs } from '@/store/prefs';
 import { useSession } from '@/store/session';
+import { useTrips } from '@/store/trips';
 import { FONT_FILES, useTheme } from '@/theme';
 
 void SplashScreen.preventAutoHideAsync();
 watchNetwork();
+watchAppFocus();
 
 export default function RootLayout() {
   const [client] = useState(
@@ -28,6 +30,7 @@ export default function RootLayout() {
   const session = useSession((s) => s.session);
   const sessionReady = useSession((s) => s.hydrated);
   const prefsReady = usePrefs((s) => s.hydrated);
+  const tripsReady = useTrips((s) => s.hydrated);
   const setupUserId = usePrefs((s) => s.setupUserId);
   const { colors, dark } = useTheme();
   const screenOptions = useScreenOptions('fade');
@@ -37,7 +40,7 @@ export default function RootLayout() {
   }, []);
 
   // A missing font must not keep the app on the splash screen: the system font is used instead.
-  const ready = (fontsLoaded || fontError !== null) && sessionReady && prefsReady;
+  const ready = (fontsLoaded || fontError !== null) && sessionReady && prefsReady && tripsReady;
   useEffect(() => {
     if (ready) void SplashScreen.hideAsync();
   }, [ready]);

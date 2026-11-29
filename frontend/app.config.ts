@@ -6,13 +6,15 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: 'Travel Agent',
   slug: 'travel-app',
-  version: '0.12.0',
+  version: '0.14.0',
   orientation: 'portrait',
   icon: './assets/icon.png',
   scheme: 'travelapp',
   userInterfaceStyle: 'automatic',
   android: {
     package: 'dev.travelagent.app',
+    // Push (FCM) needs the Firebase app's google-services.json in a development or store build.
+    ...(process.env.GOOGLE_SERVICES_FILE ? { googleServicesFile: process.env.GOOGLE_SERVICES_FILE } : {}),
     adaptiveIcon: {
       backgroundColor: '#F6F3EC',
       foregroundImage: './assets/android-icon-foreground.png',
@@ -29,6 +31,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ['expo-splash-screen', { backgroundColor: '#1F5C4A', image: './assets/splash-icon.png', imageWidth: 76 }],
     ['expo-location', { locationWhenInUsePermission: 'Your location is used as the start of your trip.' }],
     ['expo-audio', { microphonePermission: 'The microphone is used only while you record a request.' }],
+    'expo-notifications',
   ],
   extra: {
     apiBaseUrl: process.env.API_BASE_URL ?? '',

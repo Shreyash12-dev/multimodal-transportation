@@ -86,7 +86,10 @@
     "auto": "Auto",
     "on": "On",
     "off": "Off",
-    "toggle": "Night mode (safer routes)"
+    "toggle": "Night mode (safer routes)",
+    "hint": "Night priorities (safety first) are used. Move a slider to use your own.",
+    "weights": "Night priorities",
+    "on_chip": "Night mode"
   },
   "weights": {
     "title": "Priorities",
@@ -145,7 +148,8 @@
     },
     "hero": "Where to?",
     "heroSubtitle": "Bus, metro, train, auto and cab, side by side",
-    "swap": "Swap start and destination"
+    "swap": "Swap start and destination",
+    "savedTickets": "Open saved tickets"
   },
   "chips": {
     "budget": "Budget",
@@ -174,9 +178,16 @@
     "failed": "Recording did not work on this device.",
     "heard": "We heard: “{{text}}”",
     "correct": "Correct it by text",
-    "unavailable": "Voice is not available right now. Use Chat or Form.",
     "denied": "The microphone is off for this app. Turn it on in settings to speak.",
-    "enable": "Allow the microphone"
+    "enable": "Allow the microphone",
+    "offTitle": "Voice is not available",
+    "offBody": "The voice service is not running right now. Chat and Form work as usual.",
+    "useChat": "Use Chat",
+    "useForm": "Use Form",
+    "checkAgain": "Check again",
+    "edit": "What we heard (you can correct it)",
+    "sendCorrected": "Send corrected text",
+    "replayNote": "Press to listen. Nothing plays by itself."
   },
   "clarify": {
     "title": "One question",
@@ -220,7 +231,9 @@
     "llm_parse_failed": "We could not fully understand. Please check the chips.",
     "live_bus_missing": "Live bus data is missing; next-bus advice is schedule based.",
     "traffic_unavailable": "Live traffic is missing; auto and cab times are estimates.",
-    "generic": "Some information may be incomplete."
+    "generic": "Some information may be incomplete.",
+    "asr_unavailable": "Voice could not be processed. Please type your request.",
+    "asr_low_confidence": "We were not sure what you said. Check the words or type them."
   },
   "results": {
     "title": "Results",
@@ -305,17 +318,69 @@
   },
   "trips": {
     "title": "Trips",
-    "soon": "Your tickets and trip history will appear here in a later update.",
-    "emptyTitle": "No trips yet"
+    "emptyTitle": "No trips yet",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "emptyBody": "Book a route and its ticket appears here.",
+    "plan": "Plan a trip",
+    "refresh": "Refresh trips",
+    "offline": "No internet. Showing trips saved on this phone.",
+    "failed": "Could not load your trips. Showing trips saved on this phone.",
+    "status": {
+      "confirmed": "Confirmed",
+      "cancelled": "Cancelled"
+    },
+    "phase": {
+      "upcoming": "Upcoming",
+      "active": "On now",
+      "past": "Finished"
+    },
+    "rate": "Rate this ride",
+    "ticket": "Show ticket",
+    "passengers": "Passengers: {{n}}",
+    "open": "Open ticket, {{date}}",
+    "noUpcoming": "No upcoming trips.",
+    "noPast": "No past trips."
   },
   "profile": {
     "title": "Profile",
-    "soon": "Settings will appear here in a later update.",
     "logout": "Log out",
     "server": "Server: {{url}}",
     "mock": "Mock data (no server)",
     "demoAccount": "Demo login",
-    "emptyTitle": "Settings are on the way"
+    "language": "Language",
+    "priorities": "Saved priorities",
+    "savePriorities": "Save priorities",
+    "travel": "Travel settings",
+    "voiceReplies": "Voice replies",
+    "voiceHint": "Answers get a speaker button. Nothing plays by itself.",
+    "units": "Distance units",
+    "unitsMetric": "Metres, km",
+    "unitsImperial": "Feet, miles",
+    "notifications": "Notifications",
+    "saved": "Saved",
+    "saveFailed": "Your change could not be saved.",
+    "loadFailed": "Saved settings could not be loaded.",
+    "offline": "Changing saved settings needs internet.",
+    "about": "About",
+    "version": "App version {{version}}",
+    "estimatesTitle": "Values are estimates",
+    "estimates": "Safety, crowd, seat chance, on-time chance, and auto and cab fares are estimates, not measurements.",
+    "ticketsTitle": "Tickets are demo",
+    "tickets": "No money is taken, and no ticket is valid for travel.",
+    "consentOn": "You agreed on {{date}}.",
+    "credits": "Data credits",
+    "creditWeather": "Weather data by Open-Meteo.com (CC BY 4.0)",
+    "creditMap": "Map data © OpenStreetMap contributors",
+    "delete": "Delete my data",
+    "deleteTitle": "Delete all your data?",
+    "deleteBody": "This removes your account, saved preferences and places, trip requests, bookings and ratings, and everything this app saved on the phone. It cannot be undone.",
+    "deleteAnonymous": "Crowd taps and route choices were stored without your identity, so they cannot be traced to you and are kept.",
+    "deleteConfirm": "Delete everything",
+    "deleteFailed": "Your data was not deleted. Try again.",
+    "deleted": "Your data was deleted.",
+    "deleteOffline": "Deleting needs internet.",
+    "privacyTitle": "Your data and consent"
   },
   "model": {
     "rule": "Rule-based estimate",
@@ -385,7 +450,18 @@
     "fare": "Fare",
     "rank": "Ranking",
     "other": "Other estimate",
-    "none": "No details were sent for this route."
+    "none": "No details were sent for this route.",
+    "intro": "None of these are measurements. This is how each number was produced.",
+    "about": {
+      "crowd": "How full the bus or train is likely to be",
+      "delay": "How late services are likely to run",
+      "eta": "How long an auto or cab takes",
+      "safety": "How safe stops and streets are likely to be",
+      "lastmile": "Waiting time and chance of getting an auto",
+      "fare": "What the trip costs",
+      "rank": "The order of the options",
+      "other": "Another number on this route"
+    }
   },
   "nextbus": {
     "title": "Next bus",
@@ -433,6 +509,100 @@
   "booking": {
     "title": "Booking",
     "demo": "Demo only: no real payment",
-    "soon": "Booking this route comes in the next update."
+    "summary": "Your trip",
+    "fromTo": "{{from}} to {{to}}",
+    "leaves": "Leaves",
+    "arrives": "Arrives",
+    "passengers": "Passengers",
+    "perPerson": "Per person",
+    "total": "Total cost",
+    "payment": "Payment",
+    "paymentDemo": "Demo (no money is taken)",
+    "confirm": "Confirm demo booking",
+    "expired": "This plan has expired",
+    "expiredBody": "Prices and times may have changed. Plan the trip again.",
+    "planAgain": "Plan again",
+    "offline": "Booking needs internet. Reconnect to continue.",
+    "failed": "The booking did not go through",
+    "alreadyBooked": "This route was already booked. Passengers: {{n}}."
+  },
+  "ticket": {
+    "title": "Ticket",
+    "demoTicket": "Demo ticket",
+    "watermark": "DEMO TICKET",
+    "notValid": "For demonstration only. Not valid for travel.",
+    "qr": "QR code for booking {{id}}",
+    "bookingId": "Booking ID",
+    "validFrom": "Valid from",
+    "validTo": "Valid until",
+    "saved": "Saved on this phone. It opens without internet.",
+    "expired": "Expired",
+    "openTrip": "Open trip",
+    "notFound": "Ticket not found",
+    "notSaved": "This ticket is not saved on this phone. Connect to the internet to load it.",
+    "allTrips": "All trips"
+  },
+  "trip": {
+    "title": "Your trip",
+    "before": "Starts at {{time}}",
+    "underway": "On the way",
+    "finished": "Trip finished",
+    "now": "Now",
+    "next": "Up next",
+    "done": "Done",
+    "alerts": "Alerts",
+    "noAlerts": "No delay alerts.",
+    "checking": "Checked every 30 seconds while this screen is open.",
+    "alertsOffline": "No internet. Alerts are checked again when you are back online.",
+    "alertsFailed": "Could not check for alerts just now.",
+    "types": {
+      "delay": "Delay",
+      "generic": "Alert"
+    },
+    "findAnother": "Find another route",
+    "noLocation": "Your location is not available, so the search starts at {{place}}.",
+    "cannotReplan": "This trip has no destination point. Search again on the Plan tab.",
+    "showTicket": "Show ticket",
+    "missing": "This trip could not be loaded."
+  },
+  "push": {
+    "title": "Alerts when the app is closed",
+    "allow": "Turn on notifications",
+    "on": "Push notifications are on.",
+    "checking": "Setting up notifications.",
+    "off": "Turn on notifications to hear about delays when the app is closed.",
+    "denied": "Notifications are off for this app. Turn them on in the phone's settings.",
+    "expoGo": "Push notifications need the installed app, not Expo Go. Delay alerts still appear on the trip screen.",
+    "web": "Push notifications work only in the phone app. Delay alerts appear on the trip screen.",
+    "ios": "Push notifications are not set up for iPhone yet. Delay alerts appear on the trip screen.",
+    "unavailable": "Push notifications are not set up yet. Delay alerts appear on the trip screen.",
+    "channel": "Trip alerts"
+  },
+  "feedback": {
+    "title": "How was the ride?",
+    "intro": "Two taps for each bus. Your crowd answer is stored without your name.",
+    "bus": "Bus {{route}}",
+    "boardedAt": "{{stop}}, {{time}}",
+    "howFull": "How full was it?",
+    "crowd": {
+      "Empty": "Empty",
+      "Seats": "Seats available",
+      "Standing": "Standing",
+      "Packed": "Packed"
+    },
+    "couldBoard": "Could you board?",
+    "yes": "Yes",
+    "no": "No",
+    "sending": "Sending",
+    "sent": "Thank you. You answered: {{crowd}}.",
+    "failed": "Your answer was not sent.",
+    "noBus": "This trip had no bus, so there is no crowd question.",
+    "rating": "Rate the whole trip (optional)",
+    "star": "{{n}} of 5 stars",
+    "sendRating": "Send rating",
+    "rated": "You rated this trip {{n}} of 5.",
+    "ratedBefore": "This trip is already rated.",
+    "finish": "Back to trips",
+    "offline": "Sending needs internet."
   }
 }

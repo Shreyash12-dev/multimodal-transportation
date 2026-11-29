@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { getPreferences } from '@/api/user';
 import { AppText, Icon, type IconName } from '@/components/ui';
+import { usePushRegistration } from '@/hooks/usePush';
 import { usePrefs } from '@/store/prefs';
 import { useSession } from '@/store/session';
 import { border, fontScale, size, spacing, useTheme } from '@/theme';
@@ -18,6 +19,7 @@ export default function TabsLayout() {
   const userId = useSession((s) => s.session?.userId);
   const insets = useSafeAreaInsets();
   const reduced = useReducedMotion();
+  usePushRegistration();
 
   // Keep the phone's copy of the saved defaults in step with the account.
   const saved = useQuery({
@@ -58,7 +60,7 @@ export default function TabsLayout() {
       }}
     >
       <Tabs.Screen name="(plan)" options={tab(t('tabs.plan'), 'navigation-variant-outline')} />
-      <Tabs.Screen name="trips/index" options={tab(t('tabs.trips'), 'ticket-confirmation-outline')} />
+      <Tabs.Screen name="(trips)" options={tab(t('tabs.trips'), 'ticket-confirmation-outline')} />
       <Tabs.Screen name="profile" options={tab(t('tabs.profile'), 'account-circle-outline')} />
     </Tabs>
   );

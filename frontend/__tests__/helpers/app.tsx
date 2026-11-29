@@ -6,15 +6,16 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import config from '@mocks/fixtures/config.json';
 import demo from '@mocks/fixtures/demo_final_response.json';
-import { mockTransport } from '@mocks/handlers';
+import { mockTransport, resetMock } from '@mocks/handlers';
 
 import '@/i18n';
 import { setTransport } from '@/api/client';
-import type { Transport } from '@/api/transport';
+import type { Transport, TransportRequest, TransportResponse } from '@/api/transport';
 import { usePlan } from '@/store/plan';
 import { usePrefs } from '@/store/prefs';
 import { useSession } from '@/store/session';
-import type { ConfigResponse, FinalResponse, OrchestratorInput, Recommendation } from '@/types';
+import { useTrips } from '@/store/trips';
+import type { BookingResponse, ConfigResponse, FinalResponse, OrchestratorInput, Recommendation } from '@/types';
 import { DEMO_NOW } from '@/utils/time';
 
 export const DEMO = demo as unknown as FinalResponse;
@@ -54,13 +55,25 @@ export const textRequest = (): OrchestratorInput => ({
 
 /** Plan requests sent through the mock backend. */
 export const sent: OrchestratorInput[] = [];
+/** Every request sent through the mock backend. */
+export const calls: TransportRequest[] = [];
+
+/** The requests of one kind, for example callsTo('POST /v1/book'). */
+export const callsTo = (what: string) => calls.filter((c) => `${c.method} ${c.path}` === what);
 
 export function mockBackend(options: {
   config?: Partial<ConfigResponse>;
   plan?: (request: OrchestratorInput) => FinalResponse;
+  /** Answer a request in place of the mock handlers (undefined = let them). May throw. */
+  handle?: (request: TransportRequest) => TransportResponse | undefined;
 } = {}) {
   sent.length = 0;
+  calls.length = 0;
+  resetMock();
   const transport: Transport = async (request) => {
+    calls.push(request);
+    const own = options.handle?.(request);
+    if (own) return own;
     if (request.path === '/v1/config') return { status: 200, body: { ...CONFIG, ...options.config } };
     if (request.path === '/v1/plan') {
       const body = request.body as OrchestratorInput;
@@ -70,6 +83,64 @@ export function mockBackend(options: {
     return mockTransport(0)(request);
   };
   setTransport(transport);
+}
+
+export const signIn = () =>
+  useSession.setState({
+    hydrated: true,
+    session: { accessToken: 'a', refreshToken: 'b', userId: 'u_demo', demo: true },
+  });
+
+/** A booking of the demo's first route (Bus 125), as the backend answers it. */
+export function demoBooking(change: Partial<BookingResponse> = {}): BookingResponse {
+  const journey = best().journey;
+  return {
+    booking_id: 'b_test0001',
+    status: 'confirmed',
+    is_demo: true,
+    ticket: {
+      qr_payload: 'TKT|b_test0001|j_001',
+      valid_from: '2026-11-10T07:30:00+05:30',
+      valid_to: '2026-11-10T09:35:00+05:30',
+    },
+    total_cost_inr: 35,
+    journey_id: journey.journey_id,
+    request_id: 'r_8f21',
+    passengers: 1,
+    journey,
+    phase: 'past',
+    rated: false,
+    ...change,
+  };
+}
+
+/** Put bookings on the phone, as a booking or a fetched list would. */
+export function seedTickets(...bookings: BookingResponse[]) {
+  useTrips.getState().reset();
+  useTrips.getState().saveBookings(bookings, {
+    request: formRequest(),
+    startName: 'Hinjewadi Phase 1',
+    destinationName: 'COEP',
+  });
+}
+
+/** Controls on screen that a screen reader could not name. */
+export function unnamedControls(): string[] {
+  const missing: string[] = [];
+  const roles = ['button', 'switch', 'tab', 'link', 'image'];
+  type Node = { type?: string; props?: Record<string, unknown>; children?: unknown[] | null } | string | null;
+  const walk = (node: Node) => {
+    if (!node || typeof node === 'string') return;
+    const props = node.props ?? {};
+    const role = props.accessibilityRole as string | undefined;
+    if (role && roles.includes(role) && props.accessible !== false && !props.accessibilityLabel) {
+      missing.push(`${role} ${String(props.testID ?? node.type)}`);
+    }
+    (node.children as Node[] | undefined)?.forEach(walk);
+  };
+  const tree = screen.toJSON() as Node | Node[];
+  (Array.isArray(tree) ? tree : [tree]).forEach(walk);
+  return missing;
 }
 
 /** Signed in, English, demo time, with the demo answer on screen. */
@@ -85,7 +156,11 @@ export function seedResults(response: FinalResponse = demoResponse(), request = 
 
 const clients: QueryClient[] = [];
 
-export async function renderScreen(element: ReactElement) {
+/** `settle`: how to let the first answers arrive; tests with fake timers advance them instead. */
+export async function renderScreen(
+  element: ReactElement,
+  settle: () => Promise<unknown> = () => new Promise<void>((done) => setTimeout(done, 5)),
+) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: Infinity } } });
   clients.push(client);
   const result = await render(
@@ -99,7 +174,9 @@ export async function renderScreen(element: ReactElement) {
     </SafeAreaProvider>,
   );
   // let the queries that start on mount (config) answer
-  await act(async () => new Promise<void>((done) => setTimeout(done, 5)));
+  await act(async () => {
+    await settle();
+  });
   return { ...result, screen };
 }
 

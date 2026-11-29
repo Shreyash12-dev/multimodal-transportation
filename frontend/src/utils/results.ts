@@ -65,6 +65,19 @@ export function endpointName(end: LegEndpoint, fallback: string): string {
   return end.name && !PLACEHOLDERS.includes(end.name) ? end.name : fallback;
 }
 
+/** What to call the start and end of a journey: the places it names, else the user's own words for them. */
+export function journeyNames(
+  journey: Journey,
+  startName: string,
+  destinationName: string,
+): { startName: string; destinationName: string } {
+  const legs = journey.legs;
+  return {
+    startName: endpointName(legs[0].from, startName),
+    destinationName: endpointName(legs[legs.length - 1]!.to, destinationName),
+  };
+}
+
 /** Auto and cab run on the road: without live traffic their times are estimates (Frontend Guide §8). */
 export function legTimeIsEstimate(leg: Leg, warnings: readonly string[]): boolean {
   return (leg.mode === 'auto' || leg.mode === 'cab') && warnings.includes('traffic_unavailable');

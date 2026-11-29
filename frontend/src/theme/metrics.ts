@@ -31,6 +31,11 @@ export const size = {
   /** Room for the icon and a label at its largest (fontScale.compact). */
   tabBar: 74,
   map: 320,
+  /** The ticket's QR code, and the light margin a scanner needs around it. */
+  qr: 208,
+  qrQuiet: 12,
+  /** The four large crowd answers of the feedback tap. */
+  tile: 104,
   contentMax: 640,
   /** How far the first card overlaps the hero header. */
   heroOverlap: 40,
@@ -49,6 +54,9 @@ export const mapLine = {
   /** Smallest span shown, in degrees (about 500 m). */
   minSpan: 0.005,
 } as const;
+
+/** The "DEMO TICKET" text laid over every ticket: thin enough that the QR code under it still scans. */
+export const watermark = { angle: '-28deg', opacity: 0.22, rows: 3 } as const;
 
 /** One shadow level, for what floats: sheets, toasts and the card on the hero. */
 export const elevation = {

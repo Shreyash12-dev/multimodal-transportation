@@ -9,6 +9,16 @@ export interface Recording {
   blob?: Blob;
 }
 
+/** Delete the WAV from the app cache once it has been uploaded. */
+export function discardRecording(recording: Recording): void {
+  if (!recording.uri) return;
+  try {
+    new File(recording.uri).delete();
+  } catch {
+    // already gone: nothing to remove
+  }
+}
+
 export function toUploadPart(form: FormData, recording: Recording): void {
   if (!recording.uri) throw new Error('No audio file');
   // Expo's fetch reads a File's bytes, name and type; it does not accept React Native's {uri} objects.

@@ -5,6 +5,7 @@ export { Button, IconButton, type ButtonProps, type ButtonVariant } from './Butt
 export { Card, type CardProps } from './Card';
 export { CardList, type CardListProps } from './CardList';
 export { Chip, type ChipProps } from './Chip';
+export { ChoiceTile } from './ChoiceTile';
 export { DataRow } from './DataRow';
 export { EmptyState, type StateAction } from './EmptyState';
 export { Header } from './Header';
@@ -18,5 +19,6 @@ export { PressableScale } from './PressableScale';
 export { SegmentedTabs, type Segment } from './SegmentedTabs';
 export { Skeleton, SkeletonList } from './Skeleton';
 export { SliderRow } from './SliderRow';
+export { StarRating } from './StarRating';
 export { AppText, type AppTextProps } from './Text';
 export { showToast, ToastHost } from './Toast';

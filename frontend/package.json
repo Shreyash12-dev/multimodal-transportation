@@ -1,6 +1,6 @@
 {
   "name": "travel-app",
-  "version": "0.12.0",
+  "version": "0.14.0",
   "private": true,
   "main": "expo-router/entry",
   "engines": {
@@ -50,6 +50,7 @@
     "react-native-maps": "1.29.11",
     "react-native-mmkv": "^4.3.2",
     "react-native-nitro-modules": "^0.37.2",
+    "react-native-qrcode-svg": "~6.3.21",
     "react-native-reanimated": "4.7.1",
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.30.1",

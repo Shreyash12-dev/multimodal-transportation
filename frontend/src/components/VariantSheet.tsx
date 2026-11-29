@@ -1,8 +1,8 @@
 // The walk and auto versions of a journey side by side (S08 "Compare variants"), as the response gives them.
 import { useTranslation } from 'react-i18next';
 
-import { usePrefs } from '@/store/prefs';
-import { formatDistance, formatInr, formatMinutes } from '@/utils/format';
+import { useDistance, usePrefs } from '@/store/prefs';
+import { formatInr, formatMinutes } from '@/utils/format';
 import type { VariantPair } from '@/utils/results';
 
 import { EstimateTag } from './EstimateTag';
@@ -26,6 +26,7 @@ export function VariantSheet({
 }) {
   const { t } = useTranslation();
   const lang = usePrefs((s) => s.language);
+  const distance = useDistance();
   return (
     <BottomSheet visible={visible} title={t('route.compareTitle')} onClose={onClose}>
       {(['walk', 'auto'] as const).map((kind) => {
@@ -53,7 +54,7 @@ export function VariantSheet({
             >
               {metrics.cost_is_estimate ? <EstimateTag /> : null}
             </DataRow>
-            <DataRow label={t('route.walking')} value={formatDistance(metrics.walk_m, lang)} />
+            <DataRow label={t('route.walking')} value={distance(metrics.walk_m)} />
             {current ? null : (
               <Button
                 testID={`variant-view-${kind}`}

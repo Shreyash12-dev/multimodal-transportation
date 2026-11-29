@@ -54,7 +54,23 @@ export function isScheduleBased(reasonCode: string, warnings: readonly string[] 
   return reasonCode === 'estimate_from_schedule' || warnings.includes('live_bus_missing');
 }
 
-export type WarningKey = 'estimates' | 'llm_parse_failed' | 'live_bus_missing' | 'traffic_unavailable' | 'generic';
+export type WarningKey =
+  | 'estimates'
+  | 'llm_parse_failed'
+  | 'asr_unavailable'
+  | 'asr_low_confidence'
+  | 'live_bus_missing'
+  | 'traffic_unavailable'
+  | 'generic';
+
+// Codes with their own line; every *_is_estimate shares one.
+const OWN_LINE = [
+  'llm_parse_failed',
+  'asr_unavailable',
+  'asr_low_confidence',
+  'live_bus_missing',
+  'traffic_unavailable',
+] as const;
 
 const ESTIMATE_CODES = [
   'crowd_is_estimate',
@@ -68,15 +84,17 @@ export function warningKeys(codes: readonly string[]): { keys: WarningKey[]; unk
   const keys = new Set<WarningKey>();
   const unknown: string[] = [];
   for (const code of codes) {
+    const own = OWN_LINE.find((known) => known === code);
     if (ESTIMATE_CODES.includes(code)) keys.add('estimates');
-    else if (code === 'llm_parse_failed' || code === 'live_bus_missing' || code === 'traffic_unavailable') {
-      keys.add(code);
-    } else {
+    else if (own) keys.add(own);
+    else {
       keys.add('generic');
       unknown.push(code);
     }
   }
   const order: WarningKey[] = [
+    'asr_unavailable',
+    'asr_low_confidence',
     'llm_parse_failed',
     'estimates',
     'live_bus_missing',

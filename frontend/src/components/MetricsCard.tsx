@@ -2,9 +2,9 @@
 // labelled. A value the response does not have reads "Unknown".
 import { useTranslation } from 'react-i18next';
 
-import { usePrefs } from '@/store/prefs';
+import { useDistance, usePrefs } from '@/store/prefs';
 import type { Recommendation } from '@/types';
-import { formatDistance, formatInr, formatMinutes, formatPercent, formatTime, localDigits } from '@/utils/format';
+import { formatInr, formatMinutes, formatPercent, formatTime, localDigits } from '@/utils/format';
 import { timeIsEstimate } from '@/utils/results';
 
 import { CrowdBadge } from './CrowdBadge';
@@ -27,6 +27,7 @@ export function MetricsCard({
 }) {
   const { t } = useTranslation();
   const lang = usePrefs((s) => s.language);
+  const distance = useDistance();
   const { journey, metrics } = recommendation;
   const outOf100 = (v: number) => localDigits(`${Math.round(v * 100)}/100`, lang);
   const paidMiles = (
@@ -83,7 +84,7 @@ export function MetricsCard({
         </DataRow>
       ))}
 
-      <DataRow label={t('route.walking')} value={formatDistance(metrics.walk_m, lang)} />
+      <DataRow label={t('route.walking')} value={distance(metrics.walk_m)} />
 
       <DataRow label={t('route.crowd')}>
         <CrowdBadge level={metrics.crowd_level} estimate />

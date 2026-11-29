@@ -1,8 +1,8 @@
 # PROGRESS
 
-Last updated: 2026-11-29 · Current phase: **13 done on web** (frontend decide flow, S07–S10; the phone check is
-yours; all trained models are still **simulated**, none in production) · Next: **Phase 14** (book and travel:
-S11 onwards, per your phase prompts)
+Last updated: 2026-11-29 · Current phase: **14 done on web** (frontend complete, S01–S16; **not run on a phone,
+Maestro not run, no push received** — see Phase 14; all trained models are still **simulated**, none in
+production) · Next: your phone check, then hardening (list item 17)
 
 **Ports are fixed** (CLAUDE.md "Ports"): api 8001, postgres 5433, redis 6380, otp 8081, ml-serving 9001,
 lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do not change them.
@@ -51,9 +51,10 @@ lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do no
   FCM push, worker jobs incl. the nightly export schedule)
 - [x] 14 — (delivered as your Phase 11: cleaning, features, simulated data, training, trained-model loaders,
   compare / approve, model swap)
-- [~] 15 — Frontend I: Expo scaffold, generated types, mock server, i18n, S01–S06 (your Phase 12), S07–S08 (your
-  Phase 13); S14 pending
-- [~] 16 — Frontend II: S09–S10 done (your Phase 13); S11–S13, S15–S16 and Maestro e2e pending
+- [x] 15 — Frontend I: Expo scaffold, generated types, mock server, i18n, S01–S06 (your Phase 12), S07–S08 (your
+  Phase 13), S14 (your Phase 14)
+- [~] 16 — Frontend II: S09–S10 (your Phase 13), S11–S13, S15–S16, push, offline, voice, i18n (your Phase 14);
+  Maestro flows written, **not run with Maestro**
 - [ ] 17 — Hardening: latency + caching, privacy review (Delete my data done in 6), deploy, Mumbai and Nashik
 
 ## Phase 0 — GAP table (audit 2026-11-27)
@@ -1068,6 +1069,71 @@ with the Form tab, then check: scrolling and pull-to-refresh on Results, the rou
 the two pins), both sheets (open, close, back button, their place above the tab bar), the language switch, the
 largest font size and TalkBack on a card.
 
+## Phase 14 — frontend complete: S11–S16, push, offline, voice, i18n (done on web 2026-11-29)
+
+Sources: your Phase 14 prompt; Frontend Guide §5, §8, §9, §12. No backend code, port, contract or field name
+changed. New package: `react-native-qrcode-svg`.
+
+| Screen / part | Contents |
+|---|---|
+| S11 `booking/[journeyId]` | journey summary, passengers 1–4, per-person and total cost, payment "Demo", permanent red "Demo only: no real payment", Confirm → `POST /v1/book`; 404 → "This plan has expired" + Plan again; disabled offline |
+| S12 `ticket/[bookingId]` | QR of `ticket.qr_payload` (error level H), booking id, validity, passengers, total; diagonal "DEMO TICKET" watermark with no way to switch it off; saved on the phone, opens offline |
+| S13 `trip/[bookingId]` | timeline with the leg under way (or next) marked by words, icon and fill; alerts polled every 30 s while the screen is open and kept on the phone; "Find another route" re-plans from the current location to the trip's end with the booked limits |
+| S14 `feedback/[bookingId]` | one card per bus leg, four large answers, then Yes / No (two taps send); optional stars, with the answer or alone; sends only `route_id`, `stop_id`, `time`, `crowd`, `could_board` (+ rating) |
+| S15 `trips` | upcoming and past bookings with status, route, "Rate this ride" where missing; saved copies without internet |
+| S16 `profile` | language, saved priorities, walking limit, night mode, voice replies, distance units, notifications, About (estimates, demo tickets, consent text and date, data credits), Log out, Delete my data with confirmation |
+| S05 | "Rate your last ride" opens the feedback screen; night profile shown after sunset; Voice tab opens with its own message when voice is off; offline state links to saved tickets |
+| Voice | transcript shown as editable text (question state and Results), speech-recognition warnings in words, recording deleted from the phone after upload; speaker button only, never autoplay |
+| Push | permission on request, FCM token → `POST /v1/me/device-token` in an Android development / store build; tapping a notification opens the trip; otherwise logged and polling continues |
+| Offline | cached results, trips, tickets and alerts; actions that need the server are disabled with a reason; queries resume by themselves |
+| Other | model sheet explains each number; all new strings in en / hi / mr; one minute / hour is singular in hi and mr; version 0.14.0 |
+
+**Verification (2026-11-29).**
+- `npm test`: **342 passed** (101 new); `tsc --noEmit`, lint and `expo-doctor` (20/20) clean.
+  New tests cover the booking request, the watermark in every ticket state and language, the offline ticket, the
+  two-tap feedback and its exact payload (nothing personal), the 30 s poll and rebooking, trip history, settings,
+  Delete my data confirmation, voice states, night priorities, push registration, offline states, that every
+  translation key used in code exists, and that new controls have screen-reader names.
+- `.\tasks.ps1 test-services`: **1025 passed**. A first run had 1 failure,
+  `test_live_events_carry_crowd_feedback`, because the browser checks' crowd rows were still in the database
+  (known issue 77); it passed once they were removed.
+- Browser tour of S11–S16 on mock data at **360 px**: en light, hi light, mr dark, mr light with text ×1.5, hi
+  dark with text ×2. The automatic check (off-screen, clipped or spilling text, targets under 44 px, unnamed
+  controls, non-Mukta text) reported nothing; no console errors or warnings. The QR code of each ticket was
+  decoded from the screenshot, through the watermark.
+- Web against the real backend (dev server 8082, API 8001), with a throwaway user, departing now:
+  - booking for 2 passengers: Rs 80, `is_demo`, QR decoded to the backend's payload;
+  - `POST /internal/live-events` (service token, Bus 125, 45 min) → 202, 1 alert; **on S13 28 s later** by the
+    poll, with the backend's message and "Find another route" (arrive-by threatened); the re-plan from the
+    browser's location answered `ok`. A first run without an arrive-by showed the alert without the button;
+  - saved ticket shown offline, and after a reload with the API blocked;
+  - feedback saved (crowd row without a user id), preferences saved (saved places untouched);
+  - Delete my data: nothing sent before confirming; then the user, bookings, plan requests, tokens, rating and
+    alerts were gone from the database, the anonymous crowd row stayed, and the phone kept nothing.
+- Voice on web with the language service up (espeak TTS) and a synthetic spoken clip as the microphone: upload
+  (4.9 s WAV) → `clarify` with the transcript and question audio → no playback until the speaker button →
+  corrected text sent as a new request. With the service down the Voice tab showed its message.
+- `e2e/full_demo.yaml` replayed on web by a scratch interpreter (same test ids and steps): **mock 68 steps and
+  real backend 80 steps passed**. This is not a Maestro run.
+- Android bundle builds (export and dev server). **Phone (Expo Go): not checked.**
+- The test rows written to the dev database (3 test users, 2 crowd taps, 3 route choices, 1 demo booking) were
+  removed, so nightly exports carry none of them. The language service was stopped again.
+
+### Phase 14 phone check (yours)
+
+Restart the dev server (`cd frontend; npm start -- --clear`; new package) and use Expo Go on the same Wi-Fi or
+hotspot. With **Demo time off**, between about 06:00 and 22:00:
+
+1. Plan to "college" with the Form tab and an **Arrive by** about 75 minutes ahead; book a bus route for 2.
+2. Ticket: QR readable by another phone's camera, watermark visible. Open the trip.
+3. Send the delay event (command in `frontend/README.md`); the alert appears within 30 s; try Find another route
+   (allow location).
+4. Airplane mode with the app open: Trips → ticket still shows; Plan says offline; turn it off and it recovers.
+5. Feedback: two taps, then stars. Profile: change settings, units, language.
+6. Voice (start the language service): record, correct the transcript, press the speaker.
+7. Delete my data with a **test number** (not 9999999999, the seeded demo user).
+8. Largest font size, TalkBack on the ticket, trip and feedback screens.
+
 ## Decisions and deviations
 
 - `USE_STUB_FARE=true` in `.env.example` (docs say false) until ml-serving is up — per Phase 0 instruction.
@@ -1328,6 +1394,27 @@ largest font size and TalkBack on a card.
     backend (there is no endpoint for it).
   - Cost breakdown shows the total and the auto / cab first and last mile: the response has no per-leg fare.
 
+- Phase 14 choices:
+  - The one sum the app does: the booking review's total = per-person cost × passengers, the booking agent's own
+    rule (there is no quote endpoint). The ticket shows the backend's `total_cost_inr`.
+  - Tickets, alerts and sent feedback are one on-phone store (`store/trips.ts`, at most 50 tickets). It is cleared
+    on Log out, on Delete my data and when another account signs in.
+  - Delete my data also withdraws the consent, so the app returns to the consent screen.
+  - Crowd feedback `time` is the bus leg's scheduled boarding time.
+  - Stars are sent once; if chosen before the second tap they travel with the crowd answer.
+  - Trip phase and "Rate this ride" use the real clock (as the backend does). The trip timeline uses the app
+    clock, so the developer's Demo time moves it.
+  - Rebooking is a form request: current location (else the start of the unfinished leg) to the booked end, with
+    the booked limits; a deadline that has passed is dropped. The booking itself is not cancelled.
+  - Voice off: the tab opens and explains (your prompt). Microphone denied: the tab stays locked with a settings
+    link (Frontend Guide §8).
+  - Night mode mirrors the backend: toggle, else saved setting, else sunset. Sliders beat the night profile,
+    which beats saved priorities; night weights are shown but never sent.
+  - Distance units (metric / imperial) are a phone setting; the account has no such field. Typed walk limits stay
+    in metres.
+  - Push registers only in Android development / store builds. iPhone is not registered: the backend sends through
+    FCM, and the Firebase iOS SDK is not set up.
+
 ## Known issues
 
 0. **(Phase 4) The demo date 2026-11-10 is Diwali Balipratipada, a Maharashtra public holiday**
@@ -1507,10 +1594,43 @@ largest font size and TalkBack on a card.
     Compare variants (no walk / auto pair in the demo answers) and metro legs on the map.
 65. (Phase 13) Phone behaviour of S07–S10 is unchecked; 60 fps with 30 cards was not measured (the test only
     shows that FlashList draws part of the list).
-66. (Phase 13) Marathi minutes are not inflected ("१ मिनिटे").
+66. **Resolved (Phase 14).** One minute / hour is singular in Hindi and Marathi.
+
+Also resolved in Phase 14: the first part of 51 (Delete my data and the rating screen exist).
+
+67. (Phase 14) **S11–S16 have not run on a phone** (with 45, 55 and 65). Unchecked there: the QR code, the file
+    storage, microphone and playback, permissions, offline in airplane mode, TalkBack and large text.
+68. (Phase 14) The Maestro flows have **never run with Maestro** (no Maestro, adb or Android tooling here). The web
+    replay checks their ids and order, not Maestro's behaviour on a device.
+69. (Phase 14) **No push has been received.** Expo Go cannot receive them and there is no Firebase project; the
+    registration code is covered by unit tests with a mocked module only. iPhone push is not set up.
+70. (Phase 14) The backend multiplies the **whole journey cost, auto and cab included, by the passengers**
+    (`booking/agent.py`). Up to three can share one auto, so such totals are probably too high.
+71. (Phase 14) A demo-time booking (10 Nov) is already past by the real clock: its ticket reads "Expired", no
+    delay alert is created for it, while the trip timeline follows the demo clock. Test alerts with Demo time off.
+72. (Phase 14) `GET /v1/alerts` marks what it returns as read: a lost answer loses that alert, and a reinstalled
+    app cannot fetch earlier ones.
+73. (Phase 14) The backend accepts several ratings per booking, and crowd taps are anonymous: after a reinstall or
+    on a second phone the app can ask again.
+74. (Phase 14) In Expo Go the app is loaded from the PC: "offline" can only be tried with the app already open.
+75. (Phase 14) Imperial units change the app's distances only; the backend's explanation text is unaffected.
+76. (Phase 14) Large text was imitated in the browser; no screen reader was listened to.
+77. (Phase 14) `test_live_events_carry_crowd_feedback` (`tests/integration/test_api_booking.py`) reads the first
+    `crowd_feedback` row of stop PUN:S_2231, not the one it wrote. It **fails whenever the dev database holds a
+    real tap for that stop**, for example after the phone check's feedback step. Fix: also filter on the test's own
+    `time`. Not changed in this frontend phase.
 
 ## Needs from user
 
+- [ ] (Phase 14) Do the phone check in the Phase 14 section.
+- [ ] (Phase 14) For push: a Firebase Android app (`google-services.json` for `dev.travelagent.app`, set
+      `GOOGLE_SERVICES_FILE`), an EAS or Android Studio development build, and the backend service account (Phase 10
+      item below).
+- [ ] (Phase 14) To run the end-to-end flows: install Maestro and adb, then
+      `maestro test -e APP_URL=exp://<PC-IP>:8082 frontend/e2e/full_demo.yaml`, on mocks and on the real backend.
+- [ ] (Phase 14) Decide how auto and cab fares scale with passengers (known issue 70).
+- [ ] (Phase 14) A native Hindi / Marathi speaker to review the new strings (`booking`, `ticket`, `trip`, `push`,
+      `feedback`, `trips`, `profile`, `voice`).
 - [ ] (Phase 13) Do the phone check in the Phase 13 section.
 - [ ] (Phase 13) Decide on two optional response fields (additive): the modes of each `removed` journey, and the
       parsed constraints. They close known issues 61 and 62.
@@ -1661,6 +1781,16 @@ largest font size and TalkBack on a card.
   needs an LLM key). [~] Three languages complete for these screens; checked on web.
 - Frontend Guide §12 (Phase 13): [x] component tests for JourneyCard (crowd levels, estimate flags, long Marathi).
   [ ] manual device checks.
+
+- Frontend Guide §14 (Phase 14): [~] All 16 screens built with loading, empty and error states (verified on web).
+  [~] Three languages complete; Devanagari checked on web. [x] Sliders normalise to 1 and presets work. [x] Every
+  estimate carries a visible Estimate tag. [x] Demo ticket watermark cannot be hidden. [x] Feedback tap works in two
+  taps and reaches /v1/feedback. [~] Voice record, upload and playback work (web; phone unverified). [x] Full
+  example runs end to end on stub models (web, real backend, through the form; typed text needs an LLM key). [ ] Open
+  items O1 to O7 agreed and closed (implemented; sign-off is the ML person's and yours).
+- Frontend Guide §12 (Phase 14): [x] unit, component and contract tests. [~] End-to-end flows written and replayed
+  on web; [ ] run with Maestro. [ ] Manual: low-end phone, slow network, large font, screen reader, airplane mode.
+  [ ] Performance on a device.
 
 ## Phase 4 verification (2026-11-27, before Phase 5)
 

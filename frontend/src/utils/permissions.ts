@@ -4,6 +4,8 @@ import { getRecordingPermissionsAsync, requestRecordingPermissionsAsync } from '
 import * as Location from 'expo-location';
 import { Platform } from 'react-native';
 
+import i18n from '@/i18n';
+
 export type PermissionKind = 'location' | 'microphone' | 'notifications';
 export type PermissionState = 'granted' | 'denied' | 'undetermined' | 'unavailable';
 
@@ -11,6 +13,17 @@ interface Response {
   granted: boolean;
   status: string;
   canAskAgain?: boolean;
+}
+
+type Notifications = typeof import('expo-notifications');
+
+/** Android shows notifications through a channel, and asks for permission only once one exists. */
+export async function ensureNotificationChannel(api: Notifications): Promise<void> {
+  if (Platform.OS !== 'android') return;
+  await api.setNotificationChannelAsync('default', {
+    name: i18n.t('push.channel'),
+    importance: api.AndroidImportance.HIGH,
+  });
 }
 
 const toState = (r: Response): PermissionState => {
@@ -29,7 +42,8 @@ async function notifications(ask: boolean): Promise<PermissionState> {
   if (Platform.OS === 'android' && isRunningInExpoGo()) return 'unavailable';
   // Loaded here so Expo Go on Android never loads the module.
   // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const api = require('expo-notifications') as typeof import('expo-notifications');
+  const api = require('expo-notifications') as Notifications;
+  if (ask) await ensureNotificationChannel(api);
   const response = ask ? await api.requestPermissionsAsync() : await api.getPermissionsAsync();
   return toState(response);
 }

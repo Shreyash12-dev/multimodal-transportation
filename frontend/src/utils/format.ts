@@ -29,21 +29,49 @@ const UNITS: Record<Language, { m: string; km: string; min: string; h: string }>
   mr: { m: 'मी', km: 'किमी', min: 'मिनिटे', h: 'तास' },
 };
 
-export function formatDistance(metres: number, lang: Language): string {
+/** How the user wants distances shown. The contracts stay in metres and km. */
+export type DistanceUnits = 'metric' | 'imperial';
+
+const IMPERIAL: Record<Language, { ft: string; mi: string }> = {
+  en: { ft: 'ft', mi: 'mi' },
+  hi: { ft: 'फ़ुट', mi: 'मील' },
+  mr: { ft: 'फूट', mi: 'मैल' },
+};
+const FEET_PER_M = 3.28084;
+const M_PER_MILE = 1609.344;
+
+export function formatDistance(metres: number, lang: Language, units: DistanceUnits = 'metric'): string {
   const u = UNITS[lang];
+  if (units === 'imperial') {
+    const mi = metres / M_PER_MILE;
+    const text =
+      mi < 0.1
+        ? `${Math.round(metres * FEET_PER_M)} ${IMPERIAL[lang].ft}`
+        : `${mi.toFixed(1).replace(/\.0$/, '')} ${IMPERIAL[lang].mi}`;
+    return localDigits(text, lang);
+  }
   const rounded = Math.round(metres);
   if (rounded < 1000) return localDigits(`${rounded} ${u.m}`, lang);
   const km = (metres / 1000).toFixed(1).replace(/\.0$/, '');
   return localDigits(`${km} ${u.km}`, lang);
 }
 
+// Hindi and Marathi change the word for one.
+const ONE: Record<Language, { min: string; h: string }> = {
+  en: { min: 'min', h: 'h' },
+  hi: { min: 'मिनट', h: 'घंटा' },
+  mr: { min: 'मिनिट', h: 'तास' },
+};
+
 export function formatMinutes(minutes: number, lang: Language): string {
   const u = UNITS[lang];
+  const min = (n: number) => `${n} ${n === 1 ? ONE[lang].min : u.min}`;
   const total = Math.round(minutes);
-  if (total < 60) return localDigits(`${total} ${u.min}`, lang);
+  if (total < 60) return localDigits(min(total), lang);
   const hours = Math.floor(total / 60);
   const rest = total % 60;
-  return localDigits(rest ? `${hours} ${u.h} ${rest} ${u.min}` : `${hours} ${u.h}`, lang);
+  const h = `${hours} ${hours === 1 ? ONE[lang].h : u.h}`;
+  return localDigits(rest ? `${h} ${min(rest)}` : h, lang);
 }
 
 /** A probability the backend sends as 0-1: 0.88 -> "88%". */
@@ -80,4 +108,29 @@ export function formatTime(value: string, lang: Language): string {
   const h12 = hour % 12 || 12;
   if (lang === 'en') return `${h12}:${minute} ${hour < 12 ? 'AM' : 'PM'}`;
   return `${dayPeriod(hour, lang)} ${localDigits(`${h12}:${minute}`, lang)}`;
+}
+
+const MONTHS: Record<Language, string[]> = {
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  hi: [
+    'जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून',
+    'जुलाई', 'अगस्त', 'सितंबर', 'अक्तूबर', 'नवंबर', 'दिसंबर',
+  ],
+  mr: [
+    'जानेवारी', 'फेब्रुवारी', 'मार्च', 'एप्रिल', 'मे', 'जून',
+    'जुलै', 'ऑगस्ट', 'सप्टेंबर', 'ऑक्टोबर', 'नोव्हेंबर', 'डिसेंबर',
+  ],
+};
+
+/** "2026-11-10T08:35:00+05:30" -> "10 Nov 2026" / "१० नवंबर २०२६". The date as written, which is IST. */
+export function formatDate(iso: string, lang: Language): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+  const month = match ? MONTHS[lang][Number(match[2]) - 1] : undefined;
+  if (!match || !month) return iso;
+  return localDigits(`${Number(match[3])} ${month} ${match[1]}`, lang);
+}
+
+/** "10 Nov 2026, 8:35 AM". */
+export function formatDateTime(iso: string, lang: Language): string {
+  return `${formatDate(iso, lang)}, ${formatTime(iso, lang)}`;
 }

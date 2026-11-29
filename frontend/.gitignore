@@ -15,3 +15,7 @@ npm-debug.*
 .env
 .env.*
 !.env.example
+
+# Firebase app settings (push)
+google-services.json
+GoogleService-Info.plist

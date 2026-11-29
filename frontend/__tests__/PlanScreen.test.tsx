@@ -4,7 +4,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-
 import { router } from 'expo-router';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { mockTransport } from '@mocks/handlers';
+import { mockTransport, resetMock } from '@mocks/handlers';
 
 import '@/i18n';
 import { setTransport } from '@/api/client';
@@ -15,6 +15,7 @@ import { DEMO_SENTENCE } from '@/i18n/content';
 import { usePlan } from '@/store/plan';
 import { usePrefs } from '@/store/prefs';
 import { useSession } from '@/store/session';
+import { useTrips } from '@/store/trips';
 import type { OrchestratorInput } from '@/types';
 import { DEMO_NOW } from '@/utils/time';
 
@@ -67,6 +68,8 @@ beforeEach(() => {
   usePrefs.setState({ language: 'en', maxWalkM: 800, nightMode: 'auto' });
   usePlan.getState().reset();
   usePlan.setState({ demoTime: true });
+  useTrips.getState().reset();
+  resetMock();
 });
 
 afterEach(() => clients.splice(0).forEach((c) => c.clear()));
@@ -197,9 +200,13 @@ describe('S05 Plan', () => {
     expect(screen.getByTestId('plan-send').props.accessibilityState.disabled).toBe(true);
   });
 
-  it('shows the rate banner for an unrated past trip only', async () => {
+  it('asks to rate the last ride until something was sent for it', async () => {
     await open();
-    // The bookings fixture has no phase/rated fields, so there is nothing to rate.
+    // The mock account has one finished ride without feedback.
+    await screen.findByTestId('rate-banner');
+    await fireEvent.press(screen.getByTestId('rate-action'));
+    expect(router.push).toHaveBeenCalledWith('/feedback/b_5531', { withAnchor: true });
+    await act(async () => useTrips.getState().markStars('b_5531', 4));
     expect(screen.queryByTestId('rate-banner')).toBeNull();
   });
 });

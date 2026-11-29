@@ -86,12 +86,14 @@ export function SwitchRow({
   value,
   onChange,
   icon,
+  disabled,
   testID,
 }: {
   label: string;
   value: boolean;
   onChange: (value: boolean) => void;
   icon?: IconName;
+  disabled?: boolean;
   testID?: string;
 }) {
   const { colors } = useTheme();
@@ -105,6 +107,7 @@ export function SwitchRow({
           accessibilityLabel={label}
           value={value}
           onValueChange={onChange}
+          disabled={disabled}
           trackColor={{ true: colors.primary, false: colors.controlBorder }}
           thumbColor={colors.surface}
           // react-native-web colours the thumb of an "on" switch from this prop.
@@ -120,11 +123,13 @@ export function Stepper({
   valueText,
   onMinus,
   onPlus,
+  disabled,
 }: {
   label: string;
   valueText: string;
   onMinus: () => void;
   onPlus: () => void;
+  disabled?: boolean;
 }) {
   const { t } = useTranslation();
   return (
@@ -133,7 +138,13 @@ export function Stepper({
         {label}
       </AppText>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-        <IconButton icon="minus" label={t('common.decrease', { label })} onPress={onMinus} testID="stepper-minus" />
+        <IconButton
+          icon="minus"
+          label={t('common.decrease', { label })}
+          onPress={onMinus}
+          disabled={disabled}
+          testID="stepper-minus"
+        />
         <AppText
           weight="semibold"
           numeric
@@ -144,7 +155,13 @@ export function Stepper({
         >
           {valueText}
         </AppText>
-        <IconButton icon="plus" label={t('common.increase', { label })} onPress={onPlus} testID="stepper-plus" />
+        <IconButton
+          icon="plus"
+          label={t('common.increase', { label })}
+          onPress={onPlus}
+          disabled={disabled}
+          testID="stepper-plus"
+        />
       </View>
     </View>
   );

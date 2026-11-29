@@ -2,9 +2,9 @@
 // and the chance of getting an auto.
 import { useTranslation } from 'react-i18next';
 
-import { usePrefs } from '@/store/prefs';
+import { useDistance, usePrefs } from '@/store/prefs';
 import type { MileSegment } from '@/types';
-import { formatDistance, formatInr, formatMinutes, formatPercent } from '@/utils/format';
+import { formatInr, formatMinutes, formatPercent } from '@/utils/format';
 
 import { EstimateTag } from './EstimateTag';
 import { AppText, Card, DataRow, ModeBadge, Row } from './ui';
@@ -12,6 +12,7 @@ import { AppText, Card, DataRow, ModeBadge, Row } from './ui';
 export function MileRows({ mile, warnings = [] }: { mile: MileSegment; warnings?: readonly string[] }) {
   const { t } = useTranslation();
   const lang = usePrefs((s) => s.language);
+  const distance = useDistance();
   const road = mile.mode !== 'walk';
   const slowEstimate = road && warnings.includes('traffic_unavailable');
   const typical = mile.wait_p50_min ?? 0;
@@ -27,7 +28,7 @@ export function MileRows({ mile, warnings = [] }: { mile: MileSegment; warnings?
       <DataRow label={t('route.by')}>
         <ModeBadge mode={mile.mode} label={t(`modes.${mile.mode}`)} />
       </DataRow>
-      <DataRow label={t('route.distance')} value={formatDistance(mile.distance_m, lang)} />
+      <DataRow label={t('route.distance')} value={distance(mile.distance_m)} />
       <DataRow label={t('route.duration')} value={formatMinutes(mile.duration_min, lang)}>
         {slowEstimate ? <EstimateTag /> : null}
       </DataRow>
