@@ -68,6 +68,8 @@ describe('Delete my data', () => {
     await press('delete-confirm');
     await waitFor(() => expect(useSession.getState().session).toBeNull());
     expect(callsTo('DELETE /v1/me')).toHaveLength(1);
+    // the account is gone with its tokens: there is nothing left to revoke
+    expect(callsTo('POST /v1/auth/logout')).toHaveLength(0);
     expect(useTrips.getState()).toMatchObject({ tickets: {}, alerts: {}, feedback: {} });
     expect(usePlan.getState()).toMatchObject({ lastResults: null, recentPlaces: [], destination: null });
     // consent is withdrawn: the app starts again at the consent screen
@@ -174,6 +176,10 @@ describe('S16 settings', () => {
     expect(about.getByText(/Safety, crowd, seat chance.*estimates/)).toBeTruthy();
     expect(about.getByText(/no ticket is valid for travel/)).toBeTruthy();
     expect(about.getByText(/Voice recordings are deleted after 24 hours/)).toBeTruthy();
+    // DPDP notice: what is shared, how long it is kept, and where to complain
+    expect(about.getByText(/Other services get only what a job needs/)).toBeTruthy();
+    expect(about.getByText(/trip requests 90 days/)).toBeTruthy();
+    expect(about.getByText(/Data Protection Board of India/)).toBeTruthy();
     expect(about.getByText('You agreed on 1 Nov 2026.')).toBeTruthy();
     expect(about.getByText(/Open-Meteo\.com/)).toBeTruthy();
   });
@@ -185,5 +191,16 @@ describe('S16 settings', () => {
     expect(callsTo('DELETE /v1/me')).toHaveLength(0);
     expect(useTrips.getState().tickets).toEqual({});
     expect(usePrefs.getState().consentAt).not.toBeNull();
+    // the server is told to revoke this phone's refresh token
+    expect(callsTo('POST /v1/auth/logout').map((c) => c.body)).toEqual([{ refresh_token: 'b' }]);
+  });
+
+  it('logs out even when the server cannot be told', async () => {
+    mockBackend({
+      handle: (r) => (r.path === '/v1/auth/logout' ? { status: 500, body: null } : undefined),
+    });
+    await open();
+    await press('logout');
+    await waitFor(() => expect(useSession.getState().session).toBeNull());
   });
 });

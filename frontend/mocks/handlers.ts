@@ -144,6 +144,8 @@ function route({ method, path, body, query }: TransportRequest): TransportRespon
         : fail(401, 'unauthorized', 'Wrong code');
     case 'POST /v1/auth/refresh':
       return ok(tokens as unknown as TokenResponse);
+    case 'POST /v1/auth/logout':
+      return ok({ logged_out: true });
     case 'GET /v1/me/preferences':
       return ok(saved);
     case 'PUT /v1/me/preferences': {

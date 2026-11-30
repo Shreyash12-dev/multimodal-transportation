@@ -6,6 +6,7 @@ fastapi>=0.115,<1
 uvicorn[standard]>=0.32,<1
 python-multipart>=0.0.12,<1
 orjson>=3.10,<4
+prometheus-client>=0.21,<1
 
 # Config and schemas
 pydantic>=2.9,<3
@@ -29,7 +30,7 @@ gtfs-realtime-bindings>=1.0,<4  # live bus poller (GTFS-Realtime protobuf, Apach
 tenacity>=9.0,<10
 
 # Auth
-python-jose[cryptography]>=3.3,<4
+python-jose[cryptography]>=3.4,<4  # 3.4 fixes CVE-2024-33663 / -33664
 passlib>=1.7,<2
 
 # Quality

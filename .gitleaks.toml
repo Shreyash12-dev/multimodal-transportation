@@ -1,0 +1,8 @@
+# Secret scan of the whole history (CI job "secrets", docs/SECURITY.md):
+#   docker run --rm --network none -v "${PWD}:/repo:ro" zricethezav/gitleaks:v8.21.2 detect --source /repo --redact
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fake tokens in the test and mock fixtures: their signature is the text 'fixture-signature'"
+regexes = ['''\.fixture-signature$''']

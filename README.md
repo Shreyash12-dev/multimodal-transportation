@@ -6,6 +6,8 @@ ranks them by the user's priorities and explains the choice.
 
 - Specification: [docs/](docs/) — read [CLAUDE.md](CLAUDE.md) first.
 - Status: [PROGRESS.md](PROGRESS.md).
+- Running it for others: [docs/DEPLOY.md](docs/DEPLOY.md), [docs/SECURITY.md](docs/SECURITY.md),
+  [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
 ## Quick start (Windows, PowerShell)
 
@@ -78,4 +80,4 @@ reusing it would take over its containers and volumes.
 | `frontend/` | Expo React Native app |
 | `routing/` | OpenTripPlanner config (GTFS/OSM not in Git) |
 | `tests/` | unit, contract, integration, e2e, fixtures |
-| `scripts/`, `deploy/` | Data loading, demo, Dockerfiles, CI |
+| `scripts/`, `deploy/` | Data loading, demo, latency benchmark; Dockerfiles, production compose, nginx, CI |

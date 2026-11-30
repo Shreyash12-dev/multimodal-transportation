@@ -391,8 +391,9 @@ WHERE (CAST(:city AS text) IS NULL OR city = :city)
      OR :q <% name_en OR :q <% name_hi OR :q <% name_mr
      OR travel_immutable_array_to_string(aliases) % :q
      OR :q <% travel_immutable_array_to_string(aliases)
-     OR lower(name_en) LIKE :like OR name_hi LIKE :like OR name_mr LIKE :like
-     OR lower(travel_immutable_array_to_string(aliases)) LIKE :like
+     -- ILIKE on the indexed columns: lower(col) LIKE has no index and forced a scan of the whole table
+     OR name_en ILIKE :like OR name_hi LIKE :like OR name_mr LIKE :like
+     OR travel_immutable_array_to_string(aliases) ILIKE :like
   )
 ORDER BY GREATEST(
     word_similarity(:q, name_en), word_similarity(:q, coalesce(name_hi, '')),

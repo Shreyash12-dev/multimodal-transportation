@@ -1,0 +1,231 @@
+# Production stack on one cloud VM (docs/DEPLOY.md). Only nginx has published ports (80, 443); everything else
+# talks on the compose network, on the same container ports as the development stack.
+#
+#   cd deploy && cp env.prod.example .env.prod      # fill it in; never commit it
+#   docker compose --env-file .env.prod -f docker-compose.prod.yml up -d --build
+#
+# Its own project name, so running it on a development PC cannot take over the development volumes.
+name: multimodal-transportation-prod
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "20m", max-file: "5" }
+
+x-app: &app
+  image: multimodal-transportation-api-prod:${IMAGE_TAG:-latest}
+  env_file: ${ENV_FILE:-.env.prod}
+  environment:
+    APP_ENV: prod
+    DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:?}:${POSTGRES_PASSWORD:?}@postgres:5432/${POSTGRES_DB:?}
+    REDIS_URL: redis://redis:6379/0
+    OTP_URL: http://otp:8080
+    MODEL_BASE_URL: http://ml-serving:9000
+    # Without voice, set all three to nothing in .env.prod: looking up an absent service takes seconds
+    ASR_URL: ${ASR_URL-http://lang-service:9100/asr}
+    TRANSLATE_URL: ${TRANSLATE_URL-http://lang-service:9100/translate}
+    TTS_URL: ${TTS_URL-http://lang-service:9100/tts}
+    PUBLIC_BASE_URL: https://${DOMAIN:?}
+    MEDIA_DIR: /srv/media
+  user: "10001:10001"
+  logging: *logging
+  restart: unless-stopped
+
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    ports: ["${HTTP_PORT:-80}:80", "${HTTPS_PORT:-443}:443"]
+    environment:
+      DOMAIN: ${DOMAIN:?}
+      NGINX_ENVSUBST_FILTER: DOMAIN
+    volumes:
+      - ./nginx/templates:/etc/nginx/templates:ro
+      - ./nginx/40-reload-certificates.sh:/docker-entrypoint.d/40-reload-certificates.sh:ro
+      - ${CERTS_DIR:-certs}:/etc/letsencrypt
+      - acme:/var/www/certbot:ro
+    depends_on:
+      api: { condition: service_healthy }
+    mem_limit: 128m
+    logging: *logging
+    restart: unless-stopped
+
+  # Renews the Let's Encrypt certificate (deploy/init-letsencrypt.sh gets the first one).
+  certbot:
+    image: certbot/certbot:v2.11.0
+    volumes:
+      - ${CERTS_DIR:-certs}:/etc/letsencrypt
+      - acme:/var/www/certbot
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        trap exit TERM
+        while :; do
+          certbot renew --webroot --webroot-path /var/www/certbot --quiet
+          sleep 12h & wait $$!
+        done
+    mem_limit: 128m
+    logging: *logging
+    restart: unless-stopped
+
+  api:
+    <<: *app
+    build: { context: .., dockerfile: deploy/Dockerfile }
+    # one process: the metrics counters and the wait of /v1/book for a plan being saved live in it.
+    # --forwarded-allow-ips='*' is safe because only nginx can reach this port, and nginx overwrites
+    # X-Forwarded-For with the address it sees.
+    command: >-
+      uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 1 --proxy-headers --forwarded-allow-ips=*
+      --no-server-header --no-access-log
+    volumes:
+      - mediadata:/srv/media
+      # gazetteer CSVs and the other processed tables the API reads when the database is slow
+      - ${DATA_DIR:?}/ml-data/processed:/srv/ml/TravelAI/01_data/processed:ro
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    mem_limit: 768m
+
+  migrate:
+    <<: *app
+    command: alembic upgrade head
+    restart: "no"
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  worker:
+    <<: *app
+    command: arq worker.main.WorkerSettings
+    volumes:
+      - mediadata:/srv/media
+      # D6 / D8 / D9 pollers and the nightly exports for the ML person
+      - rawdata:/srv/ml/TravelAI/01_data/raw
+      - ${DATA_DIR:?}/ml-data/processed:/srv/ml/TravelAI/01_data/processed:ro
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    mem_limit: 384m
+
+  # One-off data loading (deploy/load-data.sh); not started by `up`.
+  loader:
+    <<: *app
+    profiles: [tools]
+    restart: "no"
+    # reads ml-data/interim/gtfs (the unpacked feeds) and ml-data/processed
+    volumes:
+      - ${DATA_DIR:?}/ml-data:/srv/ml/TravelAI/01_data:ro
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  postgres:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: ${POSTGRES_DB:?}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      # over TCP: during first-time setup a temporary server answers on the socket only
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 1g
+    logging: *logging
+    restart: unless-stopped
+
+  redis:
+    image: redis:7
+    # a cache with expiring keys only: nothing to persist, and the oldest keys go first when it is full
+    command: redis-server --save "" --appendonly no --maxmemory 192mb --maxmemory-policy volatile-lru
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 256m
+    logging: *logging
+    restart: unless-stopped
+
+  # ${DATA_DIR}/routing holds build-config.json, router-config.json, the GTFS zips, the OSM extracts and
+  # graph.obj (copied from routing/all on the development PC, or built here with otp-build).
+  otp:
+    image: opentripplanner/opentripplanner:2.6.0
+    command: --load --serve
+    volumes: ["${DATA_DIR:?}/routing:/var/opentripplanner"]
+    environment:
+      JAVA_TOOL_OPTIONS: -Xmx${OTP_HEAP:-2g}
+      OTP_HEALTH_FEEDS: ${OTP_HEALTH_FEEDS:-PMPML PUNEMETRO BEST MUMBAIMETRO MUMBAIRAIL NASHIK}
+    healthcheck:
+      # every city's feeds must be loaded (the image has bash but no curl)
+      test:
+        - CMD
+        - bash
+        - -c
+        - |
+          body='{"query":"{feeds{feedId}}"}'
+          exec 3<>/dev/tcp/127.0.0.1/8080 || exit 1
+          printf 'POST /otp/gtfs/v1 HTTP/1.1\r\nHost: localhost\r\nContent-Type: application/json\r\nConnection: close\r\nContent-Length: %s\r\n\r\n%s' "$${#body}" "$$body" >&3
+          reply=$$(cat <&3)
+          for feed in $$OTP_HEALTH_FEEDS; do [[ $$reply == *"\"$$feed\""* ]] || exit 1; done
+      interval: 10s
+      timeout: 5s
+      start_period: 120s
+      retries: 30
+    mem_limit: ${OTP_MEM_LIMIT:-3g}
+    logging: *logging
+    restart: unless-stopped
+
+  otp-build:
+    image: opentripplanner/opentripplanner:2.6.0
+    profiles: [tools]
+    command: --build --save
+    volumes: ["${DATA_DIR:?}/routing:/var/opentripplanner"]
+    environment:
+      JAVA_TOOL_OPTIONS: -Xmx${OTP_BUILD_HEAP:-3g}
+
+  # Rules versions until trained models are approved. ${DATA_DIR}/models holds 03_models and 06_serving_bundle.
+  ml-serving:
+    build: { context: .., dockerfile: ml/serving/Dockerfile }
+    volumes:
+      - ${DATA_DIR:?}/models/03_models:/srv/ml/TravelAI/03_models:ro
+      - ${DATA_DIR:?}/models/06_serving_bundle:/srv/ml/TravelAI/06_serving_bundle:ro
+      - ${DATA_DIR:?}/ml-data/processed:/srv/ml/TravelAI/01_data/processed:ro
+    environment:
+      PREDICT_TIMEOUT_MS: "150"
+      REGISTRY_PATH: /srv/ml/TravelAI/03_models/${ML_REGISTRY_FILE:-registry.json}
+    mem_limit: 768m
+    logging: *logging
+    restart: unless-stopped
+
+  # Voice (ASR, translation, TTS). The largest service: on a small VM leave it out with
+  # `--scale lang-service=0` AND empty ASR_URL / TRANSLATE_URL / TTS_URL; the app then hides voice.
+  lang-service:
+    build: { context: ../lang_service, args: { WITH_PARLER: "${LANG_WITH_PARLER:-0}" } }
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+      ASR_MODEL_SIZE: ${ASR_MODEL_SIZE:-small}
+      TTS_ENGINE: ${TTS_ENGINE:-espeak}
+      LANG_PRELOAD: ${LANG_PRELOAD:-true}
+    volumes: [hfcache:/root/.cache/huggingface, ttsdata:/data/tts]
+    mem_limit: ${LANG_MEM_LIMIT:-4g}
+    logging: *logging
+    restart: unless-stopped
+
+volumes:
+  certs:
+  acme:
+  pgdata:
+  mediadata:
+  rawdata:
+  hfcache:
+  ttsdata:

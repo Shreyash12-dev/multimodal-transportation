@@ -28,6 +28,7 @@ from typing import Any, Final, Literal
 import httpx
 
 from app.clients._tls import tls_context
+from app.clients.http_pool import shared_client
 from app.core.config import get_settings
 from app.core.logging import get_logger
 from app.data.cache import TRAFFIC_TTL_S, Cache, traffic_key
@@ -202,11 +203,7 @@ async def road_etas(
                 t.result() if t in done else _fallback(q) for t, q in zip(tasks, todo.values(), strict=True)
             ]
 
-        if client is None:
-            async with httpx.AsyncClient(timeout=timeout, verify=tls_context()) as own:
-                fetched = await run(own)
-        else:
-            fetched = await run(client)
+        fetched = await run(client or shared_client("traffic", verify=tls_context(), timeout=timeout))
         fresh: dict[str, Any] = {}
         for key, eta in zip(todo, fetched, strict=True):
             results[key] = eta

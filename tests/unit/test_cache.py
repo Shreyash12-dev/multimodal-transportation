@@ -28,7 +28,11 @@ def test_ttls() -> None:
         "journeys": 7200,
         "geocode": 86400,
         "rate": 60,
+        "routes": 120,  # (+) a complete route search, for re-plans
     }
+    key = c.routes_key({"origin": {"lat": 18.5913, "lon": 73.7389}, "max_results": 30})
+    assert key.startswith("routes:") and "18.5913" not in key  # hashed: no place in the key name
+    assert key == c.routes_key({"max_results": 30, "origin": {"lon": 73.7389, "lat": 18.5913}})
 
 
 def test_normalise_query_devanagari_and_width() -> None:

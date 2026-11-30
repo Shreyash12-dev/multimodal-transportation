@@ -14,6 +14,7 @@ from collections.abc import Iterable
 import httpx
 
 from app.agents.conversation.geocode import memory_entries
+from app.clients.http_pool import shared_client
 from app.core.config import get_settings
 from app.core.logging import get_logger
 from app.data.gazetteer import GazetteerEntry
@@ -54,11 +55,8 @@ async def to_english(
         "protected_terms": protected_terms(text),
     }
     try:
-        if http is None:
-            async with httpx.AsyncClient(timeout=timeout) as client:
-                r = await client.post(s.TRANSLATE_URL, json=body, timeout=timeout)
-        else:
-            r = await http.post(s.TRANSLATE_URL, json=body, timeout=timeout)
+        client = http or shared_client("lang")
+        r = await client.post(s.TRANSLATE_URL, json=body, timeout=timeout)
         r.raise_for_status()
         out = str(r.json().get("translated_text") or "").strip()
     except (httpx.HTTPError, ValueError) as exc:

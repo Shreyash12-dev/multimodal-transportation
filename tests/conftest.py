@@ -59,6 +59,16 @@ def client() -> Iterator[TestClient]:
 
 
 @pytest.fixture(autouse=True)
+def _one_test_address(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Every API test calls from the same address, and the counters live in the real Redis for 15 minutes:
+    the per-address login limits are lifted here (tests/integration/test_security_api.py sets its own)."""
+    from app.core.config import get_settings
+
+    monkeypatch.setattr(get_settings(), "OTP_REQUEST_IP_LIMIT_15_MIN", 1_000_000)
+    monkeypatch.setattr(get_settings(), "AUTH_IP_LIMIT_15_MIN", 1_000_000)
+
+
+@pytest.fixture(autouse=True)
 def _no_live_llm(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
     """Tests never call a real LLM, whatever .env says (LANG_EVAL_LIVE=1 opts the language eval in)."""
     import os

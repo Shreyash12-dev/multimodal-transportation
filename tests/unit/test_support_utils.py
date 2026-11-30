@@ -10,6 +10,7 @@ import time
 import wave
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
+from typing import Any
 
 import httpx
 import pytest
@@ -88,14 +89,49 @@ def test_expired_and_tampered_tokens_rejected() -> None:
         decode_token("not-a-jwt", "access")
 
 
+STRONG = "x" * 40
+PROD = {
+    "APP_ENV": "prod",
+    "JWT_SECRET": STRONG,
+    "SERVICE_TOKEN": STRONG,
+    "PHONE_HASH_SECRET": STRONG,
+    "DATABASE_URL": "postgresql+psycopg://travel:Str0ng-db-pass@postgres:5432/travel",
+    "CORS_ORIGINS": "https://app.example.test",
+    "PUBLIC_BASE_URL": "https://api.example.test",
+    "DEMO_MODE": False,
+}
+
+
 def test_prod_rejects_dev_secrets() -> None:
     with pytest.raises(ValueError, match="JWT_SECRET"):
         Settings(_env_file=None, APP_ENV="prod")  # type: ignore[call-arg]
-    strong = "x" * 40
-    s = Settings(  # type: ignore[call-arg]
-        _env_file=None, APP_ENV="prod", JWT_SECRET=strong, SERVICE_TOKEN=strong, PHONE_HASH_SECRET=strong
+    s = Settings(_env_file=None, **PROD)  # type: ignore[arg-type]
+    assert s.APP_ENV == "prod" and s.CORS_ORIGINS == ["https://app.example.test"]
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        ({"JWT_SECRET": "change-me-" + "y" * 40}, "JWT_SECRET"),
+        ({"DATABASE_URL": "postgresql+psycopg://travel:travel@postgres:5432/travel"}, "database password"),
+        ({"CORS_ORIGINS": "*"}, "CORS_ORIGINS"),
+        ({"CORS_ORIGINS": "http://localhost:8082"}, "CORS_ORIGINS"),
+        ({"PUBLIC_BASE_URL": "http://api.example.test"}, "PUBLIC_BASE_URL"),
+        ({"DEMO_MODE": True}, "ALLOW_DEMO_IN_PROD"),
+        ({"DEMO_MODE": True, "ALLOW_DEMO_IN_PROD": True}, "DEMO_OTP"),
+        ({"DEMO_MODE": True, "ALLOW_DEMO_IN_PROD": True, "DEMO_OTP": "4821"}, "DEMO_OTP"),
+    ],
+)
+def test_prod_rejects_development_settings(change: dict[str, Any], message: str) -> None:
+    with pytest.raises(ValueError, match=message):
+        Settings(_env_file=None, **{**PROD, **change})
+
+
+def test_prod_demo_needs_an_explicit_choice_and_its_own_code() -> None:
+    s = Settings(  # type: ignore[arg-type]
+        _env_file=None, **{**PROD, "DEMO_MODE": True, "ALLOW_DEMO_IN_PROD": True, "DEMO_OTP": "48213977"}
     )
-    assert s.APP_ENV == "prod"
+    assert s.DEMO_MODE
 
 
 def test_lang_health_url_from_asr_url() -> None:

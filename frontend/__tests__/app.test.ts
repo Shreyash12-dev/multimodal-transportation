@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
+import { setTransport } from '@/api/client';
 import en from '@/i18n/en.json';
 import hi from '@/i18n/hi.json';
 import mr from '@/i18n/mr.json';
@@ -13,6 +14,7 @@ import type { FinalResponse } from '@/types';
 import { entryRoute } from '@/utils/entry';
 import { cityOf, FALLBACK_ORIGIN } from '@/utils/geo';
 import { downsample, encodeWav, level } from '@/utils/wav';
+import { mockTransport } from '@mocks/handlers';
 
 type Tree = { [key: string]: string | Tree };
 const flatten = (tree: Tree, prefix = ''): Record<string, string> =>
@@ -156,6 +158,7 @@ describe('stores', () => {
   });
 
   it('forgets the user on log out', async () => {
+    setTransport(mockTransport(0)); // log out tells the server
     useSession.setState({ session: { accessToken: 'a', refreshToken: 'b', userId: 'u', demo: true } });
     usePlan.getState().pickPlace('destination', { name: 'Home', lat: 18.5, lon: 73.8 });
     await signOut();

@@ -126,6 +126,11 @@ def otp_matches(phone_hash: str, code: str, stored_hash: str) -> bool:
     return hmac.compare_digest(hash_otp(phone_hash, code), stored_hash)
 
 
+def hash_address(address: str) -> str:
+    """Keyed hash of a client address, for rate-limit keys: Redis never holds the address itself."""
+    return hmac.new(_derived_key("address"), address.encode(), hashlib.sha256).hexdigest()[:32]
+
+
 # ---------------------------------------------------------------- signed media links
 class InvalidMediaLink(Exception):
     def __init__(self, message: str, *, expired: bool = False) -> None:

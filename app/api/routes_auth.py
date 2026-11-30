@@ -3,17 +3,20 @@
 - request: the OTP is kept only as a keyed hash in Redis (otp:{phone_hash}, 5 min). DEMO_MODE uses
   DEMO_OTP and answers demo=true (the app shows "Demo login"); otherwise the code goes out by SMS. Sends
   are limited per number (OTP_REQUESTS_PER_15_MIN).
-- verify: wrong codes are counted (OTP_MAX_ATTEMPTS, then the OTP is discarded). On success the user is
+- verify: every attempt is counted before the code is compared, so a burst of parallel guesses gets no more
+  tries than one at a time (OTP_MAX_ATTEMPTS, then the OTP is discarded). On success the user is
   created with phone_hash only, and an access token (15 min) and a refresh token (REFRESH_TOKEN_DAYS) are
   returned. If Redis is down in DEMO_MODE, DEMO_OTP is accepted so the demo still works; otherwise 503.
 - refresh: rotates the refresh token (the old one is revoked; presenting a revoked one revokes them all).
+- logout: revokes the refresh token that is sent, so a copy of it stops working.
+New users and tokens are committed before the answer: the app uses them at once.
 """
 
 from __future__ import annotations
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 
-from app.api.deps import CacheDep, SessionDep
+from app.api.deps import CacheDep, SessionDep, address_limit
 from app.clients.sms_client import send_otp
 from app.core.config import get_settings
 from app.core.errors import RateLimited, ServiceUnavailable, Unauthorized, ValidationFailed
@@ -34,6 +37,9 @@ from app.schemas.response import OtpRequest, OtpRequestResponse, OtpVerify, Refr
 
 router = APIRouter(prefix="/v1/auth", tags=["auth"])
 log = get_logger(__name__)
+
+SENDS = [Depends(address_limit("otp_request", "OTP_REQUEST_IP_LIMIT_15_MIN"))]
+CHECKS = [Depends(address_limit("auth", "AUTH_IP_LIMIT_15_MIN"))]
 
 
 def _phone(raw: str) -> tuple[str, str]:
@@ -60,7 +66,7 @@ async def _issue_tokens(session: SessionDep, user_id: str, *, is_new: bool | Non
     )
 
 
-@router.post("/otp/request", response_model=OtpRequestResponse)
+@router.post("/otp/request", response_model=OtpRequestResponse, dependencies=SENDS)
 async def otp_request(body: OtpRequest, cache: CacheDep) -> OtpRequestResponse:
     s = get_settings()
     digits, phone_hash = _phone(body.phone)
@@ -80,7 +86,7 @@ async def otp_request(body: OtpRequest, cache: CacheDep) -> OtpRequestResponse:
     return OtpRequestResponse(sent=True, expires_in_s=s.OTP_TTL_S, demo=s.DEMO_MODE)
 
 
-@router.post("/otp/verify", response_model=TokenResponse)
+@router.post("/otp/verify", response_model=TokenResponse, dependencies=CHECKS)
 async def otp_verify(body: OtpVerify, session: SessionDep, cache: CacheDep) -> TokenResponse:
     s = get_settings()
     _, phone_hash = _phone(body.phone)
@@ -93,20 +99,23 @@ async def otp_verify(body: OtpVerify, session: SessionDep, cache: CacheDep) -> T
             raise ServiceUnavailable("Login is temporarily unavailable. Please try again.")
         else:
             raise Unauthorized("Code expired or not requested. Request a new code.")
-    elif not otp_matches(phone_hash, body.otp, str(record.get("h", ""))):
-        fails = await cache.incr_window(otp_fail_key(phone_hash), s.OTP_TTL_S)
-        if fails >= s.OTP_MAX_ATTEMPTS:
-            await cache.delete(otp_key(phone_hash))
-            raise RateLimited("Too many wrong codes. Request a new code.")
-        raise Unauthorized("Wrong code")
+    else:
+        attempt = await cache.incr_window(otp_fail_key(phone_hash), s.OTP_TTL_S)
+        right = attempt <= s.OTP_MAX_ATTEMPTS and otp_matches(phone_hash, body.otp, str(record.get("h", "")))
+        if not right:
+            if attempt >= s.OTP_MAX_ATTEMPTS:
+                await cache.delete(otp_key(phone_hash))
+                raise RateLimited("Too many wrong codes. Request a new code.")
+            raise Unauthorized("Wrong code")
 
-    await cache.delete(otp_key(phone_hash))
-    await cache.delete(otp_fail_key(phone_hash))
+    await cache.delete(otp_key(phone_hash), otp_fail_key(phone_hash))
     user_id, created = await users.get_or_create_user(session, phone_hash, body.language)
-    return await _issue_tokens(session, user_id, is_new=created)
+    tokens = await _issue_tokens(session, user_id, is_new=created)
+    await session.commit()  # before the answer: the next request must find the user (it did not always)
+    return tokens
 
 
-@router.post("/refresh", response_model=TokenResponse)
+@router.post("/refresh", response_model=TokenResponse, dependencies=CHECKS)
 async def refresh(body: RefreshRequest, session: SessionDep) -> TokenResponse:
     try:
         claims = decode_token(body.refresh_token, "refresh")
@@ -119,4 +128,19 @@ async def refresh(body: RefreshRequest, session: SessionDep) -> TokenResponse:
         raise Unauthorized("Refresh token already used. Please log in again.")
     if outcome != "ok":
         raise Unauthorized("Invalid or expired refresh token")
-    return await _issue_tokens(session, claims.sub, is_new=None)
+    tokens = await _issue_tokens(session, claims.sub, is_new=None)
+    await session.commit()
+    return tokens
+
+
+@router.post("/logout", dependencies=CHECKS)
+async def logout(body: RefreshRequest, session: SessionDep) -> dict[str, bool]:
+    """Revoke this refresh token. Always answers the same: it tells nothing about a token that is not
+    valid."""
+    try:
+        claims = decode_token(body.refresh_token, "refresh")
+    except InvalidToken:
+        return {"logged_out": True}
+    await users.revoke_refresh_token(session, claims.sub, claims.jti)
+    await session.commit()
+    return {"logged_out": True}

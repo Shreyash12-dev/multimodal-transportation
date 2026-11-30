@@ -15,6 +15,9 @@ npm run mock      # no backend: every call is answered from the backend fixtures
 npm start         # against the backend on port 8001
 ```
 
+Both open in Expo Go (`--go`); `npm run start:dev-client` is for a development build. Release builds (EAS profiles
+in `eas.json`) are described in [docs/DEPLOY.md](../docs/DEPLOY.md) §7.
+
 Both use port 8082 (8081 belongs to OTP). Press `w` for the web app (http://localhost:8082), or scan the QR code
 with Expo Go. Demo login: any mobile number with code `123456`; `9999999999` is the seeded user whose saved
 "college" is COEP.

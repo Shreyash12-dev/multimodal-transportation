@@ -20,6 +20,7 @@ from typing import Any, Final
 
 import httpx
 
+from app.clients.http_pool import shared_client
 from app.core.config import get_settings
 from app.core.logging import get_logger
 from app.data.cache import Cache, normalise_query
@@ -147,15 +148,13 @@ async def search(
     headers = {"User-Agent": s.GEOCODER_USER_AGENT}
     url = s.GEOCODER_URL.rstrip("/") + "/search"
     try:
-        if client is None:
-            async with httpx.AsyncClient(timeout=s.GEOCODER_TIMEOUT_MS / 1000) as c:
-                r = await c.get(url, params=params, headers=headers)
-        else:
-            r = await client.get(url, params=params, headers=headers, timeout=s.GEOCODER_TIMEOUT_MS / 1000)
+        c = client or shared_client("geocoder")
+        r = await c.get(url, params=params, headers=headers, timeout=s.GEOCODER_TIMEOUT_MS / 1000)
         r.raise_for_status()
         data = r.json()
     except (httpx.HTTPError, ValueError) as exc:
-        log.warning("geocoder_failed", extra={"error": repr(exc)[:200]})
+        # never the message: it carries the URL, and so the words the user searched for
+        log.warning("geocoder_failed", extra={"error": type(exc).__name__})
         return []
     results = parse_results(data if isinstance(data, list) else [])
     await cache.set_geocode(ckey, results)

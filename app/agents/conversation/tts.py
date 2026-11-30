@@ -15,6 +15,7 @@ from urllib.parse import urljoin
 
 import httpx
 
+from app.clients.http_pool import shared_client
 from app.core.config import get_settings
 from app.core.logging import get_logger
 from app.data import media
@@ -46,11 +47,7 @@ async def speak(
         return got.content
 
     try:
-        if http is None:
-            async with httpx.AsyncClient(timeout=timeout) as client:
-                data = await run(client)
-        else:
-            data = await run(http)
+        data = await run(http or shared_client("lang"))
         rel = await asyncio.to_thread(media.save_tts, user_id, data)
     except (httpx.HTTPError, ValueError, KeyError, OSError) as exc:
         log.warning("tts_failed", extra={"error": type(exc).__name__, "detail": str(exc)[:200]})

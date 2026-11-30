@@ -27,6 +27,7 @@ from typing import Any, Final, Literal
 import httpx
 
 from app.clients._tls import tls_context
+from app.clients.http_pool import shared_client
 from app.core.config import get_settings
 from app.core.logging import get_logger
 from app.data.cache import TTL, Cache, weather_key
@@ -100,11 +101,8 @@ async def _fetch_day(city: str, day: date, client: httpx.AsyncClient | None) -> 
     if s.WEATHER_API_KEY:
         params["apikey"] = s.WEATHER_API_KEY
     timeout = BACKGROUND_TIMEOUT_S  # the request waits WEATHER_TIMEOUT_MS at most (see _day)
-    if client is None:
-        async with httpx.AsyncClient(timeout=timeout, verify=tls_context()) as own:
-            resp = await own.get(s.WEATHER_URL, params=params)
-    else:
-        resp = await client.get(s.WEATHER_URL, params=params, timeout=timeout)
+    http = client or shared_client("weather", verify=tls_context())
+    resp = await http.get(s.WEATHER_URL, params=params, timeout=timeout)
     resp.raise_for_status()
     hours = parse_hourly(resp.json())
     if not hours:
@@ -121,9 +119,8 @@ async def _load_day(
         hours = await asyncio.wait_for(_fetch_day(city, day, client), timeout=BACKGROUND_TIMEOUT_S)
     except Exception as exc:  # HTTP, JSON, out-of-range date, unreachable: default, never fail
         _down_until = time.monotonic() + FAILURE_COOLDOWN_S
-        log.warning(
-            "weather_unavailable", extra={"city": city, "error": f"{type(exc).__name__}: {exc}"[:200]}
-        )
+        # never the message: it carries the URL, and so the API key
+        log.warning("weather_unavailable", extra={"city": city, "error": type(exc).__name__})
         return None
     if cache is not None:
         await cache.set_many({f"weather:{city}:{h}": v for h, v in hours.items()}, TTL["weather"])
@@ -157,8 +154,7 @@ async def warm_weather(cities: Iterable[str], days: Iterable[date], cache: Cache
     """Worker job body: fetch and cache every (city, day) without the request timeout. Returns days cached."""
     if not get_settings().WEATHER_ENABLED:
         return 0
-    async with httpx.AsyncClient(timeout=BACKGROUND_TIMEOUT_S, verify=tls_context()) as client:
-        results = await asyncio.gather(*(_load_day(c, d, cache, client) for c in cities for d in days))
+    results = await asyncio.gather(*(_load_day(c, d, cache, None) for c in cities for d in days))
     return sum(1 for r in results if r)
 
 

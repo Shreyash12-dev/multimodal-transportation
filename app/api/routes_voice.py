@@ -11,10 +11,10 @@ from __future__ import annotations
 import asyncio
 from typing import Annotated
 
-from fastapi import APIRouter, File, Request, UploadFile
+from fastapi import APIRouter, Depends, File, Request, UploadFile
 from fastapi.responses import FileResponse
 
-from app.api.deps import UserDep
+from app.api.deps import UserDep, user_limit
 from app.core.config import get_settings
 from app.core.errors import Forbidden, NotFound, PayloadTooLarge, UnsupportedMediaType, ValidationFailed
 from app.core.logging import get_logger
@@ -34,7 +34,11 @@ def _too_large() -> PayloadTooLarge:
     return PayloadTooLarge(f"Audio must be {mb:g} MB or smaller")
 
 
-@router.post("/v1/voice/upload", response_model=VoiceUploadResponse)
+@router.post(
+    "/v1/voice/upload",
+    response_model=VoiceUploadResponse,
+    dependencies=[Depends(user_limit("voice", "VOICE_RATE_LIMIT_PER_MIN"))],
+)
 async def upload_voice(
     request: Request, user: UserDep, file: Annotated[UploadFile, File()]
 ) -> VoiceUploadResponse:

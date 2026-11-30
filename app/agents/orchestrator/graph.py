@@ -5,7 +5,7 @@
                                                 --parsed---> route_planner
     route_planner --error--> response
                   --ok-----> last_mile  ||  transit_scoring      (parallel fork, joined)
-                             -> finish_scoring -> next_bus_whatif -> decision -> explain -> enrich -> response
+                             -> finish_scoring -> next_bus_whatif -> decision -> enrich -> explain -> response
 
 start            form: ParsedRequest built in code (parse.py; sliders win for weights). text / voice: to the
                  Conversation agent. The partial parse saved for this request_id (a clarification answer) is
@@ -23,9 +23,10 @@ finish_scoring   Agent 5 on the enriched journeys, reusing the transit answers (
 next_bus_whatif  Agent 6 on the top journeys (decision.select: filter, Pareto, formula). What-if only when
                  WHATIF_MIN_REMAINING_MS of the global deadline is left.
 decision         Agent 7 (rank model reorder, reasons, facts, template explanation).
+enrich           O3 display fields: stop coordinates, route_short_name, bus stop fields, one journey polyline.
+                 The ranked list is complete after this node (/v1/plan/stream sends it here).
 explain          LLM wording of the facts in the user's language (number-checked), only with the deadline's
                  remaining time; the template text otherwise. Starts TTS when the user wants voice replies.
-enrich           O3 display fields: stop coordinates, route_short_name, bus stop fields, one journey polyline.
 response         FinalResponse (+ transcript for voice, + audio_url when TTS finished within the deadline).
 
 Node wrapper: each node runs under its own timeout (core/timing.NODE_TIMEOUT_MS, capped by the global 1.8 s
@@ -79,7 +80,7 @@ if TYPE_CHECKING:
 log = get_logger(__name__)
 
 TOP_JOURNEYS: Final = 3
-EXPLAIN_RESERVE_MS: Final = 100  # left for enrich + response after the LLM wording
+EXPLAIN_RESERVE_MS: Final = 100  # left for the response after the LLM wording
 ROUTING_PARTIAL: Final = "routing_partial"
 NodeFn = Callable[[PlanState], Awaitable[dict[str, Any]]]
 
@@ -276,7 +277,8 @@ def build_graph(orch: Orchestrator) -> Any:
                 depart_after=parsed.depart_after,
                 arrive_by=parsed.constraints.arrive_by,
                 modes_allowed=list(parsed.constraints.modes_allowed),
-            )
+            ),
+            remaining_ms=state["deadline"].remaining_ms(),
         )
         warnings = [ROUTING_PARTIAL] if out.warnings else []
         if out.status == "error" or not out.candidates:
@@ -499,9 +501,9 @@ def build_graph(orch: Orchestrator) -> Any:
     g.add_edge(["last_mile", "transit_scoring"], "finish_scoring")
     g.add_edge("finish_scoring", "next_bus_whatif")
     g.add_edge("next_bus_whatif", "decision")
-    g.add_edge("decision", "explain")
-    g.add_edge("explain", "enrich")
-    g.add_edge("enrich", "response")
+    g.add_edge("decision", "enrich")
+    g.add_edge("enrich", "explain")
+    g.add_edge("explain", "response")
     g.add_edge("response", END)
     return g.compile()
 

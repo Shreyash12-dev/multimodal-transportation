@@ -310,12 +310,14 @@ async def test_voice_low_confidence_echoes_and_asks() -> None:
     assert r.parsed.needs_clarification and llm.calls == []  # the LLM is not asked to parse noise
 
 
-async def test_asr_client_errors_give_none() -> None:
+async def test_asr_client_errors_give_none(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     def fail(request: httpx.Request) -> httpx.Response:
         return httpx.Response(503, json={"error": {"code": "model_unavailable"}})
 
     http = httpx.AsyncClient(transport=httpx.MockTransport(fail))
-    assert await asr.transcribe("https://x.test/a.wav", "mr", http=http) is None
+    monkeypatch.setattr(get_settings(), "MEDIA_DIR", str(tmp_path))
+    audio_url, _ = media.signed_url(media.save_voice("u_voice2", "wav", wav_bytes()))
+    assert await asr.transcribe(audio_url, "mr", http=http) is None
 
 
 # ---------------------------------------------------------------- translation for an English-only model

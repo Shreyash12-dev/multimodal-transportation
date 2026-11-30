@@ -155,9 +155,9 @@ async def test_planner_budget_is_per_city(monkeypatch: pytest.MonkeyPatch) -> No
     budgets: list[float] = []
     original = agent._Run.__init__
 
-    def spy_init(self: Any, inp: Any, c: Any, budget_ms: int, city: str) -> None:
+    def spy_init(self: Any, inp: Any, c: Any, budget_ms: int, city: str, hard_ms: int) -> None:
         budgets.append(budget_ms)
-        original(self, inp, c, budget_ms, city)
+        original(self, inp, c, budget_ms, city, hard_ms)
 
     monkeypatch.setattr(agent._Run, "__init__", spy_init)
     for origin, dest in ((PUNE, COEP), (ANDHERI, BKC), (CBS, (19.9481, 73.8421))):

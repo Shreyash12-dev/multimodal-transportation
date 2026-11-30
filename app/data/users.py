@@ -76,8 +76,26 @@ async def consume_refresh_token(session: AsyncSession, user_id: str, jti: str) -
         return "reused"
     if row.expires_at <= now:
         return "expired"
-    await session.execute(update(db.RefreshToken).where(db.RefreshToken.jti == jti).values(revoked_at=now))
+    if not await revoke_refresh_token(session, user_id, jti):
+        # revoked between the read and here: the same token was presented twice at once
+        await revoke_all_refresh_tokens(session, user_id)
+        return "reused"
     return "ok"
+
+
+async def revoke_refresh_token(session: AsyncSession, user_id: str, jti: str) -> bool:
+    """Revoke one token; True only for the caller that actually revoked it."""
+    revoked = await session.execute(
+        update(db.RefreshToken)
+        .where(
+            db.RefreshToken.jti == jti,
+            db.RefreshToken.user_id == user_id,
+            db.RefreshToken.revoked_at.is_(None),
+        )
+        .values(revoked_at=func.now())
+        .returning(db.RefreshToken.jti)
+    )
+    return revoked.scalar_one_or_none() is not None
 
 
 async def revoke_all_refresh_tokens(session: AsyncSession, user_id: str) -> None:
@@ -175,12 +193,23 @@ async def replace_saved_places(
 
 # ---------------------------------------------------------------- devices
 async def add_device_token(session: AsyncSession, user_id: str, fcm_token: str) -> None:
+    """One phone belongs to the account that last registered it: another user's trip alerts must not reach
+    it after a different person signs in."""
+    await session.execute(
+        delete(db.DeviceToken).where(db.DeviceToken.fcm_token == fcm_token, db.DeviceToken.user_id != user_id)
+    )
     await session.execute(
         pg_insert(db.DeviceToken).values(user_id=user_id, fcm_token=fcm_token).on_conflict_do_nothing()
     )
 
 
 # ---------------------------------------------------------------- Delete my data
+async def request_ids(session: AsyncSession, user_id: str) -> list[str]:
+    """The user's plan requests (their Redis entries are removed with the account)."""
+    rows = await session.execute(select(db.PlanRequest.request_id).where(db.PlanRequest.user_id == user_id))
+    return list(rows.scalars())
+
+
 async def delete_user(session: AsyncSession, user_id: str) -> bool:
     """Remove the user and, by cascade, every user-owned row. Anonymous tables are not touched."""
     deleted = (

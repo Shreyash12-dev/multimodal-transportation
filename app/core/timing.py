@@ -32,7 +32,7 @@ NODE_TIMEOUT_MS: Final[dict[str, int]] = {
     "start": 150,
     "conversation": 900,  # LLM parse 600 ms + place lookup; voice adds ASR_TIMEOUT_MS (outside the deadline)
     "clarify": 150,
-    "route_planner": 1000,  # above every city's planner budget (400 ms; Mumbai 800 ms, utils/cities)
+    "route_planner": 1400,  # above the planner's hard limit (OTP_HARD_TIMEOUT_MS 1200 ms)
     "last_mile": 450,
     "transit_scoring": 450,
     "finish_scoring": 450,
@@ -43,6 +43,8 @@ NODE_TIMEOUT_MS: Final[dict[str, int]] = {
     "explain": 1000,  # LLM wording, capped by what is left of the deadline (template otherwise)
     "enrich": 150,
 }
+# The route planner's hard limit leaves this much of the global deadline for the nodes after it
+ROUTE_RESERVE_MS: Final = 500
 # What-if needs at least this much of the global deadline left (it still has to leave time for the decision).
 WHATIF_MIN_REMAINING_MS: Final = 500
 

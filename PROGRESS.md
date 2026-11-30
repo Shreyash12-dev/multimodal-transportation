@@ -1,9 +1,9 @@
 # PROGRESS
 
-Last updated: 2026-11-29 · Current phase: **15 done** (Mumbai and Nashik; their transit data is **built from
-published lists and OpenStreetMap with headway-based timetables**, not operator feeds; app changes checked by
-tests only, **not in a browser or on a phone**) · Earlier: phone check of Phases 12–14 still open; all trained
-models are still **simulated**, none in production · Next: your checks, then hardening (list item 17)
+Last updated: 2026-11-30 · Current phase: **16 done** (performance, security, observability, CI, deployment).
+**Open:** the CI result on GitHub has not been seen (private repository, no `gh`); the production stack was tried on
+this PC only, not on a VM; the app's 60 fps target is **not met** on a throttled browser and nothing has run on a
+phone; all trained models are still **simulated**, none in production · Next: your checks
 
 **Ports are fixed** (CLAUDE.md "Ports"): api 8001, postgres 5433, redis 6380, otp 8081, ml-serving 9001,
 lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do not change them.
@@ -27,7 +27,7 @@ lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do no
 > Your Phase 11 prompt was the ML person's weeks 3-7 as code (provisional Phase 14).
 > Your Phase 12 prompt was the frontend foundation and S01-S06 (first part of provisional Phase 15). Your plan
 > puts the full Results screen in Phase 13 and Trips / Profile in Phase 14.
-> Your Phase 15 prompt was Mumbai and Nashik (part of provisional item 17); the rest of item 17 stays open.
+> Your Phase 15 prompt was Mumbai and Nashik (part of provisional item 17); your Phase 16 prompt was the rest.
 
 - [x] 0 — Structure, config, tooling
 - [x] 1 — Contracts (models + agents JSON Schemas) and Pydantic schemas, fixtures, contract tests
@@ -57,8 +57,8 @@ lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do no
   Phase 13), S14 (your Phase 14)
 - [~] 16 — Frontend II: S09–S10 (your Phase 13), S11–S13, S15–S16, push, offline, voice, i18n (your Phase 14);
   Maestro flows written, **not run with Maestro**
-- [ ] 17 — Hardening: latency + caching, privacy review (Delete my data done in 6), deploy (Mumbai and Nashik:
-  delivered as your Phase 15)
+- [~] 17 — Hardening: latency + caching, privacy review, observability, CI, deployment files (your Phase 16;
+  Mumbai and Nashik were your Phase 15). Open: a real VM, a phone, an SMS provider
 
 ## Phase 0 — GAP table (audit 2026-11-27)
 
@@ -1238,6 +1238,93 @@ speeds (no traffic key); crowd on metro and trains is a rule of thumb, not a mea
 - `load_all.ps1 -City nashik -Download` run end to end.
 - **Not checked:** the app in a browser or on a phone.
 
+## Phase 16 — performance, security, observability, CI, deployment (done 2026-11-30)
+
+Sources: your Phase 16 prompt (`PROMPTS_FULL.md` is still not in the repo); Backend Guide §12–§15; Frontend
+Guide §12. No port, contract file or field name
+changed; new endpoints and response fields are additions.
+
+Reports: [docs/PERFORMANCE.md](docs/PERFORMANCE.md), [docs/SECURITY.md](docs/SECURITY.md),
+[docs/DEPLOY.md](docs/DEPLOY.md).
+
+### Latency
+
+**Acceptance demo on the live stack** (2026-11-10 07:40, Rs 100, by 9 AM; two runs of 30 new searches, p50 / p95 ms):
+
+| Step | Budget | Run 1 | Run 2 |
+|---|---|---|---|
+| route planner | 400 | 193 / 268 | 176 / 281 |
+| last-mile + scoring | 500 | 14 / 21 | 13 / 28 |
+| next-bus + what-if | 200 | 9 / 14 | 8 / 15 |
+| decision + explanation | 300 | 0 / 1 | 0 / 0 |
+| **total** | 2000 | **225 / 303** | **216 / 326** |
+
+The first request after a start takes about 1.0–1.1 s. A run under heavy load (image build, PC short of memory)
+missed the budget: p95 1.5 s, one request 2.2 s. Conversation is skipped for the form request.
+
+**21 varied trips in the three cities**, before and after:
+
+| p50 / p95 ms (stub models) | Before | After |
+|---|---|---|
+| New trips, total | 297 / 551 | 258 / 484 |
+| Same trip planned again | 293 / 495 | 56 / 143 |
+| Typed request, conversation node (scripted LLM) | 107 / 132 | 19 / 35 |
+| Route engine limited to 1.5 CPUs: answered ok | 0 of 105 | 104 of 105 (p95 1.2 s) |
+
+- Causes found: a place search that could not use its indexes; every route search cut at 400 ms, so a slow engine
+  answered "unavailable"; repeated searches for things that never change. With all models over HTTP, new trips
+  did not improve.
+- Built: soft / hard planner limits, 2 min route cache for re-plans, 1 h memory of car paths and nearest stations,
+  no useless walking search, wider OTP warm-up, shared keep-alive clients, `POST /v1/plan/stream`,
+  `scripts/benchmark_latency.py`. Crowd / safety caching and the parallel fork were already there.
+
+### Security
+
+- Fixed: server-side request forgery through `audio_url`; parallel guessing of one-time codes; new users and new
+  refresh tokens visible only after the answer (known issue 78); two refreshes with one token could both succeed;
+  coordinates, search words, tokens and API keys could reach the logs; Delete my data left cached trips in Redis;
+  a phone could receive another account's alerts.
+- Added: security headers, body limits, tighter CORS, per-user and per-address limits, `POST /v1/auth/logout`
+  (the app calls it), production settings checks, longer consent text (en / hi / mr), history scan (clean apart
+  from fixture tokens, allow-listed), Delete my data end-to-end test.
+
+### Observability
+
+JSON log line per request with `request_id` and route template; `/metrics` (Prometheus; service token on a public
+server); `/v1/models/status` adds error rate and p50 / p95 latency.
+
+### CI and deployment
+
+- `.github/workflows/ci.yml`: secret scan, ruff, mypy, pytest (unit, contract, ML serving, integration, e2e with
+  Postgres and Redis), app lint / types / jest, four image builds, production compose and nginx check.
+- `deploy/`: production compose (nginx + Let's Encrypt, api, worker, migrate, postgres, redis, otp, ml-serving,
+  lang-service), env template, certificate, data-loading and nginx-test scripts. `frontend/eas.json` (development,
+  preview APK, production); release builds refuse a missing or non-https API address.
+- The production smoke test on this PC found and led to fixes for: the database reported healthy before it
+  accepted connections (first start failed); lookups of an absent language service starving Redis connections.
+
+### App performance (web emulation, not a phone)
+
+| Measure | Unthrottled | "Low-end" (CPU 4x) | "Very low-end" (CPU 6x) |
+|---|---|---|---|
+| "Find routes" to first card, median | 0.5 s | 1.5–1.9 s | 2.0–2.8 s |
+| Flinging 30 cards | 60 fps | 18–47 fps | 13–21 fps |
+
+Two list changes made no measurable difference and were not kept. The only app changes are log-out revocation,
+the consent text, `eas.json`, release checks, `expo-dev-client` and `--go` in the start scripts.
+
+### Verification (2026-11-30)
+
+- `.\tasks.ps1 test-services`: **1182 passed** (0 skipped) in Docker. ruff, ruff format and mypy (strict) clean.
+- App: `npm test` **357 passed** (7 new), `npx tsc --noEmit`, lint and `expo-doctor` (20/20) clean.
+- Secrets: gitleaks 8.21.2 on the committed tree and on the history (19 earlier commits): no leaks. The env
+  templates hold only development placeholders; no `.env` file is tracked.
+- CI reproduced from a clean export (before the last small changes): backend job in `python:3.11-slim` with fresh PostGIS and Redis (998 + 121
+  passed, 63 skipped for data / services CI lacks), frontend job in `node:24-slim` (357 passed), compose and nginx
+  checks, builds of all four images (the language service without Parler-TTS). **The GitHub Actions run itself was not checked.**
+- Production stack under project `mmt-prodtest` on ports 18080 / 18443 with a self-signed certificate: migrate,
+  load of all three cities, HTTPS checks, plans and stream, limits, metrics; then removed.
+
 ## Decisions and deviations
 
 - `USE_STUB_FARE=true` in `.env.example` (docs say false) until ml-serving is up — per Phase 0 instruction.
@@ -1536,6 +1623,17 @@ speeds (no traffic key); crowd on metro and trains is a rule of thumb, not a mea
     requested lines).
   - Mumbai metro badges use rail green: new line colours were not added without asking.
 
+- Phase 16 choices:
+  - The route planner may run past its 400 ms budget, up to 1.2 s (`OTP_HARD_TIMEOUT_MS`; node timeout 1.4 s,
+    inside the 1.8 s deadline), instead of answering "unavailable" (Backend Guide §12).
+  - Graph order: display enrichment now runs before the explanation, so the ranked list is complete first.
+  - `/v1/plan/stream` sends `ranked`, `explanation`, `done`; the app still uses `/v1/plan` (React Native's fetch
+    does not stream).
+  - Voice requests accept only the API's own upload links.
+  - A production API refuses demo mode unless `ALLOW_DEMO_IN_PROD=true` with its own 8-digit code.
+  - Beyond the prompt, all additive: logout endpoint, rate limits beyond plan and login, an empty `ASR_URL`
+    meaning "voice not deployed".
+
 ## Known issues
 
 0. **(Phase 4) The demo date 2026-11-10 is Diwali Balipratipada, a Maharashtra public holiday**
@@ -1761,8 +1859,36 @@ Also resolved in Phase 14: the first part of 51 (Delete my data and the rating s
 85. (Phase 15) The compose file defines one `otp` service: serving cities separately needs further services or
     hosts.
 
+86. (Phase 16) **60 fps with 30 cards is not met** on the throttled browser profiles (13–47 fps), and the first
+    result is borderline on the 6x profile. Nothing was measured on a phone; the cause of slow frames was not
+    isolated.
+87. (Phase 16) The CI workflow has **not been seen running on GitHub**.
+88. (Phase 16) The deployment was not tried on a VM: Let's Encrypt issuance, the language service in the
+    production stack, graph building there and EAS builds are untested. VM sizes are estimates from this PC.
+89. (Phase 16) No load test: every latency figure is one request at a time. No real LLM was measured.
+90. (Phase 16) Next-bus and what-if exceed 200 ms on the first requests after a start (p95 207–306 ms).
+91. (Phase 16) A phone that accepted the old consent text is not asked again; the text names no grievance contact
+    and has had no legal review.
+92. (Phase 16) One full test run stalled on this PC when it ran out of memory (about 650 MB free; the other
+    stack's health checks failed for a while too). It did not recur; the cause was not identified. Close heavy
+    programs, or cap the tests container, if it happens again.
+93. (Phase 16) The language service container runs as root and accepts `audio_url` (internal only in production).
+
+Resolved in Phase 16: 49 (logout revokes the token), 50 (CORS exposes `Retry-After`), 53 (CI has a frontend job;
+the `npm audit` advisories remain), 78 (sign-up race). Reduced: 21 and 63 (OTP warm-up and the hard limit).
+
 ## Needs from user
 
+- [ ] (Phase 16) Open the **Actions** tab on GitHub for this push; send me the log of anything red. To let me
+      watch it myself: install the GitHub CLI and run `gh auth login`.
+- [ ] (Phase 16) **A domain name and a cloud VM** (4 vCPU / 8 GB without voice, 8 vCPU / 16 GB with it, ports 80
+      and 443, a DNS `A` record) and an email address for Let's Encrypt, then follow `docs/DEPLOY.md`.
+- [ ] (Phase 16) Decide how people sign in on a public server: an SMS provider, or a private demo
+      (`docs/SECURITY.md`, "Before going public").
+- [ ] (Phase 16) An Expo account for the EAS builds (`eas init`, `API_BASE_URL` per environment).
+- [ ] (Phase 16) A phone check of speed: first result and scrolling 30 results on a preview build.
+- [ ] (Phase 16) Review the new consent text in all three languages (native speaker and legal), and name a
+      grievance contact.
 - [ ] (Phase 15) Decide whether to fix the sign-up race (known issue 78); I recommend doing it next.
 - [ ] (Phase 15) **Nashik bus data:** check the BusKosh terms or get timetables / GTFS from Citilinc before any
       public use.
@@ -1950,6 +2076,15 @@ Also resolved in Phase 14: the first part of 51 (Delete my data and the rating s
 - Phase 15: Doc 1 §9 D1 / D3 / D4 [~] now for Mumbai and Nashik too (built fallback feeds; OSM extracts; fares
   partly provisional). Backend Guide §11 "repeat the steps with other city prefixes" done. Frontend Guide §8
   "We cover Pune, Mumbai and Nashik" in place.
+
+- Backend Guide §18 (Phase 16): [x] Latency under 2 seconds on the demo request (p95 under 0.5 s on this PC).
+  [x] Auth, rate limit and demo booking working with the Demo label. Backend Guide §14: [~] CI (ruff, mypy, pytest,
+  image build) written and reproduced locally, not yet seen passing on GitHub; one cloud VM: files ready, not run.
+- Backend Guide §13 (Phase 16): [x] JWT + refresh, rate limits, CORS, secrets in env, phone hash only, rounded
+  coordinates in logs, Delete my data. [~] DPDP consent and purpose (needs review). [~] HTTPS in production
+  (tried with a self-signed certificate).
+- Frontend Guide §12 (Phase 16): [~] first result within 2.5 s (web emulation); [ ] 60 fps with 30 cards;
+  [ ] manual device checks.
 
 ## Phase 4 verification (2026-11-27, before Phase 5)
 

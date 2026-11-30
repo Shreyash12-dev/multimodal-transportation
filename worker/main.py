@@ -22,6 +22,7 @@ import httpx
 from arq import cron
 from arq.connections import RedisSettings
 
+from app.clients.http_pool import close_shared_clients
 from app.clients.model_client import close_model_client
 from app.core.config import get_settings
 from app.core.logging import setup_logging
@@ -54,6 +55,7 @@ async def shutdown(ctx: dict[str, Any]) -> None:
     if http is not None:
         await http.aclose()
     await close_model_client()
+    await close_shared_clients()
 
 
 JOBS: list[Any] = [

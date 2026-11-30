@@ -10,10 +10,10 @@ from __future__ import annotations
 
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Depends, Query
 
 from app.agents.booking import agent as booking_agent
-from app.api.deps import SessionDep, UserDep
+from app.api.deps import SessionDep, UserDep, user_limit
 from app.core.errors import NotFound
 from app.data import bookings as store
 from app.schemas.common import BookingId
@@ -23,7 +23,11 @@ from app.utils.time import now_ist
 router = APIRouter(prefix="/v1", tags=["booking"])
 
 
-@router.post("/book", response_model=BookingResponse)
+@router.post(
+    "/book",
+    response_model=BookingResponse,
+    dependencies=[Depends(user_limit("book", "BOOK_RATE_LIMIT_PER_MIN"))],
+)
 async def book(body: BookingRequest, user: UserDep, session: SessionDep) -> BookingResponse:
     return await booking_agent.run(body, session, user.id, now_ist())
 

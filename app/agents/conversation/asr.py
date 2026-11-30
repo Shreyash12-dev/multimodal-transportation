@@ -3,10 +3,11 @@ Backend Guide §9 Agent 2 step 1.
 
 transcribe(audio_url, language_hint) -> Transcript {text, language, confidence} | None
 
-A voice upload of this API (PUBLIC_BASE_URL/media/<signed token>) is read from the local media store and sent
-as the file, so the language service never needs to reach the API; any other URL is passed on for the service
-to fetch. Any failure (service down, model not loaded = 503, timeout, empty text) gives None: the agent then
-asks the user to type instead (warning asr_unavailable).
+Only a voice upload of this API (PUBLIC_BASE_URL/media/<signed token>) is accepted: it is read from the
+local media store and sent as the file, so the language service never needs to reach the API. Any other URL
+gives None: fetching it would let a caller make the server request addresses inside our network. Any failure
+(service down, model not loaded = 503, timeout, empty text) gives None too: the agent then asks the user to
+type instead (warning asr_unavailable).
 """
 
 from __future__ import annotations
@@ -17,6 +18,7 @@ from typing import Any, Final
 
 import httpx
 
+from app.clients.http_pool import shared_client
 from app.core.config import get_settings
 from app.core.logging import get_logger
 from app.core.security import InvalidMediaLink, verify_media_token
@@ -55,21 +57,16 @@ async def transcribe(
 ) -> Transcript | None:
     s = get_settings()
     timeout = (timeout_ms if timeout_ms is not None else s.ASR_TIMEOUT_MS) / 1000
-    data: dict[str, str] = {"language_hint": language_hint or ""}
-    files: dict[str, Any] | None = None
     path = local_media_path(audio_url)
-    if path is not None:
-        files = {
-            "file": (path.name, path.read_bytes(), "audio/wav" if path.suffix == ".wav" else "audio/mp4")
-        }
-    else:
-        data["audio_url"] = audio_url
+    if path is None:  # not our upload (or expired): never ask the language service to fetch an outside URL
+        log.warning("asr_failed", extra={"error": "not_our_media_link"})
+        return None
+    data: dict[str, str] = {"language_hint": language_hint or ""}
+    mime = "audio/wav" if path.suffix == ".wav" else "audio/mp4"
+    files: dict[str, Any] = {"file": (path.name, path.read_bytes(), mime)}
     try:
-        if http is None:
-            async with httpx.AsyncClient(timeout=timeout) as client:
-                r = await client.post(s.ASR_URL, data=data, files=files, timeout=timeout)
-        else:
-            r = await http.post(s.ASR_URL, data=data, files=files, timeout=timeout)
+        client = http or shared_client("lang")
+        r = await client.post(s.ASR_URL, data=data, files=files, timeout=timeout)
         r.raise_for_status()
         body = r.json()
     except (httpx.HTTPError, ValueError) as exc:

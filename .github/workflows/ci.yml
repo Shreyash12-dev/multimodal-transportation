@@ -6,9 +6,28 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the whole history is scanned
+      - name: Scan the git history for secrets
+        run: >-
+          docker run --rm --network none -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.21.2
+          detect --source /repo --redact --no-banner
+
   backend:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     services:
       postgres:
         image: postgis/postgis:16-3.4
@@ -18,7 +37,7 @@ jobs:
           POSTGRES_DB: travel
         ports: ["5432:5432"]
         options: >-
-          --health-cmd "pg_isready -U travel -d travel" --health-interval 5s --health-timeout 3s --health-retries 20
+          --health-cmd "pg_isready -h 127.0.0.1 -U travel -d travel" --health-interval 5s --health-timeout 3s --health-retries 20
       redis:
         image: redis:7
         ports: ["6379:6379"]
@@ -45,11 +64,61 @@ jobs:
         run: mypy app scripts worker ml/serving ml/scripts ml/training
       - name: Migrate
         run: alembic upgrade head
-      - name: Pytest (unit, contract, integration with Postgres/Redis, e2e on stubs, ML serving)
-        run: pytest -q -rs --cov=app --cov=ml/serving --cov-report=term-missing:skip-covered
-  ml-serving-image:
+      - name: Unit, contract and ML serving tests
+        run: pytest -q -rs tests/unit tests/contract ml/serving/tests --cov=app --cov=ml/serving --cov-report=
+      - name: Integration and end-to-end tests (Postgres, Redis, recorded OpenTripPlanner answers, stubs)
+        run: >-
+          pytest -q -rs tests/integration tests/e2e --cov=app --cov=ml/serving --cov-append
+          --cov-report=term-missing:skip-covered
+
+  frontend:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: frontend
     steps:
       - uses: actions/checkout@v4
-      - name: Build ML serving image
-        run: docker build -f ml/serving/Dockerfile -t travelai-ml-serving:ci .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install
+        run: npm ci --no-audit --no-fund
+      - name: Lint
+        run: npm run lint
+      - name: Types
+        run: npm run typecheck
+      - name: Jest
+        run: npm test -- --ci
+
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: api, context: ".", dockerfile: deploy/Dockerfile, args: "" }
+          - { name: ml-serving, context: ".", dockerfile: ml/serving/Dockerfile, args: "" }
+          # without Parler-TTS, as the production compose file builds it
+          - { name: lang-service, context: lang_service, dockerfile: lang_service/Dockerfile, args: "--build-arg WITH_PARLER=0" }
+          - { name: tests, context: ".", dockerfile: deploy/Dockerfile.test, args: "" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ${{ matrix.name }} image
+        run: docker build ${{ matrix.args }} -f ${{ matrix.dockerfile }} -t multimodal-transportation-${{ matrix.name }}:ci ${{ matrix.context }}
+
+  deploy-config:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Production compose file is valid
+        working-directory: deploy
+        env:
+          ENV_FILE: env.prod.example
+        run: docker compose --env-file env.prod.example -f docker-compose.prod.yml config --quiet
+      - name: nginx accepts the configuration
+        run: bash deploy/test-nginx.sh

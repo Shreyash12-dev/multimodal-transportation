@@ -11,9 +11,9 @@ from __future__ import annotations
 
 from typing import Annotated
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Depends, Query
 
-from app.api.deps import CacheDep, SessionDep, UserDep
+from app.api.deps import CacheDep, SessionDep, UserDep, user_limit
 from app.clients import geocoder
 from app.core.errors import SERVICE_AREA_MESSAGE, OutsideServiceArea, ValidationFailed
 from app.data import gazetteer
@@ -24,7 +24,12 @@ from app.utils.geo import city_containing
 router = APIRouter(prefix="/v1/places", tags=["places"])
 
 
-@router.get("/suggest", response_model=PlaceSuggestResponse, response_model_exclude_none=True)
+@router.get(
+    "/suggest",
+    response_model=PlaceSuggestResponse,
+    response_model_exclude_none=True,
+    dependencies=[Depends(user_limit("places", "PLACES_RATE_LIMIT_PER_MIN"))],
+)
 async def suggest(
     user: UserDep,
     session: SessionDep,

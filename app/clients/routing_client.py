@@ -16,6 +16,10 @@ Routers: one OTP server per graph. Every query picks its router by the city box 
 (departures by the stop's feed). By default every city uses OTP_URL (one graph with all three cities,
 routing/all); set OTP_URL_PUNE / OTP_URL_MUMBAI / OTP_URL_NASHIK to serve a city from its own graph.
 
+Answers that do not depend on the time of day are kept in memory for STATIC_TTL_S: the nearest stations of a
+point and the CAR path between two points (OTP has no traffic data; callers replace its timestamps with their
+own). On a long trip they are among the slowest queries.
+
 One keep-alive httpx.AsyncClient per process; every call has a hard timeout (OTP_TIMEOUT_MS, the
 route-planner budget of Backend Guide §12). Connection failures raise OTPUnavailable (fatal for /v1/plan);
 timeouts and GraphQL errors raise OTPQueryError (the planner drops that mode set and continues).
@@ -24,6 +28,8 @@ timeouts and GraphQL errors raise OTPQueryError (the planner drops that mode set
 from __future__ import annotations
 
 import asyncio
+import time
+from collections import OrderedDict
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime, timedelta
@@ -41,6 +47,8 @@ from app.utils.time import IST
 log = get_logger(__name__)
 
 GRAPHQL_PATH: Final = "/otp/gtfs/v1"
+STATIC_TTL_S: Final = 3600.0  # time-independent answers: short enough to pick up a rebuilt graph
+STATIC_MAX: Final = 512
 
 # OTP transport modes per planner mode set (Backend Guide §9 Agent 3 step 2)
 OTP_MODE_SETS: Final[dict[str, tuple[str, ...]]] = {
@@ -124,6 +132,10 @@ def _ms_to_ist(ms: int) -> datetime:
     return datetime.fromtimestamp(ms / 1000, IST)
 
 
+def _point_key(point: tuple[float, float]) -> tuple[float, float]:
+    return round(point[0], 5), round(point[1], 5)  # about a metre
+
+
 class RoutingClient:
     def __init__(
         self,
@@ -147,6 +159,20 @@ class RoutingClient:
             headers={"Content-Type": "application/json"},
         )
         self._versions: dict[str, str] = {}  # router URL -> "otp-2.6.0"
+        self._static: OrderedDict[tuple[Any, ...], tuple[float, Any]] = OrderedDict()
+
+    def _kept(self, key: tuple[Any, ...]) -> Any | None:
+        hit = self._static.get(key)
+        if hit is None or hit[0] <= time.monotonic():
+            return None
+        self._static.move_to_end(key)
+        return hit[1]
+
+    def _keep(self, key: tuple[Any, ...], value: Any) -> None:
+        self._static[key] = (time.monotonic() + STATIC_TTL_S, value)
+        self._static.move_to_end(key)
+        while len(self._static) > STATIC_MAX:
+            self._static.popitem(last=False)
 
     def url_for(self, city: str) -> str:
         """The router that holds this city's graph."""
@@ -170,10 +196,16 @@ class RoutingClient:
         url: str | None = None,
     ) -> dict[str, Any]:
         payload = {"operationName": operation, "query": query, "variables": variables}
+        limit = timeout_s if timeout_s is not None else self.timeout_s
         try:
             resp = await asyncio.wait_for(
-                self.http.post(f"{url or self.base_url}{GRAPHQL_PATH}", json=payload),
-                timeout=timeout_s if timeout_s is not None else self.timeout_s,
+                self.http.post(
+                    f"{url or self.base_url}{GRAPHQL_PATH}",
+                    json=payload,
+                    # per request, or the client's own default (OTP_TIMEOUT_MS) would cut a longer limit
+                    timeout=httpx.Timeout(limit, connect=min(limit, 1.0)),
+                ),
+                timeout=limit,
             )
         except (TimeoutError, httpx.TimeoutException) as exc:
             raise OTPQueryError(f"{operation}: timeout") from exc
@@ -219,8 +251,17 @@ class RoutingClient:
             "n": num_itineraries or get_settings().OTP_NUM_ITINERARIES,
             "searchWindow": search_window_s,
         }
-        data = await self.query("Plan", PLAN_QUERY, variables, timeout_s, url=self.url_at(*origin))
+        url = self.url_at(*origin)
+        key: tuple[Any, ...] | None = None
+        if list(modes) == ["CAR"] and not arrive_by:
+            key = ("car", url, _point_key(origin), _point_key(destination), variables["n"])
+            if (kept := self._kept(key)) is not None:
+                cached: dict[str, Any] = kept
+                return cached
+        data = await self.query("Plan", PLAN_QUERY, variables, timeout_s, url=url)
         plan: dict[str, Any] = data.get("plan") or {"routingErrors": [], "itineraries": []}
+        if key is not None and plan.get("itineraries"):
+            self._keep(key, plan)
         return plan
 
     async def departures(
@@ -288,7 +329,12 @@ class RoutingClient:
     ) -> list[dict[str, Any]]:
         """[{gtfsId, name, lat, lon, vehicleMode, distance}] nearest first."""
         variables = {"lat": lat, "lon": lon, "max": max_distance_m, "n": n, "modes": list(modes)}
-        data = await self.query("Nearest", NEAREST_QUERY, variables, timeout_s, url=self.url_at(lat, lon))
+        url = self.url_at(lat, lon)
+        key = ("nearest", url, _point_key((lat, lon)), max_distance_m, n, tuple(modes))
+        if (kept := self._kept(key)) is not None:
+            found: list[dict[str, Any]] = kept
+            return found
+        data = await self.query("Nearest", NEAREST_QUERY, variables, timeout_s, url=url)
         edges = ((data.get("nearest") or {}).get("edges")) or []
         out = []
         for e in edges:
@@ -296,6 +342,8 @@ class RoutingClient:
             place = node.get("place") or {}
             if place.get("gtfsId"):
                 out.append({**place, "distance": node.get("distance")})
+        if out:
+            self._keep(key, out)
         return out
 
     async def feeds(self, city: str = DEFAULT_CITY, timeout_s: float | None = None) -> list[str]:
@@ -324,22 +372,23 @@ class RoutingClient:
         return self._versions[url]
 
     async def warm_up(self, city_names: Sequence[str] = tuple(CITIES)) -> bool:
-        """One short plan + nearest + version query per city so the JIT and caches are hot. Never raises;
-        True when every city answered."""
+        """One short plan per mode set + nearest + version query per city, so OTP's JIT compiler and caches
+        are hot for the query shapes the planner sends. Never raises; True when every city answered."""
         when = datetime.now(IST).replace(hour=9, minute=0, second=0, microsecond=0) + timedelta(days=1)
         ok = True
         for city in city_names:
             lat, lon = CITIES[city].center
             try:
                 await self.server_version(city)
-                await self.plan(
-                    (lat, lon),
-                    (lat + 0.02, lon + 0.02),
-                    when,
-                    modes=OTP_MODE_SETS["transit"],
-                    num_itineraries=2,
-                    timeout_s=10.0,
-                )
+                for modes in OTP_MODE_SETS.values():
+                    await self.plan(
+                        (lat, lon),
+                        (lat + 0.02, lon + 0.02),
+                        when,
+                        modes=modes,
+                        num_itineraries=2,
+                        timeout_s=10.0,
+                    )
                 await self.nearest_stations(lat, lon, timeout_s=10.0)
                 log.info("otp_warm", extra={"city": city, "otp_url": self.url_for(city)})
             except Exception as exc:  # warm-up must never break startup

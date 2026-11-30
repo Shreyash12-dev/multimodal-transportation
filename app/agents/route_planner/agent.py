@@ -9,7 +9,8 @@ cross_city. The city picks the OTP router (routing client) and these per-city ru
             options; no journey with an auto leg in the island city, where autos may not run.
 
 Round 1 (parallel, one OTP query each):
-  walk      WALK                        always (OTP returns nothing beyond its 2 h direct-walk cap)
+  walk      WALK                        unless the straight line alone is beyond OTP's 2 h direct-walk cap
+                                        (it would return nothing)
   bus       BUS + WALK                  if bus allowed
   rail      SUBWAY and/or RAIL + WALK   if metro / train allowed
   transit   all allowed transit + WALK  mixed, only when more than one transit mode is allowed
@@ -23,10 +24,12 @@ Round 2 (parallel, within the remaining budget):
                 same route at the boarding stop (Agent 6).
 Then: dedupe (same ordered legs; duplicates become alternatives), sort by arrival, ids j_001.., cap.
 
-Budget: OTP_TIMEOUT_MS (400 ms) for the whole agent, or the city's planner_budget_ms when larger
-(Mumbai). A mode-set query that times out is dropped with a warning. OTP unreachable (or no query
-answered in time), or no journey at all, returns status="error": code routing_unavailable with a retry
-message, or no_routes (the only fatal case, §12).
+Budget: OTP_TIMEOUT_MS (400 ms) for the whole agent, or the city's planner_budget_ms when larger (Mumbai).
+This is the target: once it is spent, the side searches still running are dropped with a warning and round 2
+is skipped. The searches that carry the answer (essential(): all transit modes together, and the car path) may
+run on up to the hard limit (OTP_HARD_TIMEOUT_MS, never past the request deadline), because giving up on them
+leaves no route at all. OTP unreachable (or no query answered in time), or no journey at all, returns
+status="error": code routing_unavailable with a retry message, or no_routes (the only fatal case, §12).
 """
 
 from __future__ import annotations
@@ -64,6 +67,8 @@ AUTO_PICKUP_MIN: Final = 3  # minutes between booking an auto and boarding (sche
 TRANSFER_BUFFER_MIN: Final = 2
 AUTO_SPEED_KMH: Final = 35.0  # optimistic, only to start the metro search; infeasible runs are dropped
 MIN_ROUND2_MS: Final = 60
+# OTP's maxDirectStreetDuration (2 h) at its walking speed, 1.33 m/s (routing/*/router-config.json)
+MAX_DIRECT_WALK_M: Final = 2 * 3600 * 1.33
 NEXT_DEPARTURES: Final = 3
 BEST_TRANSIT_FOR_DEPARTURES: Final = 3
 RETRY_MESSAGE: Final = "Route planning is temporarily unavailable. Please try again in a minute."
@@ -101,6 +106,13 @@ def mode_sets(modes_allowed: list[str], separate_rail: bool = False) -> dict[str
     return sets
 
 
+def essential(sets: dict[str, tuple[str, ...]]) -> set[str]:
+    """The mode sets an answer cannot do without: the widest transit search (else walking) and the car."""
+    transit = [name for name in ("transit", "bus", "rail", "metro", "train") if name in sets]
+    main = transit[0] if transit else "walk"
+    return {name for name in (main, "car") if name in sets}
+
+
 def _search_window_s(inp: RoutePlannerInput) -> int | None:
     if inp.arrive_by is None:
         return None
@@ -121,13 +133,19 @@ class _Run:
     """State of one planner call."""
 
     def __init__(
-        self, inp: RoutePlannerInput, client: RoutingClient, budget_ms: int, city: str = cities.DEFAULT_CITY
+        self,
+        inp: RoutePlannerInput,
+        client: RoutingClient,
+        budget_ms: int,
+        city: str = cities.DEFAULT_CITY,
+        hard_ms: int | None = None,
     ) -> None:
         self.inp = inp
         self.separate_rail = cities.config(city).separate_rail_search
         self.client = client
         self.t0 = time.monotonic()
         self.budget_s = budget_ms / 1000
+        self.hard_s = max(budget_ms, hard_ms or budget_ms) / 1000
         self.origin = (inp.origin.lat, inp.origin.lon)
         self.dest = (inp.destination.lat, inp.destination.lon)
         self.warnings: list[str] = []
@@ -144,6 +162,15 @@ class _Run:
 
     def remaining_s(self) -> float:
         return max(0.0, self.budget_s - (time.monotonic() - self.t0))
+
+    def hard_remaining_s(self) -> float:
+        return max(0.0, self.hard_s - (time.monotonic() - self.t0))
+
+    def timed_out(self, label: str) -> None:
+        """A query given up on: OTP is up, it just did not answer in time."""
+        self.answered += 1
+        self.warnings.append(f"routing_partial:{label}")
+        log.warning("otp_query_failed", extra={"query": label, "error": "timeout"})
 
     async def guarded(self, label: str, coro: Awaitable[Any]) -> Any:
         try:
@@ -163,7 +190,9 @@ class _Run:
     # ------------------------------------------------------------ round 1
     async def round1(self) -> tuple[dict[str, dict[str, Any] | None], list[_Stations]]:
         sets = mode_sets(list(self.inp.modes_allowed), self.separate_rail)
-        timeout = self.remaining_s()
+        if haversine_m(*self.origin, *self.dest) > MAX_DIRECT_WALK_M:
+            sets.pop("walk", None)
+        timeout = self.hard_remaining_s()
         window = _search_window_s(self.inp)
         tasks: dict[str, Awaitable[Any]] = {
             name: self.guarded(
@@ -188,13 +217,32 @@ class _Run:
                         *point, modes=modes, max_distance_m=MAX_STATION_M, timeout_s=timeout
                     ),
                 )
-        results = dict(zip(tasks, await asyncio.gather(*tasks.values()), strict=True))
-        plans = {k: v for k, v in results.items() if k in sets}
+        results = await self.gather_round1(tasks, essential(sets))
+        plans = {k: results.get(k) for k in sets}
         stations = [
             _Stations(modes, results.get(f"near_o_{label}") or [], results.get(f"near_d_{label}") or [])
             for label, modes in groups.items()
         ]
         return plans, [s for s in stations if s.origin or s.destination]
+
+    async def gather_round1(self, queries: dict[str, Awaitable[Any]], keep: set[str]) -> dict[str, Any]:
+        """Run the queries together. Wait the soft budget for all of them, then only for the essential ones
+        (up to the hard limit); whatever is still running is cancelled and reported as partial."""
+        tasks = {name: asyncio.ensure_future(query) for name, query in queries.items()}
+        try:
+            if tasks:
+                _, pending = await asyncio.wait(tasks.values(), timeout=self.remaining_s())
+                needed = {tasks[name] for name in keep if name in tasks} & pending
+                if needed:
+                    await asyncio.wait(needed, timeout=self.hard_remaining_s())
+        finally:
+            late = [name for name, task in tasks.items() if not task.done()]
+            for name in late:
+                tasks[name].cancel()
+            await asyncio.gather(*(tasks[name] for name in late), return_exceptions=True)
+        for name in late:
+            self.timed_out("nearest" if name.startswith("near_") else name)
+        return {name: None if name in late else task.result() for name, task in tasks.items()}
 
     # ------------------------------------------------------------ round 2: auto + metro / train
     async def auto_rail(self, stations: _Stations) -> list[Journey]:
@@ -390,6 +438,7 @@ async def run(
     *,
     client: RoutingClient | None = None,
     budget_ms: int | None = None,
+    hard_ms: int | None = None,
 ) -> RoutePlannerOutput:
     """Run the route planner agent."""
     start = city_containing(input.origin.lat, input.origin.lon)
@@ -404,7 +453,8 @@ async def run(
         if budget_ms is not None
         else max(get_settings().OTP_TIMEOUT_MS, cities.config(start).planner_budget_ms)
     )
-    state = _Run(input, otp, budget, start)
+    hard = hard_ms if hard_ms is not None else get_settings().OTP_HARD_TIMEOUT_MS
+    state = _Run(input, otp, budget, start, hard)
     plans, stations = await state.round1()
     if state.unreachable and state.answered == 0:
         return error_output("routing_unavailable", RETRY_MESSAGE, "otp-unknown", state.warnings)
@@ -441,7 +491,8 @@ async def run(
     elif any(first_transit(j) for j in unique):
         state.warnings.append("routing_partial:departures")
 
-    version = await otp.server_version(start) if state.answered else "otp-unknown"
+    # asked (once, then cached) only of a router that just answered: after timeouts it would cost seconds more
+    version = await otp.server_version(start) if state.succeeded else "otp-unknown"
     if not unique:
         # unreachable, or every query timed out / failed (e.g. OTP still warming up): retry, not "no route"
         if state.unreachable or state.succeeded == 0:

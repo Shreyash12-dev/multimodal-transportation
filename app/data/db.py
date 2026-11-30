@@ -471,7 +471,10 @@ _sessionmaker: async_sessionmaker[AsyncSession] | None = None
 
 
 def create_engine(url: str | None = None, **kwargs: Any) -> AsyncEngine:
-    return create_async_engine(url or get_settings().DATABASE_URL, pool_pre_ping=True, **kwargs)
+    # hide_parameters: SQL errors are logged, and parameters hold phone hashes and coordinates
+    return create_async_engine(
+        url or get_settings().DATABASE_URL, pool_pre_ping=True, hide_parameters=True, **kwargs
+    )
 
 
 def get_engine() -> AsyncEngine:

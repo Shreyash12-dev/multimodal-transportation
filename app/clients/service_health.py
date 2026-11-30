@@ -18,6 +18,7 @@ from app.core.config import get_settings
 LANG_CACHE_S: Final = 30.0
 
 _lang_cache: tuple[float, bool] | None = None
+_probe: asyncio.Task[bool] | None = None
 
 
 async def timed(check: Callable[[], Awaitable[Any]], timeout_ms: int) -> dict[str, Any]:
@@ -44,20 +45,35 @@ async def http_ok(url: str, timeout_ms: int | None = None) -> bool:
     return r.is_success
 
 
-async def lang_service_up(*, use_cache: bool = True) -> bool:
-    """Language service /health answers 2xx (drives voice_enabled)."""
+async def _probe_lang() -> bool:
     global _lang_cache
-    now = time.monotonic()
-    if use_cache and _lang_cache is not None and now - _lang_cache[0] < LANG_CACHE_S:
-        return _lang_cache[1]
     try:
         up = await http_ok(get_settings().lang_service_health_url)
     except Exception:
         up = False
-    _lang_cache = (now, up)
+    _lang_cache = (time.monotonic(), up)
     return up
 
 
+async def lang_service_up(*, use_cache: bool = True) -> bool:
+    """Language service /health answers 2xx (drives voice_enabled). An empty ASR_URL means voice is not
+    deployed: nothing is asked.
+
+    Callers share one probe at a time. Looking up the name of a service that is not running takes seconds
+    and holds one of the loop's few resolver threads; many probes at once would leave none for Redis and the
+    database, whose connections then time out."""
+    global _probe
+    if not get_settings().ASR_URL:
+        return False
+    now = time.monotonic()
+    if use_cache and _lang_cache is not None and now - _lang_cache[0] < LANG_CACHE_S:
+        return _lang_cache[1]
+    if _probe is None or _probe.done() or _probe.get_loop() is not asyncio.get_running_loop():
+        _probe = asyncio.create_task(_probe_lang())
+    return await asyncio.shield(_probe)  # a caller that gives up does not stop the others' probe
+
+
 def reset_cache() -> None:
-    global _lang_cache
+    global _lang_cache, _probe
     _lang_cache = None
+    _probe = None

@@ -7,6 +7,7 @@
     (+) otp:{phone_hash}                    5 min   hashed OTP; otp_fail:/otp_send: are its attempt counters
     (+) traffic:{from}:{to}:{slot}          15 min  traffic ETA per corridor (3-decimal ends) and 15-min slot
     (+) live:{trip_id}                      {"delay_min": x}, written by GTFS-Realtime pollers (later)
+    (+) routes:{sha256 of the planner input} 2 min  a complete route search, reused by re-plans of the trip
 
 Graceful degradation: Redis is a cache, never a dependency. Any Redis error is logged and the call behaves
 as a cache miss (get -> None, set -> False, rate counter -> 0). After an error Redis is skipped for a short
@@ -15,6 +16,7 @@ cool-down, so a dead Redis costs one fast failure, not one timeout per call.
 
 from __future__ import annotations
 
+import hashlib
 import re
 import time
 import unicodedata
@@ -40,6 +42,7 @@ TTL: Final[dict[str, int]] = {
     "partial": 600,
     "journeys": 2 * 3600,
     "geocode": 24 * 3600,
+    "routes": 120,
     "rate": 60,
 }
 OTP_SEND_WINDOW_S: Final = 15 * 60  # (+) otp_send:{phone_hash} counter window
@@ -72,6 +75,12 @@ def safety_key(entity: str, hour: int) -> str:
 def weather_key(city: str, when: datetime) -> str:
     """Weather is date-specific: the hour part is the local date and hour, e.g. 2026-11-10T08."""
     return f"weather:{city}:{when.astimezone(IST).strftime('%Y-%m-%dT%H')}"
+
+
+def routes_key(planner_input: Any) -> str:
+    """Hashed, so the trip's coordinates do not appear in key names."""
+    raw = orjson.dumps(planner_input, option=orjson.OPT_SORT_KEYS)
+    return f"routes:{hashlib.sha256(raw).hexdigest()}"
 
 
 def partial_key(request_id: str) -> str:
@@ -189,13 +198,15 @@ class Cache:
             return False
         return True
 
-    async def delete(self, key: str) -> bool:
+    async def delete(self, *keys: str) -> bool:
+        if not keys:
+            return True
         if not self.available:
             return False
         try:
-            await self._client.delete(key)
+            await self._client.delete(*keys)
         except (RedisError, OSError) as exc:
-            self._failed("delete", key, exc)
+            self._failed("delete", keys[0], exc)
             return False
         return True
 

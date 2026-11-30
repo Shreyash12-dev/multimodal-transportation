@@ -30,6 +30,7 @@ from typing import Any, Final
 import httpx
 from jsonschema import Draft202012Validator
 
+from app.core import metrics
 from app.core.config import Settings, get_settings
 from app.core.logging import get_logger
 from app.schemas.common import ModelName
@@ -171,6 +172,7 @@ class ModelClient:
             error=error,
         )
         result = ModelResult(**{**result.__dict__, "warnings": warnings_for(model, out, result.is_estimate)})
+        metrics.observe_model(model, used_stub, error is not None, latency_ms / 1000)
         self._log(CallRecord(request_id, model, version, used_stub, latency_ms, error))
         return result
 

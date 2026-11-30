@@ -16,6 +16,8 @@ export const CONSENT_ITEMS: { key: string; icon: IconName }[] = [
   { key: 'voice', icon: 'microphone-outline' },
   { key: 'preferences', icon: 'tune-variant' },
   { key: 'feedback', icon: 'account-group-outline' },
+  { key: 'sharing', icon: 'share-variant-outline' },
+  { key: 'keep', icon: 'calendar-clock-outline' },
 ];
 
 export function ConsentList() {

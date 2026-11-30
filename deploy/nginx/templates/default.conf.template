@@ -1,0 +1,85 @@
+# nginx in front of the API (deploy/docker-compose.prod.yml). ${DOMAIN} is filled in at start; every other $
+# name is an nginx variable.
+server_tokens off;
+
+# Per client address. The API has its own, finer limits (docs/SECURITY.md).
+limit_req_zone $binary_remote_addr zone=api:10m rate=20r/s;
+limit_req_zone $binary_remote_addr zone=auth:10m rate=2r/s;
+
+# No client address, no query string (searched places, coordinates) and no ids or signed links in the log.
+map $uri $log_uri {
+    ~^/media/         /media/[signed];
+    ~^/v1/bookings/   /v1/bookings/[id];
+    default           $uri;
+}
+log_format private '$time_iso8601 "$request_method $log_uri" $status $body_bytes_sent $request_time '
+                   'rid=$sent_http_x_request_id';
+# Error-log lines carry the client address and the whole request line, query included: only critical ones are
+# written (in each server below). A refused or failed request still shows in the access log with its status.
+
+server {
+    listen 80;
+    server_name ${DOMAIN};
+    access_log /var/log/nginx/access.log private;
+    error_log  /var/log/nginx/error.log crit;
+
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name ${DOMAIN};
+    access_log /var/log/nginx/access.log private;
+    error_log  /var/log/nginx/error.log crit;
+
+    ssl_certificate     /etc/letsencrypt/live/${DOMAIN}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/${DOMAIN}/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_cache shared:ssl:10m;
+    ssl_session_timeout 1d;
+    ssl_session_tickets off;
+
+    client_max_body_size 6m;  # voice uploads are 5 MB at most; the API limits every other body to 64 KB
+    client_body_timeout 20s;
+    client_header_timeout 20s;
+
+    # Docker's resolver: the API is found again after its container is recreated
+    resolver 127.0.0.11 valid=10s ipv6=off;
+    set $api http://api:8000;
+
+    proxy_http_version 1.1;
+    proxy_set_header Host              $host;
+    proxy_set_header Connection        "";
+    proxy_set_header X-Forwarded-Proto https;
+    # overwritten, never appended: the API trusts this for its per-address limits
+    proxy_set_header X-Forwarded-For   $remote_addr;
+    proxy_read_timeout 30s;
+
+    # Not for the internet: metrics and the operator feed. A feed outside the VM needs an `allow <its IP>;`
+    # here (it still has to send the service token).
+    location = /metrics   { return 404; }
+    location /internal/   { return 404; }
+
+    location /v1/auth/ {
+        limit_req zone=auth burst=20 nodelay;
+        limit_req_status 429;
+        proxy_pass $api;
+    }
+    location = /v1/plan/stream {
+        limit_req zone=api burst=40 nodelay;
+        limit_req_status 429;
+        proxy_buffering off;  # events reach the app as they are written
+        proxy_pass $api;
+    }
+    location / {
+        limit_req zone=api burst=40 nodelay;
+        limit_req_status 429;
+        proxy_pass $api;
+    }
+}

@@ -40,8 +40,10 @@ class Settings(BaseSettings):
     OTP_URL_MUMBAI: str = ""
     OTP_URL_NASHIK: str = ""
     OTP_TIMEOUT_MS: int = 400  # route planner budget (Backend Guide §12); mode-set queries run in parallel
+    # How long the searches that carry the answer may run past that budget before the plan gives up on them
+    OTP_HARD_TIMEOUT_MS: int = 1200
     OTP_NUM_ITINERARIES: int = 5
-    OTP_WARMUP: bool = True  # one background warm-up query set at API startup
+    OTP_WARMUP: bool = True  # background warm-up queries at API startup, retried until OTP answers
     REFERENCE_WARMUP: bool = True  # open the first DB connection + load holidays at API startup
     REDIS_URL: str = "redis://localhost:6380/0"
     DATABASE_URL: str = "postgresql+psycopg://travel:travel@localhost:5433/travel"
@@ -89,6 +91,17 @@ class Settings(BaseSettings):
     OTP_REQUESTS_PER_15_MIN: int = 5  # OTP sends per phone number
     SMS_PROVIDER: str = "none"  # none = no real SMS; only DEMO_MODE logins work (PROGRESS "Needs from user")
     PLAN_RATE_LIMIT_PER_MIN: int = 30  # Backend Guide §6
+    # Other limits (docs/SECURITY.md). Per user and minute:
+    VOICE_RATE_LIMIT_PER_MIN: int = 10
+    FEEDBACK_RATE_LIMIT_PER_MIN: int = 20  # crowd taps train the crowd model: no flooding
+    BOOK_RATE_LIMIT_PER_MIN: int = 20
+    PLACES_RATE_LIMIT_PER_MIN: int = 120  # called while the user types
+    # Per client address and 15 minutes. Generous: a college or office shares one address.
+    OTP_REQUEST_IP_LIMIT_15_MIN: int = 30
+    AUTH_IP_LIMIT_15_MIN: int = 120  # code checks and token refreshes
+    MAX_BODY_BYTES: int = 64 * 1024  # JSON requests; voice uploads have VOICE_MAX_BYTES
+    # Demo login (any phone number + DEMO_OTP) on a public server must be asked for explicitly
+    ALLOW_DEMO_IN_PROD: bool = False
 
     # Voice uploads and signed media links (Backend Guide §6, §13)
     MEDIA_DIR: str = "media"
@@ -146,15 +159,32 @@ class Settings(BaseSettings):
         return v
 
     @model_validator(mode="after")
-    def _no_dev_secrets_in_prod(self) -> Settings:
-        if self.APP_ENV == "prod":
-            weak = [
-                k
-                for k in ("JWT_SECRET", "SERVICE_TOKEN", "PHONE_HASH_SECRET")
-                if getattr(self, k) == "change-me-dev-only" or len(getattr(self, k)) < 32
-            ]
-            if weak:
-                raise ValueError(f"set strong values (32+ chars) for {', '.join(weak)} in production")
+    def _safe_in_prod(self) -> Settings:
+        """A production API refuses to start with development settings."""
+        if self.APP_ENV != "prod":
+            return self
+        weak = [
+            k
+            for k in ("JWT_SECRET", "SERVICE_TOKEN", "PHONE_HASH_SECRET")
+            if getattr(self, k).startswith("change-me") or len(getattr(self, k)) < 32
+        ]
+        if weak:
+            raise ValueError(f"set strong values (32+ chars) for {', '.join(weak)} in production")
+        password = urlsplit(self.DATABASE_URL).password or ""
+        if password in ("", "travel") or password.startswith("change-me"):
+            raise ValueError("set a strong database password (POSTGRES_PASSWORD) in production")
+        if any(not origin.startswith("https://") for origin in self.CORS_ORIGINS):
+            raise ValueError("CORS_ORIGINS may only list https:// app origins in production")
+        if not self.PUBLIC_BASE_URL.startswith("https://"):
+            raise ValueError("PUBLIC_BASE_URL must be the public https:// address in production")
+        if self.DEMO_MODE:
+            if not self.ALLOW_DEMO_IN_PROD:
+                raise ValueError(
+                    "DEMO_MODE lets anyone who knows DEMO_OTP sign in as any phone number. "
+                    "Set DEMO_MODE=false, or ALLOW_DEMO_IN_PROD=true for a private demo"
+                )
+            if self.DEMO_OTP == "123456" or len(self.DEMO_OTP) < 8:
+                raise ValueError("a public demo needs its own 8-digit DEMO_OTP")
         return self
 
     @property
