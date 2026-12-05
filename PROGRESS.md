@@ -1393,6 +1393,19 @@ Added: grievance contact in the consent text (`GRIEVANCE_CONTACT`, placeholder `
 `scripts/demo_next_bus.py` (`.\tasks.ps1 demo-wait`), portfolio [README.md](README.md), screenshots and GIF in
 `docs/screenshots/` (web build against the local backend), [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
 
+## Web demo on GitHub Pages (2026-12-05, after v1.0.0)
+
+- **Done:** `WEB_DEMO` web build (static export, base path `/multimodal-transportation`, `404.html`), recorded sample
+  answers for Pune (en / hi / mr), Mumbai and Nashik (`tests/web_demo_samples.py`), `mocks/webDemo.ts`, a banner on
+  every screen, "Available in the full version" for voice, live alerts, push, permissions and what-if re-planning,
+  `.github/workflows/pages.yml`, README. Unknown addresses now go to the start (`+not-found`), and Leaflet is loaded
+  only when a map is shown.
+- **Checked:** Jest (including `__tests__/webDemo.test.tsx`), types and lint; the built site walked through in headless
+  Edge from consent to feedback, with deep-link reloads, served locally the way Pages serves it.
+- **Not done:** the published site has **not been seen** (Pages is not enabled yet). No demo video.
+- **Limits:** only the sample trips; changing budget, time or priority does not recompute. The Pune map lines are
+  straight between stops (the acceptance fixture has no road shapes). The demo's clock is fixed at 10 Nov 2026.
+
 ## Doc checklists (Phase 17, final)
 
 `[x]` done with evidence · `[~]` partly · `[ ]` not done.
@@ -2052,6 +2065,12 @@ Resolved in Phase 17: 24 (latest safe departure; "Peak" equalling "+20 min" for 
 
 ## Needs from user
 
+- [ ] (Web demo) **Enable GitHub Pages:** the repository answered 404 without a login on 2026-12-05, so it looks
+      private. On a free plan Pages needs a public repository. Then Settings -> Pages -> Source: **GitHub Actions**,
+      and re-run the `pages` workflow.
+- [ ] (Web demo) Before the demo is public: the Nashik sample comes from the BusKosh-based timetable whose terms are
+      unchecked (below). Check them, or have the sample removed.
+- [ ] (Web demo) A demo video link for the README.
 - [ ] (Phase 17) **CI:** run `gh auth login` and I can read the run, or open the Actions tab and send me anything red.
 - [ ] (Phase 17) Set a real, monitored `GRIEVANCE_CONTACT` (`frontend/.env`, and per EAS environment) before anyone
       else uses the app.

@@ -27,6 +27,25 @@ Backend: from the repo root, `docker compose --profile routing up -d --wait post
 without it the Voice tab says that voice is not available, and Chat and Form still work. The first plan after an
 API restart can fail while the route engine warms up: press Retry.
 
+## Web demo (sample data)
+
+The public demo on GitHub Pages is the web build with `WEB_DEMO=true` and `USE_MOCKS=true`
+(`.github/workflows/pages.yml`).
+
+```powershell
+npm run build:demo     # static export into dist/, base path /multimodal-transportation, 404.html
+npm run serve:demo     # serves dist/ as Pages does: http://localhost:8082/multimodal-transportation/
+```
+
+- Its backend is `mocks/webDemo.ts`. Answers are recorded in `mocks/samples/` by the backend's own planner on
+  committed test data; record them again after a change to planning or wording, from the repo root:
+  `docker compose --profile test run --rm --no-deps -v "${PWD}:/srv" tests python -m tests.web_demo_samples`
+- The sample sentences are in `src/demo/samples.ts`. Bookings and preferences stay in the browser.
+- A banner says on every screen that the data is sample data. Voice, live alerts, push and planning again for
+  another time say "Available in the full version". The clock stands at the demo morning (10 Nov 2026, 7:40), so
+  samples, tickets and trips agree.
+- Nothing changes for `npm start`, `npm run mock` or the app builds.
+
 ## Where the backend is (`src/api/config.ts`)
 
 | Where the app runs | API base URL |

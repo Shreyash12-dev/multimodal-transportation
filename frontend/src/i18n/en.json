@@ -607,5 +607,18 @@
     "ratedBefore": "This trip is already rated.",
     "finish": "Back to trips",
     "offline": "Sending needs internet."
+  },
+  "demo": {
+    "banner": "Demo with sample data — the full system runs with a live backend (see README)",
+    "bannerHint": "Opens the project README",
+    "fullVersion": "Available in the full version",
+    "voice": "Speaking a request needs the live backend and its speech service. Here, type or pick a sample trip.",
+    "alerts": "Live delay alerts and push notifications come from the live backend.",
+    "permissions": "Location, microphone and delay alerts are used with the live backend.",
+    "whatif": "Planning again for this time needs the live backend. The numbers above are part of the recorded sample.",
+    "login": "Use any 10-digit number and the code 123456.",
+    "samples": "Sample trips",
+    "samplesNote": "Pick one, then press Find routes. The answers were recorded from this project’s planner on test data, for fixed times in November 2026.",
+    "recorded": "Recorded sample: another budget, time or priority does not change the routes here."
   }
 }

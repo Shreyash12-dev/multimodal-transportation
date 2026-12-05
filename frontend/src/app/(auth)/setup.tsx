@@ -4,9 +4,11 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { WEB_DEMO } from '@/api/config';
 import { getPreferences, putPreferences } from '@/api/user';
 import { EmptyOrErrorState } from '@/components/EmptyOrErrorState';
 import { errorText } from '@/components/errorText';
+import { FullVersionCard } from '@/components/FullVersionCard';
 import { PermissionRow } from '@/components/PermissionDialogs';
 import { AppText, Button, Card, Screen, SegmentedTabs, showToast, SkeletonList, Stepper } from '@/components/ui';
 import { WeightsEditor } from '@/components/WeightsSheet';
@@ -149,9 +151,15 @@ function SetupForm({
         />
       </Card>
       <AppText variant="heading">{t('setup.permissions')}</AppText>
-      <PermissionRow kind="location" />
-      <PermissionRow kind="microphone" />
-      <PermissionRow kind="notifications" />
+      {WEB_DEMO ? (
+        <FullVersionCard testID="setup-full" textKey="demo.permissions" />
+      ) : (
+        <>
+          <PermissionRow kind="location" />
+          <PermissionRow kind="microphone" />
+          <PermissionRow kind="notifications" />
+        </>
+      )}
     </Screen>
   );
 }

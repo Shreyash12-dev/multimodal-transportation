@@ -5,6 +5,7 @@ import { router, useIsFocused, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { getAlerts } from '@/api/alerts';
+import { WEB_DEMO } from '@/api/config';
 import { AlertCard, REBOOK } from '@/components/AlertCard';
 import { EmptyOrErrorState } from '@/components/EmptyOrErrorState';
 import { errorText } from '@/components/errorText';
@@ -42,7 +43,7 @@ export default function Trip() {
       useTrips.getState().addAlerts(bookingId, response.alerts);
       return response;
     },
-    enabled: focused && booking !== null,
+    enabled: !WEB_DEMO && focused && booking !== null,
     refetchInterval: ALERT_POLL_MS,
     staleTime: 0,
     gcTime: 0,
@@ -112,35 +113,44 @@ export default function Trip() {
         ) : null}
       </Card>
 
-      <AppText variant="heading">{t('trip.alerts')}</AppText>
-      {rebook.failure ? (
-        <EmptyOrErrorState testID="rebook-error" title={t('errors.title')} message={rebook.failure} />
-      ) : null}
-      {alerts.length === 0 ? (
-        <AppText muted testID="no-alerts">
-          {t('trip.noAlerts')}
-        </AppText>
+      {WEB_DEMO ? (
+        <>
+          <AppText variant="heading">{t('trip.alerts')}</AppText>
+          <PushNotice />
+        </>
       ) : (
-        alerts.map((alert, index) => (
-          <AlertCard
-            key={alert.id ?? `${alert.type}-${alert.message}`}
-            alert={alert}
-            action={
-              index === rebookFrom
-                ? {
-                    onPress: () => rebook.find(saved),
-                    busy: rebook.pending,
-                    disabled: !online,
-                  }
-                : undefined
-            }
-          />
-        ))
+        <>
+          <AppText variant="heading">{t('trip.alerts')}</AppText>
+          {rebook.failure ? (
+            <EmptyOrErrorState testID="rebook-error" title={t('errors.title')} message={rebook.failure} />
+          ) : null}
+          {alerts.length === 0 ? (
+            <AppText muted testID="no-alerts">
+              {t('trip.noAlerts')}
+            </AppText>
+          ) : (
+            alerts.map((alert, index) => (
+              <AlertCard
+                key={alert.id ?? `${alert.type}-${alert.message}`}
+                alert={alert}
+                action={
+                  index === rebookFrom
+                    ? {
+                        onPress: () => rebook.find(saved),
+                        busy: rebook.pending,
+                        disabled: !online,
+                      }
+                    : undefined
+                }
+              />
+            ))
+          )}
+          <AppText variant="caption" muted testID="alert-note">
+            {!online ? t('trip.alertsOffline') : poll.isError ? t('trip.alertsFailed') : t('trip.checking')}
+          </AppText>
+          <PushNotice />
+        </>
       )}
-      <AppText variant="caption" muted testID="alert-note">
-        {!online ? t('trip.alertsOffline') : poll.isError ? t('trip.alertsFailed') : t('trip.checking')}
-      </AppText>
-      <PushNotice />
 
       <LegTimeline
         journey={journey}

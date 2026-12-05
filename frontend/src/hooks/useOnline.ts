@@ -4,8 +4,13 @@ import { focusManager, onlineManager } from '@tanstack/react-query';
 import { useSyncExternalStore } from 'react';
 import { AppState, Platform } from 'react-native';
 
+import { WEB_DEMO } from '@/api/config';
+
 /** Call once at start. Only "not connected" counts: a hotspot without internet still reaches the PC. */
 export function watchNetwork(): void {
+  // In a browser NetInfo also keeps asking the site's root, which is not the web demo's (GitHub Pages serves
+  // the demo under a path) and tells nothing the browser's own online state does not.
+  if (WEB_DEMO) NetInfo.configure({ reachabilityShouldRun: () => false });
   onlineManager.setEventListener((setOnline) =>
     NetInfo.addEventListener((state) => setOnline(state.isConnected !== false)),
   );

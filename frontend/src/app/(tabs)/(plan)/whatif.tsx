@@ -4,9 +4,11 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { WEB_DEMO } from '@/api/config';
 import { CrowdBadge } from '@/components/CrowdBadge';
 import { EmptyOrErrorState } from '@/components/EmptyOrErrorState';
 import { EstimateTag } from '@/components/EstimateTag';
+import { FullVersionCard } from '@/components/FullVersionCard';
 import { AppText, Button, Card, DataRow, SegmentedTabs, SheetScreen } from '@/components/ui';
 import { useConfig } from '@/hooks/useConfig';
 import { useOnline } from '@/hooks/useOnline';
@@ -56,7 +58,7 @@ export default function WhatIf() {
           icon="clock-check-outline"
           variant="cta"
           busy={replan.pending}
-          disabled={!online}
+          disabled={!online || WEB_DEMO}
           onPress={() => replan.send({ departAfter: item.depart })}
         />
       }
@@ -100,7 +102,8 @@ export default function WhatIf() {
           {t('whatif.latest', { time: formatTime(response.latest_safe_departure, lang) })}
         </AppText>
       ) : null}
-      {dropsStatedLimits(request) ? (
+      {WEB_DEMO ? <FullVersionCard testID="whatif-full" textKey="demo.whatif" /> : null}
+      {!WEB_DEMO && dropsStatedLimits(request) ? (
         <AppText variant="small" muted testID="limits-lost">
           {t('whatif.limitsLost')}
         </AppText>

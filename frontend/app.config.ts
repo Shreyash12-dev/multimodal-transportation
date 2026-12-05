@@ -20,6 +20,10 @@ function checkReleaseBuild(): void {
 
 export default ({ config }: ConfigContext): ExpoConfig => {
   checkReleaseBuild();
+  // The public web demo (scripts/build-web-demo.js): sample answers only, so it always runs on the mocks.
+  const webDemo = (process.env.WEB_DEMO ?? '').toLowerCase() === 'true';
+  // Where the web build is served from, for example /multimodal-transportation on GitHub Pages.
+  const baseUrl = process.env.WEB_BASE_URL?.trim();
   return {
     ...config,
     name: 'Travel Agent',
@@ -41,7 +45,8 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       },
     },
     ios: { bundleIdentifier: 'dev.travelagent.app' },
-    web: { output: 'single', favicon: './assets/favicon.png' },
+    web: { output: webDemo ? 'static' : 'single', favicon: './assets/favicon.png' },
+    ...(baseUrl ? { experiments: { ...config.experiments, baseUrl } } : {}),
     plugins: [
       'expo-router',
       'expo-font',
@@ -55,7 +60,8 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       apiBaseUrl: process.env.API_BASE_URL ?? '',
       mapStyleUrl: process.env.MAP_STYLE_URL ?? '',
       sentryDsn: process.env.SENTRY_DSN ?? '',
-      useMocks: (process.env.USE_MOCKS ?? '').toLowerCase() === 'true',
+      useMocks: webDemo || (process.env.USE_MOCKS ?? '').toLowerCase() === 'true',
+      webDemo,
       grievanceContact: process.env.GRIEVANCE_CONTACT ?? '',
     },
   };

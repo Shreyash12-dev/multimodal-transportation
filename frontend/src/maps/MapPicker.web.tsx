@@ -1,5 +1,5 @@
 // "Pick on map" in the browser: Leaflet with the same tiles (react-native-maps has no web version).
-import L from 'leaflet';
+import type L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { useEffect, useRef, type ComponentRef } from 'react';
 import { View } from 'react-native';
@@ -7,6 +7,7 @@ import { View } from 'react-native';
 import { MAP_TILE_URL } from '@/api/config';
 import { radius, size, useTheme } from '@/theme';
 
+import { loadLeaflet } from './loadLeaflet';
 import { MapAttribution } from './MapAttribution';
 import type { MapPickerProps } from './MapPicker';
 
@@ -26,11 +27,11 @@ export function MapPicker({ center, pin, onPick }: MapPickerProps) {
     // On web a View is a DOM element.
     const element = host.current as unknown as HTMLElement | null;
     if (!element) return undefined;
-    const instance = L.map(element, { attributionControl: false }).setView(
+    const instance = loadLeaflet().map(element, { attributionControl: false }).setView(
       [first.current.lat, first.current.lon],
       14,
     );
-    L.tileLayer(MAP_TILE_URL, { maxZoom: 19 }).addTo(instance);
+    loadLeaflet().tileLayer(MAP_TILE_URL, { maxZoom: 19 }).addTo(instance);
     instance.on('click', (event: L.LeafletMouseEvent) =>
       pick.current({ lat: event.latlng.lat, lon: event.latlng.lng }),
     );
@@ -46,7 +47,8 @@ export function MapPicker({ center, pin, onPick }: MapPickerProps) {
     if (!map.current) return;
     marker.current?.remove();
     marker.current = pin
-      ? L.circleMarker([pin.lat, pin.lon], {
+      ? loadLeaflet()
+          .circleMarker([pin.lat, pin.lon], {
           radius: 10,
           color: colors.primary,
           fillColor: colors.primary,

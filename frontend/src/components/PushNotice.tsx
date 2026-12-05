@@ -2,16 +2,22 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { WEB_DEMO } from '@/api/config';
 import { usePermission } from '@/hooks/usePermission';
 import { usePushStatus } from '@/hooks/usePush';
 import { pushSupport } from '@/utils/push';
 
+import { FullVersionCard } from './FullVersionCard';
 import { PermissionDialog } from './PermissionDialogs';
 import { AppText, Button, Card, ListItem } from './ui';
 
 const SUPPORT_TEXT = { web: 'push.web', 'expo-go': 'push.expoGo', ios: 'push.ios' } as const;
 
 export function PushNotice() {
+  return WEB_DEMO ? <FullVersionCard testID="push-notice" textKey="demo.alerts" /> : <PushState />;
+}
+
+function PushState() {
   const { t } = useTranslation();
   const support = pushSupport();
   const { state, request, openSettings } = usePermission('notifications');

@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { WEB_DEMO } from '@/api/config';
 import { BudgetSheet } from '@/components/BudgetSheet';
 import { EmptyOrErrorState } from '@/components/EmptyOrErrorState';
 import { JourneyCard } from '@/components/JourneyCard';
@@ -200,6 +201,11 @@ export default function Results() {
         presets={config.data?.slider_presets}
         onEditWords={editWords}
       />
+      {WEB_DEMO ? (
+        <AppText variant="caption" muted testID="demo-recorded">
+          {t('demo.recorded')}
+        </AppText>
+      ) : null}
       {!online ? (
         <EmptyOrErrorState testID="offline" icon="cloud-off-outline" title={t('errors.offline')} />
       ) : null}

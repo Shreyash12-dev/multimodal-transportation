@@ -12,6 +12,8 @@
     "android": "expo start --go --android --port 8082",
     "web": "expo start --web --port 8082",
     "mock": "node scripts/start-mock.js",
+    "build:demo": "node scripts/build-web-demo.js",
+    "serve:demo": "node scripts/serve-web-demo.js",
     "types": "node scripts/generate-types.js",
     "fixtures": "node scripts/sync-fixtures.js",
     "lint": "eslint . --max-warnings=0",

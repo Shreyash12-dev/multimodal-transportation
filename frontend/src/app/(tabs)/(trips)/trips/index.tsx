@@ -2,6 +2,7 @@
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
+import { WEB_DEMO } from '@/api/config';
 import { EmptyOrErrorState } from '@/components/EmptyOrErrorState';
 import { TripCard } from '@/components/TripCard';
 import { AppText, Header, IconButton, Screen, SkeletonList } from '@/components/ui';
@@ -18,7 +19,7 @@ export default function Trips() {
   const marks = useTrips((s) => s.feedback);
   useClock();
   // Upcoming and past are judged by the real clock, as the backend judges them.
-  const now = nowIso(false);
+  const now = nowIso(WEB_DEMO);
   const { upcoming, past } = splitTrips(bookings, now);
 
   const header = (

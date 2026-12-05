@@ -1,0 +1,1631 @@
+{
+  "en": {
+    "request_id": "r_nashiken",
+    "language": "en",
+    "status": "ok",
+    "recommendations": [
+      {
+        "rank": 1,
+        "score": 0.83,
+        "journey": {
+          "journey_id": "j_nashik_004",
+          "city": "nashik",
+          "legs": [
+            {
+              "leg_id": "l1",
+              "mode": "bus",
+              "route_id": "NSK:203I",
+              "trip_id": "NSK:203I_0745_02",
+              "from": {
+                "stop_id": "NSK:N_CBS",
+                "lat": 19.99999,
+                "lon": 73.78077,
+                "stop_name": "CBS (Mela Stand)"
+              },
+              "to": {
+                "stop_id": "NSK:N_NASHIK_ROAD",
+                "lat": 19.94822,
+                "lon": 73.8412,
+                "stop_name": "Nashik Road Railway Station"
+              },
+              "depart": "2026-11-25T08:09:00+05:30",
+              "arrive": "2026-11-25T08:59:00+05:30",
+              "distance_m": 13699.0,
+              "stop_sequence": 16,
+              "stops_total": 44,
+              "route_short_name": "203I",
+              "intermediate_stops": [
+                {
+                  "stop_id": "NSK:N_SHALIMAR",
+                  "lat": 20.00053,
+                  "lon": 73.78682,
+                  "stop_name": "Shalimar"
+                },
+                {
+                  "stop_id": "NSK:N_GANJMAL",
+                  "lat": 19.99744,
+                  "lon": 73.788525,
+                  "stop_name": "Ganjmal"
+                },
+                {
+                  "stop_id": "NSK:N_SARDA_CIRCLE",
+                  "lat": 19.99435,
+                  "lon": 73.79023,
+                  "stop_name": "Urdu School (Sarda Circle)"
+                },
+                {
+                  "stop_id": "NSK:N_DDR_OFFICE",
+                  "lat": 19.9912,
+                  "lon": 73.78658,
+                  "stop_name": "DDR Office (Sarda Circle)"
+                },
+                {
+                  "stop_id": "NSK:N_MAHAMARG",
+                  "lat": 19.98805,
+                  "lon": 73.78293,
+                  "stop_name": "Mahamarg Bus Stand (Mumbai Naka)"
+                },
+                {
+                  "stop_id": "NSK:N_PRAKASH_PUMP",
+                  "lat": 19.98352,
+                  "lon": 73.781315,
+                  "stop_name": "Prakash Petrol Pump"
+                },
+                {
+                  "stop_id": "NSK:N_GOVIND_NAGAR",
+                  "lat": 19.97899,
+                  "lon": 73.7797,
+                  "stop_name": "Govind Nagar"
+                },
+                {
+                  "stop_id": "NSK:N_INDIRA_NAGAR",
+                  "lat": 19.97347,
+                  "lon": 73.78122,
+                  "stop_name": "Indira Nagar"
+                },
+                {
+                  "stop_id": "NSK:N_JOGGING_TRACK",
+                  "lat": 19.98151,
+                  "lon": 73.77679,
+                  "stop_name": "Jogging Track (Indira Nagar)"
+                },
+                {
+                  "stop_id": "NSK:N_SAINATH_NAGAR",
+                  "lat": 19.98079,
+                  "lon": 73.78393,
+                  "stop_name": "Sainath Nagar"
+                },
+                {
+                  "stop_id": "NSK:N_VINAY_NAGAR",
+                  "lat": 19.98007,
+                  "lon": 73.79107,
+                  "stop_name": "Vinay Nagar"
+                },
+                {
+                  "stop_id": "NSK:N_BHARAT_NAGAR",
+                  "lat": 19.980413,
+                  "lon": 73.793473,
+                  "stop_name": "Bharat Nagar"
+                },
+                {
+                  "stop_id": "NSK:N_LAXMI_MATA",
+                  "lat": 19.980757,
+                  "lon": 73.795877,
+                  "stop_name": "Laxmi Mata Chowk"
+                },
+                {
+                  "stop_id": "NSK:N_ASHOKA_SCHOOL",
+                  "lat": 19.9811,
+                  "lon": 73.79828,
+                  "stop_name": "Ashoka School"
+                },
+                {
+                  "stop_id": "NSK:N_KALPATARU",
+                  "lat": 19.980273,
+                  "lon": 73.801353,
+                  "stop_name": "Kalpataru Nagar"
+                },
+                {
+                  "stop_id": "NSK:N_AMRAPALI",
+                  "lat": 19.979445,
+                  "lon": 73.804425,
+                  "stop_name": "Amrapali Tower"
+                },
+                {
+                  "stop_id": "NSK:N_VIJAY_MAMATA",
+                  "lat": 19.978617,
+                  "lon": 73.807497,
+                  "stop_name": "Vijay Mamata"
+                },
+                {
+                  "stop_id": "NSK:N_AMBEDKAR_NAGAR",
+                  "lat": 19.97779,
+                  "lon": 73.81057,
+                  "stop_name": "Ambedkar Nagar"
+                },
+                {
+                  "stop_id": "NSK:N_GANDHI_NAGAR",
+                  "lat": 19.97606,
+                  "lon": 73.81379,
+                  "stop_name": "Gandhi Nagar"
+                },
+                {
+                  "stop_id": "NSK:N_UPNAGAR",
+                  "lat": 19.97258,
+                  "lon": 73.82186,
+                  "stop_name": "Upnagar"
+                },
+                {
+                  "stop_id": "NSK:N_UPNAGAR_POLICE",
+                  "lat": 19.96741,
+                  "lon": 73.82285,
+                  "stop_name": "Upnagar Police Station"
+                },
+                {
+                  "stop_id": "NSK:N_NEHRU_NAGAR",
+                  "lat": 19.96462,
+                  "lon": 73.82359,
+                  "stop_name": "Nehru Nagar"
+                },
+                {
+                  "stop_id": "NSK:N_ANDHSHALA",
+                  "lat": 19.961047,
+                  "lon": 73.827227,
+                  "stop_name": "Andhshala"
+                },
+                {
+                  "stop_id": "NSK:N_ASHIRWAD",
+                  "lat": 19.957473,
+                  "lon": 73.830863,
+                  "stop_name": "Ashirwad"
+                },
+                {
+                  "stop_id": "NSK:N_DATTA_MANDIR",
+                  "lat": 19.9539,
+                  "lon": 73.8345,
+                  "stop_name": "Datta Mandir (Nashik Road)"
+                },
+                {
+                  "stop_id": "NSK:N_BYTCO",
+                  "lat": 19.95409,
+                  "lon": 73.8377,
+                  "stop_name": "Bytco Point"
+                },
+                {
+                  "stop_id": "NSK:N_DIVISIONAL_COMMISSIONER",
+                  "lat": 19.951155,
+                  "lon": 73.83945,
+                  "stop_name": "Vibhagiya Ayukt Karyalay"
+                }
+              ],
+              "alternatives": [
+                {
+                  "trip_id": "NSK:203I_0745_02",
+                  "depart": "2026-11-25T08:09:00+05:30",
+                  "arrive": "2026-11-25T08:59:00+05:30"
+                },
+                {
+                  "trip_id": "NSK:203I_0800_02",
+                  "depart": "2026-11-25T08:24:00+05:30",
+                  "arrive": "2026-11-25T09:14:00+05:30"
+                },
+                {
+                  "trip_id": "NSK:203I_0815_02",
+                  "depart": "2026-11-25T08:39:00+05:30",
+                  "arrive": "2026-11-25T09:29:00+05:30"
+                }
+              ],
+              "accessibility": null
+            },
+            {
+              "leg_id": "l2",
+              "mode": "walk",
+              "from": {
+                "stop_id": "NSK:N_NASHIK_ROAD",
+                "lat": 19.94822,
+                "lon": 73.8412,
+                "stop_name": "Nashik Road Railway Station"
+              },
+              "to": {
+                "name": "Destination",
+                "lat": 19.94806,
+                "lon": 73.84208
+              },
+              "depart": "2026-11-25T08:59:00+05:30",
+              "arrive": "2026-11-25T09:01:12+05:30",
+              "distance_m": 160.0,
+              "polyline": [
+                {
+                  "lat": 19.94822,
+                  "lon": 73.8412
+                },
+                {
+                  "lat": 19.94792,
+                  "lon": 73.84134
+                },
+                {
+                  "lat": 19.94781,
+                  "lon": 73.84171
+                },
+                {
+                  "lat": 19.94812,
+                  "lon": 73.84185
+                },
+                {
+                  "lat": 19.94808,
+                  "lon": 73.84208
+                }
+              ],
+              "accessibility": {
+                "step_free": null,
+                "footpath_quality": null
+              }
+            }
+          ],
+          "transfers": 0,
+          "scheduled_total_min": 52.2,
+          "first_mile": null,
+          "last_mile": {
+            "mode": "walk",
+            "distance_m": 160.0,
+            "duration_min": 2.0,
+            "cost_inr": 0.0,
+            "wait_p50_min": 0.0,
+            "accessibility": {
+              "step_free": null,
+              "footpath_quality": null
+            }
+          },
+          "polyline": [
+            {
+              "lat": 19.99999,
+              "lon": 73.78077
+            },
+            {
+              "lat": 20.00053,
+              "lon": 73.78682
+            },
+            {
+              "lat": 19.99744,
+              "lon": 73.78852
+            },
+            {
+              "lat": 19.99435,
+              "lon": 73.79022
+            },
+            {
+              "lat": 19.9912,
+              "lon": 73.78658
+            },
+            {
+              "lat": 19.98805,
+              "lon": 73.78292
+            },
+            {
+              "lat": 19.98351,
+              "lon": 73.78131
+            },
+            {
+              "lat": 19.97899,
+              "lon": 73.7797
+            },
+            {
+              "lat": 19.97347,
+              "lon": 73.78122
+            },
+            {
+              "lat": 19.98151,
+              "lon": 73.77679
+            },
+            {
+              "lat": 19.98079,
+              "lon": 73.78393
+            },
+            {
+              "lat": 19.98007,
+              "lon": 73.79107
+            },
+            {
+              "lat": 19.98041,
+              "lon": 73.79347
+            },
+            {
+              "lat": 19.98075,
+              "lon": 73.79587
+            },
+            {
+              "lat": 19.9811,
+              "lon": 73.79828
+            },
+            {
+              "lat": 19.98027,
+              "lon": 73.80135
+            },
+            {
+              "lat": 19.97944,
+              "lon": 73.80442
+            },
+            {
+              "lat": 19.97861,
+              "lon": 73.80749
+            },
+            {
+              "lat": 19.97778,
+              "lon": 73.81057
+            },
+            {
+              "lat": 19.97606,
+              "lon": 73.81379
+            },
+            {
+              "lat": 19.97258,
+              "lon": 73.82186
+            },
+            {
+              "lat": 19.96741,
+              "lon": 73.82285
+            },
+            {
+              "lat": 19.96462,
+              "lon": 73.82359
+            },
+            {
+              "lat": 19.96104,
+              "lon": 73.82722
+            },
+            {
+              "lat": 19.95747,
+              "lon": 73.83086
+            },
+            {
+              "lat": 19.9539,
+              "lon": 73.8345
+            },
+            {
+              "lat": 19.95409,
+              "lon": 73.8377
+            },
+            {
+              "lat": 19.95115,
+              "lon": 73.83945
+            },
+            {
+              "lat": 19.94822,
+              "lon": 73.8412
+            },
+            {
+              "lat": 19.94792,
+              "lon": 73.84134
+            },
+            {
+              "lat": 19.94781,
+              "lon": 73.84171
+            },
+            {
+              "lat": 19.94812,
+              "lon": 73.84185
+            },
+            {
+              "lat": 19.94808,
+              "lon": 73.84208
+            }
+          ]
+        },
+        "metrics": {
+          "time_min_p50": 58.7,
+          "time_min_p90": 70.3,
+          "p_on_time": 0.98,
+          "total_cost_inr": 20.0,
+          "cost_is_estimate": true,
+          "crowd_level": "Medium",
+          "crowd_score": 0.72,
+          "seat_chance": 0.11,
+          "safety_score": 0.6,
+          "walk_m": 160.0,
+          "accessibility": {
+            "step_free": null,
+            "footpath_quality": null
+          },
+          "safety_factors": {
+            "lighting": 0.6,
+            "activity": 0.6,
+            "police_distance": 0.6,
+            "user_reports": 0.6
+          }
+        },
+        "reasons": [
+          "cheapest",
+          "low_walk",
+          "safest",
+          "98pct_on_time"
+        ],
+        "model_versions": {
+          "fare": "fare-v1-rto",
+          "delay": "delay-v0.1.0-buffer",
+          "crowd": "crowd-v0.1.0-rules",
+          "safety": "safety-v0.1.0-osm-weights"
+        }
+      }
+    ],
+    "removed": [
+      {
+        "journey_id": "j_nashik_001",
+        "reason": "over_budget"
+      },
+      {
+        "journey_id": "j_nashik_002",
+        "reason": "over_budget"
+      }
+    ],
+    "next_bus_advice": {
+      "decision": "take_now",
+      "extra_wait_min": 0.0,
+      "reason_code": "estimate_from_schedule",
+      "buses": [
+        {
+          "trip_id": "NSK:203I_0745_02",
+          "arrives_in_min": 9.0,
+          "crowd_level": "Medium",
+          "seat_chance": 0.11,
+          "route_short_name": "203I",
+          "stop_name": "CBS (Mela Stand)",
+          "lat": 19.99999,
+          "lon": 73.78077
+        },
+        {
+          "trip_id": "NSK:203I_0800_02",
+          "arrives_in_min": 24.0,
+          "crowd_level": "Medium",
+          "seat_chance": 0.11,
+          "route_short_name": "203I",
+          "stop_name": "CBS (Mela Stand)",
+          "lat": 19.99999,
+          "lon": 73.78077
+        },
+        {
+          "trip_id": "NSK:203I_0815_02",
+          "arrives_in_min": 39.0,
+          "crowd_level": "High",
+          "seat_chance": 0.02,
+          "route_short_name": "203I",
+          "stop_name": "CBS (Mela Stand)",
+          "lat": 19.99999,
+          "lon": 73.78077
+        }
+      ],
+      "p_on_time_if_wait": 0.98
+    },
+    "what_if": [
+      {
+        "label": "Leave now",
+        "depart": "2026-11-25T08:00:00+05:30",
+        "time_min": 58.7,
+        "cost_inr": 20.0,
+        "crowd_level": "Medium",
+        "p_on_time": 0.98
+      },
+      {
+        "label": "Leave +20 min",
+        "depart": "2026-11-25T08:20:00+05:30",
+        "time_min": 58.7,
+        "cost_inr": 20.0,
+        "crowd_level": "Medium",
+        "p_on_time": 0.98
+      },
+      {
+        "label": "Peak",
+        "depart": "2026-11-25T08:30:00+05:30",
+        "time_min": 62.0,
+        "cost_inr": 20.0,
+        "crowd_level": "High",
+        "p_on_time": 0.93
+      },
+      {
+        "label": "After peak",
+        "depart": "2026-11-25T10:30:00+05:30",
+        "time_min": 58.7,
+        "cost_inr": 20.0,
+        "crowd_level": "Medium",
+        "p_on_time": 0.02
+      }
+    ],
+    "explanation_text": "Best: Bus 203I, 160 m walk. About Rs 20, about 59 min, arriving around 9:07 AM. That is before your 10:00 AM deadline. Auto was removed: about Rs 238 is over your Rs 50 limit.",
+    "warnings": [
+      "fare_is_estimate",
+      "traffic_unavailable",
+      "crowd_is_estimate",
+      "delay_is_estimate",
+      "safety_is_estimate",
+      "live_bus_missing"
+    ],
+    "latency_ms": 300,
+    "latest_safe_departure": "2026-11-25T08:40:00+05:30",
+    "transcript": null
+  },
+  "hi": {
+    "request_id": "r_nashikhi",
+    "language": "hi",
+    "status": "ok",
+    "recommendations": [
+      {
+        "rank": 1,
+        "score": 0.83,
+        "journey": {
+          "journey_id": "j_nashik_004",
+          "city": "nashik",
+          "legs": [
+            {
+              "leg_id": "l1",
+              "mode": "bus",
+              "route_id": "NSK:203I",
+              "trip_id": "NSK:203I_0745_02",
+              "from": {
+                "stop_id": "NSK:N_CBS",
+                "lat": 19.99999,
+                "lon": 73.78077,
+                "stop_name": "CBS (Mela Stand)"
+              },
+              "to": {
+                "stop_id": "NSK:N_NASHIK_ROAD",
+                "lat": 19.94822,
+                "lon": 73.8412,
+                "stop_name": "Nashik Road Railway Station"
+              },
+              "depart": "2026-11-25T08:09:00+05:30",
+              "arrive": "2026-11-25T08:59:00+05:30",
+              "distance_m": 13699.0,
+              "stop_sequence": 16,
+              "stops_total": 44,
+              "route_short_name": "203I",
+              "intermediate_stops": [
+                {
+                  "stop_id": "NSK:N_SHALIMAR",
+                  "lat": 20.00053,
+                  "lon": 73.78682,
+                  "stop_name": "Shalimar"
+                },
+                {
+                  "stop_id": "NSK:N_GANJMAL",
+                  "lat": 19.99744,
+                  "lon": 73.788525,
+                  "stop_name": "Ganjmal"
+                },
+                {
+                  "stop_id": "NSK:N_SARDA_CIRCLE",
+                  "lat": 19.99435,
+                  "lon": 73.79023,
+                  "stop_name": "Urdu School (Sarda Circle)"
+                },
+                {
+                  "stop_id": "NSK:N_DDR_OFFICE",
+                  "lat": 19.9912,
+                  "lon": 73.78658,
+                  "stop_name": "DDR Office (Sarda Circle)"
+                },
+                {
+                  "stop_id": "NSK:N_MAHAMARG",
+                  "lat": 19.98805,
+                  "lon": 73.78293,
+                  "stop_name": "Mahamarg Bus Stand (Mumbai Naka)"
+                },
+                {
+                  "stop_id": "NSK:N_PRAKASH_PUMP",
+                  "lat": 19.98352,
+                  "lon": 73.781315,
+                  "stop_name": "Prakash Petrol Pump"
+                },
+                {
+                  "stop_id": "NSK:N_GOVIND_NAGAR",
+                  "lat": 19.97899,
+                  "lon": 73.7797,
+                  "stop_name": "Govind Nagar"
+                },
+                {
+                  "stop_id": "NSK:N_INDIRA_NAGAR",
+                  "lat": 19.97347,
+                  "lon": 73.78122,
+                  "stop_name": "Indira Nagar"
+                },
+                {
+                  "stop_id": "NSK:N_JOGGING_TRACK",
+                  "lat": 19.98151,
+                  "lon": 73.77679,
+                  "stop_name": "Jogging Track (Indira Nagar)"
+                },
+                {
+                  "stop_id": "NSK:N_SAINATH_NAGAR",
+                  "lat": 19.98079,
+                  "lon": 73.78393,
+                  "stop_name": "Sainath Nagar"
+                },
+                {
+                  "stop_id": "NSK:N_VINAY_NAGAR",
+                  "lat": 19.98007,
+                  "lon": 73.79107,
+                  "stop_name": "Vinay Nagar"
+                },
+                {
+                  "stop_id": "NSK:N_BHARAT_NAGAR",
+                  "lat": 19.980413,
+                  "lon": 73.793473,
+                  "stop_name": "Bharat Nagar"
+                },
+                {
+                  "stop_id": "NSK:N_LAXMI_MATA",
+                  "lat": 19.980757,
+                  "lon": 73.795877,
+                  "stop_name": "Laxmi Mata Chowk"
+                },
+                {
+                  "stop_id": "NSK:N_ASHOKA_SCHOOL",
+                  "lat": 19.9811,
+                  "lon": 73.79828,
+                  "stop_name": "Ashoka School"
+                },
+                {
+                  "stop_id": "NSK:N_KALPATARU",
+                  "lat": 19.980273,
+                  "lon": 73.801353,
+                  "stop_name": "Kalpataru Nagar"
+                },
+                {
+                  "stop_id": "NSK:N_AMRAPALI",
+                  "lat": 19.979445,
+                  "lon": 73.804425,
+                  "stop_name": "Amrapali Tower"
+                },
+                {
+                  "stop_id": "NSK:N_VIJAY_MAMATA",
+                  "lat": 19.978617,
+                  "lon": 73.807497,
+                  "stop_name": "Vijay Mamata"
+                },
+                {
+                  "stop_id": "NSK:N_AMBEDKAR_NAGAR",
+                  "lat": 19.97779,
+                  "lon": 73.81057,
+                  "stop_name": "Ambedkar Nagar"
+                },
+                {
+                  "stop_id": "NSK:N_GANDHI_NAGAR",
+                  "lat": 19.97606,
+                  "lon": 73.81379,
+                  "stop_name": "Gandhi Nagar"
+                },
+                {
+                  "stop_id": "NSK:N_UPNAGAR",
+                  "lat": 19.97258,
+                  "lon": 73.82186,
+                  "stop_name": "Upnagar"
+                },
+                {
+                  "stop_id": "NSK:N_UPNAGAR_POLICE",
+                  "lat": 19.96741,
+                  "lon": 73.82285,
+                  "stop_name": "Upnagar Police Station"
+                },
+                {
+                  "stop_id": "NSK:N_NEHRU_NAGAR",
+                  "lat": 19.96462,
+                  "lon": 73.82359,
+                  "stop_name": "Nehru Nagar"
+                },
+                {
+                  "stop_id": "NSK:N_ANDHSHALA",
+                  "lat": 19.961047,
+                  "lon": 73.827227,
+                  "stop_name": "Andhshala"
+                },
+                {
+                  "stop_id": "NSK:N_ASHIRWAD",
+                  "lat": 19.957473,
+                  "lon": 73.830863,
+                  "stop_name": "Ashirwad"
+                },
+                {
+                  "stop_id": "NSK:N_DATTA_MANDIR",
+                  "lat": 19.9539,
+                  "lon": 73.8345,
+                  "stop_name": "Datta Mandir (Nashik Road)"
+                },
+                {
+                  "stop_id": "NSK:N_BYTCO",
+                  "lat": 19.95409,
+                  "lon": 73.8377,
+                  "stop_name": "Bytco Point"
+                },
+                {
+                  "stop_id": "NSK:N_DIVISIONAL_COMMISSIONER",
+                  "lat": 19.951155,
+                  "lon": 73.83945,
+                  "stop_name": "Vibhagiya Ayukt Karyalay"
+                }
+              ],
+              "alternatives": [
+                {
+                  "trip_id": "NSK:203I_0745_02",
+                  "depart": "2026-11-25T08:09:00+05:30",
+                  "arrive": "2026-11-25T08:59:00+05:30"
+                },
+                {
+                  "trip_id": "NSK:203I_0800_02",
+                  "depart": "2026-11-25T08:24:00+05:30",
+                  "arrive": "2026-11-25T09:14:00+05:30"
+                },
+                {
+                  "trip_id": "NSK:203I_0815_02",
+                  "depart": "2026-11-25T08:39:00+05:30",
+                  "arrive": "2026-11-25T09:29:00+05:30"
+                }
+              ],
+              "accessibility": null
+            },
+            {
+              "leg_id": "l2",
+              "mode": "walk",
+              "from": {
+                "stop_id": "NSK:N_NASHIK_ROAD",
+                "lat": 19.94822,
+                "lon": 73.8412,
+                "stop_name": "Nashik Road Railway Station"
+              },
+              "to": {
+                "name": "Destination",
+                "lat": 19.94806,
+                "lon": 73.84208
+              },
+              "depart": "2026-11-25T08:59:00+05:30",
+              "arrive": "2026-11-25T09:01:12+05:30",
+              "distance_m": 160.0,
+              "polyline": [
+                {
+                  "lat": 19.94822,
+                  "lon": 73.8412
+                },
+                {
+                  "lat": 19.94792,
+                  "lon": 73.84134
+                },
+                {
+                  "lat": 19.94781,
+                  "lon": 73.84171
+                },
+                {
+                  "lat": 19.94812,
+                  "lon": 73.84185
+                },
+                {
+                  "lat": 19.94808,
+                  "lon": 73.84208
+                }
+              ],
+              "accessibility": {
+                "step_free": null,
+                "footpath_quality": null
+              }
+            }
+          ],
+          "transfers": 0,
+          "scheduled_total_min": 52.2,
+          "first_mile": null,
+          "last_mile": {
+            "mode": "walk",
+            "distance_m": 160.0,
+            "duration_min": 2.0,
+            "cost_inr": 0.0,
+            "wait_p50_min": 0.0,
+            "accessibility": {
+              "step_free": null,
+              "footpath_quality": null
+            }
+          },
+          "polyline": [
+            {
+              "lat": 19.99999,
+              "lon": 73.78077
+            },
+            {
+              "lat": 20.00053,
+              "lon": 73.78682
+            },
+            {
+              "lat": 19.99744,
+              "lon": 73.78852
+            },
+            {
+              "lat": 19.99435,
+              "lon": 73.79022
+            },
+            {
+              "lat": 19.9912,
+              "lon": 73.78658
+            },
+            {
+              "lat": 19.98805,
+              "lon": 73.78292
+            },
+            {
+              "lat": 19.98351,
+              "lon": 73.78131
+            },
+            {
+              "lat": 19.97899,
+              "lon": 73.7797
+            },
+            {
+              "lat": 19.97347,
+              "lon": 73.78122
+            },
+            {
+              "lat": 19.98151,
+              "lon": 73.77679
+            },
+            {
+              "lat": 19.98079,
+              "lon": 73.78393
+            },
+            {
+              "lat": 19.98007,
+              "lon": 73.79107
+            },
+            {
+              "lat": 19.98041,
+              "lon": 73.79347
+            },
+            {
+              "lat": 19.98075,
+              "lon": 73.79587
+            },
+            {
+              "lat": 19.9811,
+              "lon": 73.79828
+            },
+            {
+              "lat": 19.98027,
+              "lon": 73.80135
+            },
+            {
+              "lat": 19.97944,
+              "lon": 73.80442
+            },
+            {
+              "lat": 19.97861,
+              "lon": 73.80749
+            },
+            {
+              "lat": 19.97778,
+              "lon": 73.81057
+            },
+            {
+              "lat": 19.97606,
+              "lon": 73.81379
+            },
+            {
+              "lat": 19.97258,
+              "lon": 73.82186
+            },
+            {
+              "lat": 19.96741,
+              "lon": 73.82285
+            },
+            {
+              "lat": 19.96462,
+              "lon": 73.82359
+            },
+            {
+              "lat": 19.96104,
+              "lon": 73.82722
+            },
+            {
+              "lat": 19.95747,
+              "lon": 73.83086
+            },
+            {
+              "lat": 19.9539,
+              "lon": 73.8345
+            },
+            {
+              "lat": 19.95409,
+              "lon": 73.8377
+            },
+            {
+              "lat": 19.95115,
+              "lon": 73.83945
+            },
+            {
+              "lat": 19.94822,
+              "lon": 73.8412
+            },
+            {
+              "lat": 19.94792,
+              "lon": 73.84134
+            },
+            {
+              "lat": 19.94781,
+              "lon": 73.84171
+            },
+            {
+              "lat": 19.94812,
+              "lon": 73.84185
+            },
+            {
+              "lat": 19.94808,
+              "lon": 73.84208
+            }
+          ]
+        },
+        "metrics": {
+          "time_min_p50": 58.7,
+          "time_min_p90": 70.3,
+          "p_on_time": 0.98,
+          "total_cost_inr": 20.0,
+          "cost_is_estimate": true,
+          "crowd_level": "Medium",
+          "crowd_score": 0.72,
+          "seat_chance": 0.11,
+          "safety_score": 0.6,
+          "walk_m": 160.0,
+          "accessibility": {
+            "step_free": null,
+            "footpath_quality": null
+          },
+          "safety_factors": {
+            "lighting": 0.6,
+            "activity": 0.6,
+            "police_distance": 0.6,
+            "user_reports": 0.6
+          }
+        },
+        "reasons": [
+          "cheapest",
+          "low_walk",
+          "safest",
+          "98pct_on_time"
+        ],
+        "model_versions": {
+          "fare": "fare-v1-rto",
+          "delay": "delay-v0.1.0-buffer",
+          "crowd": "crowd-v0.1.0-rules",
+          "safety": "safety-v0.1.0-osm-weights"
+        }
+      }
+    ],
+    "removed": [
+      {
+        "journey_id": "j_nashik_001",
+        "reason": "over_budget"
+      },
+      {
+        "journey_id": "j_nashik_002",
+        "reason": "over_budget"
+      }
+    ],
+    "next_bus_advice": {
+      "decision": "take_now",
+      "extra_wait_min": 0.0,
+      "reason_code": "estimate_from_schedule",
+      "buses": [
+        {
+          "trip_id": "NSK:203I_0745_02",
+          "arrives_in_min": 9.0,
+          "crowd_level": "Medium",
+          "seat_chance": 0.11,
+          "route_short_name": "203I",
+          "stop_name": "CBS (Mela Stand)",
+          "lat": 19.99999,
+          "lon": 73.78077
+        },
+        {
+          "trip_id": "NSK:203I_0800_02",
+          "arrives_in_min": 24.0,
+          "crowd_level": "Medium",
+          "seat_chance": 0.11,
+          "route_short_name": "203I",
+          "stop_name": "CBS (Mela Stand)",
+          "lat": 19.99999,
+          "lon": 73.78077
+        },
+        {
+          "trip_id": "NSK:203I_0815_02",
+          "arrives_in_min": 39.0,
+          "crowd_level": "High",
+          "seat_chance": 0.02,
+          "route_short_name": "203I",
+          "stop_name": "CBS (Mela Stand)",
+          "lat": 19.99999,
+          "lon": 73.78077
+        }
+      ],
+      "p_on_time_if_wait": 0.98
+    },
+    "what_if": [
+      {
+        "label": "अभी निकलें",
+        "depart": "2026-11-25T08:00:00+05:30",
+        "time_min": 58.7,
+        "cost_inr": 20.0,
+        "crowd_level": "Medium",
+        "p_on_time": 0.98
+      },
+      {
+        "label": "+20 मिनट बाद निकलें",
+        "depart": "2026-11-25T08:20:00+05:30",
+        "time_min": 58.7,
+        "cost_inr": 20.0,
+        "crowd_level": "Medium",
+        "p_on_time": 0.98
+      },
+      {
+        "label": "पीक समय",
+        "depart": "2026-11-25T08:30:00+05:30",
+        "time_min": 62.0,
+        "cost_inr": 20.0,
+        "crowd_level": "High",
+        "p_on_time": 0.93
+      },
+      {
+        "label": "पीक के बाद",
+        "depart": "2026-11-25T10:30:00+05:30",
+        "time_min": 58.7,
+        "cost_inr": 20.0,
+        "crowd_level": "Medium",
+        "p_on_time": 0.02
+      }
+    ],
+    "explanation_text": "सबसे अच्छा: बस 203I, 160 मीटर पैदल। लगभग ₹20, लगभग 59 मिनट, सुबह 9:07 के आसपास पहुँचेंगे। यह आपकी सुबह 10:00 की समय-सीमा से पहले है। ऑटो हटाया गया: लगभग ₹238 आपकी ₹50 की सीमा से ज़्यादा है।",
+    "warnings": [
+      "fare_is_estimate",
+      "traffic_unavailable",
+      "crowd_is_estimate",
+      "delay_is_estimate",
+      "safety_is_estimate",
+      "live_bus_missing"
+    ],
+    "latency_ms": 300,
+    "latest_safe_departure": "2026-11-25T08:40:00+05:30",
+    "transcript": null
+  },
+  "mr": {
+    "request_id": "r_nashikmr",
+    "language": "mr",
+    "status": "ok",
+    "recommendations": [
+      {
+        "rank": 1,
+        "score": 0.83,
+        "journey": {
+          "journey_id": "j_nashik_004",
+          "city": "nashik",
+          "legs": [
+            {
+              "leg_id": "l1",
+              "mode": "bus",
+              "route_id": "NSK:203I",
+              "trip_id": "NSK:203I_0745_02",
+              "from": {
+                "stop_id": "NSK:N_CBS",
+                "lat": 19.99999,
+                "lon": 73.78077,
+                "stop_name": "CBS (Mela Stand)"
+              },
+              "to": {
+                "stop_id": "NSK:N_NASHIK_ROAD",
+                "lat": 19.94822,
+                "lon": 73.8412,
+                "stop_name": "Nashik Road Railway Station"
+              },
+              "depart": "2026-11-25T08:09:00+05:30",
+              "arrive": "2026-11-25T08:59:00+05:30",
+              "distance_m": 13699.0,
+              "stop_sequence": 16,
+              "stops_total": 44,
+              "route_short_name": "203I",
+              "intermediate_stops": [
+                {
+                  "stop_id": "NSK:N_SHALIMAR",
+                  "lat": 20.00053,
+                  "lon": 73.78682,
+                  "stop_name": "Shalimar"
+                },
+                {
+                  "stop_id": "NSK:N_GANJMAL",
+                  "lat": 19.99744,
+                  "lon": 73.788525,
+                  "stop_name": "Ganjmal"
+                },
+                {
+                  "stop_id": "NSK:N_SARDA_CIRCLE",
+                  "lat": 19.99435,
+                  "lon": 73.79023,
+                  "stop_name": "Urdu School (Sarda Circle)"
+                },
+                {
+                  "stop_id": "NSK:N_DDR_OFFICE",
+                  "lat": 19.9912,
+                  "lon": 73.78658,
+                  "stop_name": "DDR Office (Sarda Circle)"
+                },
+                {
+                  "stop_id": "NSK:N_MAHAMARG",
+                  "lat": 19.98805,
+                  "lon": 73.78293,
+                  "stop_name": "Mahamarg Bus Stand (Mumbai Naka)"
+                },
+                {
+                  "stop_id": "NSK:N_PRAKASH_PUMP",
+                  "lat": 19.98352,
+                  "lon": 73.781315,
+                  "stop_name": "Prakash Petrol Pump"
+                },
+                {
+                  "stop_id": "NSK:N_GOVIND_NAGAR",
+                  "lat": 19.97899,
+                  "lon": 73.7797,
+                  "stop_name": "Govind Nagar"
+                },
+                {
+                  "stop_id": "NSK:N_INDIRA_NAGAR",
+                  "lat": 19.97347,
+                  "lon": 73.78122,
+                  "stop_name": "Indira Nagar"
+                },
+                {
+                  "stop_id": "NSK:N_JOGGING_TRACK",
+                  "lat": 19.98151,
+                  "lon": 73.77679,
+                  "stop_name": "Jogging Track (Indira Nagar)"
+                },
+                {
+                  "stop_id": "NSK:N_SAINATH_NAGAR",
+                  "lat": 19.98079,
+                  "lon": 73.78393,
+                  "stop_name": "Sainath Nagar"
+                },
+                {
+                  "stop_id": "NSK:N_VINAY_NAGAR",
+                  "lat": 19.98007,
+                  "lon": 73.79107,
+                  "stop_name": "Vinay Nagar"
+                },
+                {
+                  "stop_id": "NSK:N_BHARAT_NAGAR",
+                  "lat": 19.980413,
+                  "lon": 73.793473,
+                  "stop_name": "Bharat Nagar"
+                },
+                {
+                  "stop_id": "NSK:N_LAXMI_MATA",
+                  "lat": 19.980757,
+                  "lon": 73.795877,
+                  "stop_name": "Laxmi Mata Chowk"
+                },
+                {
+                  "stop_id": "NSK:N_ASHOKA_SCHOOL",
+                  "lat": 19.9811,
+                  "lon": 73.79828,
+                  "stop_name": "Ashoka School"
+                },
+                {
+                  "stop_id": "NSK:N_KALPATARU",
+                  "lat": 19.980273,
+                  "lon": 73.801353,
+                  "stop_name": "Kalpataru Nagar"
+                },
+                {
+                  "stop_id": "NSK:N_AMRAPALI",
+                  "lat": 19.979445,
+                  "lon": 73.804425,
+                  "stop_name": "Amrapali Tower"
+                },
+                {
+                  "stop_id": "NSK:N_VIJAY_MAMATA",
+                  "lat": 19.978617,
+                  "lon": 73.807497,
+                  "stop_name": "Vijay Mamata"
+                },
+                {
+                  "stop_id": "NSK:N_AMBEDKAR_NAGAR",
+                  "lat": 19.97779,
+                  "lon": 73.81057,
+                  "stop_name": "Ambedkar Nagar"
+                },
+                {
+                  "stop_id": "NSK:N_GANDHI_NAGAR",
+                  "lat": 19.97606,
+                  "lon": 73.81379,
+                  "stop_name": "Gandhi Nagar"
+                },
+                {
+                  "stop_id": "NSK:N_UPNAGAR",
+                  "lat": 19.97258,
+                  "lon": 73.82186,
+                  "stop_name": "Upnagar"
+                },
+                {
+                  "stop_id": "NSK:N_UPNAGAR_POLICE",
+                  "lat": 19.96741,
+                  "lon": 73.82285,
+                  "stop_name": "Upnagar Police Station"
+                },
+                {
+                  "stop_id": "NSK:N_NEHRU_NAGAR",
+                  "lat": 19.96462,
+                  "lon": 73.82359,
+                  "stop_name": "Nehru Nagar"
+                },
+                {
+                  "stop_id": "NSK:N_ANDHSHALA",
+                  "lat": 19.961047,
+                  "lon": 73.827227,
+                  "stop_name": "Andhshala"
+                },
+                {
+                  "stop_id": "NSK:N_ASHIRWAD",
+                  "lat": 19.957473,
+                  "lon": 73.830863,
+                  "stop_name": "Ashirwad"
+                },
+                {
+                  "stop_id": "NSK:N_DATTA_MANDIR",
+                  "lat": 19.9539,
+                  "lon": 73.8345,
+                  "stop_name": "Datta Mandir (Nashik Road)"
+                },
+                {
+                  "stop_id": "NSK:N_BYTCO",
+                  "lat": 19.95409,
+                  "lon": 73.8377,
+                  "stop_name": "Bytco Point"
+                },
+                {
+                  "stop_id": "NSK:N_DIVISIONAL_COMMISSIONER",
+                  "lat": 19.951155,
+                  "lon": 73.83945,
+                  "stop_name": "Vibhagiya Ayukt Karyalay"
+                }
+              ],
+              "alternatives": [
+                {
+                  "trip_id": "NSK:203I_0745_02",
+                  "depart": "2026-11-25T08:09:00+05:30",
+                  "arrive": "2026-11-25T08:59:00+05:30"
+                },
+                {
+                  "trip_id": "NSK:203I_0800_02",
+                  "depart": "2026-11-25T08:24:00+05:30",
+                  "arrive": "2026-11-25T09:14:00+05:30"
+                },
+                {
+                  "trip_id": "NSK:203I_0815_02",
+                  "depart": "2026-11-25T08:39:00+05:30",
+                  "arrive": "2026-11-25T09:29:00+05:30"
+                }
+              ],
+              "accessibility": null
+            },
+            {
+              "leg_id": "l2",
+              "mode": "walk",
+              "from": {
+                "stop_id": "NSK:N_NASHIK_ROAD",
+                "lat": 19.94822,
+                "lon": 73.8412,
+                "stop_name": "Nashik Road Railway Station"
+              },
+              "to": {
+                "name": "Destination",
+                "lat": 19.94806,
+                "lon": 73.84208
+              },
+              "depart": "2026-11-25T08:59:00+05:30",
+              "arrive": "2026-11-25T09:01:12+05:30",
+              "distance_m": 160.0,
+              "polyline": [
+                {
+                  "lat": 19.94822,
+                  "lon": 73.8412
+                },
+                {
+                  "lat": 19.94792,
+                  "lon": 73.84134
+                },
+                {
+                  "lat": 19.94781,
+                  "lon": 73.84171
+                },
+                {
+                  "lat": 19.94812,
+                  "lon": 73.84185
+                },
+                {
+                  "lat": 19.94808,
+                  "lon": 73.84208
+                }
+              ],
+              "accessibility": {
+                "step_free": null,
+                "footpath_quality": null
+              }
+            }
+          ],
+          "transfers": 0,
+          "scheduled_total_min": 52.2,
+          "first_mile": null,
+          "last_mile": {
+            "mode": "walk",
+            "distance_m": 160.0,
+            "duration_min": 2.0,
+            "cost_inr": 0.0,
+            "wait_p50_min": 0.0,
+            "accessibility": {
+              "step_free": null,
+              "footpath_quality": null
+            }
+          },
+          "polyline": [
+            {
+              "lat": 19.99999,
+              "lon": 73.78077
+            },
+            {
+              "lat": 20.00053,
+              "lon": 73.78682
+            },
+            {
+              "lat": 19.99744,
+              "lon": 73.78852
+            },
+            {
+              "lat": 19.99435,
+              "lon": 73.79022
+            },
+            {
+              "lat": 19.9912,
+              "lon": 73.78658
+            },
+            {
+              "lat": 19.98805,
+              "lon": 73.78292
+            },
+            {
+              "lat": 19.98351,
+              "lon": 73.78131
+            },
+            {
+              "lat": 19.97899,
+              "lon": 73.7797
+            },
+            {
+              "lat": 19.97347,
+              "lon": 73.78122
+            },
+            {
+              "lat": 19.98151,
+              "lon": 73.77679
+            },
+            {
+              "lat": 19.98079,
+              "lon": 73.78393
+            },
+            {
+              "lat": 19.98007,
+              "lon": 73.79107
+            },
+            {
+              "lat": 19.98041,
+              "lon": 73.79347
+            },
+            {
+              "lat": 19.98075,
+              "lon": 73.79587
+            },
+            {
+              "lat": 19.9811,
+              "lon": 73.79828
+            },
+            {
+              "lat": 19.98027,
+              "lon": 73.80135
+            },
+            {
+              "lat": 19.97944,
+              "lon": 73.80442
+            },
+            {
+              "lat": 19.97861,
+              "lon": 73.80749
+            },
+            {
+              "lat": 19.97778,
+              "lon": 73.81057
+            },
+            {
+              "lat": 19.97606,
+              "lon": 73.81379
+            },
+            {
+              "lat": 19.97258,
+              "lon": 73.82186
+            },
+            {
+              "lat": 19.96741,
+              "lon": 73.82285
+            },
+            {
+              "lat": 19.96462,
+              "lon": 73.82359
+            },
+            {
+              "lat": 19.96104,
+              "lon": 73.82722
+            },
+            {
+              "lat": 19.95747,
+              "lon": 73.83086
+            },
+            {
+              "lat": 19.9539,
+              "lon": 73.8345
+            },
+            {
+              "lat": 19.95409,
+              "lon": 73.8377
+            },
+            {
+              "lat": 19.95115,
+              "lon": 73.83945
+            },
+            {
+              "lat": 19.94822,
+              "lon": 73.8412
+            },
+            {
+              "lat": 19.94792,
+              "lon": 73.84134
+            },
+            {
+              "lat": 19.94781,
+              "lon": 73.84171
+            },
+            {
+              "lat": 19.94812,
+              "lon": 73.84185
+            },
+            {
+              "lat": 19.94808,
+              "lon": 73.84208
+            }
+          ]
+        },
+        "metrics": {
+          "time_min_p50": 58.7,
+          "time_min_p90": 70.3,
+          "p_on_time": 0.98,
+          "total_cost_inr": 20.0,
+          "cost_is_estimate": true,
+          "crowd_level": "Medium",
+          "crowd_score": 0.72,
+          "seat_chance": 0.11,
+          "safety_score": 0.6,
+          "walk_m": 160.0,
+          "accessibility": {
+            "step_free": null,
+            "footpath_quality": null
+          },
+          "safety_factors": {
+            "lighting": 0.6,
+            "activity": 0.6,
+            "police_distance": 0.6,
+            "user_reports": 0.6
+          }
+        },
+        "reasons": [
+          "cheapest",
+          "low_walk",
+          "safest",
+          "98pct_on_time"
+        ],
+        "model_versions": {
+          "fare": "fare-v1-rto",
+          "delay": "delay-v0.1.0-buffer",
+          "crowd": "crowd-v0.1.0-rules",
+          "safety": "safety-v0.1.0-osm-weights"
+        }
+      }
+    ],
+    "removed": [
+      {
+        "journey_id": "j_nashik_001",
+        "reason": "over_budget"
+      },
+      {
+        "journey_id": "j_nashik_002",
+        "reason": "over_budget"
+      }
+    ],
+    "next_bus_advice": {
+      "decision": "take_now",
+      "extra_wait_min": 0.0,
+      "reason_code": "estimate_from_schedule",
+      "buses": [
+        {
+          "trip_id": "NSK:203I_0745_02",
+          "arrives_in_min": 9.0,
+          "crowd_level": "Medium",
+          "seat_chance": 0.11,
+          "route_short_name": "203I",
+          "stop_name": "CBS (Mela Stand)",
+          "lat": 19.99999,
+          "lon": 73.78077
+        },
+        {
+          "trip_id": "NSK:203I_0800_02",
+          "arrives_in_min": 24.0,
+          "crowd_level": "Medium",
+          "seat_chance": 0.11,
+          "route_short_name": "203I",
+          "stop_name": "CBS (Mela Stand)",
+          "lat": 19.99999,
+          "lon": 73.78077
+        },
+        {
+          "trip_id": "NSK:203I_0815_02",
+          "arrives_in_min": 39.0,
+          "crowd_level": "High",
+          "seat_chance": 0.02,
+          "route_short_name": "203I",
+          "stop_name": "CBS (Mela Stand)",
+          "lat": 19.99999,
+          "lon": 73.78077
+        }
+      ],
+      "p_on_time_if_wait": 0.98
+    },
+    "what_if": [
+      {
+        "label": "आता निघा",
+        "depart": "2026-11-25T08:00:00+05:30",
+        "time_min": 58.7,
+        "cost_inr": 20.0,
+        "crowd_level": "Medium",
+        "p_on_time": 0.98
+      },
+      {
+        "label": "+20 मिनिटांनी निघा",
+        "depart": "2026-11-25T08:20:00+05:30",
+        "time_min": 58.7,
+        "cost_inr": 20.0,
+        "crowd_level": "Medium",
+        "p_on_time": 0.98
+      },
+      {
+        "label": "गर्दीची वेळ",
+        "depart": "2026-11-25T08:30:00+05:30",
+        "time_min": 62.0,
+        "cost_inr": 20.0,
+        "crowd_level": "High",
+        "p_on_time": 0.93
+      },
+      {
+        "label": "गर्दीनंतर",
+        "depart": "2026-11-25T10:30:00+05:30",
+        "time_min": 58.7,
+        "cost_inr": 20.0,
+        "crowd_level": "Medium",
+        "p_on_time": 0.02
+      }
+    ],
+    "explanation_text": "सर्वोत्तम: बस 203I, 160 मीटर चालणे. सुमारे ₹20, सुमारे 59 मिनिटे, सकाळी 9:07 च्या सुमारास पोहोचाल. हे तुमच्या सकाळी 10:00 च्या वेळेआधी आहे. रिक्षा काढले: सुमारे ₹238 तुमच्या ₹50 मर्यादेपेक्षा जास्त आहे.",
+    "warnings": [
+      "fare_is_estimate",
+      "traffic_unavailable",
+      "crowd_is_estimate",
+      "delay_is_estimate",
+      "safety_is_estimate",
+      "live_bus_missing"
+    ],
+    "latency_ms": 300,
+    "latest_safe_departure": "2026-11-25T08:40:00+05:30",
+    "transcript": null
+  }
+}

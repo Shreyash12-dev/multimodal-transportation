@@ -29,4 +29,10 @@ function mmkvStore(): KeyValueStore | null {
   }
 }
 
-export const storage: KeyValueStore = mmkvStore() ?? AsyncStorage;
+/** The web demo's pages are rendered in Node at build time: there is no browser storage there to use. */
+const prerendering: KeyValueStore | null =
+  Platform.OS === 'web' && typeof window === 'undefined'
+    ? { getItem: async () => null, setItem: async () => undefined, removeItem: async () => undefined }
+    : null;
+
+export const storage: KeyValueStore = prerendering ?? mmkvStore() ?? AsyncStorage;

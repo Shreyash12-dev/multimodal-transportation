@@ -7,9 +7,12 @@ import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
+import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { shouldRetry } from '@/api/client';
+import { WEB_DEMO } from '@/api/config';
+import { DemoBanner } from '@/components/DemoBanner';
 import { ToastHost } from '@/components/ui';
 import { watchAppFocus, watchNetwork } from '@/hooks/useOnline';
 import { useScreenOptions } from '@/hooks/useScreenOptions';
@@ -75,15 +78,18 @@ export default function RootLayout() {
       <QueryClientProvider client={client}>
         <ThemeProvider value={navigation}>
           <StatusBar style="auto" />
-          <Stack screenOptions={screenOptions}>
-            <Stack.Screen name="index" />
-            <Stack.Protected guard={!inApp}>
-              <Stack.Screen name="(auth)" />
-            </Stack.Protected>
-            <Stack.Protected guard={inApp}>
-              <Stack.Screen name="(tabs)" />
-            </Stack.Protected>
-          </Stack>
+          {WEB_DEMO ? <DemoBanner /> : null}
+          <View style={{ flex: 1 }}>
+            <Stack screenOptions={screenOptions}>
+              <Stack.Screen name="index" />
+              <Stack.Protected guard={!inApp}>
+                <Stack.Screen name="(auth)" />
+              </Stack.Protected>
+              <Stack.Protected guard={inApp}>
+                <Stack.Screen name="(tabs)" />
+              </Stack.Protected>
+            </Stack>
+          </View>
           <ToastHost />
         </ThemeProvider>
       </QueryClientProvider>

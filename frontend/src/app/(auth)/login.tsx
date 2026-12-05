@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { requestOtp, verifyOtp } from '@/api/auth';
+import { WEB_DEMO } from '@/api/config';
 import { isApiError } from '@/api/errors';
 import { errorText } from '@/components/errorText';
 import { AppText, Button, Illustration, Input, OtpInput, Row, Screen, Tag } from '@/components/ui';
@@ -107,6 +108,11 @@ export default function Login() {
             <Row style={{ justifyContent: 'center' }}>
               <Tag label={t('login.demo')} icon="cellphone-message" />
             </Row>
+          ) : null}
+          {WEB_DEMO ? (
+            <AppText weight="medium" center testID="demo-login-hint">
+              {t('demo.login')}
+            </AppText>
           ) : null}
         </View>
         {codeSent ? (

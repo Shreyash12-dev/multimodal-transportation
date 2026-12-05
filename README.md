@@ -2,6 +2,37 @@
 
 [![ci](https://github.com/Shreyash12-dev/multimodal-transportation/actions/workflows/ci.yml/badge.svg)](https://github.com/Shreyash12-dev/multimodal-transportation/actions/workflows/ci.yml)
 
+**[Live demo (sample data)](https://shreyash12-dev.github.io/multimodal-transportation/)** ·
+**[Demo video](#demo-video)** (link to be added)
+
+The live demo is the app's web build running on recorded sample answers, with no backend: the Pune demo request in
+English, Hindi and Marathi, one Mumbai and one Nashik trip, and the whole flow through to a demo ticket and
+feedback. Sign in with any 10-digit number and the code `123456`.
+
+## Try it locally
+
+The app alone, with no backend and no Docker (Node 22.13+, 24.3+ or 26):
+
+```powershell
+git clone https://github.com/Shreyash12-dev/multimodal-transportation.git
+cd multimodal-transportation/frontend
+npm install
+npm run mock                       # development server on mock answers: http://localhost:8082 (press w)
+```
+
+Or exactly what the live demo serves:
+
+```powershell
+npm run build:demo                 # static web build with the sample answers, into frontend/dist
+npm run serve:demo                 # http://localhost:8082/multimodal-transportation/
+```
+
+The full system, with real routing, scoring and booking, is under [Setup](#setup-windows-powershell).
+
+## Demo video
+
+Not recorded yet. The five-minute walkthrough it will follow is [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
+
 A door-to-door trip planner for **Pune, Mumbai and Nashik** across walk, bus, metro, train, auto and cab. Ask in
 English, Hindi, Marathi or a mix; it builds the routes, scores each one for time, cost, crowd, safety and walking,
 removes what breaks your limits, ranks the rest by your priorities and says why in your language.
@@ -238,6 +269,8 @@ Unit tests cover everything that decides (filter, Pareto, ranking, next-bus rule
 stubs and trained models through the same schemas; integration and end-to-end tests run against Postgres and Redis
 with recorded route-engine answers. [GitHub Actions](.github/workflows/ci.yml) runs a secret scan, ruff, mypy, pytest,
 the app's lint, types and Jest, four image builds and a check of the production compose and nginx files.
+[A second workflow](.github/workflows/pages.yml) builds the web demo and publishes it to GitHub Pages on every push
+to `main`.
 
 Measured latency of the demo request on a laptop: about 0.2-0.3 s (p95), against a 2 s target
 ([docs/PERFORMANCE.md](docs/PERFORMANCE.md)). Security and privacy: [docs/SECURITY.md](docs/SECURITY.md).

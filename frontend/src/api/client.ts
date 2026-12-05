@@ -4,8 +4,9 @@
 import { useSession } from '@/store/session';
 import type { TokenResponse } from '@/types';
 import { handleMock } from '@mocks/handlers';
+import { handleWebDemo } from '@mocks/webDemo';
 
-import { API_BASE_URL, USE_MOCKS } from './config';
+import { API_BASE_URL, USE_MOCKS, WEB_DEMO } from './config';
 import { ApiError, errorFromResponse, isApiError } from './errors';
 import { httpTransport, type Method, type Transport, type TransportRequest } from './transport';
 
@@ -21,7 +22,8 @@ export interface RequestOptions {
   timeoutMs?: number;
 }
 
-let transport: Transport = USE_MOCKS ? handleMock : httpTransport(API_BASE_URL);
+const mocked = WEB_DEMO ? handleWebDemo : handleMock;
+let transport: Transport = USE_MOCKS ? mocked : httpTransport(API_BASE_URL);
 
 /** Tests replace the transport. */
 export function setTransport(next: Transport): void {

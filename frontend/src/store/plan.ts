@@ -2,6 +2,7 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { WEB_DEMO } from '@/api/config';
 import type { FinalResponse, InputType, OrchestratorInput, PlaceValue, Weights } from '@/types';
 import type { ChipValues } from '@/utils/request';
 import { storage } from '@/utils/storage';
@@ -98,7 +99,8 @@ export const usePlan = create<PlanState>()(
   persist(
     (set) => ({
       ...EMPTY,
-      demoTime: false,
+      // The web demo's samples are recorded for a fixed morning.
+      demoTime: WEB_DEMO,
       recentPlaces: [],
       setInputType: (inputType) => set({ inputType }),
       setText: (text) => set({ text }),

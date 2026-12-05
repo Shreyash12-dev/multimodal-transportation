@@ -3,6 +3,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
+import { WEB_DEMO } from '@/api/config';
 import { CrowdBadge } from '@/components/CrowdBadge';
 import { EmptyOrErrorState } from '@/components/EmptyOrErrorState';
 import { EstimateTag } from '@/components/EstimateTag';
@@ -10,6 +11,7 @@ import { useAdviceTitle } from '@/components/NextBusStrip';
 import { ScheduleTag } from '@/components/ScheduleTag';
 import { SeatChance } from '@/components/SeatChance';
 import { AppText, Button, Card, Row, SheetScreen, showToast } from '@/components/ui';
+import { SAMPLE_NOW } from '@/demo/samples';
 import { useConfig } from '@/hooks/useConfig';
 import { isScheduleBased, nextBusReasonText } from '@/i18n/codes';
 import { usePlan } from '@/store/plan';
@@ -55,7 +57,7 @@ export default function NextBus() {
   const { from } = useLocalSearchParams<{ from?: string }>();
   const lang = usePrefs((s) => s.language);
   const response = usePlan((s) => s.lastResults);
-  const askedAt = usePlan((s) => s.lastResultsRequest?.now);
+  const requested = usePlan((s) => s.lastResultsRequest?.now);
   const config = useConfig();
 
   const close = () => (router.canGoBack() ? router.back() : router.replace('/results'));
@@ -70,6 +72,9 @@ export default function NextBus() {
   }
 
   const warnings = response.warnings ?? [];
+  // A web demo sample counts its minutes from the moment it was recorded for.
+  const city = response.recommendations?.[0]?.journey.city;
+  const askedAt = WEB_DEMO && city ? SAMPLE_NOW[city] : requested;
   const buses = advice.buses.slice(0, SHOWN);
   const next = buses[1];
   const stop = buses[0]?.stop_name;

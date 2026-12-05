@@ -30,6 +30,7 @@ interface Extra {
   mapStyleUrl?: string;
   sentryDsn?: string;
   useMocks?: boolean;
+  webDemo?: boolean;
   grievanceContact?: string;
 }
 
@@ -42,6 +43,9 @@ export const API_BASE_URL = resolveBaseUrl({
 });
 
 export const USE_MOCKS = extra.useMocks === true;
+
+/** The public web demo: recorded sample answers, a banner saying so, and no feature that needs a backend. */
+export const WEB_DEMO = extra.webDemo === true;
 
 export const MAP_TILE_URL = extra.mapStyleUrl?.trim() || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 

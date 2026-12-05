@@ -10,6 +10,7 @@ import type {
   OrchestratorInput,
   PlaceSuggestResponse,
   Preferences,
+  Recommendation,
   TokenResponse,
   VoiceUploadResponse,
 } from '@/types';
@@ -73,17 +74,17 @@ const minutesAfter = (iso: string, minutes: number): string => {
   return `${ist.slice(0, 19)}+05:30`;
 };
 
-function makeBooking(body: BookingRequest): BookingResponse | null {
-  const option = offered(body.journey_id);
-  if (!option) return null;
-  const again = booked.find((b) => b.request_id === body.request_id && b.journey_id === body.journey_id);
-  if (again) return again;
-  const { journey, metrics } = option;
-  const id = `b_mock${String(booked.length).padStart(4, '0')}`;
+/** The demo ticket of one offered route, as the booking agent makes it. `nowMs` decides its phase. */
+export function ticketFor(
+  body: BookingRequest,
+  { journey, metrics }: Recommendation,
+  id: string,
+  nowMs: number,
+): BookingResponse {
   const passengers = body.passengers ?? 1;
   const valid_from = minutesAfter(journey.legs[0].depart, -10);
   const valid_to = minutesAfter(journey.legs[journey.legs.length - 1]!.arrive, 60);
-  const made: BookingResponse = {
+  return {
     booking_id: id,
     status: 'confirmed',
     is_demo: true,
@@ -93,9 +94,17 @@ function makeBooking(body: BookingRequest): BookingResponse | null {
     request_id: body.request_id,
     passengers,
     journey,
-    phase: Date.now() > Date.parse(valid_to) ? 'past' : Date.now() < Date.parse(valid_from) ? 'upcoming' : 'active',
+    phase: nowMs > Date.parse(valid_to) ? 'past' : nowMs < Date.parse(valid_from) ? 'upcoming' : 'active',
     rated: false,
   };
+}
+
+function makeBooking(body: BookingRequest): BookingResponse | null {
+  const option = offered(body.journey_id);
+  if (!option) return null;
+  const again = booked.find((b) => b.request_id === body.request_id && b.journey_id === body.journey_id);
+  if (again) return again;
+  const made = ticketFor(body, option, `b_mock${String(booked.length).padStart(4, '0')}`, Date.now());
   booked = [made, ...booked];
   return made;
 }

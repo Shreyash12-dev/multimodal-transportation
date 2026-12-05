@@ -2,6 +2,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
+import { WEB_DEMO } from '@/api/config';
 import { EmptyOrErrorState } from '@/components/EmptyOrErrorState';
 import { errorText } from '@/components/errorText';
 import { ModeStrip } from '@/components/ModeStrip';
@@ -22,7 +23,7 @@ export default function Ticket() {
   const mark = useTrips((s) => s.feedback[bookingId]);
   useClock();
   // A ticket's validity is judged by the real clock, as the backend judges it.
-  const now = nowIso(false);
+  const now = nowIso(WEB_DEMO);
 
   const toTrips = () => router.dismissTo('/trips');
   const back = () => (router.canGoBack() ? router.back() : router.replace('/trips'));

@@ -5,11 +5,12 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { USE_MOCKS } from '@/api/config';
+import { USE_MOCKS, WEB_DEMO } from '@/api/config';
 import { sendPlan } from '@/api/plan';
 import { uploadVoice } from '@/api/voice';
 import { ClarifyBubble } from '@/components/ClarifyBubble';
 import { ConstraintChips } from '@/components/ConstraintChips';
+import { DemoSamples } from '@/components/DemoSamples';
 import { EmptyOrErrorState } from '@/components/EmptyOrErrorState';
 import { errorText } from '@/components/errorText';
 import { Hero } from '@/components/Hero';
@@ -73,7 +74,7 @@ export default function PlanScreen() {
 
   const rides = useBookings();
   const feedback = useTrips((s) => s.feedback);
-  const unrated = unratedTrip(rides.bookings, feedback, nowIso(false));
+  const unrated = unratedTrip(rides.bookings, feedback, nowIso(WEB_DEMO));
   const hasTickets = Object.keys(rides.tickets).length > 0;
 
   const clarification = openClarification(plan);
@@ -89,7 +90,7 @@ export default function PlanScreen() {
   const chips = { ...plan.chips, maxWalkM };
 
   const voiceEnabled = config.data?.voice_enabled === true;
-  const micBlocked = microphone.state === 'denied';
+  const micBlocked = !WEB_DEMO && microphone.state === 'denied';
   // Without the microphone the Voice tab is locked (Frontend Guide §8); with the voice service down it opens
   // and says so.
   const mode: InputType = plan.inputType === 'voice' && micBlocked ? 'text' : plan.inputType;
@@ -180,7 +181,7 @@ export default function PlanScreen() {
     // The language service may have come or gone since the app started.
     void config.refetch();
     // Not asked for when voice is known to be off.
-    if (config.data?.voice_enabled !== false && microphone.state === 'undetermined') setAsking('microphone');
+    if (!WEB_DEMO && config.data?.voice_enabled !== false && microphone.state === 'undetermined') setAsking('microphone');
   };
 
   /** The corrected words of a recording: a new text request, not an answer to the old question. */
@@ -261,7 +262,7 @@ export default function PlanScreen() {
                   ? t('plan.locationChecking')
                   : t('plan.locationFallback', { place: cityStart.name })}
               </AppText>
-              {locationPermission.state === 'undetermined' ? (
+              {!WEB_DEMO && locationPermission.state === 'undetermined' ? (
                 <Chip label={t('common.allow')} icon="map-marker-outline" onPress={() => setAsking('location')} />
               ) : null}
             </Row>
@@ -397,30 +398,34 @@ export default function PlanScreen() {
                 numberOfLines={3}
                 style={{ minHeight: size.mic }}
               />
-              <View style={{ gap: spacing.sm }}>
-                <AppText variant="small" weight="semibold">
-                  {t('plan.examples')}
-                </AppText>
-                {CITY_EXAMPLES[city].map((example) => (
-                  <Chip
-                    key={example.language}
-                    testID={`example-${example.language}`}
-                    block
-                    icon="message-text-outline"
-                    selected={plan.text === example.text}
-                    label={example.text}
-                    onPress={() => {
-                      plan.setText(example.text);
-                      setProblem(null);
-                    }}
-                  />
-                ))}
-              </View>
+              {WEB_DEMO ? (
+                <DemoSamples onPick={() => setProblem(null)} />
+              ) : (
+                <View style={{ gap: spacing.sm }}>
+                  <AppText variant="small" weight="semibold">
+                    {t('plan.examples')}
+                  </AppText>
+                  {CITY_EXAMPLES[city].map((example) => (
+                    <Chip
+                      key={example.language}
+                      testID={`example-${example.language}`}
+                      block
+                      icon="message-text-outline"
+                      selected={plan.text === example.text}
+                      label={example.text}
+                      onPress={() => {
+                        plan.setText(example.text);
+                        setProblem(null);
+                      }}
+                    />
+                  ))}
+                </View>
+              )}
             </>
           ) : null}
 
           {mode === 'voice' ? (
-            config.data && !voiceEnabled ? (
+            WEB_DEMO || (config.data && !voiceEnabled) ? (
               <VoiceUnavailable
                 checking={config.isFetching}
                 onUse={chooseTab}
@@ -475,7 +480,7 @@ export default function PlanScreen() {
         ) : null}
       </Card>
 
-      {config.data?.demo_mode ? (
+      {!WEB_DEMO && config.data?.demo_mode ? (
         <View style={{ gap: spacing.xs }}>
           <AppText variant="caption" muted>
             {USE_MOCKS ? `${t('plan.developer')} · ${t('profile.mock')}` : t('plan.developer')}
