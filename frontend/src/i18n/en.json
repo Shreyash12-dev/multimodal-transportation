@@ -47,7 +47,7 @@
       "feedback": "Crowd taps and the route you book: to improve estimates and rankings. They are stored without your user ID.",
       "sharing": "Other services get only what a job needs: a map search gets the place words you type, a traffic service the ends of road trips, a language AI your typed or spoken request, Google (Firebase) a phone address for alerts. The map server sees your internet address.",
       "keep": "How long: voice recordings and route results 24 hours, trip requests 90 days. Bookings, saved places and preferences stay until you delete your data.",
-      "rights": "You can withdraw consent and delete your data at any time (Profile, Delete my data). For questions or complaints, contact whoever gave you this app; you may also approach the Data Protection Board of India.",
+      "rights": "You can withdraw consent and delete your data at any time (Profile, Delete my data). For questions or complaints, write to {{contact}}; you may also approach the Data Protection Board of India.",
       "agree": "I agree and continue",
       "required": "You need to agree before using the app."
     },

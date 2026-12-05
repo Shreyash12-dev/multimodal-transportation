@@ -179,7 +179,7 @@ describe('S16 settings', () => {
     // DPDP notice: what is shared, how long it is kept, and where to complain
     expect(about.getByText(/Other services get only what a job needs/)).toBeTruthy();
     expect(about.getByText(/trip requests 90 days/)).toBeTruthy();
-    expect(about.getByText(/Data Protection Board of India/)).toBeTruthy();
+    expect(about.getByText(/write to contact@example\.com; .*Data Protection Board of India/)).toBeTruthy();
     expect(about.getByText('You agreed on 1 Nov 2026.')).toBeTruthy();
     expect(about.getByText(/Open-Meteo\.com/)).toBeTruthy();
   });

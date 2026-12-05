@@ -1,7 +1,7 @@
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 
 // Expo CLI loads frontend/.env before reading this file, so plain names (no EXPO_PUBLIC_ prefix) work.
-// Only the four values in `extra` reach the app. Never put secrets there: it ships inside the app.
+// Only the values in `extra` reach the app. Never put secrets there: it ships inside the app.
 
 /** A build that leaves this PC must know the deployed API: a release app cannot reach a development server. */
 function checkReleaseBuild(): void {
@@ -56,6 +56,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       mapStyleUrl: process.env.MAP_STYLE_URL ?? '',
       sentryDsn: process.env.SENTRY_DSN ?? '',
       useMocks: (process.env.USE_MOCKS ?? '').toLowerCase() === 'true',
+      grievanceContact: process.env.GRIEVANCE_CONTACT ?? '',
     },
   };
 };

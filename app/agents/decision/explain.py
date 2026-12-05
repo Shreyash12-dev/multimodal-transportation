@@ -208,6 +208,7 @@ def _best_sentences(
     facts: FactList, best: Option, c: Constraints, limits: dict[str, str], lang: str, calibrated: bool
 ) -> list[str]:
     v = _describe(facts, "best", best, lang)
+    v["cost"] = v["cost"][:1].upper() + v["cost"][1:]  # it starts a sentence: "About Rs 313"
     out: list[str] = []
     if "arrive" not in v:
         out.append(t("explain.best_short", lang, **v))

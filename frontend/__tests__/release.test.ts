@@ -28,6 +28,19 @@ describe('EAS builds', () => {
     expect(build).toThrow(/USE_MOCKS/);
   });
 
+  it('gives mock and real builds separate Metro caches', () => {
+    const cacheKey = (useMocks: string) => {
+      process.env.USE_MOCKS = useMocks;
+      let version = '';
+      jest.isolateModules(() => {
+        version = jest.requireActual<{ cacheVersion: string }>('../metro.config').cacheVersion;
+      });
+      return version;
+    };
+    expect(cacheKey('true')).toContain('USE_MOCKS=true');
+    expect(cacheKey('true')).not.toBe(cacheKey(''));
+  });
+
   it('leaves development builds and the dev server free', () => {
     process.env.API_BASE_URL = '';
     for (const profile of ['development', undefined]) {

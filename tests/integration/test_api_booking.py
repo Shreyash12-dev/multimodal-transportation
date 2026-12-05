@@ -216,11 +216,14 @@ async def test_live_events_carry_crowd_feedback(booked: dict[str, Any], session:
     }
     r = await booked["client"].post("/internal/live-events", json={"feedback": fb}, headers=service())
     assert r.status_code == 202 and r.json()["feedback_saved"] is True
-    row = (
-        (await session.execute(select(db.CrowdFeedback).where(db.CrowdFeedback.stop_id == "PUN:S_2231")))
-        .scalars()
-        .first()
+    # the row this test wrote: the development database may hold real taps for the same stop
+    mine = (
+        select(db.CrowdFeedback)
+        .where(db.CrowdFeedback.stop_id == "PUN:S_2231")
+        .where(db.CrowdFeedback.time == datetime.fromisoformat(fb["time"]))
+        .order_by(db.CrowdFeedback.id.desc())
     )
+    row = (await session.execute(mine)).scalars().first()
     assert row is not None and row.crowd == "Packed"
 
 

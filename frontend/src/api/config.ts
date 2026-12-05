@@ -30,6 +30,7 @@ interface Extra {
   mapStyleUrl?: string;
   sentryDsn?: string;
   useMocks?: boolean;
+  grievanceContact?: string;
 }
 
 const extra = (Constants.expoConfig?.extra ?? {}) as Extra;
@@ -43,6 +44,9 @@ export const API_BASE_URL = resolveBaseUrl({
 export const USE_MOCKS = extra.useMocks === true;
 
 export const MAP_TILE_URL = extra.mapStyleUrl?.trim() || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+
+/** Where the consent text sends questions and complaints (DPDP). A placeholder until GRIEVANCE_CONTACT is set. */
+export const GRIEVANCE_CONTACT = extra.grievanceContact?.trim() || 'contact@example.com';
 
 /**
  * Audio links are signed against the backend's PUBLIC_BASE_URL (localhost in development), which a phone

@@ -2,7 +2,7 @@
 PY ?= .venv/bin/python
 API_PORT ?= 8001  # fixed host ports: see Ports in CLAUDE.md
 
-.PHONY: run test lint schemas seed demo up down migrate test-services load otp ml-train
+.PHONY: run test lint schemas seed demo demo-wait up down migrate test-services load otp ml-train
 
 run:
 	$(PY) -m uvicorn app.main:app --reload --port $(API_PORT)
@@ -23,6 +23,10 @@ seed:
 
 demo:
 	$(PY) scripts/run_demo.py
+
+# next-bus "wait" advice with a SIMULATED live delay, in the running api container
+demo-wait:
+	docker compose exec -T api python scripts/demo_next_bus.py
 
 up:
 	docker compose up -d postgres redis

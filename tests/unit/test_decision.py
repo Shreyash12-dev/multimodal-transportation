@@ -294,6 +294,16 @@ def test_english_template_text() -> None:
     assert "cheapest" in out.ranked[0].reasons and not out.no_result
 
 
+def test_estimated_best_fare_starts_its_sentence_with_a_capital() -> None:
+    inp = demo_input("en")
+    estimated = sj("j_001", total_cost_inr=35, cost_is_estimate=True, time_min_p50=55, walk_m=450)
+    inp = inp.model_copy(update={"scored_journeys": [estimated, *inp.scored_journeys[1:]]})
+    out = agent.decide(inp)
+    assert "walk. About Rs 35, about 55 min" in out.explanation_text
+    assert "removed: about Rs 122" in out.explanation_text  # mid-sentence stays lower case
+    assert explain.check_numbers(out.explanation_text, out.facts) == []
+
+
 def test_schedule_wording_for_wait_advice() -> None:
     advice = NextBusAdvice(decision="wait", extra_wait_min=6, reason_code="estimate_from_schedule", buses=[])
     out = agent.decide(demo_input("en", next_bus_advice=advice))

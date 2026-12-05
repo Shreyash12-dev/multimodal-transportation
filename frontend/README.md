@@ -109,8 +109,20 @@ npm run fixtures    # refresh mocks/fixtures from ../tests/fixtures
 maestro test -e APP_URL=exp://<PC-IP>:8082 e2e/full_demo.yaml
 ```
 
-Login, plan, results, route, book, ticket, trip, feedback. The same flow is meant for `npm run mock` and for the
-real backend. It needs Maestro, adb and an Android phone or emulator.
+Login, plan, results, route, book, ticket, trip, feedback. The same flow runs on `npm run mock` and against the
+real backend. On a phone it needs Maestro, adb and an Android phone or emulator; **it has not been run on one**.
+
+**On the web driver** (Maestro 2.13, headless Chrome, no Android tools; Java 17 or newer):
+
+```powershell
+node scripts/maestro-web-flows.js        # writes e2e-web/ with a url instead of the Expo Go appId
+maestro test --headless --screen-size 800x2000 -e APP_URL=http://localhost:8082 e2e-web/full_demo.yaml
+```
+
+Two limits of that driver: it scrolls only the window, hence the tall screen; and it takes an element's
+`aria-label` as its id before `data-testid`, so the `id:` selectors find nothing in a React Native web build. The
+Phase 17 runs used a copy of Maestro with `data-testid` moved first in `maestro-web.js` (inside
+`lib/maestro-client.jar`, update it with `jar uf`). Without that change the flows stop at the first step.
 
 ## Layout
 

@@ -117,9 +117,18 @@ function plan(body: OrchestratorInput): FinalResponse {
   return { ...(demoPlan as unknown as FinalResponse), request_id: body.request_id };
 }
 
+/** The demo's start, which the backend's place fixture does not hold (e2e/demo_request.yaml picks it). */
+const DEMO_START: PlaceSuggestResponse['items'][number] = {
+  name: 'Hinjewadi Phase 1',
+  lat: 18.5913,
+  lon: 73.7389,
+  kind: 'landmark',
+  city: 'pune',
+};
+
 function suggest(query: string): PlaceSuggestResponse {
   const q = query.trim().toLowerCase();
-  const all = (places as PlaceSuggestResponse).items;
+  const all = [...(places as PlaceSuggestResponse).items, DEMO_START];
   if (q === 'college' || q === 'कॉलेज') {
     return { items: all.filter((p) => p.kind === 'college') };
   }

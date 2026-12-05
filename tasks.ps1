@@ -9,7 +9,7 @@
 #>
 param(
     [Parameter(Position = 0)]
-    [ValidateSet('setup', 'run', 'test', 'lint', 'schemas', 'seed', 'demo', 'up', 'down', 'migrate',
+    [ValidateSet('setup', 'run', 'test', 'lint', 'schemas', 'seed', 'demo', 'demo-wait', 'up', 'down', 'migrate',
                  'test-services', 'load', 'sync-drive', 'ml-train', 'otp', 'help')]
     [string]$Task = 'help',
     # load, otp
@@ -28,7 +28,7 @@ if (-not $apiPort -and (Test-Path '.env')) {
     if ($line) { $apiPort = $line.Matches[0].Groups[1].Value }
 }
 if (-not $apiPort) { $apiPort = '8001' }
-if (-not (Test-Path $py) -and $Task -notin @('setup', 'up', 'down', 'migrate', 'test-services', 'sync-drive', 'otp', 'help')) {
+if (-not (Test-Path $py) -and $Task -notin @('setup', 'demo-wait', 'up', 'down', 'migrate', 'test-services', 'sync-drive', 'otp', 'help')) {
     throw "Missing .venv. Run: .\tasks.ps1 setup"
 }
 
@@ -66,6 +66,8 @@ switch ($Task) {
                                'python', 'scripts/seed_db.py')
     }
     'demo'    { Invoke-Step $py @('scripts/run_demo.py') }
+    # next-bus "wait" advice with a SIMULATED live delay, in the running api container (rebuild it after a pull)
+    'demo-wait' { Invoke-Step 'docker' @('compose', 'exec', '-T', 'api', 'python', 'scripts/demo_next_bus.py') }
     'up'      { Invoke-Step 'docker' @('compose', 'up', '-d', 'postgres', 'redis') }
     'down'    { Invoke-Step 'docker' @('compose', 'down') }
     # DB work runs in the Linux api container (psycopg's libpq is blocked in the Windows venv).
@@ -86,5 +88,5 @@ switch ($Task) {
     'ml-train' { Invoke-Step $py @('-m', 'ml.training.pipeline') }
     # OpenTripPlanner: copy GTFS + OSM into routing/<city|all>, build graph.obj, serve it on OTP_PORT (8081)
     'otp'     { & (Join-Path $PSScriptRoot 'scripts\build_otp_graph.ps1') -City $City; if (-not $?) { exit 1 } }
-    'help'    { Write-Output 'Targets: setup, run, test, lint, schemas, seed, demo, up, down, migrate, test-services, load, sync-drive, ml-train, otp' }
+    'help'    { Write-Output 'Targets: setup, run, test, lint, schemas, seed, demo, demo-wait, up, down, migrate, test-services, load, sync-drive, ml-train, otp' }
 }

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import Animated, { FadeInRight } from 'react-native-reanimated';
 
+import { GRIEVANCE_CONTACT } from '@/api/config';
 import { ConsentList } from '@/components/AboutCard';
 import {
   AppText,
@@ -104,7 +105,7 @@ export default function Onboarding() {
           <Card>
             <ConsentList />
           </Card>
-          <AppText variant="small">{t('onboarding.consent.rights')}</AppText>
+          <AppText variant="small">{t('onboarding.consent.rights', { contact: GRIEVANCE_CONTACT })}</AppText>
         </Animated.View>
       )}
       {config.isError ? (

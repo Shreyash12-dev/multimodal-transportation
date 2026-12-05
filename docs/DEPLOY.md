@@ -167,8 +167,9 @@ npx eas-cli@latest env:create --environment preview --name API_BASE_URL --value 
 npx eas-cli@latest env:create --environment production --name API_BASE_URL --value https://api.yourdomain.in --visibility plaintext
 ```
 
-Also set per environment, when you have them: `MAP_STYLE_URL` (a tile provider: the public OpenStreetMap tiles are
-for light use only) and `GOOGLE_SERVICES_FILE` (a file variable with `google-services.json`, for push). Never put
+Also set per environment, when you have them: `GRIEVANCE_CONTACT` (a real, monitored address for the consent text;
+until then it shows the placeholder `contact@example.com`), `MAP_STYLE_URL` (a tile provider: the public
+OpenStreetMap tiles are for light use only) and `GOOGLE_SERVICES_FILE` (a file variable with `google-services.json`, for push). Never put
 a secret in these: they ship inside the app.
 
 ```powershell

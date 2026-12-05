@@ -9,7 +9,8 @@ checked, and what is still open. It is not an external audit or a penetration te
    `DEMO_OTP` can sign in **as any phone number**. A production API refuses to start in demo mode unless
    `ALLOW_DEMO_IN_PROD=true` and the code is its own 8 digits. Use that for a private demo only. With
    `DEMO_MODE=false` and no SMS provider, nobody can sign in.
-2. The consent text was written by the developer, has had no legal review, and names no grievance contact.
+2. The consent text was written by the developer and has had no legal review. Its grievance contact is the
+   placeholder `contact@example.com` until you set `GRIEVANCE_CONTACT` for the app build (`frontend/.env.example`).
 
 ## Accounts and tokens
 
@@ -143,8 +144,8 @@ rotation, device tokens, stream, Delete my data), `tests/unit/test_support_utils
 ## Open items
 
 - SMS provider (DLT-registered sender) for real logins.
-- A legal review of the consent text, a named grievance contact, and asking for consent again when the text
-  changes (today a phone that agreed to the old text is not asked again).
+- A legal review of the consent text, a real grievance contact (`GRIEVANCE_CONTACT`), and asking for consent again
+  when the text changes (today a phone that agreed to the old text is not asked again).
 - No dependency vulnerability scan in CI; Python versions float within a major version. `npm audit` reports
   moderate advisories inside Expo's tool chain (Phase 12).
 - `python-jose` is pinned to 3.4 or newer; consider moving to PyJWT.

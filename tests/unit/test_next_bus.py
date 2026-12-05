@@ -17,7 +17,7 @@ from app.schemas.journey import Journey, LegDeparture
 from app.schemas.request import Constraints
 from app.schemas.scoring import ScoredJourney
 from app.utils.time import IST
-from tests.journey_builders import T0, bus_journey, cab_journey, no_weather, reference, spy
+from tests.journey_builders import T0, at, bus_journey, cab_journey, no_weather, reference, spy
 
 NOW = datetime(2026, 11, 12, 7, 40, tzinfo=IST)  # Thursday
 W = Weights(time=0.2, cost=0.25, safety=0.1, crowd=0.15, walk=0.2, on_time=0.1)
@@ -181,6 +181,48 @@ def scored(j: Journey, **m: Any) -> ScoredJourney:
     return ScoredJourney.model_validate(
         {"journey_id": j.journey_id, "metrics": metrics, "model_versions": {}}
     )
+
+
+def test_moving_a_journey_takes_the_next_trip_that_can_be_caught() -> None:
+    # walk 0-4.4 min, bus 10-48, walk after; later trips 15 and 30 minutes after the first
+    j = with_departures(bus_journey(), [15, 30])
+
+    def moved(delta: float) -> Journey:
+        return whatif.move_journey(j, delta, T0, "j_001_w1")
+
+    same_bus = moved(5)  # at the stop at 9.4 min: the 10 minute bus is still caught
+    assert [leg.depart for leg in same_bus.legs] == [at(5), at(10), at(48)]
+    assert same_bus.legs[1].trip_id == "PUN:125_0810_01"
+    missed = moved(10)  # at the stop at 14.4: the next bus, at 25, and arrival 15 minutes later
+    assert missed.legs[1].trip_id == "PUN:125_15" and missed.legs[1].depart == at(25)
+    assert missed.legs[2].depart == at(63) and missed.legs[0].depart == at(15)  # walk just in time
+    assert whatif.extra_wait_min(j, missed, 10, T0) == pytest.approx(5)
+    assert whatif.extra_wait_min(j, same_bus, 5, T0) == 0
+    beyond = moved(60)  # no known trip that late: the same pattern an hour later
+    assert [leg.depart - old.depart for leg, old in zip(beyond.legs, j.legs, strict=True)] == [
+        timedelta(minutes=60)
+    ] * 3
+    assert moved(0).legs[1].depart == j.legs[1].depart
+
+
+async def test_latest_safe_departure_does_not_outlast_the_bus_it_needs() -> None:
+    j = with_departures(bus_journey(), [15, 30])
+    deadline = at(60)  # the first trip arrives about 50; the next one, about 65, is too late
+
+    async def by_arrival(si: ScoringInput) -> ScoringOutput:
+        return ScoringOutput(
+            scored=[scored(m, p_on_time=0.95 if m.legs[-1].arrive <= deadline else 0.1) for m in si.journeys]
+        )
+
+    inp = nb_input(
+        j,
+        top_journeys=[scored(j, time_min_p50=50)],
+        constraints=Constraints(arrive_by=deadline, min_p_on_time=0.7),
+    )
+    deps = agent.NextBusDeps(models=spy(), reference=reference(), use_cache=False, weather=no_weather)
+    out = await agent.run(inp, deps, score=by_arrival)
+    # arrive_by - time_p50 is 10 min, but leaving then misses the 10 minute bus (4.4 min of walking)
+    assert out.latest_safe_departure == at(5)
 
 
 def with_departures(j: Journey, minutes: list[int]) -> Journey:

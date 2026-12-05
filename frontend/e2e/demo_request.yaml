@@ -1,6 +1,6 @@
 # Maestro: the acceptance demo from the Plan hub (run first_run.yaml first).
 #   maestro test -e APP_URL=exp://<PC-IP>:8082 e2e/demo_request.yaml
-# Not run with Maestro: there is no Maestro or Android tooling on the build PC (PROGRESS.md, Phase 14).
+# Run on Maestro's web driver only, not on a device: frontend/README.md, "End-to-end flows".
 appId: host.exp.exponent
 ---
 - openLink: ${APP_URL}
@@ -8,6 +8,15 @@ appId: host.exp.exponent
     visible:
       id: plan-send
     timeout: 120000
+# the start is chosen too: the device's own location may be anywhere
+- tapOn:
+    id: chip-origin
+- tapOn:
+    id: place-search
+- inputText: Hinjewadi Phase 1
+- tapOn:
+    id: place-result
+    index: 0
 # destination "college" (the demo user's saved place)
 - tapOn:
     id: chip-destination

@@ -4,7 +4,7 @@
 #   maestro test -e APP_URL=exp://<PC-IP>:8082 e2e/full_demo.yaml
 # The same flow runs on both. On the real backend without an LLM key the typed sentence ends in a question, and
 # demo_request.yaml then fills in the form.
-# Not run with Maestro: there is no Maestro or Android tooling on the build PC (PROGRESS.md, Phase 14).
+# Run on Maestro's web driver only, not on a device: frontend/README.md, "End-to-end flows".
 appId: host.exp.exponent
 ---
 - runFlow: first_run.yaml

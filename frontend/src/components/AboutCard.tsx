@@ -3,6 +3,7 @@ import Constants from 'expo-constants';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { GRIEVANCE_CONTACT } from '@/api/config';
 import { usePrefs } from '@/store/prefs';
 import { spacing, useTheme } from '@/theme';
 import { formatDate, localDigits } from '@/utils/format';
@@ -59,7 +60,7 @@ export function AboutCard() {
       <AppText weight="semibold">{t('profile.privacyTitle')}</AppText>
       <AppText variant="small">{t('onboarding.consent.intro')}</AppText>
       <ConsentList />
-      <AppText variant="small">{t('onboarding.consent.rights')}</AppText>
+      <AppText variant="small">{t('onboarding.consent.rights', { contact: GRIEVANCE_CONTACT })}</AppText>
       {consentAt ? (
         <AppText variant="small" muted testID="consent-date">
           {t('profile.consentOn', { date: formatDate(consentAt, lang) })}

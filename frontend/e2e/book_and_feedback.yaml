@@ -3,7 +3,7 @@
 #   maestro test -e APP_URL=exp://<PC-IP>:8082 e2e/full_demo.yaml
 # The demo-time trip (10 Nov 2026) counts as finished once that date has passed, which is why the ticket
 # offers "Rate this ride" straight away.
-# Not run with Maestro: there is no Maestro or Android tooling on the build PC (PROGRESS.md, Phase 14).
+# Run on Maestro's web driver only, not on a device: frontend/README.md, "End-to-end flows".
 appId: host.exp.exponent
 ---
 # S11: the demo label stays on screen, one confirm button

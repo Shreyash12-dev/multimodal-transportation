@@ -1,9 +1,16 @@
 # PROGRESS
 
-Last updated: 2026-11-30 · Current phase: **16 done** (performance, security, observability, CI, deployment).
-**Open:** the CI result on GitHub has not been seen (private repository, no `gh`); the production stack was tried on
-this PC only, not on a VM; the app's 60 fps target is **not met** on a throttled browser and nothing has run on a
-phone; all trained models are still **simulated**, none in production · Next: your checks
+Last updated: 2026-12-05 · **Final status: v1.0.0, Phase 17 done** (final integration, checklists, README, demo).
+A demo-ready project on one PC, not a launched service.
+
+- **Works:** door-to-door planning in three cities on rule-based models, ranking and explanation in en / hi / mr,
+  next-bus and what-if, demo booking, delay alerts, crowd feedback, Delete my data; backend and app tests green;
+  the Maestro chain passes on the web driver, on mocks and on the real backend.
+- **Not done:** real trained models (all are simulated, none in production), a server, SMS logins, an LLM key,
+  live bus / traffic feeds, anything on a physical phone, voice fast enough on this PC today, 60 fps with 30 cards,
+  contract sign-off, native-speaker and legal review. See "Not done, and why".
+- **CI on GitHub:** the run for this push has **not been seen** (private repository; `gh` is installed but not logged
+  in). Every job was reproduced on this PC from a clean export and passed.
 
 **Ports are fixed** (CLAUDE.md "Ports"): api 8001, postgres 5433, redis 6380, otp 8081, ml-serving 9001,
 lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do not change them.
@@ -56,9 +63,10 @@ lang-service 9100, Expo 8082. Compose project `multimodal-transportation`. Do no
 - [x] 15 — Frontend I: Expo scaffold, generated types, mock server, i18n, S01–S06 (your Phase 12), S07–S08 (your
   Phase 13), S14 (your Phase 14)
 - [~] 16 — Frontend II: S09–S10 (your Phase 13), S11–S13, S15–S16, push, offline, voice, i18n (your Phase 14);
-  Maestro flows written, **not run with Maestro**
+  Maestro flows run on the web driver only (Phase 17), **never on a device**
 - [~] 17 — Hardening: latency + caching, privacy review, observability, CI, deployment files (your Phase 16;
   Mumbai and Nashik were your Phase 15). Open: a real VM, a phone, an SMS provider
+- [x] 18 — Final integration, checklists, README, demo script, tag v1.0.0 (your Phase 17)
 
 ## Phase 0 — GAP table (audit 2026-11-27)
 
@@ -1325,6 +1333,152 @@ the consent text, `eas.json`, release checks, `expo-dev-client` and `--go` in th
 - Production stack under project `mmt-prodtest` on ports 18080 / 18443 with a self-signed certificate: migrate,
   load of all three cities, HTTPS checks, plans and stream, limits, metrics; then removed.
 
+## Phase 17 — final integration, checklists, README and demo (done 2026-12-05)
+
+Sources: your Phase 17 prompt; all four guides. No port, contract file or field name changed.
+
+### Verification (2026-12-04 and 05)
+
+| Check | Result |
+|---|---|
+| Stack | postgres, redis, otp, ml-serving, api, worker up with `--profile routing --profile ml`; data of all three cities already loaded (89 / 336 / 132 stops); Expo on 8082 |
+| Backend, `.\tasks.ps1 test-services` (Docker) | **1186 passed**, 0 skipped (2026-12-04, after the last backend change) |
+| ruff, ruff format, mypy (strict) in Docker | clean |
+| App: `npm test` · `npx tsc --noEmit` · `npm run lint` | **358 passed** (29 suites) · clean · clean (2026-12-05). `expo-doctor` 19/20: six Expo packages have newer patch releases, not upgraded |
+| Maestro `full_demo.yaml` on mocks | **passed**, all three sub-flows, with the final `demo_request.yaml` |
+| Maestro `full_demo.yaml` on the real backend | **passed**: login, typed sentence, question, form, results, next bus, what-if, route, booking, ticket, trip, crowd tap |
+| GitHub Actions | **not seen** (`gh` not logged in). Reproduced 2026-12-05 from a clean export: gitleaks on the history, no leaks; backend job in `python:3.11-slim` with fresh PostGIS and Redis and a fresh install (ruff, format, mypy; 1002 passed + 43 skipped, 121 passed + 20 skipped, skips for data and services CI lacks); app job in `node:24-slim` (`npm ci`, lint, types, 358 passed); all four image builds; production compose and nginx check |
+
+**How Maestro was run.** Maestro 2.13 on its **web** driver in headless Chrome (800 x 2000), against the Expo web
+build. There is no Android SDK, adb or phone here. The driver takes `aria-label` as an element's id before
+`data-testid`, so a **patched copy of Maestro** (in a temporary folder) was used; flows differ from the committed
+ones only in `appId` → `url` (`frontend/scripts/maestro-web-flows.js`, `frontend/README.md`). It has **not** run on a
+phone or emulator.
+
+### Manual demo run (live stack, stub models, about 22:00–22:40 IST)
+
+| Scenario | How | Result |
+|---|---|---|
+| English acceptance, typed | API and app | one question (`llm_parse_failed`, no LLM key), 17 ms |
+| — form answer, same `request_id` | API and app | **walk 680 m → Bus PUN:125 07:50–08:28 → walk 112 m, Rs 40, 51 min: rank 1**; three options removed `over_budget`, Auto + Metro about Rs 237 named in the explanation; 857 ms the first time, 79–118 ms on five repeats (**< 2 s**) |
+| Acceptance demo on fixed data | `tests/e2e/test_demo_request.py` | passes: Bus 125 Rs 35 rank 1, Metro + auto Rs 122 `over_budget`, numbers in facts, < 2 s |
+| Hindi typed request | API | question in Hindi; form answer ok, Hindi explanation, 103 ms |
+| Marathi typed request | API | question in Marathi; form answer ok, Marathi explanation, 74 ms |
+| Marathi (and English) voice | language service up, espeak-spoken test clips | upload and plan work, but **Whisper small took 20–35 s per clip** with the whole stack running, over the API's 6 s limit: `clarify` + `asr_unavailable`, "please type" in the user's language. Called directly it heard the English clip as "I need to reach college by NINORM." (0.58); the robotic Marathi clip was not usable (0.04–0.39). **No transcript was produced through a plan in this phase** (known issue 94) |
+| Sliders / form | API | Cheapest preset: Bus 125 (Rs 40) first; Fastest: cab (about Rs 453) first, bus second |
+| Clarification question | API and app | "I want to go somewhere" → question; form answer with the same `request_id` → ok |
+| Next-bus **wait** | `.\tasks.ps1 demo-wait`, 17 Nov 07:20, **simulated** 8 min delay on the first bus | timetable only: take now; with the delay: **wait +7 min, `next_bus_less_crowded`** (High → Medium) |
+| What-if "Use this time" | API and app | +20 min → the 08:20 bus, arriving 9:01: with arrive-by 9:00 the no-route state, with 9:30 ok. Found and fixed: see below |
+| Booking + offline ticket | app, departing at once | 2 passengers, Rs 80, `is_demo`, watermark; with the API blocked and the page reloaded the saved ticket still showed |
+| Simulated delay alert | `POST /internal/live-events`, Bus 125, 45 min | 202, 1 alert; on the app's trip screen 28 s later by the poll; with a threatened arrive-by it offers rebooking; returned only once |
+| Crowd feedback | app, two taps (Standing, Yes) | stored; `crowd_feedback` has no user column |
+| Mumbai | API, 25 Nov 08:00 | Andheri → BKC: train Western Slow + bus M02 (Rs 15, 53 min) first, then bus M01, metro 1 + 3 + auto, auto; 859 ms. CSMT → Gateway of India: bus M07, cab, walk, **no auto**; 338 ms |
+| Nashik | API, 25 Nov 08:00 | CBS → Nashik Road station: auto (about Rs 238) first, cab, bus 203I (Rs 20), 107 + 151T; 477 ms |
+| Delete my data, test user | API and app | every table with a `user_id` empty for the user, `route_choices` unchanged, old access and refresh tokens 401; in the app: confirmation, then back to onboarding |
+
+The throwaway users, crowd taps and demo bookings made by these runs were removed from the dev database afterwards.
+
+### Found and fixed in this phase
+
+| Problem | Fix |
+|---|---|
+| **"Latest safe departure" could name a time that misses the bus** (said 8:05; leaving at 8:00 already arrived 9:01). What-if showed 51 min for it | what-if and the latest safe departure now move to a real later trip that can still be caught (`next_bus_whatif/whatif.py`): 7:55, and +20 min shows 61 min. `test_moving_a_journey_takes_the_next_trip_that_can_be_caught`, `test_latest_safe_departure_does_not_outlast_the_bus_it_needs` |
+| After `npm run mock`, `npm start` **kept answering from mocks** in the browser (Metro cached the app config) | `frontend/metro.config.js` keys the cache on those settings; `release.test.ts` |
+| The API image left out the gazetteer sheets: the offline place search was empty in Docker | `deploy/Dockerfile`, `.dockerignore`; `tests/unit/test_docker_image.py` |
+| English explanation: "Best: Auto. about Rs 238" | capital letter; `test_estimated_best_fare_starts_its_sentence_with_a_capital` |
+| `test_live_events_carry_crowd_feedback` failed whenever the database held a real tap (known issue 77) | the test reads its own row |
+| The Maestro demo flow assumed the device was in Hinjewadi | `demo_request.yaml` picks the start; the mock search knows it |
+
+Added: grievance contact in the consent text (`GRIEVANCE_CONTACT`, placeholder `contact@example.com`),
+`scripts/demo_next_bus.py` (`.\tasks.ps1 demo-wait`), portfolio [README.md](README.md), screenshots and GIF in
+`docs/screenshots/` (web build against the local backend), [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
+
+## Doc checklists (Phase 17, final)
+
+`[x]` done with evidence · `[~]` partly · `[ ]` not done.
+
+### Doc 1 §9 (ML models and data)
+
+| | Item | Evidence, or what is missing and why |
+|---|---|---|
+| [ ] | Contracts agreed with the agents person | written in `contracts/models/` and tested (`tests/contract/test_contracts.py`); no second person has signed them off |
+| [x] | Stub endpoints for all models working | `ml/serving/tests/test_serving.py::test_predict_matches_stub_in_order`, `tests/contract/test_stubs.py` |
+| [ ] | Drive folders created and shared | the tree is mirrored in `ml/TravelAI/`; creating and sharing it needs your Google account (`gdrive` remote) |
+| [~] | D1, D3, D4 downloaded and validated | D3 done; D1 built from published lists (no Transitland key or operator feed); D4 typed and validated, many rows `provisional`. `tests/unit/test_data_download.py` |
+| [~] | Pollers running and uploading nightly | worker jobs run (`tests/unit/test_worker_jobs.py`); weather records; traffic needs a key, live bus needs a feed, upload needs rclone |
+| [~] | Crowd feedback form live | in-app tap and `/v1/feedback` work (`FeedbackScreen.test.tsx`, `test_feedback_stored_without_user_id`); nobody outside this PC uses it yet, no Google Form |
+| [x] | Licences recorded | `ml/TravelAI/01_data/LICENCES.md` (Nashik timetable source terms unchecked, said there) |
+| [~] | First trained model compared against its stub | all six, **on simulated data only**: `ml/TravelAI/05_logs/compare/`, `tests/contract/test_model_swap.py::test_comparison_on_the_same_1000_cases` |
+| [~] | `registry.json` and `06_serving_bundle/` updated after each approval | works for staging (`test_approve_moves_current_to_previous_and_copies`); nothing approved for production: simulated models are refused (`test_simulated_model_never_approved_for_production`) |
+
+### Doc 2 §12 (agents)
+
+| | Item | Evidence, or what is missing and why |
+|---|---|---|
+| [x] | Repo, folders and `.env.example` created | repository layout, `.env.example` |
+| [ ] | Contracts signed off by both people | needs the ML person and a frontend reviewer |
+| [x] | All stubs return the correct format and pass contract tests | `tests/contract/test_stubs.py::test_stub_outputs_valid_and_aligned` |
+| [x] | Model client with fallback to stubs | `tests/unit/test_model_client.py::test_failures_fall_back_to_stub` |
+| [x] | Orchestrator graph runs end to end on stubs | `tests/integration/test_orchestrator_chain.py::test_chain_on_recorded_otp` |
+| [x] | Filter, Pareto and ranking covered by unit tests | `tests/unit/test_decision.py` (`test_apply_filters_and_closest`, `test_pareto_each_criterion`, `test_score_formula_exact`) |
+| [x] | Next-bus rule and What-If outputs working | `tests/unit/test_next_bus.py`; manual run above |
+| [x] | Explanation numbers verified against facts | `test_template_numbers_are_facts` (en, hi, mr), `test_demo_explanation_numbers_in_every_language` |
+| [x] | Feedback endpoint live and storing in the agreed format | `test_feedback_stored_without_user_id`, `test_export_feedback_csv` |
+| [x] | Latency under 2 seconds on the demo request | `test_demo_request`; live 0.86 s first, about 0.1 s repeated; `docs/PERFORMANCE.md` (one request at a time, stub models, no LLM) |
+
+### Backend Guide §18
+
+| | Item | Evidence, or what is missing and why |
+|---|---|---|
+| [x] | Repo, folders and `.env.example` created | as above |
+| [ ] | Contracts signed off by both people (models and agents) | as above |
+| [x] | All stubs return the correct format and pass contract tests | `tests/contract/test_stubs.py` |
+| [x] | Model client with fallback and `model_call_log` | `tests/unit/test_model_client.py`, `tests/integration/test_api_plan.py::test_demo_through_the_api` |
+| [x] | Database migrations, seed and GTFS load working | `tests/integration/test_db.py`, `test_loaders_db.py`; loaded database of three cities |
+| [x] | Orchestrator runs end to end on stubs | `test_orchestrator_chain.py` |
+| [x] | Filter, Pareto and ranking covered by unit tests | `tests/unit/test_decision.py` |
+| [x] | Next-bus rule and What-If outputs working | `tests/unit/test_next_bus.py` |
+| [x] | Explanation numbers verified against facts in en, hi, mr | `test_template_numbers_are_facts`, `test_orchestrator_language.py`. LLM wording only with scripted answers |
+| [~] | Feedback endpoint live; nightly export to the ML person's Drive tested | endpoint and export tested (`test_nightly_export_writes_both_files_and_uploads`, upload faked); **no real Drive upload**: needs rclone and the remote |
+| [x] | Auth, rate limit and demo booking working with the Demo label | `test_otp_login_demo`, `test_rate_limit_429`, `test_book_writes_the_ticket_booking_and_route_choice`, `TicketScreen.test.tsx`. Login is a demo code: no SMS provider |
+| [x] | Latency under 2 seconds on the demo request | as above |
+| [~] | Open items O1 to O7, M1 and M2 closed | all implemented (`test_contracts.py` checks M1; `feature_list.json` per version folder for M2); agreeing them needs the other roles |
+
+### Frontend Guide §14
+
+| | Item | Evidence, or what is missing and why |
+|---|---|---|
+| [x] | App created, mock server and generated types working | `frontend/__tests__/contract.test.ts`, `npm run mock`, Maestro on mocks |
+| [~] | All 16 screens built with loading, empty and error states | built, one test file per screen in `frontend/__tests__/`; **seen on web only** |
+| [~] | Three languages complete, Devanagari fonts checked | every key exists in en / hi / mr (`app.test.ts`); fonts checked on web (screenshot `docs/screenshots/results-marathi.png`); no native-speaker review, no phone |
+| [x] | Sliders normalise to 1 and presets work | `frontend/__tests__/weights.test.ts` |
+| [x] | Every estimate carries a visible Estimate tag | `JourneyCard.test.tsx` and the screen tests |
+| [x] | Demo ticket watermark cannot be hidden | `TicketScreen.test.tsx` |
+| [x] | Feedback tap works in two taps and reaches `/v1/feedback` | `FeedbackScreen.test.tsx`, Maestro `book_and_feedback.yaml`, manual run |
+| [~] | Voice record, upload and playback work | `VoiceNightOffline.test.tsx`; web checked in Phase 14; **not on a phone**; transcription too slow on this PC today (known issue 94) |
+| [x] | Full example runs end to end on stub models | Maestro `full_demo.yaml` on mocks and the real backend; typed text goes through the form until an LLM key is set |
+| [~] | Open items O1 to O7 agreed and closed | implemented; sign-off open |
+
+### Frontend Guide §12 (testing) — still open
+
+Maestro on a device; manual checks on a low-end phone, slow network, large font, screen reader and airplane mode;
+60 fps with 30 cards (not met on a throttled browser, Phase 16).
+
+## Not done, and why
+
+| Item | Why | What it takes |
+|---|---|---|
+| Real trained models | no real rows: Doc 1 asks for weeks of live-feed / traffic data, crowd taps and surveys | collectors with a key / feed, users, 4–6 weeks |
+| Deployment on a server | no VM or domain (your decision: none now) | `docs/DEPLOY.md` |
+| Real logins | no SMS provider | a DLT-registered sender |
+| LLM parsing and wording | no LLM key | `LLM_PROVIDER`, `LLM_API_KEY`, then `scripts/record_llm_responses.py` |
+| Live bus and traffic | no GTFS-Realtime feed, no TomTom / HERE key | feed URLs, a key |
+| Phone testing, Android builds, push | no Android tooling, Expo or Firebase account | a phone, EAS, Firebase |
+| Operator timetables and official fare charts | not published / not supplied | feeds or charts |
+| Drive folders and upload | needs your Google account | `rclone config` |
+| Contract sign-off, native-speaker and legal review | needs people | reviewers |
+| Real payments and tickets | out of scope: demo by design | operator or ONDC integration |
+
 ## Decisions and deviations
 
 - `USE_STUB_FARE=true` in `.env.example` (docs say false) until ml-serving is up — per Phase 0 instruction.
@@ -1877,10 +2031,34 @@ Also resolved in Phase 14: the first part of 51 (Delete my data and the rating s
 Resolved in Phase 16: 49 (logout revokes the token), 50 (CORS exposes `Retry-After`), 53 (CI has a frontend job;
 the `npm audit` advisories remain), 78 (sign-up race). Reduced: 21 and 63 (OTP warm-up and the hard limit).
 
+94. (Phase 17) **Voice is too slow on this PC with the whole stack running:** Whisper small took 20–35 s per clip
+    (Phase 9 measured 2–3 s), the API waits 6 s (`ASR_TIMEOUT_MS`), so every voice plan ended in `asr_unavailable`.
+    Memory was short (about 0.6–1.5 GB free on the host); the cause was not isolated. Try with the other stack and
+    heavy programs closed, a smaller `ASR_MODEL_SIZE`, or a GPU. Test clips were espeak speech, not a person.
+95. (Phase 17) What-if and latest safe departure use real trips only for the **first** transit leg and only as far
+    as its known departures (about four). Later times and later transfers still shift as a block.
+96. (Phase 17) The Maestro runs needed a **patched Maestro** for the web driver and a 2000 px high window. On a
+    device they are untested (`appId: host.exp.exponent`, Expo Go).
+97. (Phase 17) The next-bus "wait" advice cannot be seen with the app's demo time (10 Nov is a holiday) and there
+    is no live feed: show it with `.\tasks.ps1 demo-wait` (simulated delay) or `npm run mock`.
+98. (Phase 17) The consent text's contact is the placeholder `contact@example.com` until `GRIEVANCE_CONTACT` is set.
+99. (Phase 17) The repository has no licence file, so others may read but not reuse the code.
+100. (Phase 17) Six Expo packages have newer patch releases (`expo-doctor`); run `npx expo install --check` and retest
+     before the next app change.
+
+Resolved in Phase 17: 24 (latest safe departure; "Peak" equalling "+20 min" for the demo remains, it is the same
+08:00), 48 and 68 in part (Maestro now runs, web driver only), 77 (the crowd test reads its own row), 91 in part
+(a contact address is shown; still no legal review, and old consent is not asked again).
+
 ## Needs from user
 
-- [ ] (Phase 16) Open the **Actions** tab on GitHub for this push; send me the log of anything red. To let me
-      watch it myself: install the GitHub CLI and run `gh auth login`.
+- [ ] (Phase 17) **CI:** run `gh auth login` and I can read the run, or open the Actions tab and send me anything red.
+- [ ] (Phase 17) Set a real, monitored `GRIEVANCE_CONTACT` (`frontend/.env`, and per EAS environment) before anyone
+      else uses the app.
+- [ ] (Phase 17) Rehearse `docs/DEMO_SCRIPT.md` once before presenting, between about 06:00 and 22:00, with heavy
+      programs closed; on a phone if you will present on one.
+- [ ] (Phase 17) Decide on a licence for the repository, and whether to make it public (the CI badge and the clone
+      command work for others only then). Check the Nashik timetable terms first.
 - [ ] (Phase 16) **A domain name and a cloud VM** (4 vCPU / 8 GB without voice, 8 vCPU / 16 GB with it, ports 80
       and 443, a DNS `A` record) and an email address for Let's Encrypt, then follow `docs/DEPLOY.md`.
 - [ ] (Phase 16) Decide how people sign in on a public server: an SMS provider, or a private demo
@@ -1889,7 +2067,7 @@ the `npm audit` advisories remain), 78 (sign-up race). Reduced: 21 and 63 (OTP w
 - [ ] (Phase 16) A phone check of speed: first result and scrolling 30 results on a preview build.
 - [ ] (Phase 16) Review the new consent text in all three languages (native speaker and legal), and name a
       grievance contact.
-- [ ] (Phase 15) Decide whether to fix the sign-up race (known issue 78); I recommend doing it next.
+- [x] (Phase 15) The sign-up race (known issue 78): fixed in Phase 16.
 - [ ] (Phase 15) **Nashik bus data:** check the BusKosh terms or get timetables / GTFS from Citilinc before any
       public use.
 - [ ] (Phase 15) `TRANSITLAND_API_KEY` or operator GTFS for BEST and Citilinc, and real suburban and metro
@@ -1907,7 +2085,7 @@ the `npm audit` advisories remain), 78 (sign-up race). Reduced: 21 and 63 (OTP w
 - [ ] (Phase 14) For push: a Firebase Android app (`google-services.json` for `dev.travelagent.app`, set
       `GOOGLE_SERVICES_FILE`), an EAS or Android Studio development build, and the backend service account (Phase 10
       item below).
-- [ ] (Phase 14) To run the end-to-end flows: install Maestro and adb, then
+- [ ] (Phase 14) To run the end-to-end flows **on a phone** (web driver done in Phase 17): install Maestro and adb, then
       `maestro test -e APP_URL=exp://<PC-IP>:8082 frontend/e2e/full_demo.yaml`, on mocks and on the real backend.
 - [ ] (Phase 14) Decide how auto and cab fares scale with passengers (known issue 70).
 - [ ] (Phase 14) A native Hindi / Marathi speaker to review the new strings (`booking`, `ticket`, `trip`, `push`,
@@ -1991,7 +2169,7 @@ the `npm audit` advisories remain), 78 (sign-up race). Reduced: 21 and 63 (OTP w
 - [ ] (Phase 6) The rclone remote `gdrive` (listed above) is also what export_feedback.py uploads with; the script
       skips the upload until it exists.
 
-## Doc checklists ticked
+## Doc checklist notes from earlier phases (history; the current state is "Doc checklists (Phase 17, final)")
 
 - Doc 2 §12 / Backend Guide §18: [x] Repo, folders and .env.example created.
 - Contracts written (models + agents). "Signed off by both people" is still open: needs the ML person and the

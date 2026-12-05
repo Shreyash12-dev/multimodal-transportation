@@ -281,7 +281,8 @@ async def what_if(
         safe = whatif.safe_candidates(now, c.arrive_by, top.metrics.time_min_p50)
     deltas = [o.delta_min for o in offsets] + safe
     moved = [
-        whatif.shift_journey(journey, delta, f"{journey.journey_id}_w{i}") for i, delta in enumerate(deltas)
+        whatif.move_journey(journey, delta, now, f"{journey.journey_id}_w{i}")
+        for i, delta in enumerate(deltas)
     ]
     out = await score(ScoringInput(journeys=moved, constraints=c, now=now))
     metrics = [s.metrics for s in out.scored]
@@ -289,12 +290,12 @@ async def what_if(
         WhatIfItem(
             label=o.label,
             depart=o.depart(now),
-            time_min=round(m.time_min_p50, 1),
+            time_min=round(m.time_min_p50 + whatif.extra_wait_min(journey, j, o.delta_min, now), 1),
             cost_inr=round(m.total_cost_inr, 2),
             crowd_level=m.crowd_level,
             p_on_time=round(m.p_on_time, 3),
         )
-        for o, m in zip(offsets, metrics, strict=False)
+        for o, j, m in zip(offsets, moved, metrics, strict=False)
     ]
     latest = None
     if safe and c.min_p_on_time is not None:
