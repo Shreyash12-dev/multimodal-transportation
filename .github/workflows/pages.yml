@@ -1,6 +1,6 @@
 # The public web demo on GitHub Pages: the app's web build on recorded sample answers, with no backend.
 # https://shreyash12-dev.github.io/multimodal-transportation/
-# Needs once: repository Settings -> Pages -> Source: "GitHub Actions" (docs/DEPLOY.md, "Web demo").
+# Needs once: repository Settings -> Pages -> Source: "GitHub Actions" (frontend/README.md, "Web demo").
 name: pages
 
 on:
