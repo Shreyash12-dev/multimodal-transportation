@@ -2,7 +2,7 @@
   "description": "Acceptance demo expectations checked by tests/e2e/test_demo_data.py against this fixture GTFS + fare_rules.csv",
   "origin": {"name": "Hinjewadi Phase 1", "lat": 18.5913, "lon": 73.7389},
   "destination": {"name": "COEP", "lat": 18.5293, "lon": 73.8568},
-  "now": "2026-11-10T07:40:00+05:30",
+  "now": "2026-11-12T07:40:00+05:30",
   "budget_inr": 100,
   "walk_m_per_min": 75,
   "road_factor": 1.3,

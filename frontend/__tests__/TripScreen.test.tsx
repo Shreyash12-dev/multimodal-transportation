@@ -25,19 +25,20 @@ const delay: Alert = {
   type: 'delay',
   message: 'Bus 125 is running about 15 min late.',
   suggested_action: 'rebook',
-  created_at: '2026-11-10T07:55:00+05:30',
+  created_at: '2026-11-12T07:55:00+05:30',
 };
 
-/** The backend hands each alert out once: the first poll has them, the next ones are empty. */
+/** The backend returns an alert until the app acknowledges it (Known issue 72). */
 let waiting: Alert[] = [];
 const serve = () =>
   mockBackend({
     handle: (r) => {
       if (r.path === '/v1/bookings/b_test0001') return { status: 200, body: demoBooking({ phase: 'active' }) };
-      if (r.path === '/v1/alerts') {
-        const alerts = waiting;
-        waiting = [];
-        return { status: 200, body: { alerts } };
+      if (r.path === '/v1/alerts') return { status: 200, body: { alerts: waiting } };
+      const read = /^\/v1\/alerts\/(.+)\/read$/.exec(r.path);
+      if (read && r.method === 'POST') {
+        waiting = waiting.filter((a) => a.id !== read[1]);
+        return { status: 200, body: { id: read[1], read: true } };
       }
       return undefined;
     },
@@ -52,7 +53,7 @@ const polls = () => callsTo('GET /v1/alerts').length;
 
 beforeEach(() => {
   // the middle of the bus ride
-  jest.useFakeTimers({ now: new Date('2026-11-10T08:00:00+05:30') });
+  jest.useFakeTimers({ now: new Date('2026-11-12T08:00:00+05:30') });
   jest.clearAllMocks();
   jest.mocked(useIsFocused).mockReturnValue(true);
   signIn();
@@ -106,7 +107,8 @@ describe('S13 Active trip', () => {
     expect(polls()).toBe(2);
     await tick(30_000);
     expect(polls()).toBe(3);
-    // returned once by the backend, still on screen
+    // kept, then acknowledged once: the backend stops returning it, the phone still shows it
+    expect(callsTo(`POST /v1/alerts/${delay.id}/read`)).toHaveLength(1);
     expect(screen.getAllByTestId('alert-card')).toHaveLength(1);
     expect(useTrips.getState().alerts['b_test0001']).toHaveLength(1);
   });
@@ -147,7 +149,7 @@ describe('S13 Active trip', () => {
 
     const request = sent[0] as OrchestratorInput;
     // planned from the app's clock, not from the booked time
-    expect(request.now.slice(0, 16)).toBe('2026-11-10T08:00');
+    expect(request.now.slice(0, 16)).toBe('2026-11-12T08:00');
     expect(request).toMatchObject({
       input_type: 'form',
       user_location: { lat: 18.56, lon: 73.8 },
@@ -155,7 +157,7 @@ describe('S13 Active trip', () => {
         origin: { name: 'My location', lat: 18.56, lon: 73.8 },
         destination: { name: 'COEP', lat: 18.5293, lon: 73.8568 },
         depart_after: request.now,
-        constraints: { max_cost_inr: 100, arrive_by: '2026-11-10T09:00:00+05:30', max_walk_m: 800 },
+        constraints: { max_cost_inr: 100, arrive_by: '2026-11-12T09:00:00+05:30', max_walk_m: 800 },
       },
     });
     expect(request.request_id).not.toBe('r_8f21');

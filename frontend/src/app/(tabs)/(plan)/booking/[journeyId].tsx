@@ -21,7 +21,7 @@ import { useDistance, usePrefs } from '@/store/prefs';
 import { useTrips } from '@/store/trips';
 import { useTheme } from '@/theme';
 import type { BookingRequest, BookingResponse } from '@/types';
-import { bookingTotal } from '@/utils/booking';
+import { bookingFare } from '@/utils/booking';
 import { formatDateTime, formatInr, formatMinutes, localDigits } from '@/utils/format';
 import { findRecommendation, journeyNames, timeIsEstimate } from '@/utils/results';
 
@@ -95,7 +95,8 @@ export default function Booking() {
   const last = journey.legs[journey.legs.length - 1]!;
   const estimate = metrics.cost_is_estimate;
   const names = journeyNames(journey, startName, destinationName);
-  const total = bookingTotal(metrics.total_cost_inr, passengers);
+  const fare = bookingFare(metrics, journey, passengers);
+  const total = fare.total;
 
   return (
     <Screen
@@ -168,10 +169,19 @@ export default function Booking() {
         <DataRow
           testID="booking-per-person"
           label={t('booking.perPerson')}
-          value={formatInr(metrics.total_cost_inr, lang, estimate)}
+          value={formatInr(fare.perPerson, lang, estimate && fare.perVehicle === 0)}
         >
-          {estimate ? <EstimateTag /> : null}
+          {estimate && fare.perVehicle === 0 ? <EstimateTag /> : null}
         </DataRow>
+        {fare.perVehicle > 0 ? (
+          <DataRow
+            testID="booking-per-vehicle"
+            label={t('booking.perVehicle', { n: localDigits(String(fare.vehicles), lang) })}
+            value={formatInr(fare.perVehicle, lang, estimate)}
+          >
+            {estimate ? <EstimateTag /> : null}
+          </DataRow>
+        ) : null}
         <DataRow testID="booking-total" label={t('booking.total')} value={formatInr(total, lang, estimate)}>
           {estimate ? <EstimateTag /> : null}
         </DataRow>

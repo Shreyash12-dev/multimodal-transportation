@@ -4,7 +4,7 @@
       "city": "pune",
       "mode": "auto",
       "distance_km": 2.3,
-      "time": "2026-11-10T08:34:00+05:30",
+      "time": "2026-11-12T08:34:00+05:30",
       "from_stop_id": null,
       "to_stop_id": null,
       "wait_min": 4
@@ -13,7 +13,7 @@
       "city": "pune",
       "mode": "bus",
       "distance_km": 18.6,
-      "time": "2026-11-10T07:50:00+05:30",
+      "time": "2026-11-12T07:50:00+05:30",
       "from_stop_id": "PUN:S_2231",
       "to_stop_id": "PUN:S_3302",
       "wait_min": null

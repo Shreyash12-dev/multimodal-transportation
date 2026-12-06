@@ -2,7 +2,7 @@
 
     python scripts/check_demo_data.py    (api container: docker compose run --rm -v ...:/srv api python ...)
 
-Hinjewadi Phase 1 (18.5913, 73.7389) -> COEP, 2026-11-10 07:40:
+Hinjewadi Phase 1 (18.5913, 73.7389) -> COEP, 2026-11-12 07:40:
 - boarding stop of PUN:125 nearest the origin (PostGIS, stops served per headways) within ~350 m;
 - PUN:125 headway at that stop around 07:40-08:00 (headways table);
 - ride time Ph1 -> stop nearest COEP from the GTFS in interim/gtfs/pmpml (stop_times are not in the DB);
@@ -30,7 +30,7 @@ from scripts._common import INTERIM_GTFS, gtfs_time_min, read_feed, run, with_co
 
 ORIGIN = (18.5913, 73.7389)
 DEST = (18.5293, 73.8568)
-NOW = datetime(2026, 11, 10, 7, 40, tzinfo=IST)
+NOW = datetime(2026, 11, 12, 7, 40, tzinfo=IST)
 ROAD_FACTOR = 1.3
 
 

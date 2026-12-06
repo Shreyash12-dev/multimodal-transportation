@@ -292,6 +292,31 @@ def test_english_template_text() -> None:
         ("j_003", "over_budget"),
     ]
     assert "cheapest" in out.ranked[0].reasons and not out.no_result
+    # Known issue 61: each removed option says what it was
+    j2 = next(r for r in out.removed if r.journey_id == "j_002")
+    assert j2.modes and "walk" not in j2.modes and set(j2.modes) <= {"bus", "metro", "train", "auto", "cab"}
+
+
+def test_removed_item_names_modes_and_routes() -> None:
+    from app.schemas.journey import MileSegment
+    from tests.journey_builders import bus_journey, cab_journey
+
+    base = bus_journey()
+    legs = [
+        leg.model_copy(update={"route_short_name": "125"}) if leg.mode == "bus" else leg for leg in base.legs
+    ]
+    bus = base.model_copy(
+        update={
+            "legs": legs,
+            "first_mile": MileSegment(mode="auto", distance_m=900, duration_min=4, cost_inr=30),
+        }
+    )
+    item = agent.removed_item(bus.journey_id, bus, "over_budget")
+    assert item.reason == "over_budget" and item.modes == ["auto", "bus"]
+    assert item.route_short_names == ["125"]
+    cab = agent.removed_item("j_003", cab_journey(), "late")
+    assert agent.removed_item("j_009", None, "late").modes is None
+    assert cab.modes == ["cab"] and cab.route_short_names is None
 
 
 def test_estimated_best_fare_starts_its_sentence_with_a_capital() -> None:

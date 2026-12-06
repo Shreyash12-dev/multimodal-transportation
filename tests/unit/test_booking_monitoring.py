@@ -256,3 +256,48 @@ async def test_booking_waits_for_a_plan_still_being_saved() -> None:
     plans.mark_pending("r_slow")
     assert await plans.wait_saved("r_slow", timeout_s=0.05) is False
     plans.mark_saved("r_slow")
+
+
+# ---------------------------------------------------------------- passengers (Known issue 70)
+def test_passengers_multiply_per_person_fares_only() -> None:
+    from app.agents.booking.agent import total_cost, vehicles
+    from app.schemas.journey import MileSegment
+    from tests.journey_builders import cab_journey
+
+    bus = bus_journey()
+    assert (
+        total_cost({"total_cost_inr": 35, "fare_per_person_inr": 35, "fare_per_vehicle_inr": 0}, bus, 3)
+        == 105
+    )
+    # metro (Rs 30 a person) + an auto last mile (Rs 90 for the auto)
+    metro_auto = bus.model_copy(
+        update={"last_mile": MileSegment(mode="auto", distance_m=2500, duration_min=9, cost_inr=90)}
+    )
+    m = {"total_cost_inr": 120, "fare_per_person_inr": 30, "fare_per_vehicle_inr": 90}
+    assert total_cost(m, metro_auto, 1) == 120
+    assert total_cost(m, metro_auto, 3) == 30 * 3 + 90  # three share one auto
+    assert vehicles(metro_auto, 4) == 2 and total_cost(m, metro_auto, 4) == 30 * 4 + 90 * 2  # an auto seats 3
+    cab = cab_journey()
+    c = {"total_cost_inr": 240, "fare_per_person_inr": 0, "fare_per_vehicle_inr": 240}
+    assert vehicles(cab, 4) == 1 and total_cost(c, cab, 4) == 240  # one cab for four
+    auto = cab_journey(mode="auto")
+    assert total_cost({**c, "total_cost_inr": 150, "fare_per_vehicle_inr": 150}, auto, 2) == 150
+
+
+def test_plans_saved_before_the_split() -> None:
+    from app.agents.booking.agent import total_cost
+    from tests.journey_builders import cab_journey
+
+    assert total_cost({"total_cost_inr": 35}, bus_journey(), 2) == 70  # no auto / cab: all per person
+    assert total_cost({"total_cost_inr": 200}, cab_journey(), 2) == 400  # cannot split: the old rule
+
+
+def test_scoring_splits_the_fare() -> None:
+    from app.agents.scoring.aggregate import LegScore, cost, cost_split
+
+    legs = [
+        LegScore("walk", 5, 6, 400),
+        LegScore("metro", 20, 22, fare_inr=30),
+        LegScore("auto", 9, 12, fare_inr=90, fare_is_estimate=True),
+    ]
+    assert cost(legs) == (120, True) and cost_split(legs) == (30, 90)

@@ -1,0 +1,254 @@
+{
+ "request": {
+  "operationName": "Plan",
+  "query": "\nquery Plan($from: InputCoordinates!, $to: InputCoordinates!, $date: String!, $time: String!,\n           $arriveBy: Boolean, $modes: [TransportMode], $n: Int, $searchWindow: Long) {\n  plan(from: $from, to: $to, date: $date, time: $time, arriveBy: $arriveBy, transportModes: $modes,\n       numItineraries: $n, searchWindow: $searchWindow) {\n    routingErrors { code description }\n    itineraries {\n      startTime endTime duration walkDistance\n      legs {\n        mode startTime endTime distance duration transitLeg serviceDate\n        from { name lat lon stop { gtfsId name code } }\n        to { name lat lon stop { gtfsId name code } }\n        route { gtfsId shortName longName }\n        trip { gtfsId directionId stoptimes { stop { gtfsId } stopPosition } }\n        intermediatePlaces { name lat lon stop { gtfsId name } }\n        legGeometry { points }\n      }\n    }\n  }\n}\n",
+  "variables": {
+   "from": {
+    "lat": 18.5204,
+    "lon": 73.8567
+   },
+   "to": {
+    "lat": 18.540399999999998,
+    "lon": 73.8767
+   },
+   "date": "2026-12-07",
+   "time": "09:00",
+   "arriveBy": false,
+   "modes": [
+    {
+     "mode": "BUS"
+    },
+    {
+     "mode": "WALK"
+    }
+   ],
+   "n": 2,
+   "searchWindow": null
+  }
+ },
+ "response": {
+  "data": {
+   "plan": {
+    "routingErrors": [],
+    "itineraries": [
+     {
+      "startTime": 1796614200000,
+      "endTime": 1796617292000,
+      "duration": 3092,
+      "walkDistance": 3904.72,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1796614200000,
+        "endTime": 1796617292000,
+        "distance": 3904.72,
+        "duration": 3092.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 18.5204,
+         "lon": 73.8567,
+         "stop": null
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 18.5404,
+         "lon": 73.8767,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "og`pBgdxaMG?S@M@C?A_@?eAG}A[MMGMKEEAGAMk@CUGOIGOGMsANEg@G{A?IAkCAm@CqAAy@A[Aa@Ko@Qc@IMW]CGQk@EUC[AQ?c@AgA?EA]{CKA[GoCQAOQIGIIUKaBsAIGq@k@CAm@g@KI{AwAMKw@u@@GRcBDqCCEEEEG\\y@QGKS[w@q@gB}@uCeAgD_@iAk@gBc@uAq@wBM]K[Sk@]iASSUi@GKHe@GQQM_@GK@[?}@?Y@[@[?g@BE?Y@M?k@@AaAW?Ae@QDm@JuAVE@A@@x@?p@w@LIAYOIGQGa@?WDmFv@e@H]?OCI?qAOE[K{@OsAYBs@HgALeEn@_CZASsEaBWSS]WUe@g@g@c@WSKIMO_@g@W_@KSGQ[eAOk@M_ACOmEb@"
+        }
+       }
+      ]
+     },
+     {
+      "startTime": 1796614307000,
+      "endTime": 1796616665000,
+      "duration": 2358,
+      "walkDistance": 2100.2599999999998,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1796614307000,
+        "endTime": 1796614680000,
+        "distance": 406.39,
+        "duration": 373.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 18.5204,
+         "lon": 73.8567,
+         "stop": null
+        },
+        "to": {
+         "name": "Shaniwar Wada",
+         "lat": 18.5194,
+         "lon": 73.8553,
+         "stop": {
+          "gtfsId": "PMPML:S_3030",
+          "name": "Shaniwar Wada",
+          "code": null
+         }
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "og`pBgdxaMG?S@M@C??`@Cd@?d@C`@@~@XUVWLMFJBBDEBFDJ@xA@`@?@H?H??FN?B??KD?r@A?`@x@??Y?A"
+        }
+       },
+       {
+        "mode": "BUS",
+        "startTime": 1796614680000,
+        "endTime": 1796615340000,
+        "distance": 2795.56,
+        "duration": 660.0,
+        "transitLeg": true,
+        "serviceDate": "2026-12-07",
+        "from": {
+         "name": "Shaniwar Wada",
+         "lat": 18.5194,
+         "lon": 73.8553,
+         "stop": {
+          "gtfsId": "PMPML:S_3030",
+          "name": "Shaniwar Wada",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Pune Station",
+         "lat": 18.5285,
+         "lon": 73.8745,
+         "stop": {
+          "gtfsId": "PMPML:S_3010",
+          "name": "Pune Station",
+          "code": null
+         }
+        },
+        "route": {
+         "gtfsId": "PMPML:C12",
+         "shortName": "C12",
+         "longName": "Warje Malwadi - Pune Station via Karve Road Shaniwar Wada"
+        },
+        "trip": {
+         "gtfsId": "PMPML:C12_0842_01",
+         "directionId": "0",
+         "stoptimes": [
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3110"
+           },
+           "stopPosition": 1
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3112"
+           },
+           "stopPosition": 2
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3105"
+           },
+           "stopPosition": 3
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3020"
+           },
+           "stopPosition": 4
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3030"
+           },
+           "stopPosition": 5
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3195"
+           },
+           "stopPosition": 6
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3310"
+           },
+           "stopPosition": 7
+          },
+          {
+           "stop": {
+            "gtfsId": "PMPML:S_3010"
+           },
+           "stopPosition": 8
+          }
+         ]
+        },
+        "intermediatePlaces": [
+         {
+          "name": "PMC (Corporation)",
+          "lat": 18.5235,
+          "lon": 73.8535,
+          "stop": {
+           "gtfsId": "PMPML:S_3195",
+           "name": "PMC (Corporation)"
+          }
+         },
+         {
+          "name": "RTO (Mangalwar Peth)",
+          "lat": 18.527,
+          "lon": 73.8625,
+          "stop": {
+           "gtfsId": "PMPML:S_3310",
+           "name": "RTO (Mangalwar Peth)"
+          }
+         }
+        ],
+        "legGeometry": {
+         "points": "ga`pBszwaMqXfJ??}Tgw@??kH_jA"
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": 1796615340000,
+        "endTime": 1796616665000,
+        "distance": 1693.87,
+        "duration": 1325.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Pune Station",
+         "lat": 18.5285,
+         "lon": 73.8745,
+         "stop": {
+          "gtfsId": "PMPML:S_3010",
+          "name": "Pune Station",
+          "code": null
+         }
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 18.5404,
+         "lon": 73.8767,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "czapBsr{aME@?s@AYAO?KAIl@m@z@{@AEEq@Gg@EWa@Bw@DeANe@FuBZmDl@GBKFOHIIWYAAk@i@Y[AAeAkA[_@[a@aAJmI~@_Eb@yAPs@H_@Do@Hg@F]D_@Do@FgFl@mD^[eAOk@M_ACOmEb@"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

@@ -6,6 +6,10 @@ resolve(text) tries, in order:
   2. prefix / trigram   the gazetteer's pg_trgm-style match (one scorer for Postgres and memory)
   3. geocoder  the Nominatim-compatible geocoder (cached, throttled, Pune / Mumbai / Nashik boxes only)
   4. clarify   not found, or two close candidates far apart -> one short question
+A place in another city than the reference point (the user, or the trip's origin) is never taken silently
+(Known issue 83): a hit in the reference city wins over an equal or slightly better one elsewhere, and a hit
+found only elsewhere comes back with other_city set, so the agent can ask (or accept it when both ends of the
+trip agree on that city). Saved places carry their city too ("college" from Nashik is the Pune college).
 Marathi and Hindi case endings glued to a name ("कॉलेजला", "स्वारगेटहून", "Swargate se") are tried off when the
 text as written does not match well.
 
@@ -82,6 +86,8 @@ class Resolved:
     confidence: float = 0.0
     alternatives: tuple[str, ...] = ()
     query: str = ""
+    city: str | None = None  # the city of the chosen place
+    other_city: str | None = None  # set when that is not the reference city (Known issue 83)
 
     @property
     def ok(self) -> bool:
@@ -189,12 +195,37 @@ def _place(hit: PlaceHit) -> Place:
     return Place(name=hit.name, lat=hit.lat, lon=hit.lon)
 
 
+def _city_of(hit: PlaceHit) -> str | None:
+    return hit.city or city_containing(hit.lat, hit.lon)
+
+
+def _with_city(r: Resolved, hit: PlaceHit, local: str | None) -> Resolved:
+    city = _city_of(hit)
+    other = city if local is not None and city is not None and city != local else None
+    return Resolved(r.status, r.place, r.source, r.confidence, r.alternatives, r.query, city, other)
+
+
 def _judge(hits: list[PlaceHit], query: str, local: str | None = None) -> Resolved | None:
     if not hits:
         return None
     top = hits[0]
+    if local is not None and top.match != "saved" and _city_of(top) != local:  # the user's own place stays
+        # a usable hit in the reference city beats one elsewhere (the same names repeat across cities)
+        mine = next(
+            (
+                h
+                for h in hits[1:]
+                if _city_of(h) == local and (h.match != "trigram" or h.score >= WEAK_TRIGRAM)
+            ),
+            None,
+        )
+        if mine is not None and (mine.match != "trigram" or top.match == "trigram"):
+            top = mine
+            hits = [mine, *[h for h in hits if h is not mine]]
     if top.match in ("saved", "exact", "prefix"):
-        return Resolved("ok", _place(top), top.match, CONFIDENCE[top.match], query=query)
+        return _with_city(
+            Resolved("ok", _place(top), top.match, CONFIDENCE[top.match], query=query), top, local
+        )
     if top.score < WEAK_TRIGRAM:
         return None
     rival = next(
@@ -211,7 +242,7 @@ def _judge(hits: list[PlaceHit], query: str, local: str | None = None) -> Resolv
     if rival is not None:
         return Resolved("ambiguous", None, "trigram", 0.0, (top.name, rival.name), query)
     conf = CONFIDENCE["trigram"] if top.score >= ACCEPT_TRIGRAM else CONFIDENCE["trigram"] - 0.15
-    return Resolved("ok", _place(top), "trigram", conf, query=query)
+    return _with_city(Resolved("ok", _place(top), "trigram", conf, query=query), top, local)
 
 
 async def resolve(
@@ -242,9 +273,13 @@ async def resolve(
             log.info("geocoder_failed", extra={"error": type(exc).__name__})
             found = []
         for r in found:
-            if city_containing(float(r["lat"]), float(r["lon"])):
+            city = city_containing(float(r["lat"]), float(r["lon"]))
+            if city:
                 place = Place(name=str(r.get("name") or core), lat=float(r["lat"]), lon=float(r["lon"]))
-                return Resolved("ok", place, "geocoder", CONFIDENCE["geocoder"], query=text)
+                other = city if local is not None and city != local else None
+                return Resolved(
+                    "ok", place, "geocoder", CONFIDENCE["geocoder"], query=text, city=city, other_city=other
+                )
     return Resolved("not_found", query=text)
 
 

@@ -153,7 +153,7 @@ async def test_clock_check(plan_api: Any, monkeypatch: pytest.MonkeyPatch) -> No
     client, _ = plan_api
     tokens = await login(client)
     monkeypatch.setattr(get_settings(), "DEMO_MODE", False)
-    r = await client.post("/v1/plan", json=demo_form_request(rid()), headers=auth(tokens))  # 2026-11-10 07:40
+    r = await client.post("/v1/plan", json=demo_form_request(rid()), headers=auth(tokens))  # 2026-11-12 07:40
     assert r.status_code == 400 and r.json()["error"]["code"] == "clock_skew"
 
     body = demo_form_request(rid())
@@ -175,10 +175,10 @@ async def test_clarification_answer_reuses_the_request_id(
     text = {
         "request_id": request_id,
         "input_type": "text",
-        "text": "I have Rs 100, need to reach college by 9 AM, and don't want to walk much",
+        "text": "I have Rs 100 and need to be there by 9 AM",  # no place: the rule-based parse asks
         "language_hint": "en",
         "user_location": {"lat": 18.5913, "lon": 73.7389},
-        "now": "2026-11-10T07:40:00+05:30",
+        "now": "2026-11-12T07:40:00+05:30",
     }
     r = await client.post("/v1/plan", json=text, headers=auth(tokens))
     assert r.status_code == 200 and r.json()["status"] == "clarify"

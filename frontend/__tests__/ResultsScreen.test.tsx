@@ -99,6 +99,25 @@ describe('S07 Results', () => {
     expect(await screen.findAllByTestId('journey-card')).toHaveLength(2);
   });
 
+  it('names a removed route by its modes and route numbers', async () => {
+    seedResults(
+      demoResponse({
+        removed: [
+          { journey_id: 'j_007', reason: 'over_budget', modes: ['metro', 'auto'], route_short_names: ['Aqua'] },
+          { journey_id: 'j_008', reason: 'too_late', modes: ['bus'], route_short_names: ['125'] },
+        ],
+      }),
+    );
+    await open();
+    await fireEvent.press(screen.getByTestId('segment-removed'));
+    const metro = within(await screen.findByTestId('removed-j_007'));
+    expect(metro.getByText('Metro Aqua + Auto')).toBeTruthy();
+    expect(metro.getByText('Over budget')).toBeTruthy();
+    const bus = within(screen.getByTestId('removed-j_008'));
+    expect(bus.getByText('Bus 125')).toBeTruthy();
+    expect(bus.getByText('Arrives too late')).toBeTruthy();
+  });
+
   it('says so when nothing was removed', async () => {
     seedResults(demoResponse({ removed: [] }));
     await open();
@@ -237,7 +256,7 @@ describe('S07 Results', () => {
       await waitFor(() => expect(sent).toHaveLength(1));
       expect(sent[0]!.form!.constraints).toEqual({
         max_cost_inr: 150,
-        arrive_by: '2026-11-10T09:00:00+05:30',
+        arrive_by: '2026-11-12T09:00:00+05:30',
         max_walk_m: 800,
       });
     });

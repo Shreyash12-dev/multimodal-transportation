@@ -7,7 +7,7 @@
       "trip_id": "PUN:125_0845_01",
       "from_stop_id": "PUN:S_2231",
       "to_stop_id": "PUN:S_3302",
-      "scheduled_departure": "2026-11-10T08:45:00+05:30",
+      "scheduled_departure": "2026-11-12T08:45:00+05:30",
       "scheduled_travel_min": 38,
       "slack_min": 10,
       "weather": {

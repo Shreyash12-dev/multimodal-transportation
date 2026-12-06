@@ -54,7 +54,7 @@ def text_request(text: str = DEMO_TEXT, lang: str = "en", **kw: Any) -> Orchestr
         "text": text,
         "language_hint": lang,
         "user_location": {"lat": 18.5913, "lon": 73.7389},
-        "now": "2026-11-10T07:40:00+05:30",
+        "now": "2026-11-12T07:40:00+05:30",
     }
     body.update(kw)
     return OrchestratorInput.model_validate(body)
@@ -81,7 +81,9 @@ async def test_text_that_needs_a_place_clarifies_in_marathi() -> None:
 
 
 async def test_llm_failure_uses_the_form_when_the_request_has_one() -> None:
-    req = text_request(form=demo_form_request()["form"], ui_overrides=demo_form_request()["ui_overrides"])
+    req = text_request(
+        "hello", form=demo_form_request()["form"], ui_overrides=demo_form_request()["ui_overrides"]
+    )  # text the rule-based fallback cannot read either
     out = await Orchestrator(deps(FakeLLM(None))).run(req, USER)
     r = out.response
     assert r.status == "ok" and "llm_parse_failed" in r.warnings
@@ -89,8 +91,26 @@ async def test_llm_failure_uses_the_form_when_the_request_has_one() -> None:
 
 
 async def test_llm_failure_without_form_clarifies() -> None:
-    r = (await Orchestrator(deps(FakeLLM(None))).run(text_request(), USER)).response
+    r = (await Orchestrator(deps(FakeLLM(None))).run(text_request("hello"), USER)).response
     assert r.status == "clarify" and r.warnings == ["llm_parse_failed"]
+
+
+@pytest.mark.parametrize(
+    ("lang", "text"),
+    [
+        ("en", DEMO_TEXT),
+        ("hi", "मेरे पास ₹100 हैं, सुबह 9 बजे तक कॉलेज पहुँचना है, ज़्यादा पैदल नहीं चलना"),
+        ("mr", "माझ्याकडे ₹100 आहेत, सकाळी 9 पर्यंत कॉलेजला पोहोचायचे आहे, जास्त चालायचे नाही"),
+    ],
+)
+async def test_typed_demo_without_llm_key_returns_routes(lang: str, text: str) -> None:
+    """Known issue 60: no LLM key -> the rule-based parser, ranked routes, no question."""
+    out = await Orchestrator(deps(FakeLLM(enabled=False))).run(text_request(text, lang), USER)
+    r = out.response
+    assert r.status == "ok" and r.language == lang and "llm_parse_failed" not in r.warnings
+    assert r.recommendations[0].journey.legs[1].route_id == "PUN:125"
+    assert {x.reason for x in r.removed} == {"over_budget"}
+    assert explain.check_numbers(r.explanation_text, out.facts) == []
 
 
 async def test_voice_echoes_the_transcript_and_asr_time_is_outside_the_budget() -> None:

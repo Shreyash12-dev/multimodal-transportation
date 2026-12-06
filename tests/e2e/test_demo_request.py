@@ -1,7 +1,7 @@
 """Acceptance demo (CLAUDE.md), must always pass.
 
 "I have Rs 100, need to reach college by 9 AM, and don't want to walk much"
-origin Hinjewadi Phase 1 (18.5913, 73.7389) -> COEP (18.5293, 73.8568), now 2026-11-10T07:40:00+05:30.
+origin Hinjewadi Phase 1 (18.5913, 73.7389) -> COEP (18.5293, 73.8568), now 2026-11-12T07:40:00+05:30.
 Sent as input_type form (O1): budget Rs 100 and arrive_by 09:00 as constraints; "don't want to walk much" is a
 soft wish, so it is a high walk weight and not a hard limit (Backend Guide §9 walking limit reconciliation).
 Expect: status ok; Metro + auto (~Rs 120) removed as over_budget; Bus PUN:125 + walk (~Rs 35) rank 1; every

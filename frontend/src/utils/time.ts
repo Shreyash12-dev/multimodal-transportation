@@ -5,11 +5,11 @@ const IST_OFFSET_MIN = 330;
 export const IST_SUFFIX = '+05:30';
 
 /** The fixed "now" of the acceptance demo (CLAUDE.md); the backend accepts it in DEMO_MODE. */
-export const DEMO_NOW = '2026-11-10T07:40:00+05:30';
+export const DEMO_NOW = '2026-11-12T07:40:00+05:30';
 
 const pad = (n: number): string => String(n).padStart(2, '0');
 
-/** A moment -> "2026-11-10T07:40:00+05:30". */
+/** A moment -> "2026-11-12T07:40:00+05:30". */
 export function toIstIso(date: Date): string {
   const t = new Date(date.getTime() + IST_OFFSET_MIN * 60_000);
   return (

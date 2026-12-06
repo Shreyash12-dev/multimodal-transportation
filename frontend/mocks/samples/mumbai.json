@@ -495,7 +495,9 @@
             "activity": 0.6,
             "police_distance": 0.6,
             "user_reports": 0.6
-          }
+          },
+          "fare_per_person_inr": 15.0,
+          "fare_per_vehicle_inr": 0.0
         },
         "reasons": [
           "fastest",
@@ -855,7 +857,9 @@
             "activity": 0.6,
             "police_distance": 0.6,
             "user_reports": 0.6
-          }
+          },
+          "fare_per_person_inr": 20.0,
+          "fare_per_vehicle_inr": 0.0
         },
         "reasons": [
           "safest",
@@ -1447,7 +1451,9 @@
             "activity": 0.6,
             "police_distance": 0.6,
             "user_reports": 0.6
-          }
+          },
+          "fare_per_person_inr": 40.0,
+          "fare_per_vehicle_inr": 0.0
         },
         "reasons": [
           "safest",
@@ -2036,7 +2042,9 @@
             "activity": 0.6,
             "police_distance": 0.6,
             "user_reports": 0.6
-          }
+          },
+          "fare_per_person_inr": 40.0,
+          "fare_per_vehicle_inr": 29.0
         },
         "reasons": [
           "safest",
@@ -3046,7 +3054,9 @@
             "activity": 0.6,
             "police_distance": 0.6,
             "user_reports": 0.6
-          }
+          },
+          "fare_per_person_inr": 0.0,
+          "fare_per_vehicle_inr": 0.0
         },
         "reasons": [
           "cheapest",
@@ -3726,7 +3736,9 @@
             "activity": 0.6,
             "police_distance": 0.6,
             "user_reports": 0.6
-          }
+          },
+          "fare_per_person_inr": 20.0,
+          "fare_per_vehicle_inr": 61.0
         },
         "reasons": [
           "low_walk",
@@ -4438,7 +4450,9 @@
             "activity": 0.6,
             "police_distance": 0.6,
             "user_reports": 0.6
-          }
+          },
+          "fare_per_person_inr": 15.0,
+          "fare_per_vehicle_inr": 61.0
         },
         "reasons": [
           "low_walk",
@@ -4457,19 +4471,45 @@
     "removed": [
       {
         "journey_id": "j_mumbai_001",
-        "reason": "over_budget"
+        "reason": "over_budget",
+        "modes": [
+          "auto"
+        ],
+        "route_short_names": null
       },
       {
         "journey_id": "j_mumbai_002",
-        "reason": "over_budget"
+        "reason": "over_budget",
+        "modes": [
+          "cab"
+        ],
+        "route_short_names": null
       },
       {
         "journey_id": "j_mumbai_005",
-        "reason": "over_budget"
+        "reason": "over_budget",
+        "modes": [
+          "train",
+          "auto"
+        ],
+        "route_short_names": [
+          "Western Fast",
+          "Central Fast",
+          "Harbour Panvel"
+        ]
       },
       {
         "journey_id": "j_mumbai_009",
-        "reason": "over_budget"
+        "reason": "over_budget",
+        "modes": [
+          "train",
+          "auto"
+        ],
+        "route_short_names": [
+          "Western Fast",
+          "Central Slow",
+          "Harbour Panvel"
+        ]
       }
     ],
     "next_bus_advice": null,
@@ -5015,7 +5055,9 @@
             "activity": 0.6,
             "police_distance": 0.6,
             "user_reports": 0.6
-          }
+          },
+          "fare_per_person_inr": 15.0,
+          "fare_per_vehicle_inr": 0.0
         },
         "reasons": [
           "fastest",
@@ -5375,7 +5417,9 @@
             "activity": 0.6,
             "police_distance": 0.6,
             "user_reports": 0.6
-          }
+          },
+          "fare_per_person_inr": 20.0,
+          "fare_per_vehicle_inr": 0.0
         },
         "reasons": [
           "safest",
@@ -5967,7 +6011,9 @@
             "activity": 0.6,
             "police_distance": 0.6,
             "user_reports": 0.6
-          }
+          },
+          "fare_per_person_inr": 40.0,
+          "fare_per_vehicle_inr": 0.0
         },
         "reasons": [
           "safest",
@@ -6556,7 +6602,9 @@
             "activity": 0.6,
             "police_distance": 0.6,
             "user_reports": 0.6
-          }
+          },
+          "fare_per_person_inr": 40.0,
+          "fare_per_vehicle_inr": 29.0
         },
         "reasons": [
           "safest",
@@ -7566,7 +7614,9 @@
             "activity": 0.6,
             "police_distance": 0.6,
             "user_reports": 0.6
-          }
+          },
+          "fare_per_person_inr": 0.0,
+          "fare_per_vehicle_inr": 0.0
         },
         "reasons": [
           "cheapest",
@@ -8246,7 +8296,9 @@
             "activity": 0.6,
             "police_distance": 0.6,
             "user_reports": 0.6
-          }
+          },
+          "fare_per_person_inr": 20.0,
+          "fare_per_vehicle_inr": 61.0
         },
         "reasons": [
           "low_walk",
@@ -8958,7 +9010,9 @@
             "activity": 0.6,
             "police_distance": 0.6,
             "user_reports": 0.6
-          }
+          },
+          "fare_per_person_inr": 15.0,
+          "fare_per_vehicle_inr": 61.0
         },
         "reasons": [
           "low_walk",
@@ -8977,19 +9031,45 @@
     "removed": [
       {
         "journey_id": "j_mumbai_001",
-        "reason": "over_budget"
+        "reason": "over_budget",
+        "modes": [
+          "auto"
+        ],
+        "route_short_names": null
       },
       {
         "journey_id": "j_mumbai_002",
-        "reason": "over_budget"
+        "reason": "over_budget",
+        "modes": [
+          "cab"
+        ],
+        "route_short_names": null
       },
       {
         "journey_id": "j_mumbai_005",
-        "reason": "over_budget"
+        "reason": "over_budget",
+        "modes": [
+          "train",
+          "auto"
+        ],
+        "route_short_names": [
+          "Western Fast",
+          "Central Fast",
+          "Harbour Panvel"
+        ]
       },
       {
         "journey_id": "j_mumbai_009",
-        "reason": "over_budget"
+        "reason": "over_budget",
+        "modes": [
+          "train",
+          "auto"
+        ],
+        "route_short_names": [
+          "Western Fast",
+          "Central Slow",
+          "Harbour Panvel"
+        ]
       }
     ],
     "next_bus_advice": null,
@@ -9535,7 +9615,9 @@
             "activity": 0.6,
             "police_distance": 0.6,
             "user_reports": 0.6
-          }
+          },
+          "fare_per_person_inr": 15.0,
+          "fare_per_vehicle_inr": 0.0
         },
         "reasons": [
           "fastest",
@@ -9895,7 +9977,9 @@
             "activity": 0.6,
             "police_distance": 0.6,
             "user_reports": 0.6
-          }
+          },
+          "fare_per_person_inr": 20.0,
+          "fare_per_vehicle_inr": 0.0
         },
         "reasons": [
           "safest",
@@ -10487,7 +10571,9 @@
             "activity": 0.6,
             "police_distance": 0.6,
             "user_reports": 0.6
-          }
+          },
+          "fare_per_person_inr": 40.0,
+          "fare_per_vehicle_inr": 0.0
         },
         "reasons": [
           "safest",
@@ -11076,7 +11162,9 @@
             "activity": 0.6,
             "police_distance": 0.6,
             "user_reports": 0.6
-          }
+          },
+          "fare_per_person_inr": 40.0,
+          "fare_per_vehicle_inr": 29.0
         },
         "reasons": [
           "safest",
@@ -12086,7 +12174,9 @@
             "activity": 0.6,
             "police_distance": 0.6,
             "user_reports": 0.6
-          }
+          },
+          "fare_per_person_inr": 0.0,
+          "fare_per_vehicle_inr": 0.0
         },
         "reasons": [
           "cheapest",
@@ -12766,7 +12856,9 @@
             "activity": 0.6,
             "police_distance": 0.6,
             "user_reports": 0.6
-          }
+          },
+          "fare_per_person_inr": 20.0,
+          "fare_per_vehicle_inr": 61.0
         },
         "reasons": [
           "low_walk",
@@ -13478,7 +13570,9 @@
             "activity": 0.6,
             "police_distance": 0.6,
             "user_reports": 0.6
-          }
+          },
+          "fare_per_person_inr": 15.0,
+          "fare_per_vehicle_inr": 61.0
         },
         "reasons": [
           "low_walk",
@@ -13497,19 +13591,45 @@
     "removed": [
       {
         "journey_id": "j_mumbai_001",
-        "reason": "over_budget"
+        "reason": "over_budget",
+        "modes": [
+          "auto"
+        ],
+        "route_short_names": null
       },
       {
         "journey_id": "j_mumbai_002",
-        "reason": "over_budget"
+        "reason": "over_budget",
+        "modes": [
+          "cab"
+        ],
+        "route_short_names": null
       },
       {
         "journey_id": "j_mumbai_005",
-        "reason": "over_budget"
+        "reason": "over_budget",
+        "modes": [
+          "train",
+          "auto"
+        ],
+        "route_short_names": [
+          "Western Fast",
+          "Central Fast",
+          "Harbour Panvel"
+        ]
       },
       {
         "journey_id": "j_mumbai_009",
-        "reason": "over_budget"
+        "reason": "over_budget",
+        "modes": [
+          "train",
+          "auto"
+        ],
+        "route_short_names": [
+          "Western Fast",
+          "Central Slow",
+          "Harbour Panvel"
+        ]
       }
     ],
     "next_bus_advice": null,

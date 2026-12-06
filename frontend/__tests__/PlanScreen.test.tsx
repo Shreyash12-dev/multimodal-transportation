@@ -112,7 +112,7 @@ describe('S05 Plan', () => {
         origin: { name: 'Hinjewadi Phase 1', lat: 18.5913, lon: 73.7389 },
         destination: { name: 'COEP', lat: 18.5293, lon: 73.8568 },
         depart_after: DEMO_NOW,
-        constraints: { max_cost_inr: 100, arrive_by: '2026-11-10T09:00:00+05:30', max_walk_m: 800 },
+        constraints: { max_cost_inr: 100, arrive_by: '2026-11-12T09:00:00+05:30', max_walk_m: 800 },
       },
     });
     expect(plans[0]).not.toHaveProperty('ui_overrides');

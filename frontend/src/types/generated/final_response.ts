@@ -116,10 +116,14 @@ export interface Metrics {
   safety_factors?: {
     [k: string]: number;
   } | null;
+  fare_per_person_inr?: number | null;
+  fare_per_vehicle_inr?: number | null;
 }
 export interface Removed {
   journey_id: string;
   reason: string;
+  modes?: ('bus' | 'metro' | 'train' | 'auto' | 'cab')[] | null;
+  route_short_names?: string[] | null;
 }
 export interface NextBusAdvice {
   decision: 'wait' | 'take_now';

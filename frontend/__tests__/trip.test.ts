@@ -7,7 +7,7 @@ import { DEFAULT_WEIGHTS } from '@/utils/weights';
 
 import { CONFIG, demoBooking, formRequest } from './helpers/app';
 
-const at = (clock: string) => `2026-11-10T${clock}:00+05:30`;
+const at = (clock: string) => `2026-11-12T${clock}:00+05:30`;
 const journey = demoBooking().journey!;
 
 describe('ticket phase', () => {
@@ -32,7 +32,7 @@ describe('ticket phase', () => {
         ticket: { qr_payload: id, valid_from: `${day}T07:00:00+05:30`, valid_to: `${day}T09:00:00+05:30` },
       });
     const { upcoming, past } = splitTrips(
-      [on('b_c', '2026-11-12'), on('b_a', '2026-11-08'), on('b_d', '2026-11-11'), on('b_b', '2026-11-09')],
+      [on('b_c', '2026-11-14'), on('b_a', '2026-11-10'), on('b_d', '2026-11-13'), on('b_b', '2026-11-11')],
       at('12:00'),
     );
     expect(upcoming.map((b) => b.booking_id)).toEqual(['b_d', 'b_c']);

@@ -32,11 +32,35 @@ from app.agents.decision.reasons import reasons_for
 from app.clients.model_client import ModelClient, get_model_client
 from app.core.config import get_settings
 from app.schemas.agents import DecisionInput, DecisionOutput, RankedItem
+from app.schemas.common import TRANSIT_MODES
 from app.schemas.journey import Journey
 from app.schemas.response import Removed
 
 CLOSEST_OPTIONS: Final = 3
 SCORE_DIGITS: Final = 3
+
+
+def removed_item(journey_id: str, journey: Journey | None, reason: str | None) -> Removed:
+    """A removed option with what it was (Known issue 61): modes in leg order without walk and repeats, and
+    the route names of its transit legs. Without the journey (not expected) only the id and the reason."""
+    if journey is None:
+        return Removed(journey_id=journey_id, reason=reason or "")
+    modes = list(dict.fromkeys(leg.mode for leg in journey.legs if leg.mode != "walk"))
+    for mile in (journey.first_mile, journey.last_mile):
+        if mile is not None and mile.mode != "walk" and mile.mode not in modes:
+            if mile is journey.first_mile:
+                modes.insert(0, mile.mode)
+            else:
+                modes.append(mile.mode)
+    names = [
+        leg.route_short_name for leg in journey.legs if leg.mode in TRANSIT_MODES and leg.route_short_name
+    ]
+    return Removed(
+        journey_id=journey_id,
+        reason=reason or "",
+        modes=modes or None,
+        route_short_names=list(dict.fromkeys(names)) or None,
+    )
 
 
 @dataclass
@@ -107,7 +131,10 @@ def finish(inp: DecisionInput, sel: Selection, ranked: list[Scored], calibrated:
     )
     return DecisionOutput(
         ranked=items,
-        removed=[Removed(journey_id=c.journey.journey_id, reason=c.reason or "") for c in sel.removed],
+        removed=[
+            removed_item(c.journey.journey_id, journeys.get(c.journey.journey_id), c.reason)
+            for c in sel.removed
+        ],
         explanation_text=text,
         language=inp.language,
         facts=facts,

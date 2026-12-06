@@ -11,22 +11,33 @@
     "lat": 18.5293,
     "lon": 73.8568
    },
-   "date": "2026-11-10",
+   "date": "2026-11-12",
    "time": "07:40",
    "arriveBy": false,
    "modes": [
+    {
+     "mode": "SUBWAY"
+    },
+    {
+     "mode": "RAIL"
+    },
     {
      "mode": "WALK"
     }
    ],
    "n": 5,
-   "searchWindow": null
+   "searchWindow": 4800
   }
  },
  "response": {
   "data": {
    "plan": {
-    "routingErrors": [],
+    "routingErrors": [
+     {
+      "code": "NO_TRANSIT_CONNECTION",
+      "description": "No trip found. There may be no transit service within the maximum specified distance or at the specified time, or your start or end point might not be safely accessible."
+     }
+    ],
     "itineraries": []
    }
   }

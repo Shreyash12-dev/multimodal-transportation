@@ -117,6 +117,32 @@
           ],
           "default": null,
           "title": "Safety Factors"
+        },
+        "fare_per_person_inr": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fare Per Person Inr"
+        },
+        "fare_per_vehicle_inr": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fare Per Vehicle Inr"
         }
       },
       "required": [

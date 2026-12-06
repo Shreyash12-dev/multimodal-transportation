@@ -38,21 +38,21 @@ describe('distance and duration', () => {
 
 describe('IST times', () => {
   it('formats per language from the ISO text, whatever the device time zone', () => {
-    expect(formatTime('2026-11-10T08:35:00+05:30', 'en')).toBe('8:35 AM');
-    expect(formatTime('2026-11-10T00:05:00+05:30', 'en')).toBe('12:05 AM');
-    expect(formatTime('2026-11-10T12:00:00+05:30', 'en')).toBe('12:00 PM');
-    expect(formatTime('2026-11-10T08:35:00+05:30', 'hi')).toBe('सुबह ८:३५');
-    expect(formatTime('2026-11-10T08:35:00+05:30', 'mr')).toBe('सकाळी ८:३५');
+    expect(formatTime('2026-11-12T08:35:00+05:30', 'en')).toBe('8:35 AM');
+    expect(formatTime('2026-11-12T00:05:00+05:30', 'en')).toBe('12:05 AM');
+    expect(formatTime('2026-11-12T12:00:00+05:30', 'en')).toBe('12:00 PM');
+    expect(formatTime('2026-11-12T08:35:00+05:30', 'hi')).toBe('सुबह ८:३५');
+    expect(formatTime('2026-11-12T08:35:00+05:30', 'mr')).toBe('सकाळी ८:३५');
     expect(formatTime('14:10', 'hi')).toBe('दोपहर २:१०');
     expect(formatTime('18:00', 'mr')).toBe('संध्याकाळी ६:००');
     expect(formatTime('22:15', 'mr')).toBe('रात्री १०:१५');
   });
 
   it('writes now with +05:30', () => {
-    expect(toIstIso(new Date('2026-11-10T02:10:00Z'))).toBe('2026-11-10T07:40:00+05:30');
+    expect(toIstIso(new Date('2026-11-12T02:10:00Z'))).toBe('2026-11-12T07:40:00+05:30');
     expect(toIstIso(new Date('2026-12-31T20:00:00Z'))).toBe('2027-01-01T01:30:00+05:30');
     expect(nowIso(true)).toBe(DEMO_NOW);
-    expect(nowIso(false, () => new Date('2026-11-10T02:10:30Z'))).toBe('2026-11-10T07:40:30+05:30');
+    expect(nowIso(false, () => new Date('2026-11-12T02:10:30Z'))).toBe('2026-11-12T07:40:30+05:30');
   });
 
   it('parses typed clock times', () => {
@@ -66,9 +66,9 @@ describe('IST times', () => {
   });
 
   it('puts a clock time on the right day', () => {
-    expect(atClock(DEMO_NOW, '09:00', true)).toBe('2026-11-10T09:00:00+05:30');
-    expect(atClock(DEMO_NOW, '07:00', true)).toBe('2026-11-11T07:00:00+05:30');
-    expect(atClock(DEMO_NOW, '07:00')).toBe('2026-11-10T07:00:00+05:30');
+    expect(atClock(DEMO_NOW, '09:00', true)).toBe('2026-11-12T09:00:00+05:30');
+    expect(atClock(DEMO_NOW, '07:00', true)).toBe('2026-11-13T07:00:00+05:30');
+    expect(atClock(DEMO_NOW, '07:00')).toBe('2026-11-12T07:00:00+05:30');
   });
 
   it('creates request ids as r_ plus 8 characters', () => {
@@ -78,7 +78,7 @@ describe('IST times', () => {
   });
 
   it('knows night in Pune (sunset 10 Nov about 17:58, as the backend)', () => {
-    const at = (clock: string) => isNight(`2026-11-10T${clock}:00+05:30`, 18.5204, 73.8567);
+    const at = (clock: string) => isNight(`2026-11-12T${clock}:00+05:30`, 18.5204, 73.8567);
     expect(at('06:30')).toBe(true);
     expect(at('06:45')).toBe(false);
     expect(at('17:50')).toBe(false);

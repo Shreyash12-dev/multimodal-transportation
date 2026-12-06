@@ -22,7 +22,7 @@
   "what_if": [
     {
       "label": "Leave now",
-      "depart": "2026-11-10T07:40:00+05:30",
+      "depart": "2026-11-12T07:40:00+05:30",
       "time_min": 46,
       "cost_inr": 35,
       "crowd_level": "Medium",
@@ -30,12 +30,12 @@
     },
     {
       "label": "Leave +20 min",
-      "depart": "2026-11-10T08:00:00+05:30",
+      "depart": "2026-11-12T08:00:00+05:30",
       "time_min": 55,
       "cost_inr": 35,
       "crowd_level": "High",
       "p_on_time": 0.61
     }
   ],
-  "latest_safe_departure": "2026-11-10T08:10:00+05:30"
+  "latest_safe_departure": "2026-11-12T08:10:00+05:30"
 }

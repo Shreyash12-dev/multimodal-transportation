@@ -71,7 +71,7 @@ interface DemoState {
 /** A ride already taken (the day before the demo morning) and not yet rated: the way into feedback. */
 function pastRide(): BookingResponse {
   const best = SAMPLES.pune.en.recommendations![0]!;
-  const yesterday = JSON.parse(JSON.stringify(best).replaceAll('2026-11-10', '2026-11-09')) as Recommendation;
+  const yesterday = JSON.parse(JSON.stringify(best).replaceAll('2026-11-12', '2026-11-09')) as Recommendation;
   const body: BookingRequest = {
     journey_id: best.journey.journey_id,
     request_id: 'r_past0001',

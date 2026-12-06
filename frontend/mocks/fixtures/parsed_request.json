@@ -11,10 +11,10 @@
     "lat": 18.5293,
     "lon": 73.8568
   },
-  "depart_after": "2026-11-10T07:40:00+05:30",
+  "depart_after": "2026-11-12T07:40:00+05:30",
   "constraints": {
     "max_cost_inr": 100,
-    "arrive_by": "2026-11-10T09:00:00+05:30",
+    "arrive_by": "2026-11-12T09:00:00+05:30",
     "max_walk_m": 500,
     "min_p_on_time": 0.7,
     "modes_allowed": [

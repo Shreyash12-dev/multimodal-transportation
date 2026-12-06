@@ -56,7 +56,7 @@ def test_scrub(dirty: str, clean: str) -> None:
     "kept",
     [
         "r_1a2b3c4d b_9f8e7d6c u_9876543210ab",
-        "trip PUN:125_0750_01 at 2026-11-10T07:40:00+05:30",
+        "trip PUN:125_0750_01 at 2026-11-12T07:40:00+05:30",
         "cost 35.5 score 0.8231 latency 1234 ms, 19.5 km",
         "epoch 1794276000000 version crowd-v0.2.0-mode-rules",
         "which route? the bus",

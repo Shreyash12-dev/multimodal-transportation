@@ -36,7 +36,7 @@ import { usePlan } from '@/store/plan';
 import { usePrefs } from '@/store/prefs';
 import type { Language, Recommendation, Removed, Weights } from '@/types';
 import { effectiveWeights, nightActive } from '@/utils/night';
-import { findRecommendation, isNoRoute, removedReason } from '@/utils/results';
+import { findRecommendation, isNoRoute, removedLabel, removedReason } from '@/utils/results';
 import { nowIso } from '@/utils/time';
 import { normaliseWeights, WEIGHT_KEYS } from '@/utils/weights';
 
@@ -160,14 +160,15 @@ export default function Results() {
       );
     }
     const { journey_id: id, reason } = row.item;
-    // Only a closest option is described; for the others the response gives the id and the reason.
+    // The response names each removed option (modes, route names); a closest option also has its legs.
     const known = findRecommendation(response, id);
+    const name = removedLabel(row.item, (mode) => t(`modes.${mode}`));
     return (
       <Card testID={`removed-${id}`}>
         <ListItem
           icon="close-circle-outline"
-          title={removedText(reason, t)}
-          subtitle={t('results.removedRef', { id })}
+          title={name ?? removedText(reason, t)}
+          subtitle={name ? removedText(reason, t) : t('results.removedRef', { id })}
         />
         {known ? <ModeStrip legs={known.journey.legs} warnings={warnings} /> : null}
       </Card>

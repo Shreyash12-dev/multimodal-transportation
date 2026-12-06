@@ -18,7 +18,7 @@ development laptop, not on a server or a phone.
 
 ## Acceptance demo: every node against its budget
 
-Hinjewadi Phase 1 → COEP, Rs 100, by 9 AM, `now` 2026-11-10T07:40 (the CLAUDE.md demo as a form request), on the
+Hinjewadi Phase 1 → COEP, Rs 100, by 9 AM, `now` 2026-11-12T07:40 (the CLAUDE.md demo as a form request), on the
 live route engine and database. Two runs of 30 searches each (a new route search every time), 30 November 2026.
 
 | Step / node (ms) | Budget | Run 1: p50 / p95 | Run 2: p50 / p95 |
@@ -210,7 +210,7 @@ docker compose --profile test run --rm --no-deps -v "${PWD}:/srv" -e REDIS_URL=r
     tests python scripts/benchmark_latency.py --repeat 10 --models stub --out report.json
 # the acceptance demo alone, 30 searches, per node
 docker compose --profile test run --rm --no-deps -v "${PWD}:/srv" -e REDIS_URL=redis://redis:6379/5 -e LOG_LEVEL=ERROR `
-    tests python scripts/benchmark_latency.py --only demo --date 2026-11-10 --repeat 30
+    tests python scripts/benchmark_latency.py --only demo --date 2026-11-12 --repeat 30
 # over HTTP against the api container (creates throwaway accounts and deletes them)
 docker compose --profile test run --rm --no-deps -v "${PWD}:/srv" tests `
     python scripts/benchmark_latency.py --http http://api:8000 --repeat 5

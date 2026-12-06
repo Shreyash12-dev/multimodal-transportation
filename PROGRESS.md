@@ -1,6 +1,7 @@
 # PROGRESS
 
-Last updated: 2026-12-05 · **Final status: v1.0.0, Phase 17 done** (final integration, checklists, README, demo).
+Last updated: 2026-12-06 · **Final status: v1.0.0, Phase 17 done**, plus the post-release fixes below
+("Fixes after v1.0.0").
 A demo-ready project on one PC, not a launched service.
 
 - **Works:** door-to-door planning in three cities on rule-based models, ranking and explanation in en / hi / mr,
@@ -1406,6 +1407,30 @@ Added: grievance contact in the consent text (`GRIEVANCE_CONTACT`, placeholder `
 - **Limits:** only the sample trips; changing budget, time or priority does not recompute. The Pune map lines are
   straight between stops (the acceptance fixture has no road shapes). The demo's clock is fixed at 10 Nov 2026.
 
+## Fixes after v1.0.0 (2026-12-06): demo parsing, demo date and known bugs
+
+| Known issue | Fix | Tests |
+|---|---|---|
+| 60 (and 46, 84 for typed text) typed requests need an LLM key | `app/agents/conversation/rules.py`: a deterministic rule-based parser runs when the LLM is off, fails or is too slow, before any question. It reads budget (Rs 100, ₹100, 100 rupees, १०० रुपये, शंभर रुपयांत, ढाई सौ, donshe), deadline (by 9 AM, quarter past eight, 9 baje tak, ९ वाजेपर्यंत, साडे नऊच्या आत), "in 30 minutes", departure and tomorrow, the walking wish (weight only) and a stated walking limit, cheapest / fastest / safest / comfortable / on time, avoided and only modes, and "from X to Y" / "X se Y" / "X हून Y" / "to Y" with the curated gazetteer sheets and the saved places. It fills the same Extraction as the LLM, so places, never-invent, weights and the one question are unchanged. `llm_parse_failed` is sent only when the rules could not finish the request (then the form still takes over). | `tests/unit/test_rule_parser.py` (pieces, demo sentences en / hi / mr, all 9 city examples, the 345-sentence eval with the LLM off: 100 % on every field); `test_orchestrator_language.py::test_typed_demo_without_llm_key_returns_routes`. Live stack, no key: the three typed demo sentences return Bus 125 first, Auto + Metro Rs 237 removed, 130–890 ms. |
+| 0, 97 demo date on a holiday | The demo moved from 2026-11-10 (Diwali Balipratipada) to **Thursday 2026-11-12, 07:40**. Not 11 Nov: that is Bhaubeej, a state-office holiday whose `festival` crowd flag would distort the story. Changed in the Demo time toggle (en / hi / mr), DEMO_NOW, fixtures, contracts examples, docs, scripts, the language eval, CLAUDE.md, the web demo samples. The Pune OTP fixtures were re-recorded. Holiday data and holiday tests keep 10 Nov (there it means Diwali). | whole suite; live: crowd now Medium on the 07:50 bus and High from 08:05 (was Low). |
+| 97 "wait" advice | On the ordinary Thursday the stub crowd only rises through the morning peak, so a later bus is never emptier and the advice is honestly "take this bus". `.\tasks.ps1 demo-wait` keeps its own date, Tue 17 Nov (SPPU exam window), and now has `--now`; it was also fixed to put the deadline on the same day (it pointed at 17 Nov while the date was elsewhere). Verified: take_now → **wait +7 min, next_bus_less_crowded**. | manual run |
+| 78 first request 401 | Already fixed in Phase 16 (commit before the answer). Probed the live API: 28 new users, 0 × 401. New regression test: 8 simultaneous sign-ups, each firing a plan, preferences, bookings and a refresh the moment the tokens arrive. | `test_security_api.py::test_new_users_first_requests_never_answer_401` |
+| 70 passengers | Bus, metro and train fares are per person; auto and cab per vehicle (an auto seats 3, a cab 4, so 4 people in an auto journey pay for 2). New optional `Metrics.fare_per_person_inr` / `fare_per_vehicle_inr` (scoring); the booking agent and the booking screen use them (a "per vehicle" row appears when there is an auto or cab). A plan saved before the split with an auto or cab keeps the old rule. | `test_booking_monitoring.py` (3 tests), `BookingScreen.test.tsx` |
+| 72 alerts marked read by GET | `GET /v1/alerts` changes nothing (`include_read=true` returns earlier ones too); new `POST /v1/alerts/{id}/read` (404 for another user's alert, repeatable). The app keeps each alert, then acknowledges it; a failed acknowledgement only means it comes again (the store ignores duplicates). | `test_api_booking.py::test_live_event_creates_alerts_and_pushes`, `TripScreen.test.tsx` |
+| 83 another city's place | `resolve()` prefers a usable hit in the reference city (the user's, or the origin's for the destination) and flags a hit from elsewhere (`other_city`); saved places are never displaced. The agent asks one question ('"Shivajinagar" is in Pune, not Nashik. Which place in Nashik do you mean?') unless both ends agree on that city (planning a Mumbai trip from Pune still works). `/v1/places/suggest` lists the user's city first; the app says "Nothing found in Nashik. These places are in another city." when no result is local. | `test_rule_parser.py` (4 tests), `PlacesScreen.test.tsx` |
+| 61 removed tab | New optional `Removed.modes` and `Removed.route_short_names`; the Removed tab names the option ("Metro Purple + Auto", "Bus 125") with the reason below. Contracts and app types regenerated. | `test_decision.py`, `ResultsScreen.test.tsx` |
+
+Also: the GitHub Pages samples (`frontend/mocks/samples/`) were re-recorded for the new date and fields; README
+reordered (pitch, GIF and "The problem" before "Try it locally"; the empty "Demo video" section removed).
+
+Verification (2026-12-06): `.\tasks.ps1 test-services` **1267 passed**; app `npm test` **387 passed**, lint and
+typecheck clean; ruff and mypy (in Docker) clean.
+
+Still open from this list: the GIF and screenshots in the README show the old date and the old follow-up question
+(re-record them, needs a screen capture); the rule parser was tuned on sentences of the same patterns as its eval,
+so real users will find phrasings it misses (they get the one question, as before); the "wait" advice cannot be
+shown on the acceptance demo morning itself (see 97 above).
+
 ## Doc checklists (Phase 17, final)
 
 `[x]` done with evidence · `[~]` partly · `[ ]` not done.
@@ -1808,6 +1833,7 @@ Maestro on a device; manual checks on a low-end phone, slow network, large font,
    hour band is off-peak. Since Phase 7 the holidays reach every model input (is_holiday, event_flag, day
    type), so a live demo request on that date is scored as a holiday. The e2e demo uses fixed stub data
    (Phase 8), but a decision is needed (see Needs from user).
+   **Resolved 2026-12-06:** the demo moved to Thursday 2026-11-12 (see "Fixes after v1.0.0").
 
 1. **Windows Smart App Control blocks unsigned compiled wheels** in `.venv`:
    - SQLAlchemy Cython extensions and mypyc-compiled mypy → fixed by reinstalling both as pure Python
@@ -1943,6 +1969,7 @@ Maestro on a device; manual checks on a low-end phone, slow network, large font,
     runs only in a development build and has never run.
 46. (Phase 12) Without an LLM key every chat and voice request ends in a clarifying question; only the form
     returns routes.
+    **Resolved 2026-12-06 for typed text:** the rule-based parser answers without a key; voice still needs a transcript.
 47. (Phase 12) The plan response has no parsed constraints, so the chips show only what the user set in the app.
     An additive `FinalResponse` field would be needed to show what was understood.
 48. (Phase 12) The Maestro flows in `frontend/e2e/` are written but have never run (no Maestro or Android tools).
@@ -1968,8 +1995,10 @@ Maestro on a device; manual checks on a low-end phone, slow network, large font,
 
 60. (Phase 13) On the real backend the typed demo sentence still ends in a question (no LLM key, known issue 46);
     Results were verified through the Form tab. With mocks the sentence reaches Results.
+    **Resolved 2026-12-06:** the typed demo sentence returns routes on the real backend (rule-based parser).
 61. (Phase 13) `removed` carries only `journey_id` and `reason`, so the Removed tab cannot name a route ("Auto +
     Metro" appears only in the explanation). It shows the reason and the id; only a closest option shows its modes.
+    **Resolved 2026-12-06:** optional `modes` / `route_short_names` on each removed item; the tab names the route.
 62. (Phase 13) The response has no parsed limits (known issue 47): after a typed request the summary shows the
     words sent, and "Use this time" or "Raise budget" cannot repeat limits stated in them.
 63. (Phase 13) The live route engine is uneven (known issue 21): in browser runs one plan answered
@@ -1992,10 +2021,12 @@ Also resolved in Phase 14: the first part of 51 (Delete my data and the rating s
     registration code is covered by unit tests with a mocked module only. iPhone push is not set up.
 70. (Phase 14) The backend multiplies the **whole journey cost, auto and cab included, by the passengers**
     (`booking/agent.py`). Up to three can share one auto, so such totals are probably too high.
+    **Resolved 2026-12-06:** per-person fares x passengers, auto / cab per vehicle (3 / 4 seats).
 71. (Phase 14) A demo-time booking (10 Nov) is already past by the real clock: its ticket reads "Expired", no
     delay alert is created for it, while the trip timeline follows the demo clock. Test alerts with Demo time off.
 72. (Phase 14) `GET /v1/alerts` marks what it returns as read: a lost answer loses that alert, and a reinstalled
     app cannot fetch earlier ones.
+    **Resolved 2026-12-06:** GET is read-only; the app acknowledges with POST /v1/alerts/{id}/read.
 73. (Phase 14) The backend accepts several ratings per booking, and crowd taps are anonymous: after a reinstall or
     on a second phone the app can ask again.
 74. (Phase 14) In Expo Go the app is loaded from the PC: "offline" can only be tried with the app already open.
@@ -2011,6 +2042,7 @@ Also resolved in Phase 14: the first part of 51 (Delete my data and the rating s
     on 2026-11-29, 9 of 40 immediate requests got 401 and succeeded 200 ms later. The app may then try a refresh
     or return to login right after sign-up. Likely fix: `await session.commit()` before returning in
     `app/api/routes_auth.py`. Not changed in this phase.
+    **Resolved (Phase 16), regression test added 2026-12-06** (8 simultaneous sign-ups, no 401).
 79. (Phase 15) Mumbai and Nashik timetables are headway-based assumptions: arrival times, next-bus advice and
     "on time" there say nothing about the real service.
 80. (Phase 15) 68 of 132 Nashik stops have interpolated positions.
@@ -2021,6 +2053,7 @@ Also resolved in Phase 14: the first part of 51 (Delete my data and the rating s
 83. (Phase 15) A place name with no match in the user's city returns another city's (from Nashik, "Shivaji
     Nagar" suggests Pune's), which then ends in the one-city message. Saved places such as "college" belong to
     one city.
+    **Resolved 2026-12-06:** the user's city wins; a place found only elsewhere is asked about, never taken silently.
 84. (Phase 15) The language eval is still Pune only; the Mumbai and Nashik example sentences were only checked for
     place lookup, and without an LLM key every typed request ends in a question (known issue 46).
 85. (Phase 15) The compose file defines one `otp` service: serving cities separately needs further services or
@@ -2054,6 +2087,7 @@ the `npm audit` advisories remain), 78 (sign-up race). Reduced: 21 and 63 (OTP w
     device they are untested (`appId: host.exp.exponent`, Expo Go).
 97. (Phase 17) The next-bus "wait" advice cannot be seen with the app's demo time (10 Nov is a holiday) and there
     is no live feed: show it with `.\tasks.ps1 demo-wait` (simulated delay) or `npm run mock`.
+    **Resolved 2026-12-06 in part:** the demo morning is a normal weekday now (peak crowd shows); "wait" itself still needs `demo-wait` (exam-window morning) or mocks.
 98. (Phase 17) The consent text's contact is the placeholder `contact@example.com` until `GRIEVANCE_CONTACT` is set.
 99. (Phase 17) The repository has no licence file, so others may read but not reuse the code.
 100. (Phase 17) Six Expo packages have newer patch releases (`expo-doctor`); run `npx expo install --check` and retest
@@ -2106,12 +2140,12 @@ Resolved in Phase 17: 24 (latest safe departure; "Peak" equalling "+20 min" for 
       item below).
 - [ ] (Phase 14) To run the end-to-end flows **on a phone** (web driver done in Phase 17): install Maestro and adb, then
       `maestro test -e APP_URL=exp://<PC-IP>:8082 frontend/e2e/full_demo.yaml`, on mocks and on the real backend.
-- [ ] (Phase 14) Decide how auto and cab fares scale with passengers (known issue 70).
+- [x] (Phase 14) Decide how auto and cab fares scale with passengers (known issue 70): per vehicle, done 2026-12-06.
 - [ ] (Phase 14) A native Hindi / Marathi speaker to review the new strings (`booking`, `ticket`, `trip`, `push`,
       `feedback`, `trips`, `profile`, `voice`).
 - [ ] (Phase 13) Do the phone check in the Phase 13 section.
-- [ ] (Phase 13) Decide on two optional response fields (additive): the modes of each `removed` journey, and the
-      parsed constraints. They close known issues 61 and 62.
+- [~] (Phase 13) Decide on two optional response fields (additive): the modes of each `removed` journey (done
+      2026-12-06, closes 61), and the parsed constraints (still open, issue 62).
 - [ ] (Phase 13) A native Hindi / Marathi speaker to review the new strings (`results`, `route`, `nextbus`,
       `whatif` in `frontend/src/i18n/`).
 - [ ] (Phase 12.5) Do the phone check in the Phase 12.5 section.
@@ -2158,7 +2192,7 @@ Resolved in Phase 17: 24 (latest safe departure; "Peak" equalling "+20 min" for 
       4.0); this goes in the About screen in the frontend phase.
 - [ ] (Phase 7) A native speaker to review the Hindi and Marathi strings in `app/utils/i18n.py`.
 - [ ] `PROMPTS_FULL.md` (phase list above is provisional).
-- [ ] **Decide the demo-date holiday** (Known issue 0). 2026-11-10 is a public holiday (Diwali). Either the
+- [x] **Decide the demo-date holiday** (Known issue 0): moved to Thu 2026-11-12 on 2026-12-06. 2026-11-10 is a public holiday (Diwali). Either the
       acceptance demo ignores holidays in DEMO_MODE (recommended: keeps the "weekday morning peak" story), or the
       demo date moves to a working Tuesday such as 2026-11-17.
 - [ ] `TRANSITLAND_API_KEY` in `.env` (https://www.transit.land/documentation#signing-up-for-an-api-key), or a

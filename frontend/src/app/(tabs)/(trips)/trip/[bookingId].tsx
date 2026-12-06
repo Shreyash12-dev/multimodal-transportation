@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { router, useIsFocused, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
-import { getAlerts } from '@/api/alerts';
+import { getAlerts, markAlertRead } from '@/api/alerts';
 import { WEB_DEMO } from '@/api/config';
 import { AlertCard, REBOOK } from '@/components/AlertCard';
 import { EmptyOrErrorState } from '@/components/EmptyOrErrorState';
@@ -39,8 +39,10 @@ export default function Trip() {
     queryKey: ['alerts', bookingId],
     queryFn: async () => {
       const response = await getAlerts(bookingId);
-      // The backend returns each alert once: keep it before anything else can go wrong.
+      // Keep each alert first, then acknowledge it. A lost answer or a failed acknowledgement only means the
+      // next poll returns it again (the store ignores alerts it already has).
       useTrips.getState().addAlerts(bookingId, response.alerts);
+      await Promise.allSettled(response.alerts.flatMap((a) => (a.id ? [markAlertRead(a.id)] : [])));
       return response;
     },
     enabled: !WEB_DEMO && focused && booking !== null,

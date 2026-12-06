@@ -163,6 +163,12 @@ export default function Places() {
           />
         ) : results.data ? (
           results.data.items.length ? (
+            <>
+            {city && !results.data.items.some((item) => item.city === city) ? (
+              <AppText testID="place-other-city" variant="small">
+                {t('places.otherCity', { city: cities.find((c) => c.city === city)?.name ?? city })}
+              </AppText>
+            ) : null}
             <Card>
               {results.data.items.map((item) => (
                 <ListItem
@@ -175,6 +181,7 @@ export default function Places() {
                 />
               ))}
             </Card>
+            </>
           ) : (
             <EmptyOrErrorState
               testID="place-empty"

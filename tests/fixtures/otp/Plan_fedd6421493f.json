@@ -11,7 +11,7 @@
     "lat": 18.5293,
     "lon": 73.8568
    },
-   "date": "2026-11-10",
+   "date": "2026-11-12",
    "time": "07:40",
    "arriveBy": false,
    "modes": [
@@ -29,15 +29,15 @@
     "routingErrors": [],
     "itineraries": [
      {
-      "startTime": 1794276600000,
-      "endTime": 1794277841000,
+      "startTime": 1794449400000,
+      "endTime": 1794450641000,
       "duration": 1241,
       "walkDistance": 0.0,
       "legs": [
        {
         "mode": "CAR",
-        "startTime": 1794276600000,
-        "endTime": 1794277841000,
+        "startTime": 1794449400000,
+        "endTime": 1794450641000,
         "distance": 15663.38,
         "duration": 1241.0,
         "transitLeg": false,

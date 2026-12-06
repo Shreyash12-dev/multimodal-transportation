@@ -191,8 +191,10 @@ function route({ method, path, body, query }: TransportRequest): TransportRespon
     case 'GET /v1/alerts': {
       const id = String(query?.booking_id ?? '');
       if (!booked.some((b) => b.booking_id === id)) return fail(404, 'not_found', 'Booking not found');
-      const fresh = alerted.has(id) ? [] : alerts.alerts.map((a) => ({ ...a, id: `${a.id}_${id}`, booking_id: id }));
-      alerted.add(id);
+      // unread until the app acknowledges them (POST /v1/alerts/{id}/read)
+      const fresh = alerts.alerts
+        .map((a) => ({ ...a, id: `${a.id}_${id}`, booking_id: id }))
+        .filter((a) => !alerted.has(a.id));
       return ok({ alerts: fresh });
     }
     case 'POST /v1/feedback': {
@@ -204,6 +206,11 @@ function route({ method, path, body, query }: TransportRequest): TransportRespon
       if (method === 'GET' && path.startsWith('/v1/bookings/')) {
         const found = booked.find((b) => b.booking_id === path.slice('/v1/bookings/'.length));
         return found ? ok(found) : fail(404, 'not_found', 'Booking not found');
+      }
+      const read = /^\/v1\/alerts\/([^/]+)\/read$/.exec(path);
+      if (method === 'POST' && read) {
+        alerted.add(decodeURIComponent(read[1]!));
+        return ok({ id: decodeURIComponent(read[1]!), read: true });
       }
       return fail(404, 'not_found', `No mock for ${method} ${path}`);
     }

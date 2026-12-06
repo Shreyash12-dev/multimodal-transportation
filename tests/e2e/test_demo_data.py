@@ -1,7 +1,7 @@
 """Acceptance-demo DATA check (Phase 4): the fixture dataset tests/fixtures/demo_gtfs reproduces the demo
 numbers.
 
-Hinjewadi Phase 1 -> COEP at 2026-11-10 07:40: bus PUN:125 boards within ~350 m, rides ~38 min for Rs 35;
+Hinjewadi Phase 1 -> COEP at 2026-11-12 07:40: bus PUN:125 boards within ~350 m, rides ~38 min for Rs 35;
 Metro + auto
 costs ~Rs 120 (over the Rs 100 budget). Fares come from the fare stub with the fixture-only demo fare table.
 The real

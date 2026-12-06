@@ -101,6 +101,14 @@ MESSAGES: Final[dict[str, dict[str, str]]] = {
         "hi": 'मुझे "{place}" नहीं मिला। क्या आप पास का कोई लैंडमार्क बता सकते हैं?',
         "mr": 'मला "{place}" सापडले नाही. जवळची एखादी खूण सांगाल का?',
     },
+    "clarify.other_city": {
+        "en": '"{place}" is in {city}, not {local}. Which place in {local} do you mean?',
+        "hi": '"{place}" {city} में है, {local} में नहीं। {local} में कौन-सी जगह?',
+        "mr": '"{place}" {city}मध्ये आहे, {local}मध्ये नाही. {local}मधील कोणती जागा?',
+    },
+    "city.pune": {"en": "Pune", "hi": "पुणे", "mr": "पुणे"},
+    "city.mumbai": {"en": "Mumbai", "hi": "मुंबई", "mr": "मुंबई"},
+    "city.nashik": {"en": "Nashik", "hi": "नासिक", "mr": "नाशिक"},
     "clarify.ambiguous": {
         "en": "Did you mean {a} or {b}?",
         "hi": "क्या आपका मतलब {a} है या {b}?",

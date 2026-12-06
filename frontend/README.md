@@ -42,7 +42,7 @@ npm run serve:demo     # serves dist/ as Pages does: http://localhost:8082/multi
   `docker compose --profile test run --rm --no-deps -v "${PWD}:/srv" tests python -m tests.web_demo_samples`
 - The sample sentences are in `src/demo/samples.ts`. Bookings and preferences stay in the browser.
 - A banner says on every screen that the data is sample data. Voice, live alerts, push and planning again for
-  another time say "Available in the full version". The clock stands at the demo morning (10 Nov 2026, 7:40), so
+  another time say "Available in the full version". The clock stands at the demo morning (12 Nov 2026, 7:40), so
   samples, tickets and trips agree.
 - Nothing changes for `npm start`, `npm run mock` or the app builds.
 
@@ -90,7 +90,7 @@ New-NetFirewallRule -DisplayName "Expo dev server 8082" -Direction Inbound -Prot
   itself is loaded from the PC, so test offline with the app already open.
 - The trip screen asks `GET /v1/alerts` every 30 seconds while it is open. The backend returns each alert once.
 - A ticket is "expired" by the real clock; the trip timeline follows the app clock, which the developer's
-  **Demo time** switch fixes at 10 Nov 2026, 7:40.
+  **Demo time** switch fixes at 12 Nov 2026, 7:40.
 - Delete my data calls `DELETE /v1/me`, then removes everything the app saved and returns to the consent screen.
 
 To try a delay alert, book a trip that leaves soon (Demo time off), open it, and post an event with the service

@@ -218,7 +218,7 @@ async def test_stream_clarification_error_and_login(plan_api: Any) -> None:  # n
         "input_type": "text",
         "text": "somewhere nice",
         "language_hint": "en",
-        "now": "2026-11-10T07:40:00+05:30",
+        "now": "2026-11-12T07:40:00+05:30",
     }
     got = events((await client.post("/v1/plan/stream", json=text_body, headers=auth(tokens))).text)
     assert [name for name, _ in got] == ["done"] and got[0][1]["status"] == "clarify"
@@ -292,6 +292,36 @@ async def test_a_new_account_works_at_once(committed: tuple[httpx.AsyncClient, s
         await cache.delete(otp_send_key(hash_phone(phone)))
 
 
+async def test_new_users_first_requests_never_answer_401(
+    committed: tuple[httpx.AsyncClient, str],
+    engine: AsyncEngine,
+) -> None:
+    """Known issue 78: sign-ups at the same moment, each firing its first calls (a plan among them) the
+    instant the tokens arrive, in parallel. None of them may answer 401."""
+    client, _ = committed
+    phones = [new_phone() for _ in range(8)]
+
+    async def sign_up_and_use(phone: str) -> list[int]:
+        tokens = await login(client, phone)
+        headers = auth(tokens)
+        calls = await asyncio.gather(
+            client.post("/v1/plan", json=demo_form_request(rid()), headers=headers),
+            client.get("/v1/me/preferences", headers=headers),
+            client.get("/v1/bookings", headers=headers),
+            client.post("/v1/auth/refresh", json={"refresh_token": tokens["refresh_token"]}),
+        )
+        return [c.status_code for c in calls]
+
+    try:
+        results = await asyncio.gather(*(sign_up_and_use(p) for p in phones))
+    finally:
+        async with engine.begin() as conn:
+            for phone in phones:
+                await conn.execute(text("DELETE FROM users WHERE phone_hash = :h"), {"h": hash_phone(phone)})
+    assert all(401 not in codes for codes in results), results
+    assert all(codes == [200, 200, 200, 200] for codes in results), results
+
+
 async def test_delete_my_data_end_to_end(
     committed: tuple[httpx.AsyncClient, str],
     engine: AsyncEngine,
@@ -338,7 +368,7 @@ async def test_delete_my_data_end_to_end(
     crowd = {
         "route_id": "PUN:125",
         "stop_id": stop,
-        "time": "2026-11-10T07:50:00+05:30",
+        "time": "2026-11-12T07:50:00+05:30",
         "crowd": "Packed",
         "could_board": False,
     }

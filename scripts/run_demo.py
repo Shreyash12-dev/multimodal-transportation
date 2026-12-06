@@ -6,7 +6,7 @@
 
 1. Demo login: POST /v1/auth/otp/request + /v1/auth/otp/verify with DEMO_OTP (DEMO_MODE=true on the API).
 2. POST /v1/plan with the CLAUDE.md demo as input_type form: Hinjewadi Phase 1 -> COEP, Rs 100, by 9 AM,
-   now 2026-11-10T07:40:00+05:30 (DEMO_MODE skips the 5-minute clock check). Low walking is a soft wish: the
+   now 2026-11-12T07:40:00+05:30 (DEMO_MODE skips the 5-minute clock check). Low walking is a soft wish: the
    walk weight is high, there is no hard walking limit.
 3. Prints the ranked options, removed ones, next-bus advice, what-if, explanation, warnings and latency.
 
@@ -26,7 +26,7 @@ from typing import Any
 import httpx
 
 IST = timezone(timedelta(hours=5, minutes=30))
-DEMO_NOW = "2026-11-10T07:40:00+05:30"
+DEMO_NOW = "2026-11-12T07:40:00+05:30"
 ORIGIN = {"name": "Hinjewadi Phase 1", "lat": 18.5913, "lon": 73.7389}
 DESTINATION = {"name": "COEP", "lat": 18.5293, "lon": 73.8568}
 DEMO_TEXT = "I have Rs 100, need to reach college by 9 AM, and don't want to walk much"
@@ -53,7 +53,7 @@ def plan_body(args: argparse.Namespace) -> dict[str, Any]:
     deadline = (
         (datetime.fromisoformat(now) + timedelta(minutes=80)).isoformat()
         if args.live
-        else ("2026-11-10T09:00:00+05:30")
+        else ("2026-11-12T09:00:00+05:30")
     )
     body: dict[str, Any] = {
         "request_id": f"r_{secrets.token_hex(5)}",

@@ -59,7 +59,7 @@ multimodal-transportation/          (= travel-agent/ from the docs)
 
 ## Acceptance demo (must always pass)
 "I have Rs 100, need to reach college by 9 AM, and don't want to walk much", origin Hinjewadi Phase 1 (18.5913, 73.7389),
-destination COEP (18.5293, 73.8568), now 2026-11-10T07:40:00+05:30, user's college = COEP.
+destination COEP (18.5293, 73.8568), now 2026-11-12T07:40:00+05:30, user's college = COEP.
 Expect: status ok; Metro + auto (~Rs 120) in `removed` as `over_budget`; Bus PUN:125 + walk (~Rs 35) rank 1; every number in
 `explanation_text` exists in the facts list; latency < 2 s. Test: `tests/e2e/test_demo_request.py` (runs with fixed stub data).
 `DEMO_MODE=true` allows the fixed 2026 demo time (skips the 5-minute clock check).

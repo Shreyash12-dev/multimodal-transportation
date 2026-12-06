@@ -2,7 +2,7 @@
 (marker needs_services). Run: .\\tasks.ps1 test-services
 
 A plan is made first (fixed demo data, tests/demo_planner.py) and stored in the rolled-back test session, then
-booked. The demo trip is on 2026-11-10 at 07:40; live-event tests pin the API clock to 07:45 that day so the
+booked. The demo trip is on 2026-11-12 at 07:40; live-event tests pin the API clock to 07:45 that day so the
 booking is active.
 """
 
@@ -30,7 +30,7 @@ from tests.integration.test_api_support import api, auth, login, redis_cache  # 
 
 pytestmark = [pytest.mark.needs_services, pytest.mark.usefixtures("demo_fares")]
 
-TRIP_TIME = datetime(2026, 11, 10, 7, 45, tzinfo=IST)
+TRIP_TIME = datetime(2026, 11, 12, 7, 45, tzinfo=IST)
 
 
 class FakePush:
@@ -88,7 +88,7 @@ async def test_book_writes_the_ticket_booking_and_route_choice(
         await session.execute(select(db.Booking).where(db.Booking.booking_id == b["booking_id"]))
     ).scalar_one()
     assert row.user_id == booked["tokens"]["user_id"] and row.route_ids == ["PUN:125"]
-    assert row.arrive_by == datetime(2026, 11, 10, 9, 0, tzinfo=IST) and row.city == "pune"
+    assert row.arrive_by == datetime(2026, 11, 12, 9, 0, tzinfo=IST) and row.city == "pune"
     choice = (
         await session.execute(select(db.RouteChoice).where(db.RouteChoice.request_id == booked["request_id"]))
     ).scalar_one()
@@ -194,10 +194,20 @@ async def test_live_event_creates_alerts_and_pushes(booked: dict[str, Any], at_t
     assert [a["suggested_action"] for a in got] == [None, "rebook"]
     assert got[0]["message"] == "Bus 125 is running about 15 min late."
     assert got[1]["message"].startswith("बस 125 सुमारे 35 मिनिटे") and "सकाळी 9:00" in got[1]["message"]
-    assert (await client.get(f"/v1/alerts?booking_id={bid}", headers=auth(tokens))).json()[
-        "alerts"
-    ] == []  # read
+    # Known issue 72: reading changes nothing; the app acknowledges what it kept
+    again = (await client.get(f"/v1/alerts?booking_id={bid}", headers=auth(tokens))).json()["alerts"]
+    assert [a["id"] for a in again] == [a["id"] for a in got] and all(a["read"] is False for a in again)
     other = await login(client)
+    assert (await client.post(f"/v1/alerts/{got[0]['id']}/read", headers=auth(other))).status_code == 404
+    r = await client.post(f"/v1/alerts/{got[0]['id']}/read", headers=auth(tokens))
+    assert r.status_code == 200 and r.json() == {"id": got[0]["id"], "read": True}
+    assert (await client.post(f"/v1/alerts/{got[0]['id']}/read", headers=auth(tokens))).status_code == 200
+    left = (await client.get(f"/v1/alerts?booking_id={bid}", headers=auth(tokens))).json()["alerts"]
+    assert [a["id"] for a in left] == [got[1]["id"]]
+    every = (await client.get(f"/v1/alerts?booking_id={bid}&include_read=true", headers=auth(tokens))).json()
+    # (both alerts share created_at inside this test's one transaction: compare by id, not by position)
+    assert {a["id"]: a["read"] for a in every["alerts"]} == {got[0]["id"]: True, got[1]["id"]: False}
+    assert (await client.post("/v1/alerts/a_000000000000/read", headers=auth(tokens))).status_code == 404
     assert (await client.get(f"/v1/alerts?booking_id={bid}", headers=auth(other))).status_code == 404
 
 
@@ -210,7 +220,7 @@ async def test_live_events_carry_crowd_feedback(booked: dict[str, Any], session:
     fb = {
         "route_id": "PUN:125",
         "stop_id": "PUN:S_2231",
-        "time": "2026-11-10T07:52:00+05:30",
+        "time": "2026-11-12T07:52:00+05:30",
         "crowd": "Packed",
         "could_board": False,
     }

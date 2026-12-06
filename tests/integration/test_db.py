@@ -22,7 +22,7 @@ from app.utils.time import IST
 
 pytestmark = pytest.mark.needs_services
 
-NOW = datetime(2026, 11, 10, 7, 40, tzinfo=IST)
+NOW = datetime(2026, 11, 12, 7, 40, tzinfo=IST)
 
 
 def pt(lat: float, lon: float) -> WKTElement:

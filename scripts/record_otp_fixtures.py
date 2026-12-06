@@ -6,7 +6,7 @@
 Runs the real route planner against the live OTP with a generous budget (so every query finishes) and stores
 each request/response pair. Re-run whenever the OTP queries or that city's data change, then commit the
 fixtures (they hold OpenStreetMap-derived geometry, ODbL). --city pune (default) writes tests/fixtures/otp/:
-  demo        Hinjewadi Phase 1 -> COEP, 2026-11-10 07:40, arrive by 09:00, all modes (acceptance demo)
+  demo        Hinjewadi Phase 1 -> COEP, 2026-11-12 07:40, arrive by 09:00, all modes (acceptance demo)
   bus_only    same trip, bus only
   bus_one     same trip, bus only, OTP_NUM_ITINERARIES=1: one itinerary, so the next departures are fetched
   departures  RoutingClient.departures() for PUN:125 at Hinjewadi Phase 1 from 07:49 towards COEP Hostel
@@ -45,7 +45,7 @@ SCENARIOS = {
 DEPARTURES: dict[str, Any] = {
     "stop": "PMPML:S_2231",
     "route": "PMPML:125",
-    "after": "2026-11-10T07:49:00+05:30",
+    "after": "2026-11-12T07:49:00+05:30",
     "n": 4,
     "towards": "PMPML:S_3302",
 }

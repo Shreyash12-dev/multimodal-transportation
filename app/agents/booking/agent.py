@@ -9,7 +9,10 @@ run(BookingRequest, session, user_id, now) -> BookingResponse
    app shows); its metrics give the price.
 2. A confirmed booking of the same request_id + journey_id by this user is returned again (safe retry).
 3. booking_id b_xxxxxxxx; ticket.qr_payload TKT|booking_id|journey_id; valid_from = first departure - 10 min;
-   valid_to = arrival + margin (ticket.py). total_cost_inr = journey cost x passengers.
+   valid_to = arrival + margin (ticket.py). total_cost_inr (Known issue 70): bus, metro and train fares are
+   per person, auto and cab fares per vehicle: fare_per_person_inr x passengers + fare_per_vehicle_inr x
+   vehicles, where one auto seats 3 and one cab 4 (4 passengers in an auto journey pay for 2 autos). A plan
+   saved before the split existed and holding no auto or cab is all per person.
 4. bookings (with the journey snapshot, route / trip ids, the user's deadline, city) and route_choices
    (request_id, chosen journey, rank position, weights; no user id) are written.
 5. is_demo is always true: there is no payment and no operator integration (DEMO_MODE or not), and tickets
@@ -18,8 +21,9 @@ run(BookingRequest, session, user_id, now) -> BookingResponse
 
 from __future__ import annotations
 
+import math
 from datetime import datetime
-from typing import Any
+from typing import Any, Final
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -36,6 +40,34 @@ from app.utils.time import to_ist
 log = get_logger(__name__)
 
 EXPIRED_MESSAGE = "This plan has expired. Please plan the trip again."
+SEATS: Final[dict[str, int]] = {"auto": 3, "cab": 4}
+
+
+def road_modes(journey: Journey) -> set[str]:
+    """auto / cab used anywhere in the journey (legs, first and last mile)."""
+    modes: set[str] = {leg.mode for leg in journey.legs}
+    for mile in (journey.first_mile, journey.last_mile):
+        if mile is not None:
+            modes.add(mile.mode)
+    return modes & set(SEATS)
+
+
+def vehicles(journey: Journey, passengers: int) -> int:
+    """Autos or cabs needed for the group: the smallest vehicle in the journey decides."""
+    seats = min((SEATS[m] for m in road_modes(journey)), default=max(SEATS.values()))
+    return math.ceil(passengers / seats)
+
+
+def total_cost(metrics: dict[str, Any], journey: Journey, passengers: int) -> float:
+    """What the group pays: per-person fares x passengers + per-vehicle fares x vehicles."""
+    total = float(metrics.get("total_cost_inr", 0.0))
+    per_person = metrics.get("fare_per_person_inr")
+    per_vehicle = metrics.get("fare_per_vehicle_inr")
+    if per_person is None or per_vehicle is None:
+        if road_modes(journey):  # an older plan without the split: the old rule
+            return round(total * passengers, 2)
+        per_person, per_vehicle = total, 0.0
+    return round(float(per_person) * passengers + float(per_vehicle) * vehicles(journey, passengers), 2)
 
 
 def response_from_row(
@@ -97,7 +129,7 @@ async def run(input: BookingRequest, session: AsyncSession, user_id: str, now: d
         "passengers": input.passengers,
         "status": "confirmed",
         "is_demo": True,
-        "total_cost_inr": round(float(metrics.get("total_cost_inr", 0.0)) * input.passengers, 2),
+        "total_cost_inr": total_cost(metrics, journey, input.passengers),
         "qr_payload": ticket.qr_payload(booking_id, input.journey_id),
         "valid_from": valid_from,
         "valid_to": valid_to,

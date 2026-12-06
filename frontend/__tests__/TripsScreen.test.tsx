@@ -19,8 +19,8 @@ const booking = (id: string, change: Partial<BookingResponse>) =>
     booking_id: id,
     ticket: {
       qr_payload: `TKT|${id}|j_001`,
-      valid_from: '2026-11-10T07:30:00+05:30',
-      valid_to: '2026-11-10T09:35:00+05:30',
+      valid_from: '2026-11-12T07:30:00+05:30',
+      valid_to: '2026-11-12T09:35:00+05:30',
     },
     ...change,
   });

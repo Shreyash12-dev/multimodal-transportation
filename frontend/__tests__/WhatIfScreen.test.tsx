@@ -78,7 +78,7 @@ describe('S10 What-if', () => {
         language_hint: 'en',
         user_location: before.user_location,
         now: DEMO_NOW,
-        form: { ...before.form, depart_after: '2026-11-10T08:00:00+05:30' },
+        form: { ...before.form, depart_after: '2026-11-12T08:00:00+05:30' },
       },
     ]);
     expect(sent[0]!.request_id).not.toBe(before.request_id);
@@ -112,7 +112,7 @@ describe('S10 What-if', () => {
       form: {
         origin: { name: 'Hinjewadi Phase 1', lat: 18.5913, lon: 73.7389 },
         destination: { name: 'COEP', lat: 18.5293, lon: 73.8568 },
-        depart_after: '2026-11-10T08:30:00+05:30',
+        depart_after: '2026-11-12T08:30:00+05:30',
         constraints: {},
       },
     });

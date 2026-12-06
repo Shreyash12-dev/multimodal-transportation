@@ -73,7 +73,7 @@ def safety_key(entity: str, hour: int) -> str:
 
 
 def weather_key(city: str, when: datetime) -> str:
-    """Weather is date-specific: the hour part is the local date and hour, e.g. 2026-11-10T08."""
+    """Weather is date-specific: the hour part is the local date and hour, e.g. 2026-11-12T08."""
     return f"weather:{city}:{when.astimezone(IST).strftime('%Y-%m-%dT%H')}"
 
 

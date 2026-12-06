@@ -63,8 +63,8 @@ describe('S12 Ticket', () => {
     );
     expect(screen.getByLabelText('QR code for booking b_test0001')).toBeTruthy();
     expect(within(screen.getByTestId('ticket-id')).getByText('b_test0001')).toBeTruthy();
-    expect(within(screen.getByTestId('ticket-from')).getByText('10 Nov 2026, 7:30 AM')).toBeTruthy();
-    expect(within(screen.getByTestId('ticket-to')).getByText('10 Nov 2026, 9:35 AM')).toBeTruthy();
+    expect(within(screen.getByTestId('ticket-from')).getByText('12 Nov 2026, 7:30 AM')).toBeTruthy();
+    expect(within(screen.getByTestId('ticket-to')).getByText('12 Nov 2026, 9:35 AM')).toBeTruthy();
     expect(within(screen.getByTestId('ticket-cost')).getByText('₹70')).toBeTruthy();
     expect(screen.getByText('Demo ticket')).toBeTruthy();
     expect(screen.getByText('For demonstration only. Not valid for travel.')).toBeTruthy();

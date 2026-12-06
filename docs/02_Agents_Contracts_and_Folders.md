@@ -12,7 +12,7 @@ You own the app backend and the agent workflow: understanding the user, generati
 
 | Item           | Rule                                                                      |
 |----------------|---------------------------------------------------------------------------|
-| Time           | ISO 8601 with timezone, e.g. 2026-11-10T08:45:00+05:30                    |
+| Time           | ISO 8601 with timezone, e.g. 2026-11-12T08:45:00+05:30                    |
 | Distance       | distance_km or distance_m                                                 |
 | Duration       | minutes, \_min suffix                                                     |
 | Money          | rupees, \_inr suffix                                                      |
@@ -62,10 +62,10 @@ Define each as a Pydantic model in app/schemas/ and export a JSON schema to cont
 "language": "en",  
 "origin": {"name": "Hinjewadi Phase 1", "lat": 18.5913, "lon": 73.7389},  
 "destination": {"name": "COEP", "lat": 18.5293, "lon": 73.8568},  
-"depart_after": "2026-11-10T07:40:00+05:30",  
+"depart_after": "2026-11-12T07:40:00+05:30",  
 "constraints": {  
 "max_cost_inr": 100,  
-"arrive_by": "2026-11-10T09:00:00+05:30",  
+"arrive_by": "2026-11-12T09:00:00+05:30",  
 "max_walk_m": 500,  
 "min_p_on_time": 0.7,  
 "modes_allowed": \["bus", "metro", "train", "auto", "cab"\]  
@@ -85,11 +85,11 @@ Weights always sum to 1. Anything not stated by the user uses the user's saved d
 "city": "pune",  
 "legs": \[  
 {"leg_id": "l1", "mode": "walk", "from": {"name": "Origin", "lat": 18.5913, "lon": 73.7389},  
-"to": {"stop_id": "PUN:S_2231"}, "depart": "2026-11-10T08:00:00+05:30",  
-"arrive": "2026-11-10T08:05:00+05:30", "distance_m": 350},  
+"to": {"stop_id": "PUN:S_2231"}, "depart": "2026-11-12T08:00:00+05:30",  
+"arrive": "2026-11-12T08:05:00+05:30", "distance_m": 350},  
 {"leg_id": "l2", "mode": "bus", "route_id": "PUN:125", "trip_id": "PUN:125_0810_01",  
 "from": {"stop_id": "PUN:S_2231"}, "to": {"stop_id": "PUN:S_3302"},  
-"depart": "2026-11-10T08:10:00+05:30", "arrive": "2026-11-10T08:48:00+05:30",  
+"depart": "2026-11-12T08:10:00+05:30", "arrive": "2026-11-12T08:48:00+05:30",  
 "distance_m": 15200, "stop_sequence": 12, "stops_total": 30}  
 \],  
 "transfers": 0,  
@@ -131,7 +131,7 @@ mode is one of walk, bus, metro, train, auto, cab.
 "audio_url": null,  
 "language_hint": "en",  
 "user_location": {"lat": 18.5913, "lon": 73.7389},  
-"now": "2026-11-10T07:40:00+05:30",  
+"now": "2026-11-12T07:40:00+05:30",  
 "ui_overrides": {"weights": null, "night_mode": false}  
 }
 
@@ -166,7 +166,7 @@ mode is one of walk, bus, metro, train, auto, cab.
 "audio_url": "https://.../r_8f21.wav",  
 "language_hint": "mr",  
 "user_location": {"lat": 18.5913, "lon": 73.7389},  
-"now": "2026-11-10T07:40:00+05:30",  
+"now": "2026-11-12T07:40:00+05:30",  
 "user_defaults": {"weights": {}, "max_walk_m": 800}  
 }
 
@@ -197,8 +197,8 @@ mode is one of walk, bus, metro, train, auto, cab.
 {  
 "origin": {"lat": 18.5913, "lon": 73.7389},  
 "destination": {"lat": 18.5293, "lon": 73.8568},  
-"depart_after": "2026-11-10T07:40:00+05:30",  
-"arrive_by": "2026-11-10T09:00:00+05:30",  
+"depart_after": "2026-11-12T07:40:00+05:30",  
+"arrive_by": "2026-11-12T09:00:00+05:30",  
 "modes_allowed": \["bus", "metro", "train", "auto", "cab"\],  
 "max_results": 30  
 }
@@ -253,8 +253,8 @@ mode is one of walk, bus, metro, train, auto, cab.
 
 {  
 "top_journeys": \[ScoredJourney\],  
-"now": "2026-11-10T07:40:00+05:30",  
-"constraints": {"arrive_by": "2026-11-10T09:00:00+05:30", "max_cost_inr": 100},  
+"now": "2026-11-12T07:40:00+05:30",  
+"constraints": {"arrive_by": "2026-11-12T09:00:00+05:30", "max_cost_inr": 100},  
 "weights": {},  
 "max_extra_wait_min": 10,  
 "offsets": \[0, 20, "peak", "after_peak"\]  
@@ -274,10 +274,10 @@ mode is one of walk, bus, metro, train, auto, cab.
 "p_on_time_if_wait": 0.9  
 },  
 "what_if": \[  
-{"label": "Leave now", "depart": "2026-11-10T07:40:00+05:30", "time_min": 46, "cost_inr": 35, "crowd_level": "Medium", "p_on_time": 0.88},  
-{"label": "Leave +20 min", "depart": "2026-11-10T08:00:00+05:30", "time_min": 55, "cost_inr": 35, "crowd_level": "High", "p_on_time": 0.61}  
+{"label": "Leave now", "depart": "2026-11-12T07:40:00+05:30", "time_min": 46, "cost_inr": 35, "crowd_level": "Medium", "p_on_time": 0.88},  
+{"label": "Leave +20 min", "depart": "2026-11-12T08:00:00+05:30", "time_min": 55, "cost_inr": 35, "crowd_level": "High", "p_on_time": 0.61}  
 \],  
-"latest_safe_departure": "2026-11-10T08:10:00+05:30"  
+"latest_safe_departure": "2026-11-12T08:10:00+05:30"  
 }
 
 **Decision rule (code, not LLM):**
@@ -333,7 +333,7 @@ If nothing passes the filters, return the closest options and say which constrai
 "booking_id": "b_5531",  
 "status": "confirmed",  
 "is_demo": true,  
-"ticket": {"qr_payload": "TKT\|b_5531\|j_001", "valid_from": "2026-11-10T07:50:00+05:30", "valid_to": "2026-11-10T10:00:00+05:30"},  
+"ticket": {"qr_payload": "TKT\|b_5531\|j_001", "valid_from": "2026-11-12T07:50:00+05:30", "valid_to": "2026-11-12T10:00:00+05:30"},  
 "total_cost_inr": 35  
 }
 

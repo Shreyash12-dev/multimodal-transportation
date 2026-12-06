@@ -351,19 +351,19 @@ def test_export_feedback_csv(tmp_path: Path) -> None:
             "city": "pune",
             "route_id": "PUN:125",
             "stop_id": "PUN:S_2231",
-            "time": datetime(2026, 11, 10, 2, 40, tzinfo=UTC),
+            "time": datetime(2026, 11, 12, 2, 40, tzinfo=UTC),
             "crowd": "Standing",
             "could_board": True,
         }
     ]
-    path = ef.out_path(date(2026, 11, 10), tmp_path)
-    assert path.name == "crowd_feedback_2026-11-10.csv"
+    path = ef.out_path(date(2026, 11, 12), tmp_path)
+    assert path.name == "crowd_feedback_2026-11-12.csv"
     assert ef.write_csv(rows, path) == 1
     lines = path.read_text(encoding="utf-8").splitlines()
     assert lines[0] == "city,route_id,stop_id,time,crowd,could_board"
-    assert lines[1] == "pune,PUN:125,PUN:S_2231,2026-11-10T08:10:00+05:30,Standing,true"
-    start, end = ef.day_window(date(2026, 11, 10))
-    assert start.isoformat() == "2026-11-10T00:00:00+05:30" and end - start == timedelta(days=1)
+    assert lines[1] == "pune,PUN:125,PUN:S_2231,2026-11-12T08:10:00+05:30,Standing,true"
+    start, end = ef.day_window(date(2026, 11, 12))
+    assert start.isoformat() == "2026-11-12T00:00:00+05:30" and end - start == timedelta(days=1)
 
 
 def test_export_feedback_has_no_user_column() -> None:

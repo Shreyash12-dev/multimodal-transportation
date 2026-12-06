@@ -196,7 +196,7 @@ def test_holiday_sheet_expands_ranges_and_flags_demo_date() -> None:
         by_date[r["date"]].append(r)
     assert any(
         r["kind"] == "public_holiday" for r in by_date["2026-11-10"]
-    )  # Diwali Balipratipada = demo date
+    )  # Diwali Balipratipada (the demo date until it moved to 12 Nov)
     ganesh = [r for r in expanded if r["name"].startswith("Ganeshotsav")]
     assert len(ganesh) == 10 and all(r["city"] == "pune" for r in ganesh)
     with pytest.raises(ValueError):

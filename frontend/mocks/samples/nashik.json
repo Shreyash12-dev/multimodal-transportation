@@ -431,7 +431,9 @@
             "activity": 0.6,
             "police_distance": 0.6,
             "user_reports": 0.6
-          }
+          },
+          "fare_per_person_inr": 20.0,
+          "fare_per_vehicle_inr": 0.0
         },
         "reasons": [
           "cheapest",
@@ -450,11 +452,19 @@
     "removed": [
       {
         "journey_id": "j_nashik_001",
-        "reason": "over_budget"
+        "reason": "over_budget",
+        "modes": [
+          "auto"
+        ],
+        "route_short_names": null
       },
       {
         "journey_id": "j_nashik_002",
-        "reason": "over_budget"
+        "reason": "over_budget",
+        "modes": [
+          "cab"
+        ],
+        "route_short_names": null
       }
     ],
     "next_bus_advice": {
@@ -974,7 +984,9 @@
             "activity": 0.6,
             "police_distance": 0.6,
             "user_reports": 0.6
-          }
+          },
+          "fare_per_person_inr": 20.0,
+          "fare_per_vehicle_inr": 0.0
         },
         "reasons": [
           "cheapest",
@@ -993,11 +1005,19 @@
     "removed": [
       {
         "journey_id": "j_nashik_001",
-        "reason": "over_budget"
+        "reason": "over_budget",
+        "modes": [
+          "auto"
+        ],
+        "route_short_names": null
       },
       {
         "journey_id": "j_nashik_002",
-        "reason": "over_budget"
+        "reason": "over_budget",
+        "modes": [
+          "cab"
+        ],
+        "route_short_names": null
       }
     ],
     "next_bus_advice": {
@@ -1517,7 +1537,9 @@
             "activity": 0.6,
             "police_distance": 0.6,
             "user_reports": 0.6
-          }
+          },
+          "fare_per_person_inr": 20.0,
+          "fare_per_vehicle_inr": 0.0
         },
         "reasons": [
           "cheapest",
@@ -1536,11 +1558,19 @@
     "removed": [
       {
         "journey_id": "j_nashik_001",
-        "reason": "over_budget"
+        "reason": "over_budget",
+        "modes": [
+          "auto"
+        ],
+        "route_short_names": null
       },
       {
         "journey_id": "j_nashik_002",
-        "reason": "over_budget"
+        "reason": "over_budget",
+        "modes": [
+          "cab"
+        ],
+        "route_short_names": null
       }
     ],
     "next_bus_advice": {

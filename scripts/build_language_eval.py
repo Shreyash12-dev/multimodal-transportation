@@ -574,8 +574,8 @@ def main() -> int:
         "description": "Conversation agent evaluation set (Doc 1 D15 step 3): travel queries in English, Hindi, "
         "Marathi and code-mixed text with the expected origin, destination, budget and deadline. Written from "
         "hand-written sentence patterns x Pune landmarks, plus hand-written queries (scripts/build_language_eval.py). "
-        "Context: now 2026-11-10T07:40:00+05:30, user at Hinjewadi Phase 1, saved college = COEP. Not training data.",
-        "now": "2026-11-10T07:40:00+05:30",
+        "Context: now 2026-11-12T07:40:00+05:30, user at Hinjewadi Phase 1, saved college = COEP. Not training data.",
+        "now": "2026-11-12T07:40:00+05:30",
         "user_location": {"lat": 18.5913, "lon": 73.7389},
         "saved_places": {"college": {"name": COLLEGE, "lat": 18.5293, "lon": 73.8568, "city": "pune"}},
         "count": len(items),

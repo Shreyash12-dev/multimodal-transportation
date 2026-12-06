@@ -1,6 +1,6 @@
 // Reading a plan response for display. Nothing here ranks, filters or scores: it only looks things up in what
 // the backend sent.
-import type { FinalResponse, Journey, Leg, LegEndpoint, Recommendation } from '@/types';
+import type { FinalResponse, Journey, Leg, LegEndpoint, Recommendation, Removed } from '@/types';
 
 export function findRecommendation(response: FinalResponse | null, journeyId: string): Recommendation | null {
   return response?.recommendations?.find((r) => r.journey.journey_id === journeyId) ?? null;
@@ -9,6 +9,26 @@ export function findRecommendation(response: FinalResponse | null, journeyId: st
 /** The reason a journey is in `removed`, else null. */
 export function removedReason(response: FinalResponse, journeyId: string): string | null {
   return response.removed?.find((item) => item.journey_id === journeyId)?.reason ?? null;
+}
+
+const TRANSIT = new Set(['bus', 'metro', 'train']);
+
+/**
+ * What a removed option was, from its optional modes and route_short_names (Known issue 61): "Bus 125",
+ * "Metro + Auto". Null when the backend did not say (an older response).
+ */
+export function removedLabel(item: Removed, modeName: (mode: string) => string): string | null {
+  const modes = item.modes ?? [];
+  if (!modes.length) return null;
+  const names = [...(item.route_short_names ?? [])];
+  const transit = modes.filter((m) => TRANSIT.has(m)).length;
+  const paired = names.length === transit;
+  const parts = modes.map((m) => {
+    const name = paired && TRANSIT.has(m) ? names.shift() : undefined;
+    return name ? `${modeName(m)} ${name}` : modeName(m);
+  });
+  const label = parts.join(' + ');
+  return !paired && names.length ? `${label} (${names.join(', ')})` : label;
 }
 
 /**

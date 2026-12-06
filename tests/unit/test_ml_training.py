@@ -265,7 +265,7 @@ def test_crowd_row_values() -> None:
             strict=True,
         )
     )
-    assert row["hour"] == 8.75 and row["dow"] == 1.0 and row["stop_position"] == pytest.approx(0.4)
+    assert row["hour"] == 8.75 and row["dow"] == 3.0 and row["stop_position"] == pytest.approx(0.4)
     assert row["stop_type"] == 3.0 and row["event_flag"] == 0.0 and row["live_delay_min"] == 3.0
     unknown = rows_for("crowd", [{**item, "event_flag": "parade"}], {})[0]
     assert math.isnan(unknown[feature_list("crowd").index("event_flag")])  # unknown category -> missing

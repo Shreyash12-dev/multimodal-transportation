@@ -61,6 +61,11 @@ class Recommendation(Contract):
 class Removed(Contract):
     journey_id: JourneyId
     reason: str
+    # (+) Known issue 61: what the removed option was, so the app can name it ("Bus 125", "Metro + Auto").
+    # modes: the journey's modes in leg order without walk and without repeats; route_short_names: its transit
+    # legs' route names in leg order (missing names left out).
+    modes: list[Literal["bus", "metro", "train", "auto", "cab"]] | None = None
+    route_short_names: list[str] | None = None
 
 
 class Bus(Contract):

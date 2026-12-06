@@ -19,7 +19,7 @@ date,end_date,city,kind,name,event_flag,source_url,verification,notes
 2026-10-02,,,public_holiday,Mahatma Gandhi Jayanti,none,https://gad.maharashtra.gov.in,provisional,fixed date
 2026-10-20,,,public_holiday,Dussehra,festival,https://gad.maharashtra.gov.in,provisional,lunar date - check
 2026-11-08,,,public_holiday,Diwali Amavasya (Laxmi Pujan),festival_major,https://www.officeholidays.com/countries/india/maharashtra/2026,news,
-2026-11-10,,,public_holiday,Diwali (Balipratipada),festival_major,https://www.officeholidays.com/countries/india/maharashtra/2026,news,SAME DATE AS THE ACCEPTANCE DEMO (2026-11-10)
+2026-11-10,,,public_holiday,Diwali (Balipratipada),festival_major,https://www.officeholidays.com/countries/india/maharashtra/2026,news,was the acceptance demo date; the demo moved to 2026-11-12 (a normal weekday)
 2026-11-11,,,state_office_holiday,Bhaubeej,festival,https://www.sakshipost.com/news/national/maharashtra-govt-issues-2026-public-holiday-list-bhaubeej-earns-additional-holiday,news,additional holiday for state government offices only
 2026-11-24,,,public_holiday,Guru Nanak Jayanti,none,https://gad.maharashtra.gov.in,provisional,lunar date - check
 2026-12-25,,,public_holiday,Christmas,none,https://gad.maharashtra.gov.in,provisional,fixed date

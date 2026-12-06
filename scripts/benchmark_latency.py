@@ -3,7 +3,7 @@
     in-process (per-node timings, real OTP / PostGIS / Redis / ml-serving, no HTTP layer):
         python scripts/benchmark_latency.py --repeat 10 --models stub --out report.json
         python scripts/benchmark_latency.py --repeat 10 --models remote      # every model through ml-serving
-        python scripts/benchmark_latency.py --only demo --date 2026-11-10 --repeat 30   # the acceptance demo
+        python scripts/benchmark_latency.py --only demo --date 2026-11-12 --repeat 30   # the acceptance demo
     over HTTP (what the app sees: auth, DB, persistence; and the stream's time to the ranked list):
         python scripts/benchmark_latency.py --http http://api:8000 --repeat 3
 

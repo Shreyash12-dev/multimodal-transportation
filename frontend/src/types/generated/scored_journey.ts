@@ -22,6 +22,8 @@ export interface Metrics {
   safety_factors?: {
     [k: string]: number;
   } | null;
+  fare_per_person_inr?: number | null;
+  fare_per_vehicle_inr?: number | null;
 }
 export interface Accessibility {
   step_free?: boolean | null;

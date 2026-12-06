@@ -151,7 +151,7 @@ def test_warning_mapping() -> None:
 
 async def test_fare_stub_warning_only_for_estimates() -> None:
     mc = client()
-    bus = {"city": "pune", "mode": "bus", "distance_km": 18.6, "time": "2026-11-10T07:50:00+05:30",
+    bus = {"city": "pune", "mode": "bus", "distance_km": 18.6, "time": "2026-11-12T07:50:00+05:30",
            "from_stop_id": "PUN:S_2231", "to_stop_id": "PUN:S_3302", "wait_min": None}  # fmt: skip
     auto = {**bus, "mode": "auto", "from_stop_id": None, "to_stop_id": None, "wait_min": 3}
     assert (await mc.predict("fare", [bus])).warnings == []

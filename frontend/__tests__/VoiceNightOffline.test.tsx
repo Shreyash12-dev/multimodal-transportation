@@ -115,7 +115,7 @@ describe('voice', () => {
 
 describe('night mode', () => {
   /** 22:00, well after sunset in Pune. */
-  const atNight = () => jest.useFakeTimers({ now: new Date('2026-11-10T22:00:00+05:30'), doNotFake: ['setTimeout', 'setInterval', 'setImmediate', 'queueMicrotask', 'nextTick', 'requestAnimationFrame', 'clearTimeout', 'clearInterval', 'clearImmediate', 'performance', 'hrtime', 'cancelAnimationFrame', 'requestIdleCallback', 'cancelIdleCallback'] });
+  const atNight = () => jest.useFakeTimers({ now: new Date('2026-11-12T22:00:00+05:30'), doNotFake: ['setTimeout', 'setInterval', 'setImmediate', 'queueMicrotask', 'nextTick', 'requestAnimationFrame', 'clearTimeout', 'clearInterval', 'clearImmediate', 'performance', 'hrtime', 'cancelAnimationFrame', 'requestIdleCallback', 'cancelIdleCallback'] });
   afterEach(() => jest.useRealTimers());
 
   it('uses the night priorities after sunset, without sending them', async () => {

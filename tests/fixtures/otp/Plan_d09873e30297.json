@@ -11,7 +11,7 @@
     "lat": 18.5293,
     "lon": 73.8568
    },
-   "date": "2026-11-10",
+   "date": "2026-11-12",
    "time": "07:40",
    "arriveBy": false,
    "modes": [
@@ -32,15 +32,15 @@
     "routingErrors": [],
     "itineraries": [
      {
-      "startTime": 1794276658000,
-      "endTime": 1794279566000,
+      "startTime": 1794449458000,
+      "endTime": 1794452366000,
       "duration": 2908,
       "walkDistance": 791.91,
       "legs": [
        {
         "mode": "WALK",
-        "startTime": 1794276658000,
-        "endTime": 1794277200000,
+        "startTime": 1794449458000,
+        "endTime": 1794450000000,
         "distance": 680.11,
         "duration": 542.0,
         "transitLeg": false,
@@ -70,12 +70,12 @@
        },
        {
         "mode": "BUS",
-        "startTime": 1794277200000,
-        "endTime": 1794279480000,
+        "startTime": 1794450000000,
+        "endTime": 1794452280000,
         "distance": 16592.8,
         "duration": 2280.0,
         "transitLeg": true,
-        "serviceDate": "2026-11-10",
+        "serviceDate": "2026-11-12",
         "from": {
          "name": "Hinjewadi Phase 1 (Shivaji Chowk)",
          "lat": 18.5899,
@@ -316,8 +316,8 @@
        },
        {
         "mode": "WALK",
-        "startTime": 1794279480000,
-        "endTime": 1794279566000,
+        "startTime": 1794452280000,
+        "endTime": 1794452366000,
         "distance": 111.8,
         "duration": 86.0,
         "transitLeg": false,

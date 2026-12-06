@@ -189,18 +189,36 @@ async def insert_alert(
     return alert
 
 
-async def unread_alerts(session: AsyncSession, booking_id: str, mark_read: bool = True) -> list[db.Alert]:
-    result = await session.execute(
-        select(db.Alert)
-        .where(db.Alert.booking_id == booking_id, db.Alert.read.is_(False))
-        .order_by(db.Alert.created_at)
-    )
+async def unread_alerts(
+    session: AsyncSession, booking_id: str, mark_read: bool = False, include_read: bool = False
+) -> list[db.Alert]:
+    """Alerts of a booking, oldest first: unread only unless include_read. Reading never marks them read
+    unless asked (Known issue 72: the app acknowledges each alert it has kept, POST /v1/alerts/{id}/read)."""
+    query = select(db.Alert).where(db.Alert.booking_id == booking_id)
+    if not include_read:
+        query = query.where(db.Alert.read.is_(False))
+    result = await session.execute(query.order_by(db.Alert.created_at))
     alerts = list(result.scalars().all())
     if mark_read and alerts:
         await session.execute(
             update(db.Alert).where(db.Alert.id.in_([a.id for a in alerts])).values(read=True)
         )
     return alerts
+
+
+async def mark_alert_read(session: AsyncSession, user_id: str, alert_id: str) -> bool:
+    """Mark one alert of one of the user's bookings read; False when there is no such alert for this user."""
+    row = (
+        await session.execute(
+            select(db.Alert.id)
+            .join(db.Booking, db.Booking.booking_id == db.Alert.booking_id)
+            .where(db.Alert.id == alert_id, db.Booking.user_id == user_id)
+        )
+    ).scalar_one_or_none()
+    if row is None:
+        return False
+    await session.execute(update(db.Alert).where(db.Alert.id == alert_id).values(read=True))
+    return True
 
 
 async def device_tokens(session: AsyncSession, user_id: str) -> list[str]:

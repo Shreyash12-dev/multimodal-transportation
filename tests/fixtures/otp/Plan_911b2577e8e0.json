@@ -1,0 +1,70 @@
+{
+ "request": {
+  "operationName": "Plan",
+  "query": "\nquery Plan($from: InputCoordinates!, $to: InputCoordinates!, $date: String!, $time: String!,\n           $arriveBy: Boolean, $modes: [TransportMode], $n: Int, $searchWindow: Long) {\n  plan(from: $from, to: $to, date: $date, time: $time, arriveBy: $arriveBy, transportModes: $modes,\n       numItineraries: $n, searchWindow: $searchWindow) {\n    routingErrors { code description }\n    itineraries {\n      startTime endTime duration walkDistance\n      legs {\n        mode startTime endTime distance duration transitLeg serviceDate\n        from { name lat lon stop { gtfsId name code } }\n        to { name lat lon stop { gtfsId name code } }\n        route { gtfsId shortName longName }\n        trip { gtfsId directionId stoptimes { stop { gtfsId } stopPosition } }\n        intermediatePlaces { name lat lon stop { gtfsId name } }\n        legGeometry { points }\n      }\n    }\n  }\n}\n",
+  "variables": {
+   "from": {
+    "lat": 18.5204,
+    "lon": 73.8567
+   },
+   "to": {
+    "lat": 18.540399999999998,
+    "lon": 73.8767
+   },
+   "date": "2026-12-07",
+   "time": "09:00",
+   "arriveBy": false,
+   "modes": [
+    {
+     "mode": "WALK"
+    }
+   ],
+   "n": 2,
+   "searchWindow": null
+  }
+ },
+ "response": {
+  "data": {
+   "plan": {
+    "routingErrors": [],
+    "itineraries": [
+     {
+      "startTime": 1796614200000,
+      "endTime": 1796617292000,
+      "duration": 3092,
+      "walkDistance": 3904.72,
+      "legs": [
+       {
+        "mode": "WALK",
+        "startTime": 1796614200000,
+        "endTime": 1796617292000,
+        "distance": 3904.72,
+        "duration": 3092.0,
+        "transitLeg": false,
+        "serviceDate": null,
+        "from": {
+         "name": "Origin",
+         "lat": 18.5204,
+         "lon": 73.8567,
+         "stop": null
+        },
+        "to": {
+         "name": "Destination",
+         "lat": 18.5404,
+         "lon": 73.8767,
+         "stop": null
+        },
+        "route": null,
+        "trip": null,
+        "intermediatePlaces": null,
+        "legGeometry": {
+         "points": "og`pBgdxaMG?S@M@C?A_@?eAG}A[MMGMKEEAGAMk@CUGOIGOGMsANEg@G{A?IAkCAm@CqAAy@A[Aa@Ko@Qc@IMW]CGQk@EUC[AQ?c@AgA?EA]{CKA[GoCQAOQIGIIUKaBsAIGq@k@CAm@g@KI{AwAMKw@u@@GRcBDqCCEEEEG\\y@QGKS[w@q@gB}@uCeAgD_@iAk@gBc@uAq@wBM]K[Sk@]iASSUi@GKHe@GQQM_@GK@[?}@?Y@[@[?g@BE?Y@M?k@@AaAW?Ae@QDm@JuAVE@A@@x@?p@w@LIAYOIGQGa@?WDmFv@e@H]?OCI?qAOE[K{@OsAYBs@HgALeEn@_CZASsEaBWSS]WUe@g@g@c@WSKIMO_@g@W_@KSGQ[eAOk@M_ACOmEb@"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

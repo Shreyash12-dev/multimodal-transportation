@@ -316,7 +316,7 @@
         },
         "depart": {
           "examples": [
-            "2026-11-10T07:40:00+05:30"
+            "2026-11-12T07:40:00+05:30"
           ],
           "format": "date-time",
           "pattern": "\\+05:30$",
@@ -325,7 +325,7 @@
         },
         "arrive": {
           "examples": [
-            "2026-11-10T07:40:00+05:30"
+            "2026-11-12T07:40:00+05:30"
           ],
           "format": "date-time",
           "pattern": "\\+05:30$",
@@ -455,7 +455,7 @@
         },
         "depart": {
           "examples": [
-            "2026-11-10T07:40:00+05:30"
+            "2026-11-12T07:40:00+05:30"
           ],
           "format": "date-time",
           "pattern": "\\+05:30$",
@@ -466,7 +466,7 @@
           "anyOf": [
             {
               "examples": [
-                "2026-11-10T07:40:00+05:30"
+                "2026-11-12T07:40:00+05:30"
               ],
               "format": "date-time",
               "pattern": "\\+05:30$",
@@ -639,6 +639,32 @@
           ],
           "default": null,
           "title": "Safety Factors"
+        },
+        "fare_per_person_inr": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fare Per Person Inr"
+        },
+        "fare_per_vehicle_inr": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fare Per Vehicle Inr"
         }
       },
       "required": [
@@ -873,6 +899,43 @@
         "reason": {
           "title": "Reason",
           "type": "string"
+        },
+        "modes": {
+          "anyOf": [
+            {
+              "items": {
+                "enum": [
+                  "bus",
+                  "metro",
+                  "train",
+                  "auto",
+                  "cab"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Modes"
+        },
+        "route_short_names": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Route Short Names"
         }
       },
       "required": [
@@ -891,7 +954,7 @@
         },
         "depart": {
           "examples": [
-            "2026-11-10T07:40:00+05:30"
+            "2026-11-12T07:40:00+05:30"
           ],
           "format": "date-time",
           "pattern": "\\+05:30$",
@@ -1045,7 +1108,7 @@
       "anyOf": [
         {
           "examples": [
-            "2026-11-10T07:40:00+05:30"
+            "2026-11-12T07:40:00+05:30"
           ],
           "format": "date-time",
           "pattern": "\\+05:30$",

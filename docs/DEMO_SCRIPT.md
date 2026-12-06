@@ -21,7 +21,7 @@ Open a second PowerShell window in the repo folder for the two commands used lat
    - **From** → type `Hinjewadi Phase 1` → pick the first result. **Do not skip this:** with location on, the trip
      would start wherever you are presenting.
    - **To** → type `college` → pick **COEP Technological University** (the saved place).
-   - Switch on **Demo time** at the bottom (10 Nov 2026, 7:40 AM).
+   - Switch on **Demo time** at the bottom (12 Nov 2026, 7:40 AM).
 
 The live parts (booking and delay alert) need a bus that is still running: **present between about 06:00 and
 22:00**.
@@ -35,19 +35,19 @@ what is fastest. I need what fits."*
 
 1. **Chat** tab → tap the English example, or type:
    `I have Rs 100, need to reach college by 9 AM, and don't want to walk much`
-2. **Find routes** → the app asks one question.
-   *Point out:* no LLM key is configured, so it asks instead of guessing. With a key this sentence goes straight to
-   the results.
-3. **Use the form instead** → chip **Budget** → `100` → apply; chip **Arrive by** → `09:00` → apply →
-   **Find routes**.
+2. **Find routes** → straight to the results.
+   *Point out:* no LLM key is needed for this. A rule-based reader in code picks out the budget (Rs 100), the
+   deadline (9 AM), the walking wish and "college" (the saved place); it never makes up a number the sentence
+   does not contain. With an LLM key the LLM reads the sentence first and the rules are the fallback.
+   (The **Form** tab gives the same result: chip **Budget** → `100`, chip **Arrive by** → `09:00`.)
 
 On **Results**, point out:
 
-- the explanation: *Best: Bus 125, 790 m walk. Rs 40, about 51 min, arriving around 8:31 AM* … *Auto + Metro was
+- the explanation: *Best: Bus 125, 790 m walk. Rs 40, about 53 min, arriving around 8:33 AM* … *Auto + Metro was
   removed: about Rs 237 is over your Rs 100 limit.* Every number in it comes from a facts list built in code;
 - the first card: walk → bus 125 → walk, ₹40, **est.** tags on crowd, seat chance and safety, **Leave by 7:55 AM**;
 - the yellow banner: the app says what it does not know (no live bus data, no live traffic);
-- the **Removed** tab: three options, each **Over budget**.
+- the **Removed** tab: three options named by their modes (Auto, Cab, Auto + Metro Purple), each **Over budget**.
 
 ## 1:30 The route (30 s)
 
@@ -64,7 +64,9 @@ Close the sheet. In the second window:
 .\tasks.ps1 demo-wait
 ```
 
-*Say:* "No operator here publishes live positions, so I **simulate** an 8-minute delay on the first bus." The advice
+*Say:* "No operator here publishes live positions, so I **simulate** an 8-minute delay on the first bus." (This runs
+on its own morning, Tue 17 Nov, in the university exam window: on the demo's ordinary Thursday the crowd only
+builds up through the peak, so a later bus is never emptier and the advice rightly stays "take this bus".) The advice
 changes from **take_now** to **wait +7 min, next bus less crowded** (High → Medium). The rule is plain code: crowd
 drops a level, the wait is short, and the deadline still holds.
 
@@ -72,7 +74,7 @@ drops a level, the wait is short, and the deadline still holds.
 
 On Results tap **मराठी**: labels, digits and the explanation change; then **हिन्दी**, then back to **English**.
 
-Optional, on Plan → Chat, to show a typed Marathi request being asked back in Marathi:
+Optional, on Plan → Chat, a typed Marathi request goes straight to Marathi results (no LLM key needed):
 `माझ्याकडे शंभर रुपये आहेत, मला सकाळी ९ वाजेपर्यंत कॉलेजला पोहोचायचे आहे`
 
 ## 3:10 Leave later? (30 s)

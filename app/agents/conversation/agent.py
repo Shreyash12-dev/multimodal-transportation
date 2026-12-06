@@ -9,11 +9,16 @@ run(ConversationInput) -> ParsedRequest
    (asr_low_confidence). The transcript is always returned for the app's echo, so the user can correct it.
 2. Hindi / Marathi text is translated to English for the parser only when LLM_TRANSLATE_INPUT is on (an
    English-only model); place names are protected and always taken from the original text.
-3. LLM parse (parser.py, JSON schema, LLM_PARSE_TIMEOUT_MS). No usable answer -> llm_parse_failed and one
-   simple question (the orchestrator uses the form / slider values instead when the request carries them).
+3. LLM parse (parser.py, JSON schema, LLM_PARSE_TIMEOUT_MS). No usable answer (no key, error, timeout) ->
+   the deterministic rule-based parser (rules.py: budget, deadline, walking wish, preferences, modes, "from X
+   to Y" with the gazetteer and saved places) fills the same extraction, and the steps below run unchanged.
+   Only when the rules recognise nothing, or the request still needs a question, is it llm_parse_failed
+   (the orchestrator then uses the form / slider values when the request carries them).
 4. Places (geocode.py): saved places and gazetteer exact -> trigram -> geocoder -> clarify. No origin stated:
    the user's location. A clarification answer fills what the saved partial parse left open (a bare place
-   name answers the question that was asked).
+   name answers the question that was asked). A place found only in another city (Known issue 83) is
+   accepted when both ends of the trip agree on that city ("Andheri to BKC" asked from Pune); when the two
+   ends would be in different cities, one question names the place's city and asks for one in the right city.
 5. Weights: the sliders win; else the base (night profile after sunset or with night mode on, else the user's
    saved weights, else the app defaults) adjusted by the soft wishes: "high" x2.5, "low" x0.4, normalised.
 6. Never invent: every limit must be in the user's own words. max_cost_inr must be a number the text mentions;
@@ -36,7 +41,7 @@ from datetime import datetime, timedelta
 from typing import Any, Final
 
 from app.agents.conversation import asr as asr_client
-from app.agents.conversation import geocode, parser
+from app.agents.conversation import geocode, parser, rules
 from app.agents.conversation import translate as translate_client
 from app.agents.conversation.parser import Extraction
 from app.clients.llm_client import LLM, get_llm_client
@@ -45,7 +50,7 @@ from app.core.logging import get_logger
 from app.data.gazetteer import SavedPlace
 from app.schemas.common import DEFAULT_WEIGHTS, NIGHT_WEIGHTS, WEIGHT_KEYS, Place, Weights
 from app.schemas.request import DEFAULT_MODES_ALLOWED, Constraints, ConversationInput, ParsedRequest
-from app.utils.geo import city_for_point
+from app.utils.geo import city_containing, city_for_point
 from app.utils.i18n import lang_or_default, t
 from app.utils.numbers import numbers_mentioned, times_mentioned
 from app.utils.sunset import night_mode_active
@@ -276,6 +281,26 @@ def known_for_llm(partial: ParsedRequest | None) -> dict[str, Any] | None:
     }
 
 
+def _other_city_question(
+    resolutions: dict[str, geocode.Resolved], user_city: str | None, lang: str
+) -> str | None:
+    """The trip's two ends in different cities because a name was found only elsewhere: ask about it."""
+    o, d = resolutions.get("origin"), resolutions.get("destination")
+    if d is None or not d.ok or d.other_city is None:
+        return None  # an origin elsewhere alone is fine: the destination is resolved near it
+    if o is not None and o.ok and o.other_city is not None and user_city is not None and d.city == user_city:
+        slot, local = o, user_city  # the named origin is the odd one out
+    else:
+        slot, local = d, (o.city if o is not None and o.ok and o.city else user_city or d.other_city)
+    return t(
+        "clarify.other_city",
+        lang,
+        place=slot.place.name if slot.place else slot.query,
+        city=t(f"city.{slot.city}", lang),
+        local=t(f"city.{local}", lang),
+    )
+
+
 def _question(
     resolutions: dict[str, geocode.Resolved], origin: Place | None, destination: Place | None, lang: str
 ) -> str | None:
@@ -382,6 +407,12 @@ async def parse(
         previous_question=partial.clarification_question if partial else None,
         known=known_for_llm(partial),
     )
+    rule_based = False
+    if ext is None:  # LLM off, failed or too slow: the rule-based parser first, the question last
+        ext = rules.extract(text, lang, ctx.saved_places)
+        rule_based = ext is not None
+        if rule_based:
+            log.info("rule_based_parse", extra={"request_id": input.request_id})
     if ext is None:
         result = not_understood(input, ctx, lang)
         result.transcript, result.asr_ms = transcript, asr_ms
@@ -451,7 +482,9 @@ async def parse(
         log.info("never_invent_dropped", extra={"fields": dropped, "request_id": input.request_id})
 
     # 7 + 8. one question when a place is missing; confidence
-    question = _question(resolutions, origin, destination, lang)
+    question = _question(resolutions, origin, destination, lang) or _other_city_question(
+        resolutions, city_containing(*user_xy) if user_xy else None, lang
+    )
     place_conf = min([r.confidence for r in resolutions.values() if r.ok] or [1.0])
     confidence = round(min(1.0, ext.confidence * place_conf * asr_conf), 3)
     if question:
@@ -478,6 +511,8 @@ async def parse(
             needs_clarification=False,
             confidence=confidence,
         )
+    if rule_based and question:  # the rules could not finish the request: same signal as an LLM failure
+        return ConversationResult(parsed, [LLM_PARSE_FAILED], transcript, asr_ms, True, dropped)
     return ConversationResult(parsed, [], transcript, asr_ms, dropped=dropped)
 
 

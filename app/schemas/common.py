@@ -68,7 +68,7 @@ IST_JSON_SCHEMA: Final = {
     "type": "string",
     "format": "date-time",
     "pattern": r"\+05:30$",
-    "examples": ["2026-11-10T07:40:00+05:30"],
+    "examples": ["2026-11-12T07:40:00+05:30"],
 }
 
 ISTDatetime = Annotated[datetime, AfterValidator(_require_ist), WithJsonSchema(IST_JSON_SCHEMA)]

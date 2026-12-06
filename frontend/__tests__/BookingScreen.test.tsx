@@ -6,7 +6,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import Booking from '@/app/(tabs)/(plan)/booking/[journeyId]';
 import { usePrefs } from '@/store/prefs';
 import { useTrips } from '@/store/trips';
-import { bookingTotal } from '@/utils/booking';
+import { bookingFare, bookingTotal } from '@/utils/booking';
 
 import { callsTo, clearClients, demoResponse, mockBackend, renderScreen, seedResults, unnamedControls } from './helpers/app';
 
@@ -51,6 +51,28 @@ describe('S11 Booking review', () => {
     expect(screen.getByLabelText('Passengers: 4')).toBeTruthy();
     expect(total().getByText('₹140')).toBeTruthy();
     expect([bookingTotal(35, 2), bookingTotal(33.35, 3)]).toEqual([70, 100.05]);
+  });
+
+  it('multiplies per-person fares only; an auto is shared (three to an auto)', async () => {
+    const response = demoResponse();
+    const rec = response.recommendations![0]!;
+    const journey = {
+      ...rec.journey,
+      last_mile: { mode: 'auto' as const, distance_m: 2500, duration_min: 9, cost_inr: 90, is_estimate: true },
+    };
+    const metrics = { ...rec.metrics, total_cost_inr: 120, fare_per_person_inr: 30, fare_per_vehicle_inr: 90 };
+    expect(bookingFare(metrics, journey, 1).total).toBe(120);
+    expect(bookingFare(metrics, journey, 3).total).toBe(30 * 3 + 90);
+    expect(bookingFare(metrics, journey, 4)).toMatchObject({ vehicles: 2, total: 30 * 4 + 90 * 2 });
+    const cab = { ...journey, last_mile: { ...journey.last_mile, mode: 'cab' as const } };
+    expect(bookingFare(metrics, cab, 4)).toMatchObject({ vehicles: 1, total: 210 });
+    expect(bookingFare({ ...metrics, fare_per_person_inr: null }, journey, 2).total).toBe(240); // older plan
+
+    seedResults({ ...response, recommendations: [{ ...rec, journey, metrics }, ...response.recommendations!.slice(1)] });
+    await open(rec.journey.journey_id);
+    for (let i = 0; i < 2; i += 1) await fireEvent.press(screen.getByTestId('stepper-plus'));
+    expect(within(screen.getByTestId('booking-per-vehicle')).getByText('Auto / cab, shared (per vehicle, 1 needed)')).toBeTruthy();
+    expect(total().getByText('₹180')).toBeTruthy(); // 3 x ₹30 + one auto ₹90
   });
 
   it('marks an estimated cost as one', async () => {

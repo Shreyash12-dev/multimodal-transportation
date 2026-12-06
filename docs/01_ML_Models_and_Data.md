@@ -12,7 +12,7 @@ You own everything about data and models: collecting data, cleaning it, training
 
 | Item          | Rule                                                                                               |
 |---------------|----------------------------------------------------------------------------------------------------|
-| Time          | ISO 8601 with timezone, e.g. 2026-11-10T08:45:00+05:30                                             |
+| Time          | ISO 8601 with timezone, e.g. 2026-11-12T08:45:00+05:30                                             |
 | Distance      | kilometres (distance_km) or metres (distance_m), always in the field name                          |
 | Duration      | minutes (\_min suffix)                                                                             |
 | Money         | Indian rupees (\_inr suffix)                                                                       |
@@ -45,7 +45,7 @@ Every model is exposed as a function and as an HTTP endpoint. Every endpoint acc
 "stop_id": "PUN:S_2231",  
 "stop_sequence": 12,  
 "stops_total": 30,  
-"departure_time": "2026-11-10T08:45:00+05:30",  
+"departure_time": "2026-11-12T08:45:00+05:30",  
 "prev_bus_gap_min": 18,  
 "next_bus_gap_min": 4,  
 "live_delay_min": 3,  
@@ -88,7 +88,7 @@ Every model is exposed as a function and as an HTTP endpoint. Every endpoint acc
 "trip_id": "PUN:125_0845_01",  
 "from_stop_id": "PUN:S_2231",  
 "to_stop_id": "PUN:S_3302",  
-"scheduled_departure": "2026-11-10T08:45:00+05:30",  
+"scheduled_departure": "2026-11-12T08:45:00+05:30",  
 "scheduled_travel_min": 38,  
 "slack_min": 10,  
 "weather": {"rain_mm": 2.5, "temp_c": 25},  
@@ -126,7 +126,7 @@ Every model is exposed as a function and as an HTTP endpoint. Every endpoint acc
 "vehicle": "auto",  
 "origin": {"lat": 18.5913, "lon": 73.7389},  
 "destination": {"lat": 18.5018, "lon": 73.8636},  
-"departure_time": "2026-11-10T08:45:00+05:30",  
+"departure_time": "2026-11-12T08:45:00+05:30",  
 "distance_km": 17.4,  
 "api_eta_min": 41,  
 "weather": {"rain_mm": 0.0, "temp_c": 27},  
@@ -160,7 +160,7 @@ Every model is exposed as a function and as an HTTP endpoint. Every endpoint acc
 "entity_type": "stop",  
 "entity_id": "PUN:S_2231",  
 "polyline": null,  
-"time": "2026-11-10T22:30:00+05:30"  
+"time": "2026-11-12T22:30:00+05:30"  
 }
 
 For entity_type = "route", pass polyline (list of lat/lon points) and set entity_id to null.
@@ -192,7 +192,7 @@ For entity_type = "route", pass polyline (list of lat/lon points) and set entity
 "city": "pune",  
 "point": {"lat": 18.5290, "lon": 73.8740},  
 "mode": "auto",  
-"time": "2026-11-10T08:55:00+05:30",  
+"time": "2026-11-12T08:55:00+05:30",  
 "nearest_auto_stand_m": 120,  
 "weather": {"rain_mm": 0.0, "temp_c": 27},  
 "is_holiday": false  

@@ -21,7 +21,7 @@ from app.schemas.common import Weights
 from app.schemas.request import ConversationInput
 from tests.llm_fakes import FakeLLM, extraction
 
-NOW = "2026-11-10T07:40:00+05:30"
+NOW = "2026-11-12T07:40:00+05:30"
 HOME = {"lat": 18.5913, "lon": 73.7389}
 COEP = {"name": "COEP Technological University", "lat": 18.5293, "lon": 73.8568, "city": "pune"}
 PLACES = MemoryPlaceSearch(GazetteerIndex(load_csv(MANUAL_GAZETTEER)))
@@ -61,7 +61,7 @@ async def test_demo_request() -> None:
     assert p.origin.name == "My location" and (p.origin.lat, p.origin.lon) == (18.5913, 73.7389)
     assert p.destination.name == "COEP Technological University"
     c = p.constraints
-    assert c.max_cost_inr == 100 and c.arrive_by.isoformat() == "2026-11-10T09:00:00+05:30"
+    assert c.max_cost_inr == 100 and c.arrive_by.isoformat() == "2026-11-12T09:00:00+05:30"
     assert c.min_p_on_time == 0.7  # from config, because arrive_by exists
     assert c.max_walk_m == 800  # the saved hard limit; "don't want to walk much" is only a weight
     assert p.weights.walk == max(p.weights.model_dump().values())
@@ -100,7 +100,7 @@ async def test_relative_deadline_and_walk_limits() -> None:
         "college in 30 minutes, walk max 1 km",
         extraction(destination="college", arrive_within_min=30, max_walk_m=1000),
     )
-    assert r.parsed.constraints.arrive_by.isoformat() == "2026-11-10T08:10:00+05:30"
+    assert r.parsed.constraints.arrive_by.isoformat() == "2026-11-12T08:10:00+05:30"
     assert r.parsed.constraints.max_walk_m == 1000
     r = await parse("college in half an hour", extraction(destination="college", arrive_within_min=30))
     assert r.parsed.constraints.arrive_by is not None
@@ -122,7 +122,7 @@ async def test_depart_time_and_modes() -> None:
         extraction(origin="Swargate", destination="college", depart_time="18:00", avoid_modes=["auto"]),
     )
     p = r.parsed
-    assert p.depart_after.isoformat() == "2026-11-10T18:00:00+05:30"
+    assert p.depart_after.isoformat() == "2026-11-12T18:00:00+05:30"
     assert p.origin.name == "Swargate Bus Stand" and "auto" not in p.constraints.modes_allowed
     only = await parse("only metro to college", extraction(destination="college", only_modes=["metro"]))
     assert only.parsed.constraints.modes_allowed == ["metro"]
@@ -210,15 +210,21 @@ async def test_clarification_answer_fills_the_asked_slot() -> None:
 
 # ---------------------------------------------------------------- failures
 async def test_llm_failure_asks_and_warns() -> None:
-    r = await parse("मला कॉलेजला जायचे आहे", None, language_hint=None)
+    # nothing the rule-based fallback can read either (a place it reads is planned: test_rule_parser.py)
+    r = await parse("मला जायचे आहे", None, language_hint=None)
     assert r.llm_failed and r.warnings == ["llm_parse_failed"]
     assert r.parsed.needs_clarification and r.parsed.language == "mr"
     assert r.parsed.clarification_question == "तुम्हाला कुठून कुठे जायचे आहे? तुम्ही फॉर्मही वापरू शकता."
 
 
 async def test_llm_off_is_a_failure_too() -> None:
-    r = await parse("to college", None, deps=ConversationDeps(llm=FakeLLM(enabled=False), places=PLACES))
+    r = await parse("hello", None, deps=ConversationDeps(llm=FakeLLM(enabled=False), places=PLACES))
     assert r.llm_failed
+
+
+async def test_llm_off_falls_back_to_the_rules() -> None:
+    r = await parse("to college", None, deps=ConversationDeps(llm=FakeLLM(enabled=False), places=PLACES))
+    assert not r.llm_failed and r.parsed.destination.name == "COEP Technological University"
 
 
 async def test_devanagari_is_never_english() -> None:

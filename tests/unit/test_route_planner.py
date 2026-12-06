@@ -72,7 +72,7 @@ async def test_bus_125_leg_conversion_and_display_fields() -> None:
     assert (leg.stop_sequence, leg.stops_total) == (3, 17)
     assert leg.intermediate_stops and len(leg.intermediate_stops) == 11
     assert all(s.stop_id and s.stop_id.startswith("PUN:S_") for s in leg.intermediate_stops)
-    assert leg.depart.isoformat() == "2026-11-10T07:50:00+05:30"
+    assert leg.depart.isoformat() == "2026-11-12T07:50:00+05:30"
     assert (leg.arrive - leg.depart).total_seconds() / 60 == 38
     assert bus.legs[0].mode == "walk" and bus.legs[0].from_.name == "Origin"
     assert bus.legs[-1].to.name == "Destination" and bus.transfers == 0
@@ -151,7 +151,7 @@ async def test_client_departures_ascending_same_direction() -> None:
     deps = await client().departures(
         "PMPML:S_2231",
         "PMPML:125",
-        datetime.fromisoformat("2026-11-10T07:49:00+05:30"),
+        datetime.fromisoformat("2026-11-12T07:49:00+05:30"),
         n=4,
         towards_stop="PMPML:S_3302",
     )

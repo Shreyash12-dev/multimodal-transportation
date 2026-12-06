@@ -81,8 +81,8 @@ describe('buildPlanRequest', () => {
       destination: { name: 'B', lat: 18.5293, lon: 73.8568 },
       chips: { maxCostInr: null, departAt: '08:15', arriveBy: '09:00' },
     });
-    expect(body.form!.depart_after).toBe('2026-11-10T08:15:00+05:30');
-    expect(body.form!.constraints).toEqual({ arrive_by: '2026-11-10T09:00:00+05:30' });
+    expect(body.form!.depart_after).toBe('2026-11-12T08:15:00+05:30');
+    expect(body.form!.constraints).toEqual({ arrive_by: '2026-11-12T09:00:00+05:30' });
   });
 
   it('reuses a request_id for a clarification answer', () => {

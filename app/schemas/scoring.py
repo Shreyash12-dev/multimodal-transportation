@@ -37,6 +37,11 @@ class Metrics(Contract):
     walk_m: NonNegFloat
     accessibility: Accessibility = Field(default_factory=Accessibility)
     safety_factors: dict[str, Probability] | None = None  # O4, from the safety model's factors
+    # (+) Known issue 70: total_cost_inr split by how fares scale with passengers. Bus, metro and train fares
+    # are per person; auto and cab fares (legs and first / last mile) are per vehicle. The two add up to
+    # total_cost_inr. Missing in plans saved before this field existed.
+    fare_per_person_inr: NonNegFloat | None = None
+    fare_per_vehicle_inr: NonNegFloat | None = None
 
     @model_validator(mode="after")
     def _p90_not_below_p50(self) -> Metrics:

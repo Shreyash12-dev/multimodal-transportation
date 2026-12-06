@@ -155,10 +155,10 @@ async def test_text_input_clarifies_and_form_answer_merges(demo_deps: Orchestrat
         {
             "request_id": "r_clar1",
             "input_type": "text",
-            "text": "मला कॉलेजला जायचे आहे",
+            "text": "मला जायचे आहे",  # no place: even the rule-based fallback has to ask
             "language_hint": "mr",
             "user_location": {"lat": 18.5913, "lon": 73.7389},
-            "now": "2026-11-10T07:40:00+05:30",
+            "now": "2026-11-12T07:40:00+05:30",
         }
     )
     first = (await orch.run(text, UserContext(user_id="u_1", language="mr"))).response
@@ -182,7 +182,7 @@ async def test_partial_constraints_fill_the_answer(demo_deps: OrchestratorDeps) 
         "language": "en",
         "origin": None,
         "destination": {"name": "COEP", "lat": 18.5293, "lon": 73.8568},
-        "depart_after": "2026-11-10T07:40:00+05:30",
+        "depart_after": "2026-11-12T07:40:00+05:30",
         "constraints": {"max_cost_inr": 20},
         "weights": {"time": 0.2, "cost": 0.2, "safety": 0.2, "crowd": 0.2, "walk": 0.1, "on_time": 0.1},
         "needs_clarification": True,

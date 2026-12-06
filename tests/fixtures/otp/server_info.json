@@ -12,8 +12,8 @@
    "minor": 6
   },
   "config": {
-   "buildConfigVersion": "pune-v1",
-   "routerConfigVersion": "pune-v1"
+   "buildConfigVersion": "all-v1",
+   "routerConfigVersion": "all-v1"
   }
  }
 }

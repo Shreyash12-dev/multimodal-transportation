@@ -11,13 +11,10 @@
     "lat": 18.540399999999998,
     "lon": 73.8767
    },
-   "date": "2026-11-28",
+   "date": "2026-12-07",
    "time": "09:00",
    "arriveBy": false,
    "modes": [
-    {
-     "mode": "BUS"
-    },
     {
      "mode": "SUBWAY"
     },
@@ -38,15 +35,15 @@
     "routingErrors": [],
     "itineraries": [
      {
-      "startTime": 1795836600000,
-      "endTime": 1795839692000,
+      "startTime": 1796614200000,
+      "endTime": 1796617292000,
       "duration": 3092,
       "walkDistance": 3904.72,
       "legs": [
        {
         "mode": "WALK",
-        "startTime": 1795836600000,
-        "endTime": 1795839692000,
+        "startTime": 1796614200000,
+        "endTime": 1796617292000,
         "distance": 3904.72,
         "duration": 3092.0,
         "transitLeg": false,
@@ -73,17 +70,17 @@
       ]
      },
      {
-      "startTime": 1795836707000,
-      "endTime": 1795839065000,
-      "duration": 2358,
-      "walkDistance": 2100.2599999999998,
+      "startTime": 1796614369000,
+      "endTime": 1796616685000,
+      "duration": 2316,
+      "walkDistance": 1941.02,
       "legs": [
        {
         "mode": "WALK",
-        "startTime": 1795836707000,
-        "endTime": 1795837080000,
-        "distance": 406.39,
-        "duration": 373.0,
+        "startTime": 1796614369000,
+        "endTime": 1796615100000,
+        "distance": 761.86,
+        "duration": 731.0,
         "transitLeg": false,
         "serviceDate": null,
         "from": {
@@ -93,12 +90,12 @@
          "stop": null
         },
         "to": {
-         "name": "Shaniwar Wada",
-         "lat": 18.5194,
-         "lon": 73.8553,
+         "name": "PMC Metro",
+         "lat": 18.5245,
+         "lon": 73.853,
          "stop": {
-          "gtfsId": "PMPML:S_3030",
-          "name": "Shaniwar Wada",
+          "gtfsId": "PUNEMETRO:M_A08",
+          "name": "PMC Metro",
           "code": null
          }
         },
@@ -106,135 +103,201 @@
         "trip": null,
         "intermediatePlaces": null,
         "legGeometry": {
-         "points": "og`pBgdxaMG?S@M@C??`@Cd@?d@C`@@~@XUVWLMFJBBDEBFDJ@xA@`@?@H?H??FN?B??KD?r@A?`@x@??Y?A"
+         "points": "og`pBgdxaMG?S@M@C??`@Cd@?d@C`@@~@]Vi@ZQHLJDDDD?D@HBDABAFCHMCW?QBg@LMD]H}@ZwAd@sBp@_AXGB{Bt@mC|@EBA@?B?F@DPx@Px@JC"
         }
        },
        {
-        "mode": "BUS",
-        "startTime": 1795837080000,
-        "endTime": 1795837740000,
-        "distance": 2795.56,
-        "duration": 660.0,
+        "mode": "SUBWAY",
+        "startTime": 1796615100000,
+        "endTime": 1796615640000,
+        "distance": 3979.51,
+        "duration": 540.0,
         "transitLeg": true,
-        "serviceDate": "2026-11-28",
+        "serviceDate": "2026-12-07",
         "from": {
-         "name": "Shaniwar Wada",
-         "lat": 18.5194,
-         "lon": 73.8553,
+         "name": "PMC Metro",
+         "lat": 18.5245,
+         "lon": 73.853,
          "stop": {
-          "gtfsId": "PMPML:S_3030",
-          "name": "Shaniwar Wada",
+          "gtfsId": "PUNEMETRO:M_A08",
+          "name": "PMC Metro",
           "code": null
          }
         },
         "to": {
-         "name": "Pune Station",
-         "lat": 18.5285,
-         "lon": 73.8745,
+         "name": "Bund Garden Metro",
+         "lat": 18.5385,
+         "lon": 73.885,
          "stop": {
-          "gtfsId": "PMPML:S_3010",
-          "name": "Pune Station",
+          "gtfsId": "PUNEMETRO:M_A13",
+          "name": "Bund Garden Metro",
           "code": null
          }
         },
         "route": {
-         "gtfsId": "PMPML:C12",
-         "shortName": "C12",
-         "longName": "Warje Malwadi - Pune Station via Karve Road Shaniwar Wada"
+         "gtfsId": "PUNEMETRO:AL",
+         "shortName": "Aqua",
+         "longName": "Pune Metro Aqua Line (Line 2) Vanaz - Ramwadi"
         },
         "trip": {
-         "gtfsId": "PMPML:C12_0842_01_SA",
+         "gtfsId": "PUNEMETRO:AL_0904_01",
          "directionId": "0",
          "stoptimes": [
           {
            "stop": {
-            "gtfsId": "PMPML:S_3110"
+            "gtfsId": "PUNEMETRO:M_A01"
            },
            "stopPosition": 1
           },
           {
            "stop": {
-            "gtfsId": "PMPML:S_3112"
+            "gtfsId": "PUNEMETRO:M_A02"
            },
            "stopPosition": 2
           },
           {
            "stop": {
-            "gtfsId": "PMPML:S_3105"
+            "gtfsId": "PUNEMETRO:M_A03"
            },
            "stopPosition": 3
           },
           {
            "stop": {
-            "gtfsId": "PMPML:S_3020"
+            "gtfsId": "PUNEMETRO:M_A04"
            },
            "stopPosition": 4
           },
           {
            "stop": {
-            "gtfsId": "PMPML:S_3030"
+            "gtfsId": "PUNEMETRO:M_A05"
            },
            "stopPosition": 5
           },
           {
            "stop": {
-            "gtfsId": "PMPML:S_3195"
+            "gtfsId": "PUNEMETRO:M_A06"
            },
            "stopPosition": 6
           },
           {
            "stop": {
-            "gtfsId": "PMPML:S_3310"
+            "gtfsId": "PUNEMETRO:M_A07"
            },
            "stopPosition": 7
           },
           {
            "stop": {
-            "gtfsId": "PMPML:S_3010"
+            "gtfsId": "PUNEMETRO:M_A08"
            },
            "stopPosition": 8
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_CC"
+           },
+           "stopPosition": 9
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_A10"
+           },
+           "stopPosition": 10
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_A11"
+           },
+           "stopPosition": 11
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_A12"
+           },
+           "stopPosition": 12
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_A13"
+           },
+           "stopPosition": 13
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_A14"
+           },
+           "stopPosition": 14
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_A15"
+           },
+           "stopPosition": 15
+          },
+          {
+           "stop": {
+            "gtfsId": "PUNEMETRO:M_A16"
+           },
+           "stopPosition": 16
           }
          ]
         },
         "intermediatePlaces": [
          {
-          "name": "PMC (Corporation)",
-          "lat": 18.5235,
-          "lon": 73.8535,
+          "name": "Civil Court Metro (Interchange)",
+          "lat": 18.5283,
+          "lon": 73.8561,
           "stop": {
-           "gtfsId": "PMPML:S_3195",
-           "name": "PMC (Corporation)"
+           "gtfsId": "PUNEMETRO:M_CC",
+           "name": "Civil Court Metro (Interchange)"
           }
          },
          {
-          "name": "RTO (Mangalwar Peth)",
-          "lat": 18.527,
-          "lon": 73.8625,
+          "name": "Mangalwar Peth Metro",
+          "lat": 18.5285,
+          "lon": 73.864,
           "stop": {
-           "gtfsId": "PMPML:S_3310",
-           "name": "RTO (Mangalwar Peth)"
+           "gtfsId": "PUNEMETRO:M_A10",
+           "name": "Mangalwar Peth Metro"
+          }
+         },
+         {
+          "name": "Pune Railway Station Metro",
+          "lat": 18.529,
+          "lon": 73.8735,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_A11",
+           "name": "Pune Railway Station Metro"
+          }
+         },
+         {
+          "name": "Ruby Hall Clinic Metro",
+          "lat": 18.532,
+          "lon": 73.8775,
+          "stop": {
+           "gtfsId": "PUNEMETRO:M_A12",
+           "name": "Ruby Hall Clinic Metro"
           }
          }
         ],
         "legGeometry": {
-         "points": "ga`pBszwaMqXfJ??}Tgw@??kH_jA"
+         "points": "caapBelwaMwVmR??g@kp@??cBkz@??wQ_X??sg@{m@"
         }
        },
        {
         "mode": "WALK",
-        "startTime": 1795837740000,
-        "endTime": 1795839065000,
-        "distance": 1693.87,
-        "duration": 1325.0,
+        "startTime": 1796615640000,
+        "endTime": 1796616685000,
+        "distance": 1179.16,
+        "duration": 1045.0,
         "transitLeg": false,
         "serviceDate": null,
         "from": {
-         "name": "Pune Station",
-         "lat": 18.5285,
-         "lon": 73.8745,
+         "name": "Bund Garden Metro",
+         "lat": 18.5385,
+         "lon": 73.885,
          "stop": {
-          "gtfsId": "PMPML:S_3010",
-          "name": "Pune Station",
+          "gtfsId": "PUNEMETRO:M_A13",
+          "name": "Bund Garden Metro",
           "code": null
          }
         },
@@ -248,7 +311,7 @@
         "trip": null,
         "intermediatePlaces": null,
         "legGeometry": {
-         "points": "czapBsr{aME@?s@AYAO?KAIl@m@z@{@AEEq@Gg@EWa@Bw@DeANe@FuBZmDl@GBKFOHIIWYAAk@i@Y[AAeAkA[_@[a@aAJmI~@_Eb@yAPs@H_@Do@Hg@F]D_@Do@FgFl@mD^[eAOk@M_ACOmEb@"
+         "points": "sxcpBgt}aMAsAuDFB`@Dl@Bv@?RBt@Gl@Qp@EH_@|@_@r@Md@IPA\\Dt@@^@PVhDBXFx@LxA?B?FDl@BZFnA@NLlB@TJtAFz@B`@NzBHx@@NFr@@N@HBTBXmEb@"
         }
        }
       ]

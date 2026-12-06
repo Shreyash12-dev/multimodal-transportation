@@ -12,7 +12,7 @@ from app.utils.time import IST
 def test_keys_match_backend_guide() -> None:
     assert c.crowd_key("PUN:125", "PUN:S_2231", 8, "weekday") == "crowd:PUN:125:PUN:S_2231:8:weekday"
     assert c.safety_key("PUN:S_2231", 22) == "safety:PUN:S_2231:22"
-    assert c.weather_key("pune", datetime(2026, 11, 10, 8, 45, tzinfo=IST)) == "weather:pune:2026-11-10T08"
+    assert c.weather_key("pune", datetime(2026, 11, 12, 8, 45, tzinfo=IST)) == "weather:pune:2026-11-12T08"
     assert c.partial_key("r_8f21") == "partial:r_8f21"
     assert c.journeys_key("r_8f21") == "journeys:r_8f21"
     assert c.geocode_key("  Near   DAGDUSHETH ") == "geocode:near dagdusheth"

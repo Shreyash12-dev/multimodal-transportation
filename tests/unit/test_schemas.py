@@ -77,11 +77,11 @@ def _parsed(**over: Any) -> dict[str, Any]:
 @pytest.mark.parametrize(
     "value",
     [
-        "2026-11-10T07:40:00",  # naive
-        "2026-11-10T02:10:00Z",  # UTC
-        "2026-11-10T02:10:00+00:00",
-        "2026-11-10T07:10:00+05:00",
-        "2026-11-10",  # date only
+        "2026-11-12T07:40:00",  # naive
+        "2026-11-12T02:10:00Z",  # UTC
+        "2026-11-12T02:10:00+00:00",
+        "2026-11-12T07:10:00+05:00",
+        "2026-11-12",  # date only
         1762740600,  # unix timestamp
     ],
 )
@@ -91,9 +91,9 @@ def test_time_without_ist_offset_rejected(value: Any) -> None:
 
 
 def test_time_with_ist_offset_accepted_and_serialised_with_offset() -> None:
-    p = ParsedRequest.model_validate(_parsed(depart_after="2026-11-10T07:40:00+05:30"))
+    p = ParsedRequest.model_validate(_parsed(depart_after="2026-11-12T07:40:00+05:30"))
     assert p.depart_after.utcoffset() == timedelta(hours=5, minutes=30)
-    assert p.model_dump(mode="json")["depart_after"] == "2026-11-10T07:40:00+05:30"
+    assert p.model_dump(mode="json")["depart_after"] == "2026-11-12T07:40:00+05:30"
 
 
 def test_time_aware_datetime_objects() -> None:
@@ -107,14 +107,14 @@ def test_time_aware_datetime_objects() -> None:
 
 def test_nested_times_checked() -> None:
     data = _parsed()
-    data["constraints"]["arrive_by"] = "2026-11-10T09:00:00"
+    data["constraints"]["arrive_by"] = "2026-11-12T09:00:00"
     with pytest.raises(ValidationError):
         ParsedRequest.model_validate(data)
 
 
 def test_time_helpers() -> None:
-    utc = datetime(2026, 11, 10, 2, 10, tzinfo=UTC)
-    assert iso_ist(utc) == "2026-11-10T07:40:00+05:30"
+    utc = datetime(2026, 11, 12, 2, 10, tzinfo=UTC)
+    assert iso_ist(utc) == "2026-11-12T07:40:00+05:30"
     assert to_ist(datetime(2026, 11, 10, 7, 40, tzinfo=timezone(timedelta(hours=5, minutes=30)))).hour == 7
     with pytest.raises(ValueError):
         to_ist(datetime(2026, 11, 10, 7, 40))
@@ -194,7 +194,7 @@ def test_leg_rules() -> None:
     with pytest.raises(ValidationError, match="route_id and trip_id"):
         Leg.model_validate({k: v for k, v in bus.items() if k != "trip_id"})
     with pytest.raises(ValidationError, match="before depart"):
-        Leg.model_validate(bus | {"arrive": "2026-11-10T08:00:00+05:30"})
+        Leg.model_validate(bus | {"arrive": "2026-11-12T08:00:00+05:30"})
     with pytest.raises(ValidationError, match="stop_id or lat/lon"):
         Leg.model_validate(bus | {"to": {"name": "nowhere"}})
 

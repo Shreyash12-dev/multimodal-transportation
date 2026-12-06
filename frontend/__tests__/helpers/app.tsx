@@ -40,7 +40,7 @@ export const formRequest = (): OrchestratorInput => ({
     origin: { name: 'Hinjewadi Phase 1', lat: 18.5913, lon: 73.7389 },
     destination: { name: 'COEP', lat: 18.5293, lon: 73.8568 },
     depart_after: DEMO_NOW,
-    constraints: { max_cost_inr: 100, arrive_by: '2026-11-10T09:00:00+05:30', max_walk_m: 800 },
+    constraints: { max_cost_inr: 100, arrive_by: '2026-11-12T09:00:00+05:30', max_walk_m: 800 },
   },
 });
 
@@ -100,8 +100,8 @@ export function demoBooking(change: Partial<BookingResponse> = {}): BookingRespo
     is_demo: true,
     ticket: {
       qr_payload: 'TKT|b_test0001|j_001',
-      valid_from: '2026-11-10T07:30:00+05:30',
-      valid_to: '2026-11-10T09:35:00+05:30',
+      valid_from: '2026-11-12T07:30:00+05:30',
+      valid_to: '2026-11-12T09:35:00+05:30',
     },
     total_cost_inr: 35,
     journey_id: journey.journey_id,

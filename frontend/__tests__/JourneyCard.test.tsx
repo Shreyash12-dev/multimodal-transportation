@@ -84,7 +84,7 @@ describe('JourneyCard', () => {
   });
 
   it('shows "Leave by" instead of the on-time chance until it is calibrated', async () => {
-    await render(<JourneyCard {...props({ leaveBy: '2026-11-10T07:52:00+05:30' })} />);
+    await render(<JourneyCard {...props({ leaveBy: '2026-11-12T07:52:00+05:30' })} />);
     expect(screen.getByText('Leave by 7:52 AM')).toBeTruthy();
     expect(screen.queryByText(/on time/i)).toBeNull();
     expect(screen.queryByTestId('reason-88pct_on_time')).toBeNull();
@@ -92,7 +92,7 @@ describe('JourneyCard', () => {
 
   it('shows the on-time chance and its reason chip once calibrated', async () => {
     await render(
-      <JourneyCard {...props({ showOnTime: true, leaveBy: '2026-11-10T07:52:00+05:30' })} />,
+      <JourneyCard {...props({ showOnTime: true, leaveBy: '2026-11-12T07:52:00+05:30' })} />,
     );
     expect(within(screen.getByTestId('on-time')).getByText('On time 88%')).toBeTruthy();
     expect(screen.getByTestId('reason-88pct_on_time')).toBeTruthy();
@@ -140,7 +140,7 @@ describe('JourneyCard', () => {
         {...props({
           recommendation: rec,
           warnings: ['delay_is_estimate'],
-          leaveBy: '2026-11-10T07:52:00+05:30',
+          leaveBy: '2026-11-12T07:52:00+05:30',
           nextBus: { ...demoResponse().next_bus_advice!, decision: 'wait', extra_wait_min: 15 },
           onNextBus: jest.fn(),
         })}

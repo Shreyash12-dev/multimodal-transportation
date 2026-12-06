@@ -2,12 +2,46 @@
 
 [![ci](https://github.com/Shreyash12-dev/multimodal-transportation/actions/workflows/ci.yml/badge.svg)](https://github.com/Shreyash12-dev/multimodal-transportation/actions/workflows/ci.yml)
 
-**[Live demo (sample data)](https://shreyash12-dev.github.io/multimodal-transportation/)** ·
-**[Demo video](#demo-video)** (link to be added)
+**[Live demo (sample data)](https://shreyash12-dev.github.io/multimodal-transportation/)**
+
+A door-to-door trip planner for **Pune, Mumbai and Nashik** across walk, bus, metro, train, auto and cab. Ask in
+English, Hindi, Marathi or a mix; it builds the routes, scores each one for time, cost, crowd, safety and walking,
+removes what breaks your limits, ranks the rest by your priorities and says why in your language.
+
+> *"I have Rs 100, need to reach college by 9 AM, and don't want to walk much."*
+
+<p align="center">
+  <img src="docs/screenshots/demo.gif" width="300" alt="The demo: a typed request, a follow-up question, ranked routes, the route map, next-bus and what-if advice, Marathi results, a demo ticket and a delay alert">
+</p>
+
+| Ask | Compare | Understand |
+|---|---|---|
+| <img src="docs/screenshots/plan.png" width="250" alt="Plan screen with the English example sentence"> | <img src="docs/screenshots/results-card.png" width="250" alt="Best option: Bus 125 with time, fare, crowd, seat chance and safety, each estimate labelled"> | <img src="docs/screenshots/results.png" width="250" alt="Results with warnings and the explanation naming the removed option"> |
+| **Route** | **Wait or take?** | **Leave later?** |
+| <img src="docs/screenshots/route.png" width="250" alt="Route map from Hinjewadi to COEP"> | <img src="docs/screenshots/next-bus.png" width="250" alt="Next-bus advisor"> | <img src="docs/screenshots/what-if.png" width="250" alt="What-if simulator for leaving 20 minutes later"> |
+| **मराठी** | **Demo ticket** | **Delay alert** |
+| <img src="docs/screenshots/results-marathi.png" width="250" alt="The same results in Marathi"> | <img src="docs/screenshots/ticket.png" width="250" alt="QR ticket with a demo watermark"> | <img src="docs/screenshots/trip-alert.png" width="250" alt="Trip screen with a delay alert"> |
+
+Screenshots are the web build of the app against the local backend (early December 2026, on the old demo date
+10 Nov; the GIF still shows the follow-up question the typed request got before the rule-based parser). The delay
+alert was sent by hand: no operator publishes a live feed here.
 
 The live demo is the app's web build running on recorded sample answers, with no backend: the Pune demo request in
 English, Hindi and Marathi, one Mumbai and one Nashik trip, and the whole flow through to a demo ticket and
 feedback. Sign in with any 10-digit number and the code `123456`.
+
+## The problem
+
+A Pune commute is rarely one vehicle. Map apps mostly answer "what is fastest"; a student wants to know what fits
+**Rs 100, a 9 AM deadline and tired legs**, whether the next bus will be less packed, and how late they can leave.
+This project treats that as a decision problem:
+
+- **Hard limits** (budget, deadline, walking) filter; **soft wishes** become weights.
+- Every number is computed by code and every estimate is labelled as one.
+- The language model only reads the request and words the answer. It never routes, ranks or invents a number: the
+  explanation is checked against a facts list, and falls back to a template if a number does not match. Without an
+  LLM key, a rule-based reader in code understands typed requests in English, Hindi and Marathi.
+- Nothing depends on a trained model, a live feed or an API key: each has a fallback and a warning code.
 
 ## Try it locally
 
@@ -28,43 +62,6 @@ npm run serve:demo                 # http://localhost:8082/multimodal-transporta
 ```
 
 The full system, with real routing, scoring and booking, is under [Setup](#setup-windows-powershell).
-
-## Demo video
-
-Not recorded yet. The five-minute walkthrough it will follow is [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
-
-A door-to-door trip planner for **Pune, Mumbai and Nashik** across walk, bus, metro, train, auto and cab. Ask in
-English, Hindi, Marathi or a mix; it builds the routes, scores each one for time, cost, crowd, safety and walking,
-removes what breaks your limits, ranks the rest by your priorities and says why in your language.
-
-> *"I have Rs 100, need to reach college by 9 AM, and don't want to walk much."*
-
-<p align="center">
-  <img src="docs/screenshots/demo.gif" width="300" alt="The demo: a typed request, a follow-up question, ranked routes, the route map, next-bus and what-if advice, Marathi results, a demo ticket and a delay alert">
-</p>
-
-| Ask | Compare | Understand |
-|---|---|---|
-| <img src="docs/screenshots/plan.png" width="250" alt="Plan screen with the English example sentence"> | <img src="docs/screenshots/results-card.png" width="250" alt="Best option: Bus 125 with time, fare, crowd, seat chance and safety, each estimate labelled"> | <img src="docs/screenshots/results.png" width="250" alt="Results with warnings and the explanation naming the removed option"> |
-| **Route** | **Wait or take?** | **Leave later?** |
-| <img src="docs/screenshots/route.png" width="250" alt="Route map from Hinjewadi to COEP"> | <img src="docs/screenshots/next-bus.png" width="250" alt="Next-bus advisor"> | <img src="docs/screenshots/what-if.png" width="250" alt="What-if simulator for leaving 20 minutes later"> |
-| **मराठी** | **Demo ticket** | **Delay alert** |
-| <img src="docs/screenshots/results-marathi.png" width="250" alt="The same results in Marathi"> | <img src="docs/screenshots/ticket.png" width="250" alt="QR ticket with a demo watermark"> | <img src="docs/screenshots/trip-alert.png" width="250" alt="Trip screen with a delay alert"> |
-
-Screenshots are the web build of the app against the local backend (December 2026). The delay alert was sent by
-hand: no operator publishes a live feed here.
-
-## The problem
-
-A Pune commute is rarely one vehicle. Map apps mostly answer "what is fastest"; a student wants to know what fits
-**Rs 100, a 9 AM deadline and tired legs**, whether the next bus will be less packed, and how late they can leave.
-This project treats that as a decision problem:
-
-- **Hard limits** (budget, deadline, walking) filter; **soft wishes** become weights.
-- Every number is computed by code and every estimate is labelled as one.
-- The language model only reads the request and words the answer. It never routes, ranks or invents a number: the
-  explanation is checked against a facts list, and falls back to a template if a number does not match.
-- Nothing depends on a trained model, a live feed or an API key: each has a fallback and a warning code.
 
 ## What it does
 
@@ -295,8 +292,9 @@ Full record, one row per source: **[ml/TravelAI/01_data/LICENCES.md](ml/TravelAI
 - **Login is a demo:** a fixed one-time code; no SMS provider.
 - Timetables are built, not official: Mumbai bus coverage is small, Nashik is the thinnest (half its stop positions
   are interpolated, and its timetable source's terms are unchecked). Trips stay inside one city.
-- No live bus positions or traffic without feeds and keys. No LLM key is configured, so the parser has only been
-  measured on recorded, synthetic answers.
+- No live bus positions or traffic without feeds and keys. No LLM key is configured: the LLM parser has only been
+  measured on recorded, synthetic answers, and typed requests go through the rule-based reader, which reads all 345
+  evaluation sentences right but was tuned on sentences of the same patterns.
 - Tested on web and in automated tests; **not yet on a physical phone**. Scrolling 30 results misses 60 fps on a
   throttled browser. Push has never been received.
 - The production stack has been tried on one PC, not on a server. The consent text has had no legal review.

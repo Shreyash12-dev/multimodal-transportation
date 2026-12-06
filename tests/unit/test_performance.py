@@ -317,7 +317,7 @@ async def test_stream_of_a_clarification_is_one_answer() -> None:
             "input_type": "text",
             "text": "take me somewhere",
             "language_hint": "en",
-            "now": "2026-11-10T07:40:00+05:30",
+            "now": "2026-11-12T07:40:00+05:30",
         }
     )
     items = [item async for item in demo_orchestrator().stream(request)]

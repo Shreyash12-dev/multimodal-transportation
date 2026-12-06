@@ -125,7 +125,7 @@ describe('errors', () => {
       request_id: 'r_same0001',
       input_type: 'text',
       text: 'x',
-      now: '2026-11-10T07:40:00+05:30',
+      now: '2026-11-12T07:40:00+05:30',
     };
     await expect(sendPlan(request)).rejects.toMatchObject({ kind: 'timeout' });
     await sendPlan(request);
@@ -226,12 +226,12 @@ describe('Rate your last ride', () => {
 
   it('picks the newest finished trip without a rating', () => {
     const list = [
-      trip('b_1', 'past', false, '2026-11-08T10:00:00+05:30'),
-      trip('b_2', 'past', true, '2026-11-09T10:00:00+05:30'),
-      trip('b_3', 'upcoming', false, '2026-11-11T10:00:00+05:30'),
-      trip('b_4', 'past', false, '2026-11-09T08:00:00+05:30'),
+      trip('b_1', 'past', false, '2026-11-10T10:00:00+05:30'),
+      trip('b_2', 'past', true, '2026-11-11T10:00:00+05:30'),
+      trip('b_3', 'upcoming', false, '2026-11-13T10:00:00+05:30'),
+      trip('b_4', 'past', false, '2026-11-11T08:00:00+05:30'),
     ];
-    const now = '2026-11-10T12:00:00+05:30';
+    const now = '2026-11-12T12:00:00+05:30';
     expect(unratedTrip(list, {}, now)?.booking_id).toBe('b_4');
     // something already sent from this phone: nothing left to ask about that ride
     expect(unratedTrip(list, { b_4: { legs: {}, stars: 5 } }, now)?.booking_id).toBe('b_1');

@@ -7,7 +7,7 @@
       "stop_id": "PUN:S_2231",
       "stop_sequence": 12,
       "stops_total": 30,
-      "departure_time": "2026-11-10T08:45:00+05:30",
+      "departure_time": "2026-11-12T08:45:00+05:30",
       "prev_bus_gap_min": 18,
       "next_bus_gap_min": 4,
       "live_delay_min": 3,

@@ -1,6 +1,6 @@
 # demo_gtfs: FIXTURE-ONLY dataset for the acceptance demo
 
-The acceptance demo (CLAUDE.md) expects, for Hinjewadi Phase 1 -> COEP at 2026-11-10 07:40:
+The acceptance demo (CLAUDE.md) expects, for Hinjewadi Phase 1 -> COEP at 2026-11-12 07:40:
 
 - Bus PUN:125 + walk, about 38 min, **Rs 35**, boarding stop within about 350 m of the origin.
 - Metro + auto, about **Rs 120**, removed as over budget (Rs 100).

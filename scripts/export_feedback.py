@@ -15,7 +15,7 @@ request id, user id or exact time: a row cannot be linked back to a plan or a pe
 An existing file for the day is kept (raw files are never overwritten) unless --force is given.
 
     python scripts/export_feedback.py                    # yesterday (IST)
-    python scripts/export_feedback.py --date 2026-11-10 --no-upload
+    python scripts/export_feedback.py --date 2026-11-12 --no-upload
 DB access needs psycopg/libpq: on this Windows checkout run it in the api container.
 """
 

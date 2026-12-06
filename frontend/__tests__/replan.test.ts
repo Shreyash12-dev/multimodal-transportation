@@ -6,7 +6,7 @@ import { isNoRoute, variantPair } from '@/utils/results';
 
 import { demoResponse, formRequest, textRequest } from './helpers/app';
 
-const NOW = '2026-11-10T07:45:00+05:30';
+const NOW = '2026-11-12T07:45:00+05:30';
 const source = (request: OrchestratorInput | null): ReplanSource => ({
   request,
   response: demoResponse(),
@@ -28,10 +28,10 @@ describe('buildReplan', () => {
 
   it('keeps a chosen later departure until it has passed', () => {
     const later = formRequest();
-    later.form!.depart_after = '2026-11-10T08:30:00+05:30';
-    expect(build(later).form!.depart_after).toBe('2026-11-10T08:30:00+05:30');
-    expect(build(later, { now: '2026-11-10T08:40:00+05:30' }).form!.depart_after).toBe(
-      '2026-11-10T08:40:00+05:30',
+    later.form!.depart_after = '2026-11-12T08:30:00+05:30';
+    expect(build(later).form!.depart_after).toBe('2026-11-12T08:30:00+05:30');
+    expect(build(later, { now: '2026-11-12T08:40:00+05:30' }).form!.depart_after).toBe(
+      '2026-11-12T08:40:00+05:30',
     );
   });
 

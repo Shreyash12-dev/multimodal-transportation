@@ -14,6 +14,8 @@ p_on_time         With transit legs: the minimum of the delay model's p_on_time 
                   exceeds p50, 0.5 when equal, 0.02 when shorter.
 total_cost_inr    Sum of the fares of every paid leg (bus, metro, train, auto, cab; last mile included).
 cost_is_estimate  True if any of those fares says is_estimate.
+fare_per_person_inr / fare_per_vehicle_inr   (+) the same sum split: bus, metro and train fares are per
+                  person, auto and cab fares per vehicle (booking multiplies only the first by passengers).
 crowd             The worst transit leg (highest crowd_score) gives crowd_level, crowd_score, seat_chance.
                   No transit leg (cab, auto or walk only): Low, 0 and seat_chance 1.
 safety_score      The lowest score among the stops and the walk / road segments. safety_factors (O4) are the
@@ -158,6 +160,13 @@ def cost(legs: Iterable[LegScore]) -> tuple[float, bool]:
     return sum(leg.fare_inr for leg in paid), any(leg.fare_is_estimate for leg in paid)
 
 
+def cost_split(legs: Iterable[LegScore]) -> tuple[float, float]:
+    """(per person: bus / metro / train, per vehicle: auto / cab)."""
+    paid = [leg for leg in legs if leg.is_paid]
+    per_person = sum(leg.fare_inr for leg in paid if leg.is_transit)
+    return per_person, sum(leg.fare_inr for leg in paid if not leg.is_transit)
+
+
 def accessibility(items: Iterable[Accessibility | None]) -> Accessibility:
     """One entry per leg (None = nothing known about that leg)."""
     all_items = list(items)
@@ -182,11 +191,14 @@ def aggregate(parts: JourneyParts) -> Metrics:
     level, crowd_score, seat = crowd(parts.legs)
     worst_safety = safety(parts.safety)
     total_cost, estimate = cost(parts.legs)
+    per_person, per_vehicle = cost_split(parts.legs)
     return Metrics(
         time_min_p50=round(p50, 1),
         time_min_p90=round(p90, 1),
         p_on_time=round(p_on_time(parts, p50, p90), 3),
         total_cost_inr=round(total_cost, 2),
+        fare_per_person_inr=round(per_person, 2),
+        fare_per_vehicle_inr=round(per_vehicle, 2),
         cost_is_estimate=estimate,
         crowd_level=level,
         crowd_score=round(min(1.0, max(0.0, crowd_score)), 3),

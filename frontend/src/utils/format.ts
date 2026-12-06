@@ -99,7 +99,7 @@ function dayPeriod(hour: number, lang: 'hi' | 'mr'): string {
   return night!;
 }
 
-/** "2026-11-10T08:35:00+05:30" (or "08:35") -> "8:35 AM" / "सुबह ८:३५" / "सकाळी ८:३५". Always IST. */
+/** "2026-11-12T08:35:00+05:30" (or "08:35") -> "8:35 AM" / "सुबह ८:३५" / "सकाळी ८:३५". Always IST. */
 export function formatTime(value: string, lang: Language): string {
   const clock = value.includes('T') ? value.slice(11, 16) : value.slice(0, 5);
   const hour = Number(clock.slice(0, 2));
@@ -122,7 +122,7 @@ const MONTHS: Record<Language, string[]> = {
   ],
 };
 
-/** "2026-11-10T08:35:00+05:30" -> "10 Nov 2026" / "१० नवंबर २०२६". The date as written, which is IST. */
+/** "2026-11-12T08:35:00+05:30" -> "12 Nov 2026" / "१२ नवंबर २०२६". The date as written, which is IST. */
 export function formatDate(iso: string, lang: Language): string {
   const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
   const month = match ? MONTHS[lang][Number(match[2]) - 1] : undefined;
@@ -130,7 +130,7 @@ export function formatDate(iso: string, lang: Language): string {
   return localDigits(`${Number(match[3])} ${month} ${match[1]}`, lang);
 }
 
-/** "10 Nov 2026, 8:35 AM". */
+/** "12 Nov 2026, 8:35 AM". */
 export function formatDateTime(iso: string, lang: Language): string {
   return `${formatDate(iso, lang)}, ${formatTime(iso, lang)}`;
 }
